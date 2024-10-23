@@ -8,6 +8,8 @@
 #ifndef SENSORS_H_
 #define SENSORS_H_
 
+#include <stdint.h>
+
 #define GPIO_BANK_0 0x44E07000
 #define GPIO_IN 0x138
 
@@ -33,6 +35,8 @@ public:
 	 * @biref returns true if initialization is successful
 	 *******************/
 	bool initSensors();
+
+	void update();
 
 	/*******************
 	 * @biref returns true if light barrier 1 (in the beginning) is interrupted
@@ -89,7 +93,9 @@ public:
 private:
 	uintptr_t m_mappedGPIO0;
 
-	uint32_t snapshotGPIO0;
+	uint32_t m_snapshotGPIO0;
+
+	bool isBitSetGPIO0(char bit);
 };
 
 #endif /* SENSORS_H_ */
