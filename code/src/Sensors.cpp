@@ -43,6 +43,33 @@ bool Sensors::getLs4() {
 	return !isBitSetGPIO0(LS_4);
 }
 
+bool Sensors::getMetalDetectJunction(){
+	return isBitSetGPIO0(METAL_DETECTOR_JUNCTION);
+}
+
+bool Sensors::getMetalDetect(){
+	return isBitSetGPIO0(METAL_DETECTOR);
+}
+
+bool Sensors::getButtonStart(){
+	return isBitSetGPIO0(BUTTON_START);
+}
+
+bool Sensors::getButtonStop(){
+	return !isBitSetGPIO0(BUTTON_STOP);
+}
+
+bool Sensors::getButtonReset(){
+	return isBitSetGPIO0(BUTTON_RESET);
+}
+
+bool Sensors::getEmergency(){
+	return !isBitSetGPIO0(BUTTON_EMERGENCY);
+}
+
+
 bool Sensors::isBitSetGPIO0(char bit) {
 	return m_snapshotGPIO0 & (1 << bit);
 }
+
+
