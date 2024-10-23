@@ -33,13 +33,19 @@ int main() {
 		clock_t timestamp = std::clock();
 		clock_t timestampSec = timestamp / (CLOCKS_PER_SEC / 10);
 
-		if (timestampSec % 2 == 0)	{
-			std::cout << "Turning red on!" << std::endl;
-			actors.lightRedOn();
+		if (!drive) {
+			std::cout << "Turning light on!" << std::endl;
+			actors.lightGreenOn();
+			actors.lightYellowOff();
 		}
 		else {
-			std::cout << "Turning red off!" << std::endl;
-			actors.lightRedOff();
+			if (timestampSec % 2 == 0) {
+				std::cout << "Turning light on!" << std::endl;
+				actors.lightYellowOn();
+			}
+			else {
+				actors.lightYellowOff();
+			}
 		}
 
 		if (sensors.getLs1()) {
@@ -52,13 +58,19 @@ int main() {
 			drive = false;
 		}
 
+		if (sensors.getLs2()) {
+			actors.activateJunction();
+		}
+
 		if (drive) {
 			std::cout << "Drive forward!" << std::endl;
 			actors.driveForward();
+			actors.lightGreenOff();
 		}
 		else {
-			std::cout << "Drive backward!" << std::endl;
 			actors.driveStop();
+			actors.deactivateJunction();
+			actors.lightYellowOff();
 		}
 
 		// write
