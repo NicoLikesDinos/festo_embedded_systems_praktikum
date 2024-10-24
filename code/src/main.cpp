@@ -17,11 +17,15 @@ int main() {
 		return -1;
 	}
 
+	std::cout << "Actors initialized!" << std::endl;
+
 	Sensors sensors;
 	if (!sensors.initSensors()) {
 		std::cout << "Sensor init failed!" << std::endl;
 		return -1;
 	}
+
+	std::cout << "Sensors initialized!" << std::endl;
 
 	bool drive = false;
 
@@ -34,13 +38,11 @@ int main() {
 		clock_t timestampSec = timestamp / (CLOCKS_PER_SEC / 10);
 
 		if (!drive) {
-			std::cout << "Turning light on!" << std::endl;
 			actors.lightGreenOn();
 			actors.lightYellowOff();
 		}
 		else {
 			if (timestampSec % 2 == 0) {
-				std::cout << "Turning light on!" << std::endl;
 				actors.lightYellowOn();
 			}
 			else {
@@ -49,12 +51,10 @@ int main() {
 		}
 
 		if (sensors.getLs1()) {
-			std::cout << "Start barrier broken!" << std::endl;
 			drive = true;
 		}
 
 		if (sensors.getLs3()) {
-			std::cout << "End barrier broken!" << std::endl;
 			drive = false;
 		}
 
@@ -63,7 +63,6 @@ int main() {
 		}
 
 		if (drive) {
-			std::cout << "Drive forward!" << std::endl;
 			actors.driveForward();
 			actors.lightGreenOff();
 		}

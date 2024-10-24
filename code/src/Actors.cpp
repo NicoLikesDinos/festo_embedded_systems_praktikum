@@ -67,6 +67,11 @@ void Actors::update() {
 
 	out32(m_mappedGPIO1 + GPIO_CLEAR, m_clearSnapshotGPIO1);
 	out32(m_mappedGPIO2 + GPIO_CLEAR, m_clearSnapshotGPIO2);
+
+	m_setSnapshotGPIO1 = 0;
+	m_setSnapshotGPIO2 = 0;
+	m_clearSnapshotGPIO1 = 0;
+	m_clearSnapshotGPIO2 = 0;
 }
 
 void Actors::setBitGPIO1(char bit) {
