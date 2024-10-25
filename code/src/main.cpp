@@ -1,10 +1,18 @@
 #include <iostream>
+#include <stdint.h>
 #include <sys/mman.h>
 #include <hw/inout.h>
 #include <sys/neutrino.h>
 
 #include "Actors.h"
 #include "Sensors.h"
+
+bool pusherTest(Sensors* sensors, Actors* actors) {
+	actors->deactivateJunction();
+	actors->update();
+	sensors->update();
+	return sensors->getMetalDetectJunction();
+}
 
 int main() {
 	std::cout << "Hello World!!!" << std::endl;
@@ -27,7 +35,18 @@ int main() {
 
 	std::cout << "Sensors initialized!" << std::endl;
 
+	bool isPusher = pusherTest(&sensors, &actors);
+
 	bool drive = false;
+
+	struct PartPacket {
+		uint8_t type 	: 4;
+		bool isBad 		: 1;
+		uint16_t 	 	: 11;	// fill to 16 bit
+		uint16_t id;
+	};
+
+	std::cout << sizeof(PartPacket) << std::endl;
 
 	while (true) {
 		// read
@@ -58,7 +77,7 @@ int main() {
 			drive = false;
 		}
 
-		if (sensors.getLs2()) {
+		if (!isPusher && sensors.getLs2()) {
 			actors.activateJunction();
 		}
 
