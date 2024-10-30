@@ -11,8 +11,8 @@
 #include <hw/inout.h>
 #include <sys/neutrino.h>
 
-Sensors::Sensors() {
-	m_mappedGPIO0 = nullptr;
+Sensors::Sensors() :
+m_mappedGPIO0 (nullptr), m_snapshotGPIO0(0){	
 }
 
 Sensors::~Sensors() {

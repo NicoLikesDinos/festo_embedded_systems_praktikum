@@ -35,13 +35,8 @@
 #define DRIVE_SLOW 14
 #define DRIVE_STOP 15
 
-Actors::Actors() {
-	m_setSnapshotGPIO1 = 0;
-	m_setSnapshotGPIO2 = 0;
-	m_clearSnapshotGPIO1 = 0;
-	m_clearSnapshotGPIO2 = 0;
-	m_mappedGPIO1 = nullptr;
-	m_mappedGPIO2 = nullptr;
+Actors::Actors() :
+m_setSnapshotGPIO1 (0),	m_setSnapshotGPIO2 (0), m_clearSnapshotGPIO1 (0), m_clearSnapshotGPIO2 (0), m_mappedGPIO1 (nullptr),	m_mappedGPIO2 (nullptr){
 }
 
 Actors::~Actors() {
