@@ -40,7 +40,8 @@ Actors::Actors() {
 	m_setSnapshotGPIO2 = 0;
 	m_clearSnapshotGPIO1 = 0;
 	m_clearSnapshotGPIO2 = 0;
-
+	m_mappedGPIO1 = nullptr;
+	m_mappedGPIO2 = nullptr;
 }
 
 Actors::~Actors() {
