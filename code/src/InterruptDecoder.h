@@ -22,7 +22,10 @@
 #define INTR_GPIO_PORT0 97
 #define GPIO_PORT0 0x44E07000
 #define GPIO_REGISTER_LENGHT 0x1000
+#define GPIO_OE 0x134
 #define GPIO_IN 0x138
+#define GPIO_DEBOUNCENABLE 0x150
+#define GPIO_DEBOUNCINGTIME 0x154
 
 /* GPIO register offsets (spruh73l.pdf S.4877) */
 #define GPIO_LEVELDETECT0 0x140
