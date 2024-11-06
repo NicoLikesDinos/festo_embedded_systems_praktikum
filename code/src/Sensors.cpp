@@ -12,7 +12,7 @@
 #include <sys/neutrino.h>
 
 Sensors::Sensors() :
-m_mappedGPIO0 (nullptr), m_snapshotGPIO0(0){	
+m_mappedGPIO0 (0), m_snapshotGPIO0(0){
 }
 
 Sensors::~Sensors() {
