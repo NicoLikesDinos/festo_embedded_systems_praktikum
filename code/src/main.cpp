@@ -36,6 +36,37 @@ public:
 	}
 };
 
+void TestDispatcher() {
+	Dispatcher dispatcher;
+	std::thread(&Dispatcher::run, &dispatcher).detach();
+
+	sleep(1);
+
+	TestClient client1;
+	std::thread clientThread = std::thread(&TestClient::reciveTestEvent, &client1);
+
+	sleep(1);
+
+	TestClient client2;
+	client2.sendTestEvent();
+
+	clientThread.join();
+	return;
+}
+
+void TestDecoder() {
+	InterruptDecoder *Decoder;
+	Decoder = new InterruptDecoder;
+	Decoder->initInerruptDecoder();
+	Decoder->runInterruptDecoder();
+
+	std::cout << "Decoder da\n" << std::endl;
+
+	sleep(100);
+
+	delete Decoder;
+}
+
 int main() {
 	std::cout << "Hello World!!!" << std::endl;
 
@@ -63,36 +94,9 @@ int main() {
 
 	std::cout << "Sensors initialized!" << std::endl;
 
-	// Dispatcher Test
+	TestDispatcher();
 
-	Dispatcher dispatcher;
-	std::thread(&Dispatcher::run, &dispatcher).detach();
-
-	sleep(1);
-
-	TestClient client1;
-	std::thread clientThread = std::thread(&TestClient::reciveTestEvent, &client1);
-
-	sleep(1);
-
-	TestClient client2;
-	client2.sendTestEvent();
-
-	clientThread.join();
-	return 0;
-
-	// Dispatcher Test Ende
-
-	InterruptDecoder *Decoder;
-	Decoder = new InterruptDecoder;
-	Decoder->initInerruptDecoder();
-	Decoder->runInterruptDecoder();
-
-	std::cout << "Decoder da\n" << std::endl;
-
-	sleep(100);
-
-	delete Decoder;
+	TestDecoder();
 
 	bool isPusher = pusherTest(&sensors, &actors);
 
