@@ -26,7 +26,6 @@
 #define BUTTON_RESET 26
 #define BUTTON_EMERGENCY 27
 
-
 class Sensors {
 public:
 	Sensors();
@@ -92,7 +91,6 @@ public:
 
 private:
 	uintptr_t m_mappedGPIO0;
-
 	uint32_t m_snapshotGPIO0;
 
 	bool isBitSetGPIO0(char bit);

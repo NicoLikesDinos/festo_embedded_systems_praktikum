@@ -9,7 +9,7 @@
 
 #include <sys/mman.h>
 #include <hw/inout.h>
-#include <sys/neutrino.h>
+#include <sys/procmgr.h>
 
 Sensors::Sensors() {
 }
@@ -71,5 +71,3 @@ bool Sensors::getEmergency(){
 bool Sensors::isBitSetGPIO0(char bit) {
 	return m_snapshotGPIO0 & (1 << bit);
 }
-
-

@@ -6,6 +6,7 @@
 
 #include "Actors.h"
 #include "Sensors.h"
+#include "HeightSensor.h"
 
 bool pusherTest(Sensors* sensors, Actors* actors) {
 	actors->deactivateJunction();
@@ -14,9 +15,14 @@ bool pusherTest(Sensors* sensors, Actors* actors) {
 	return sensors->getMetalDetectJunction();
 }
 
-int main() {
-	std::cout << "Hello World!!!" << std::endl;
+#include <sys/dispatch.h>
 
+int main() {
+#ifdef TEST
+	std::cout << "Hello World!!!" << std::endl;
+#endif
+
+	name_attach(NULL, ATTACH_POINT, NAME_FLAG_ATTACH_GLOBAL);
 	ThreadCtl( _NTO_TCTL_IO, 0);
 
 	Actors actors;
@@ -33,20 +39,28 @@ int main() {
 		return -1;
 	}
 
+	HeightSensor heightSensor;
+	if (!heightSensor.init()) {
+		std::cout << "HeightSensor init failed!" << std::endl;
+		return -1;
+	}
+
 	std::cout << "Sensors initialized!" << std::endl;
 
 	bool isPusher = pusherTest(&sensors, &actors);
 
 	bool drive = false;
 
-	struct PartPacket {
-		uint8_t type 	: 4;
-		bool isBad 		: 1;
-		uint16_t 	 	: 11;	// fill to 16 bit
-		uint16_t id;
-	};
+//	struct PartPacket {
+//		uint8_t type 	: 4;
+//		bool isBad 		: 1;
+//		uint16_t 	 	: 11;	// fill to 16 bit
+//		uint16_t id;
+//	};
+//
+//	std::cout << sizeof(PartPacket) << std::endl;
 
-	std::cout << sizeof(PartPacket) << std::endl;
+	heightSensor.startMeasurement();
 
 	while (true) {
 		// read
@@ -55,6 +69,8 @@ int main() {
 		// calculate
 		clock_t timestamp = std::clock();
 		clock_t timestampSec = timestamp / (CLOCKS_PER_SEC / 10);
+
+		std::cout << "Hoehe: " << heightSensor.getHeight() << std::endl;
 
 		if (!drive) {
 			actors.lightGreenOn();
@@ -94,6 +110,8 @@ int main() {
 		// write
 		actors.update();
 	}
+
+	heightSensor.stopMeasurement();
 
 	return 0;
 }
