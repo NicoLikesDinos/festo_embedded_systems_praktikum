@@ -16,5 +16,5 @@ protected:
     void listen();
     void sendMessageToDispatcher(int code, int value);
     void subscribe(int event_type);
-    void unsubscribe(int event_type)
+    void unsubscribe(int event_type);
 };
