@@ -9,6 +9,11 @@
 #include <sys/neutrino.h>
 #include <sys/dispatch.h>
 
+#define DISPATCHER_NAME "dispatcher"
+#define DISPATCHER_UNREGISTER_MESSAGE -1
+#define REGISTER_MASK (1 << 6)
+
+
 class Dispatcher {
 public:
     Dispatcher();
