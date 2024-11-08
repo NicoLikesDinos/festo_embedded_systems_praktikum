@@ -11,7 +11,8 @@
 #include <hw/inout.h>
 #include <sys/procmgr.h>
 
-Sensors::Sensors() {
+Sensors::Sensors() :
+m_mappedGPIO0 (0), m_snapshotGPIO0(0){
 }
 
 Sensors::~Sensors() {

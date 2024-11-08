@@ -6,6 +6,7 @@
 
 #include "Actors.h"
 #include "Sensors.h"
+#include "InterruptDecoder.h"
 #include "HeightSensor.h"
 
 bool pusherTest(Sensors* sensors, Actors* actors) {
@@ -46,6 +47,17 @@ int main() {
 	}
 
 	std::cout << "Sensors initialized!" << std::endl;
+
+	InterruptDecoder *Decoder;
+	Decoder = new InterruptDecoder;
+	Decoder->initInerruptDecoder();
+	Decoder->runInterruptDecoder();
+
+	std::cout << "Decoder da\n" << std::endl;
+
+	sleep(100);
+
+	delete Decoder;
 
 	bool isPusher = pusherTest(&sensors, &actors);
 
