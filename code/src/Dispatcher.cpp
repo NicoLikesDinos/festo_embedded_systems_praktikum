@@ -18,20 +18,15 @@
 #define REGISTER_MASK (1 << 6)
 #define GET_EVENT_TYPE(code) (code & (~REGISTER_MASK))
 #define REGISTER_CHECK(code) (code & REGISTER_MASK)
-
-struct Client {
-    int event_type;
-    int client_coid;
-    int client_id;
-};
+#define IS_SYSTEM_MESSAGE(code) (code < _PULSE_CODE_MINAVAIL || code > _PULSE_CODE_MAXAVAIL)
 
 Dispatcher::Dispatcher() {
     m_attach = name_attach(NULL, DISPATCHER_NAME, 0);
-    if (attach == NULL) {
+    if (m_attach == NULL) {
         perror("name_attach");
         exit(EXIT_FAILURE);
     }
-    std:m_:cout << "Event-Dispatcher gestartet..." << std::endl;
+    std::cout << "Event-Dispatcher gestartet..." << std::endl;
 }
 
 Dispatcher::~Dispatcher() {
@@ -46,19 +41,18 @@ void Dispatcher::run() {
 
     while (true) {
         int rcvid = MsgReceivePulse(m_attach->chid, &msg, sizeof(_pulse), nullptr);
-        if (rcvid < 0) {
-            perror("MsgReceive");
+        if (rcvid < 0 || IS_SYSTEM_MESSAGE(msg.code)) {
             continue;
         }
 
         if (REGISTER_CHECK(msg.code)) {
-            if (msg.value.signal_int == DISPATCHER_UNREGISTER_MESSAGE) {
-                unregisterClient(msg.scoid, GET_EVENT_TYPE(msg.code))
+            if (msg.value.sival_int == DISPATCHER_UNREGISTER_MESSAGE) {
+                unregisterClient(msg.scoid, GET_EVENT_TYPE(msg.code));
             }else {
-                registerClient(msg.scoid, msg.value.sigval_int, GET_EVENT_TYPE(msg.code));
+                registerClient(msg.scoid, msg.value.sival_int, GET_EVENT_TYPE(msg.code));
             }
         }else if (msg.code == DISPATCHER_TEST_EVENT) {
-            dispatchEvent(msg.code, msg.value.sigval_int);
+            dispatchEvent(msg.code, msg.value.sival_int);
         }else{
             std::cout << "Unknown event received - no handler implemented" << std::endl;
         }
@@ -66,8 +60,8 @@ void Dispatcher::run() {
 }
 
 void Dispatcher::registerClient(int scoid, int choid, int event_type) {
-    if (clients.size() < MAX_CLIENTS) {
-        clients.push_back({event_type, choid, scoid});
+    if (m_clients.size() < MAX_CLIENTS) {
+        m_clients.push_back({event_type, choid, scoid});
         std::cout << "Client " << scoid << " für Event-Typ " << event_type << " registriert." << std::endl;
     } else {
         std::cout << "Maximale Anzahl von Clients erreicht." << std::endl;
@@ -75,17 +69,17 @@ void Dispatcher::registerClient(int scoid, int choid, int event_type) {
 }
 
 void Dispatcher::unregisterClient(int scoid, int event_type) {
-    for (int i = clients.size(); --i >= 0; ) {
-        if (clients[i].scoid == scoid && clients[i].event_type == event_type) {
-            clients.erase(clients.begin()+i);
+    for (int i = m_clients.size(); --i >= 0; ) {
+        if (m_clients[i].client_id == scoid && m_clients[i].event_type == event_type) {
+            m_clients.erase(m_clients.begin()+i);
         }
     }
 }
 
-void Dispatcher::dispatchEvent(int event_type, int code) {
-    for (const auto& client : clients) {
+void Dispatcher::dispatchEvent(int event_type, int value) {
+    for (const auto& client : m_clients) {
         if (client.event_type == event_type) {
-            MsgSendPulse(client.client_coid, -1, code, NULL, 0);
+            MsgSendPulse(client.client_coid, -1, event_type, value);
         }
     }
 }

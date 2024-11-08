@@ -3,11 +3,14 @@
 #include <sys/mman.h>
 #include <hw/inout.h>
 #include <sys/neutrino.h>
+#include <sys/dispatch.h>
 
 #include "Actors.h"
 #include "Sensors.h"
 #include "InterruptDecoder.h"
 #include "HeightSensor.h"
+#include "Dispatcher.h"
+#include "Client.h"
 
 bool pusherTest(Sensors* sensors, Actors* actors) {
 	actors->deactivateJunction();
@@ -16,14 +19,26 @@ bool pusherTest(Sensors* sensors, Actors* actors) {
 	return sensors->getMetalDetectJunction();
 }
 
-#include <sys/dispatch.h>
+class TestClient : Client {
+public:
+	void sendTestEvent() {
+		std::cout << "TestClient sendet Event " << _PULSE_CODE_MINAVAIL + 3 << " an den Dispatcher" << std::endl;
+		sendMessageToDispatcher(_PULSE_CODE_MINAVAIL + 3, 187);
+	}
+
+	void reciveTestEvent() {
+		std::cout << "TestClient subscribe auf event " << _PULSE_CODE_MINAVAIL + 3 << std::endl;
+		subscribe(_PULSE_CODE_MINAVAIL + 3);
+		std::cout << "Startet mit listen..." << std::endl;
+		listen();
+		std::cout << "TestClient unsubscribe von event " << _PULSE_CODE_MINAVAIL + 3 << std::endl;
+		unsubscribe(_PULSE_CODE_MINAVAIL + 3);
+	}
+};
 
 int main() {
-#ifdef TEST
 	std::cout << "Hello World!!!" << std::endl;
-#endif
 
-	name_attach(NULL, ATTACH_POINT, NAME_FLAG_ATTACH_GLOBAL);
 	ThreadCtl( _NTO_TCTL_IO, 0);
 
 	Actors actors;
@@ -47,6 +62,26 @@ int main() {
 	}
 
 	std::cout << "Sensors initialized!" << std::endl;
+
+	// Dispatcher Test
+
+	Dispatcher dispatcher;
+	std::thread(&Dispatcher::run, &dispatcher).detach();
+
+	sleep(1);
+
+	TestClient client1;
+	std::thread clientThread = std::thread(&TestClient::reciveTestEvent, &client1);
+
+	sleep(1);
+
+	TestClient client2;
+	client2.sendTestEvent();
+
+	clientThread.join();
+	return 0;
+
+	// Dispatcher Test Ende
 
 	InterruptDecoder *Decoder;
 	Decoder = new InterruptDecoder;

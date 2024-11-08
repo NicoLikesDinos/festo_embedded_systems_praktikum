@@ -14,6 +14,7 @@
 #define REGISTER_MASK (1 << 6)
 
 
+
 class Dispatcher {
 public:
     Dispatcher();
@@ -21,9 +22,15 @@ public:
     void run();
 
 private:
+    struct ClientData {
+        int event_type;
+        int client_coid;
+        int client_id;
+    };
+
     name_attach_t *m_attach;
-    std::vector<Client> m_clients;
+    std::vector<ClientData> m_clients;
     void registerClient(int coid, int choid, int event_type);
-    void unregisterClient(int scoid, int event_type)
-    void dispatchEvent(int event_type, int code);
+    void unregisterClient(int scoid, int event_type);
+    void dispatchEvent(int event_type, int value);
 };

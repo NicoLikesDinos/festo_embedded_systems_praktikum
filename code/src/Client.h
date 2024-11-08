@@ -7,7 +7,7 @@
 
 class Client {
 public:
-    Client(int event_type);
+    Client();
     ~Client();
 protected:
     int m_coid;

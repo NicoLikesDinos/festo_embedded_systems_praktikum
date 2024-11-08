@@ -20,14 +20,14 @@ Client::Client() {
         exit(EXIT_FAILURE);
     }
     
-    m_coid = ConnectAttach(0, 0, m_chanID, _NTO_SIDE_CHANNEL, 0);
+    m_coid = ConnectAttach(0, 0, m_chanid, _NTO_SIDE_CHANNEL, 0);
     if (m_coid == -1) {
         perror("ConnectAttach");
         exit(EXIT_FAILURE);
     }
 }
 
-~Client::Client() {
+Client::~Client() {
     ConnectDetach(m_coid);
     ConnectDetach(m_chanid);
 }
@@ -37,10 +37,10 @@ void Client::listen() {
 
     if (MsgReceivePulse(m_chanid, &msg, sizeof(_pulse), nullptr) < 0) {
         perror("MsgReceive");
-        break;
+        exit(EXIT_FAILURE);
     }
 
-    std::cout << "Empfangenes Event: " << msg.value.sigva_int << std::endl;
+    std::cout << "Empfangenes Event: " << msg.value.sival_int << std::endl;
 }
 
 void Client::sendMessageToDispatcher(int code, int value) {
