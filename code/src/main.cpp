@@ -19,11 +19,8 @@ bool pusherTest(Sensors* sensors, Actors* actors) {
 #include <sys/dispatch.h>
 
 int main() {
-#ifdef TEST
 	std::cout << "Hello World!!!" << std::endl;
-#endif
 
-	name_attach(NULL, ATTACH_POINT, NAME_FLAG_ATTACH_GLOBAL);
 	ThreadCtl( _NTO_TCTL_IO, 0);
 
 	Actors actors;

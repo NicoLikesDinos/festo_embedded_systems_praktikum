@@ -25,12 +25,42 @@
 #define PULSE_ADC_SAMLING_DONE _PULSE_CODE_MINAVAIL + 2
 
 HeightSensor::HeightSensor() {
-	// TODO Auto-generated constructor stub
+	m_height = 0;
+	/* ### Create channel ### */
+	m_chanID = ChannelCreate(0); // Create channel to receive interrupt pulse messages.
+	if (m_chanID < 0)
+	{
+		perror("Could not create a channel!\n");
+		return;
+	}
 
+	m_conID = ConnectAttach(0, 0, m_chanID, _NTO_SIDE_CHANNEL, 0); // Connect to channel.
+	if (m_conID < 0)
+	{
+		perror("Could not connect to channel!");
+		return;
+	}
+
+	m_tsc = new TSCADC();
+	m_adc = new ADC(*m_tsc);
 }
 
 HeightSensor::~HeightSensor() {
-	// TODO Auto-generated destructor stub
+	// Close channel
+	int detach_status = ConnectDetach(m_conID);
+	if (detach_status != EOK)
+	{
+		perror("Detaching channel failed!");
+	}
+
+	int destroy_status = ChannelDestroy(m_chanID);
+	if (destroy_status != EOK)
+	{
+		perror("Destroying channel failed!");
+	}
+
+	delete m_tsc;
+	delete m_adc;
 }
 
 bool HeightSensor::init() {
@@ -84,24 +114,6 @@ void HeightSensor::receivingRoutine(int channelID, ADC* adc)
 }
 
 bool HeightSensor::startMeasurement() {
-	/* ### Create channel ### */
-	m_chanID = ChannelCreate(0); // Create channel to receive interrupt pulse messages.
-	if (m_chanID < 0)
-	{
-		perror("Could not create a channel!\n");
-		return true;
-	}
-
-	m_conID = ConnectAttach(0, 0, m_chanID, _NTO_SIDE_CHANNEL, 0); // Connect to channel.
-	if (m_conID < 0)
-	{
-		perror("Could not connect to channel!");
-		return true;
-	}
-
-	m_tsc = new TSCADC();
-	m_adc = new ADC(*m_tsc);
-
 	m_adc->registerAdcISR(m_conID, PULSE_ADC_SAMLING_DONE);
 
 	/* ### Start thread for handling interrupt messages. */
@@ -130,24 +142,6 @@ bool HeightSensor::stopMeasurement() {
 	// Stop receiving thread.
 	MsgSendPulse(m_conID, -1, PULSE_STOP_THREAD, 0); // using prio of calling thread.
 	m_receivingThread.join();
-
-	// Close channel
-	int detach_status = ConnectDetach(m_conID);
-	if (detach_status != EOK)
-	{
-		perror("Detaching channel failed!");
-		return false;
-	}
-
-	int destroy_status = ChannelDestroy(m_chanID);
-	if (destroy_status != EOK)
-	{
-		perror("Destroying channel failed!");
-		return false;
-	}
-
-	delete m_tsc;
-	delete m_adc;
 
 	return true;
 }
