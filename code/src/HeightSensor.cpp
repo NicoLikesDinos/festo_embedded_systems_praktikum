@@ -24,9 +24,8 @@
 #define PULSE_STOP_THREAD _PULSE_CODE_MINAVAIL + 1
 #define PULSE_ADC_SAMLING_DONE _PULSE_CODE_MINAVAIL + 2
 
-HeightSensor::HeightSensor() {
-	m_height = 0;
-	/* ### Create channel ### */
+HeightSensor::HeightSensor() : m_height(0) {
+	// Create Channel
 	m_chanID = ChannelCreate(0); // Create channel to receive interrupt pulse messages.
 	if (m_chanID < 0)
 	{
@@ -34,6 +33,7 @@ HeightSensor::HeightSensor() {
 		return;
 	}
 
+	// Connect to channel
 	m_conID = ConnectAttach(0, 0, m_chanID, _NTO_SIDE_CHANNEL, 0); // Connect to channel.
 	if (m_conID < 0)
 	{
@@ -41,6 +41,7 @@ HeightSensor::HeightSensor() {
 		return;
 	}
 
+	// Allocate adc classes
 	m_tsc = new TSCADC();
 	m_adc = new ADC(*m_tsc);
 }
@@ -53,72 +54,72 @@ HeightSensor::~HeightSensor() {
 		perror("Detaching channel failed!");
 	}
 
+	// Destroy channel
 	int destroy_status = ChannelDestroy(m_chanID);
 	if (destroy_status != EOK)
 	{
 		perror("Destroying channel failed!");
 	}
 
+	// Delete classes
 	delete m_tsc;
 	delete m_adc;
 }
 
-bool HeightSensor::init() {
-	return true;
-}
-
 void HeightSensor::receivingRoutine(int channelID, ADC* adc)
 {
-  ThreadCtl(_NTO_TCTL_IO, 0); // Request IO privileges for this thread.
+	// Request IO privileges for this thread
+	ThreadCtl(_NTO_TCTL_IO, 0);
 
-  _pulse msg;
-  bool receivingRunning = true;
+	_pulse msg;
+	bool receivingRunning = true;
 
-  printf("Message thread started.\n");
+	while (receivingRunning)
+	{
+		int recvid = MsgReceivePulse(channelID, &msg, sizeof(_pulse), nullptr);
 
-  while (receivingRunning)
-  {
-    int recvid = MsgReceivePulse(channelID, &msg, sizeof(_pulse), nullptr);
+		if (recvid < 0)
+		{
+			perror("Height Sensor MsgReceivePulse failed!");
+			return;
+		}
 
-    if (recvid < 0)
-    {
-      perror("MsgReceivePulse failed!");
-      return;
-    }
+		if (recvid == 0)
+		{ // pulse received.
 
-    if (recvid == 0)
-    { // pulse received.
+			// Stop thread while it blocks.
+			if (msg.code == PULSE_STOP_THREAD)
+			{
+				//printf("Thread kill code received!\n");
+				receivingRunning = false;
+				continue;
+			}
 
-      // Stop thread while it blocks.
-      if (msg.code == PULSE_STOP_THREAD)
-      {
-        printf("Thread kill code received!\n");
-        receivingRunning = false;
-        continue;
-      }
+			// ADC interrupt value
+			if (msg.code == PULSE_ADC_SAMLING_DONE)
+			{
+				//printf("Value from adc with value %d!\n", msg.value);
+				setHeight(msg.value.sival_int);
 
-      // ADC interrupt value.
-      if (msg.code == PULSE_ADC_SAMLING_DONE)
-      {
-        printf("Value from adc with value %d!\n", msg.value);
-        setHeight(msg.value.sival_int);
-        //if (messuring)
-        	adc->sample();
-      }
+				// start an new measurement
+				adc->sample();
+			}
 
-      // Do not ignore OS pulses!
-    }
-  }
+			// Do not ignore OS pulses!
+		}
+	}
 
-  printf("Message thread stops...\n");
+	//printf("Message thread stops...\n");
 }
 
 bool HeightSensor::startMeasurement() {
+	// Register interrupt service routine
 	m_adc->registerAdcISR(m_conID, PULSE_ADC_SAMLING_DONE);
 
-	/* ### Start thread for handling interrupt messages. */
+	// Start thread to recieve messages from adc class
 	m_receivingThread = std::thread(&HeightSensor::receivingRoutine, this, m_chanID, m_adc);
 
+	// Start first adc sample / height measurement
 	m_adc->sample();
 
 	return true;
@@ -133,19 +134,18 @@ float HeightSensor::getHeightMM() {
 }
 
 bool HeightSensor::stopMeasurement() {
-	/* ### Cleaning up ### */
-
 	// Detach interrupts.
 	m_adc->adcDisable();
 	m_adc->unregisterAdcISR();
 
 	// Stop receiving thread.
-	MsgSendPulse(m_conID, -1, PULSE_STOP_THREAD, 0); // using prio of calling thread.
+	MsgSendPulse(m_conID, -1, PULSE_STOP_THREAD, 0);
 	m_receivingThread.join();
 
 	return true;
 }
 
 void HeightSensor::setHeight(int digitalValue) {
+	// This is in a method because it could involve calculations in the future
 	m_height = digitalValue;
 }

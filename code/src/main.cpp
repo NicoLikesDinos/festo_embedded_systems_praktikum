@@ -62,8 +62,6 @@ int main() {
 //		uint16_t 	 	: 11;	// fill to 16 bit
 //		uint16_t id;
 //	};
-//
-//	std::cout << sizeof(PartPacket) << std::endl;
 
 	heightSensor.startMeasurement();
 
