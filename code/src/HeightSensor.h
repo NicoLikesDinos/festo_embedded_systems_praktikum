@@ -18,16 +18,17 @@ public:
 	HeightSensor();
 	virtual ~HeightSensor();
 
-	bool init();
+	// start a continuous measurement that updates the height value as fast as possible
 	bool startMeasurement();
 	bool stopMeasurement();
 
+	// get the height sensors digital value
 	int getHeight();
+	// get the height value in mm
 	float getHeightMM();
 
 private:
 	void receivingRoutine(int channelID, ADC *adc);
-
 	void setHeight(int digitalValue);
 
 	int m_height;

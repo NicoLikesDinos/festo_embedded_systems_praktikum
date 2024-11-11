@@ -38,10 +38,6 @@ int main() {
 	}
 
 	HeightSensor heightSensor;
-	if (!heightSensor.init()) {
-		std::cout << "HeightSensor init failed!" << std::endl;
-		return -1;
-	}
 
 	std::cout << "Sensors initialized!" << std::endl;
 
