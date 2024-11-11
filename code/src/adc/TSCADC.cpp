@@ -32,7 +32,7 @@
 using namespace std;
 
 TSCADC::TSCADC()
-	: 	baseAdd(MAP_DEVICE_FAILED){
+	: 	baseAdd((unsigned int)MAP_DEVICE_FAILED){
 	gainAccess();
 }
 
