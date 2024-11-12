@@ -1,6 +1,6 @@
 <mxfile host="65bd71144e">
     <diagram name="Page-1" id="ZhrucwNRKAkTRrgxrB13">
-        <mxGraphModel dx="1893" dy="1161" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+        <mxGraphModel dx="1200" dy="585" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
             <root>
                 <mxCell id="0"/>
                 <mxCell id="1" parent="0"/>
@@ -282,9 +282,9 @@
                     <mxGeometry width="680" height="1400" as="geometry"/>
                 </mxCell>
                 <mxCell id="2" value="Note&lt;br&gt;registerAtLS2 in entry packen" style="shape=note;whiteSpace=wrap;html=1;size=14;verticalAlign=top;align=left;spacingTop=-6;rounded=0;shadow=0;comic=0;labelBackgroundColor=none;strokeWidth=1;fontFamily=Verdana;fontSize=12" parent="1" vertex="1">
-                    <mxGeometry x="-30" y="682.5" width="100" height="57.5" as="geometry"/>
+                    <mxGeometry x="-70" y="690" width="100" height="57.5" as="geometry"/>
                 </mxCell>
-                <mxCell id="3" value="Note&lt;br&gt;registerAtLS4 in entry&amp;nbsp;" style="shape=note;whiteSpace=wrap;html=1;size=14;verticalAlign=top;align=left;spacingTop=-6;rounded=0;shadow=0;comic=0;labelBackgroundColor=none;strokeWidth=1;fontFamily=Verdana;fontSize=12" vertex="1" parent="1">
+                <mxCell id="3" value="Note&lt;br&gt;registerAtLS4 in entry&amp;nbsp;" style="shape=note;whiteSpace=wrap;html=1;size=14;verticalAlign=top;align=left;spacingTop=-6;rounded=0;shadow=0;comic=0;labelBackgroundColor=none;strokeWidth=1;fontFamily=Verdana;fontSize=12" parent="1" vertex="1">
                     <mxGeometry x="570" y="1000" width="100" height="57.5" as="geometry"/>
                 </mxCell>
             </root>
