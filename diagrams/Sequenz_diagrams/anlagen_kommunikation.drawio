@@ -1,6 +1,6 @@
 <mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/24.7.17 Chrome/128.0.6613.36 Electron/32.0.1 Safari/537.36" version="24.7.17">
   <diagram name="Seite-1" id="9R3PdCFoCkyb4l421PJW">
-    <mxGraphModel dx="1527" dy="414" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+    <mxGraphModel dx="1702" dy="518" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -566,69 +566,69 @@
           <mxGeometry x="1165" y="890" width="100" height="670" as="geometry" />
         </mxCell>
         <mxCell id="-rJ3cKfRm_anr9eD3Sk3-4" value="" style="html=1;points=[[0,0,0,0,5],[0,1,0,0,-5],[1,0,0,0,5],[1,1,0,0,-5]];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};" vertex="1" parent="-rJ3cKfRm_anr9eD3Sk3-3">
-          <mxGeometry x="45" y="140" width="10" height="80" as="geometry" />
+          <mxGeometry x="45" y="102" width="10" height="80" as="geometry" />
         </mxCell>
         <mxCell id="-rJ3cKfRm_anr9eD3Sk3-22" value="" style="html=1;points=[[0,0,0,0,5],[0,1,0,0,-5],[1,0,0,0,5],[1,1,0,0,-5]];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};" vertex="1" parent="-rJ3cKfRm_anr9eD3Sk3-3">
-          <mxGeometry x="45" y="240" width="10" height="90" as="geometry" />
+          <mxGeometry x="45" y="207" width="10" height="90" as="geometry" />
         </mxCell>
         <mxCell id="-rJ3cKfRm_anr9eD3Sk3-26" value="E-Stop&amp;nbsp;&lt;div&gt;cleared&lt;/div&gt;" style="html=1;align=left;spacingLeft=2;endArrow=block;rounded=0;edgeStyle=orthogonalEdgeStyle;curved=0;rounded=0;exitX=1;exitY=0;exitDx=0;exitDy=5;exitPerimeter=0;" edge="1" parent="-rJ3cKfRm_anr9eD3Sk3-3" source="-rJ3cKfRm_anr9eD3Sk3-22" target="-rJ3cKfRm_anr9eD3Sk3-22">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="54.98000000000002" y="244.98000000000002" as="sourcePoint" />
+            <mxPoint x="54.98000000000002" y="211.98000000000002" as="sourcePoint" />
             <Array as="points">
-              <mxPoint x="70" y="245" />
-              <mxPoint x="70" y="275" />
+              <mxPoint x="70" y="212" />
+              <mxPoint x="70" y="242" />
             </Array>
-            <mxPoint x="54.98000000000002" y="274.98" as="targetPoint" />
+            <mxPoint x="54.98000000000002" y="241.98000000000002" as="targetPoint" />
           </mxGeometry>
         </mxCell>
         <mxCell id="-rJ3cKfRm_anr9eD3Sk3-34" value="" style="html=1;points=[[0,0,0,0,5],[0,1,0,0,-5],[1,0,0,0,5],[1,1,0,0,-5]];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};" vertex="1" parent="-rJ3cKfRm_anr9eD3Sk3-3">
-          <mxGeometry x="45" y="439" width="10" height="9.5" as="geometry" />
+          <mxGeometry x="45" y="406" width="10" height="9.5" as="geometry" />
         </mxCell>
         <mxCell id="-rJ3cKfRm_anr9eD3Sk3-12" value="AnlagenFSM&lt;span style=&quot;background-color: initial;&quot;&gt;:&lt;/span&gt;&lt;div&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;Festo2&lt;/span&gt;&lt;/div&gt;" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;newEdgeStyle={&quot;edgeStyle&quot;:&quot;elbowEdgeStyle&quot;,&quot;elbow&quot;:&quot;vertical&quot;,&quot;curved&quot;:0,&quot;rounded&quot;:0};rounded=1;" vertex="1" parent="1">
           <mxGeometry x="1330" y="890" width="100" height="670" as="geometry" />
         </mxCell>
         <mxCell id="-rJ3cKfRm_anr9eD3Sk3-13" value="" style="html=1;points=[[0,0,0,0,5],[0,1,0,0,-5],[1,0,0,0,5],[1,1,0,0,-5]];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};" vertex="1" parent="-rJ3cKfRm_anr9eD3Sk3-12">
-          <mxGeometry x="45" y="110" width="10" height="90" as="geometry" />
+          <mxGeometry x="45" y="72" width="10" height="90" as="geometry" />
         </mxCell>
         <mxCell id="-rJ3cKfRm_anr9eD3Sk3-17" value="register&amp;nbsp;&lt;div&gt;E-Stop&lt;/div&gt;" style="html=1;align=left;spacingLeft=2;endArrow=block;rounded=0;edgeStyle=orthogonalEdgeStyle;curved=0;rounded=0;" edge="1" parent="-rJ3cKfRm_anr9eD3Sk3-12">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="55" y="116" as="sourcePoint" />
+            <mxPoint x="55" y="78" as="sourcePoint" />
             <Array as="points">
-              <mxPoint x="70" y="116" />
-              <mxPoint x="70" y="146" />
+              <mxPoint x="70" y="78" />
+              <mxPoint x="70" y="108" />
             </Array>
-            <mxPoint x="55" y="146" as="targetPoint" />
+            <mxPoint x="55" y="108" as="targetPoint" />
           </mxGeometry>
         </mxCell>
         <mxCell id="-rJ3cKfRm_anr9eD3Sk3-20" value="enter&lt;div&gt;E-Stop&lt;/div&gt;&lt;div&gt;state&lt;/div&gt;" style="html=1;align=left;spacingLeft=2;endArrow=block;rounded=0;edgeStyle=orthogonalEdgeStyle;curved=0;rounded=0;" edge="1" parent="-rJ3cKfRm_anr9eD3Sk3-12" source="-rJ3cKfRm_anr9eD3Sk3-13" target="-rJ3cKfRm_anr9eD3Sk3-13">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="58" y="160" as="sourcePoint" />
+            <mxPoint x="58" y="122" as="sourcePoint" />
             <Array as="points">
-              <mxPoint x="70" y="160" />
-              <mxPoint x="70" y="190" />
+              <mxPoint x="70" y="122" />
+              <mxPoint x="70" y="152" />
             </Array>
-            <mxPoint x="58" y="190" as="targetPoint" />
+            <mxPoint x="58" y="152" as="targetPoint" />
           </mxGeometry>
         </mxCell>
         <mxCell id="-rJ3cKfRm_anr9eD3Sk3-23" value="" style="html=1;points=[[0,0,0,0,5],[0,1,0,0,-5],[1,0,0,0,5],[1,1,0,0,-5]];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};" vertex="1" parent="-rJ3cKfRm_anr9eD3Sk3-12">
-          <mxGeometry x="45" y="359" width="10" height="90" as="geometry" />
+          <mxGeometry x="45" y="326" width="10" height="90" as="geometry" />
         </mxCell>
         <mxCell id="-rJ3cKfRm_anr9eD3Sk3-25" value="E-Stop&amp;nbsp;&lt;div&gt;cleared&lt;/div&gt;" style="html=1;align=left;spacingLeft=2;endArrow=block;rounded=0;edgeStyle=orthogonalEdgeStyle;curved=0;rounded=0;exitX=1;exitY=0;exitDx=0;exitDy=5;exitPerimeter=0;" edge="1" parent="-rJ3cKfRm_anr9eD3Sk3-12" source="-rJ3cKfRm_anr9eD3Sk3-23" target="-rJ3cKfRm_anr9eD3Sk3-23">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="58" y="364" as="sourcePoint" />
+            <mxPoint x="58" y="331" as="sourcePoint" />
             <Array as="points">
-              <mxPoint x="70" y="364" />
-              <mxPoint x="70" y="394" />
+              <mxPoint x="70" y="331" />
+              <mxPoint x="70" y="361" />
             </Array>
-            <mxPoint x="58" y="394" as="targetPoint" />
+            <mxPoint x="58" y="361" as="targetPoint" />
           </mxGeometry>
         </mxCell>
         <mxCell id="-rJ3cKfRm_anr9eD3Sk3-18" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" target="-rJ3cKfRm_anr9eD3Sk3-4">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="1240" y="1041" as="targetPoint" />
-            <mxPoint x="1375" y="1041" as="sourcePoint" />
+            <mxPoint x="1240" y="1003" as="targetPoint" />
+            <mxPoint x="1375" y="1003" as="sourcePoint" />
             <Array as="points">
-              <mxPoint x="1375" y="1042" />
+              <mxPoint x="1375" y="1004" />
             </Array>
           </mxGeometry>
         </mxCell>
@@ -639,34 +639,34 @@
         </mxCell>
         <mxCell id="-rJ3cKfRm_anr9eD3Sk3-21" value="enter&lt;div&gt;E-Stop&lt;/div&gt;&lt;div&gt;state&lt;/div&gt;" style="html=1;align=left;spacingLeft=2;endArrow=block;rounded=0;edgeStyle=orthogonalEdgeStyle;curved=0;rounded=0;" edge="1" parent="1">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="1219.98" y="1059.98" as="sourcePoint" />
+            <mxPoint x="1219.98" y="1021.98" as="sourcePoint" />
             <Array as="points">
-              <mxPoint x="1234.98" y="1059.98" />
-              <mxPoint x="1234.98" y="1089.98" />
+              <mxPoint x="1234.98" y="1021.98" />
+              <mxPoint x="1234.98" y="1051.98" />
             </Array>
-            <mxPoint x="1219.98" y="1089.98" as="targetPoint" />
+            <mxPoint x="1219.98" y="1051.98" as="targetPoint" />
           </mxGeometry>
         </mxCell>
         <mxCell id="-rJ3cKfRm_anr9eD3Sk3-27" value="par" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;fontFamily=Helvetica;fontSize=11;fontColor=default;labelBackgroundColor=default;width=40;height=20;" vertex="1" parent="1">
-          <mxGeometry x="1140" y="1120" width="340" height="230" as="geometry" />
+          <mxGeometry x="1140" y="1087" width="340" height="230" as="geometry" />
         </mxCell>
         <mxCell id="-rJ3cKfRm_anr9eD3Sk3-28" style="shape=connector;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=default;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=11;fontColor=default;labelBackgroundColor=default;endArrow=none;endFill=0;exitX=1;exitY=0.515;exitDx=0;exitDy=0;exitPerimeter=0;entryX=-0.001;entryY=0.515;entryDx=0;entryDy=0;entryPerimeter=0;dashed=1;dashPattern=8 8;" edge="1" parent="1" source="-rJ3cKfRm_anr9eD3Sk3-27" target="-rJ3cKfRm_anr9eD3Sk3-27">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="1110.3400000000001" y="1255" as="targetPoint" />
+            <mxPoint x="1110.3400000000001" y="1222" as="targetPoint" />
           </mxGeometry>
         </mxCell>
         <mxCell id="-rJ3cKfRm_anr9eD3Sk3-29" value="register&amp;nbsp;&lt;div&gt;reset&lt;/div&gt;" style="html=1;align=left;spacingLeft=2;endArrow=block;rounded=0;edgeStyle=orthogonalEdgeStyle;curved=0;rounded=0;exitX=1;exitY=0;exitDx=0;exitDy=5;exitPerimeter=0;" edge="1" parent="1">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="1220" y="1175" as="sourcePoint" />
+            <mxPoint x="1220" y="1142" as="sourcePoint" />
             <Array as="points">
-              <mxPoint x="1235" y="1175" />
-              <mxPoint x="1235" y="1205" />
+              <mxPoint x="1235" y="1142" />
+              <mxPoint x="1235" y="1172" />
             </Array>
-            <mxPoint x="1220" y="1205" as="targetPoint" />
+            <mxPoint x="1220" y="1172" as="targetPoint" />
           </mxGeometry>
         </mxCell>
         <mxCell id="-rJ3cKfRm_anr9eD3Sk3-30" value="" style="html=1;points=[[0,0,0,0,5],[0,1,0,0,-5],[1,0,0,0,5],[1,1,0,0,-5]];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};" vertex="1" parent="1">
-          <mxGeometry x="1375" y="1210" width="10" height="9.5" as="geometry" />
+          <mxGeometry x="1375" y="1177" width="10" height="9.5" as="geometry" />
         </mxCell>
         <mxCell id="-rJ3cKfRm_anr9eD3Sk3-31" style="edgeStyle=orthogonalEdgeStyle;shape=connector;curved=0;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=1;exitDx=0;exitDy=-5;exitPerimeter=0;entryX=0;entryY=0;entryDx=0;entryDy=5;entryPerimeter=0;strokeColor=default;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=11;fontColor=default;labelBackgroundColor=default;endArrow=open;endFill=0;" edge="1" parent="1" source="-rJ3cKfRm_anr9eD3Sk3-22" target="-rJ3cKfRm_anr9eD3Sk3-30">
           <mxGeometry relative="1" as="geometry" />
@@ -678,12 +678,12 @@
         </mxCell>
         <mxCell id="-rJ3cKfRm_anr9eD3Sk3-33" value="register&amp;nbsp;&lt;div&gt;reset&lt;/div&gt;" style="html=1;align=left;spacingLeft=2;endArrow=block;rounded=0;edgeStyle=orthogonalEdgeStyle;curved=0;rounded=0;exitX=1;exitY=0;exitDx=0;exitDy=5;exitPerimeter=0;" edge="1" parent="1">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="1385" y="1299" as="sourcePoint" />
+            <mxPoint x="1385" y="1266" as="sourcePoint" />
             <Array as="points">
-              <mxPoint x="1400" y="1299" />
-              <mxPoint x="1400" y="1329" />
+              <mxPoint x="1400" y="1266" />
+              <mxPoint x="1400" y="1296" />
             </Array>
-            <mxPoint x="1385" y="1329" as="targetPoint" />
+            <mxPoint x="1385" y="1296" as="targetPoint" />
           </mxGeometry>
         </mxCell>
         <mxCell id="-rJ3cKfRm_anr9eD3Sk3-35" style="edgeStyle=orthogonalEdgeStyle;shape=connector;curved=0;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=1;exitDx=0;exitDy=-5;exitPerimeter=0;entryX=1;entryY=1;entryDx=0;entryDy=-5;entryPerimeter=0;strokeColor=default;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=11;fontColor=default;labelBackgroundColor=default;endArrow=open;endFill=0;" edge="1" parent="1" source="-rJ3cKfRm_anr9eD3Sk3-23" target="-rJ3cKfRm_anr9eD3Sk3-34">
@@ -693,6 +693,9 @@
           <mxGeometry x="0.0599" relative="1" as="geometry">
             <mxPoint x="3" y="-9" as="offset" />
           </mxGeometry>
+        </mxCell>
+        <mxCell id="-rJ3cKfRm_anr9eD3Sk3-37" value="a1 evaluate , msg normal mode" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;fontFamily=Helvetica;fontSize=11;fontColor=default;labelBackgroundColor=default;" vertex="1" parent="1">
+          <mxGeometry x="1260" y="1360" width="80" height="100" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>
