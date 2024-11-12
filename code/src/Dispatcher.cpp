@@ -26,7 +26,7 @@ Dispatcher::Dispatcher() {
         perror("name_attach");
         exit(EXIT_FAILURE);
     }
-    std::cout << "Event-Dispatcher gestartet..." << std::endl;
+    std::cout << "[Dispatcher] Gestartet..." << std::endl;
 }
 
 Dispatcher::~Dispatcher() {
@@ -54,7 +54,7 @@ void Dispatcher::run() {
         }else if (msg.code == DISPATCHER_TEST_EVENT) {
             dispatchEvent(msg.code, msg.value.sival_int);
         }else{
-            std::cout << "Unknown event received - no handler implemented" << std::endl;
+            std::cout << "[Dispatcher] Unknown event received - no handler implemented" << std::endl;
         }
     }
 }
@@ -62,9 +62,9 @@ void Dispatcher::run() {
 void Dispatcher::registerClient(int scoid, int choid, int event_type) {
     if (m_clients.size() < MAX_CLIENTS) {
         m_clients.push_back({event_type, choid, scoid});
-        std::cout << "Client " << scoid << " für Event-Typ " << event_type << " registriert." << std::endl;
+        std::cout << "[Dispatcher] Client " << scoid << " für Event Typ " << event_type << " registriert." << std::endl;
     } else {
-        std::cout << "Maximale Anzahl von Clients erreicht." << std::endl;
+        std::cout << "[Dispatcher] Maximale Anzahl von Clients erreicht." << std::endl;
     }
 }
 

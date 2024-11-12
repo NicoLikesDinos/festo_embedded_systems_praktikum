@@ -22,21 +22,23 @@ bool pusherTest(Sensors* sensors, Actors* actors) {
 class TestClient : Client {
 public:
 	void sendTestEvent() {
-		std::cout << "TestClient sendet Event " << _PULSE_CODE_MINAVAIL + 3 << " an den Dispatcher" << std::endl;
+		std::cout << "[TestClient] Sende Event " << _PULSE_CODE_MINAVAIL + 3 << " mit Wert " << 187 << " an den Dispatcher" << std::endl;
 		sendMessageToDispatcher(_PULSE_CODE_MINAVAIL + 3, 187);
 	}
 
 	void reciveTestEvent() {
-		std::cout << "TestClient subscribe auf event " << _PULSE_CODE_MINAVAIL + 3 << std::endl;
+		std::cout << "[TestClient] Subscribe auf event " << _PULSE_CODE_MINAVAIL + 3 << std::endl;
 		subscribe(_PULSE_CODE_MINAVAIL + 3);
-		std::cout << "Startet mit listen..." << std::endl;
+		std::cout << "[TestClient] Starte mit listen..." << std::endl;
 		listen();
-		std::cout << "TestClient unsubscribe von event " << _PULSE_CODE_MINAVAIL + 3 << std::endl;
+		std::cout << "[TestClient] Unsubscribe von event " << _PULSE_CODE_MINAVAIL + 3 << std::endl;
 		unsubscribe(_PULSE_CODE_MINAVAIL + 3);
 	}
 };
 
 void TestDispatcher() {
+	std::cout << "== Dispatcher Test ==" << std::endl;
+
 	Dispatcher dispatcher;
 	std::thread(&Dispatcher::run, &dispatcher).detach();
 
@@ -51,6 +53,8 @@ void TestDispatcher() {
 	client2.sendTestEvent();
 
 	clientThread.join();
+
+	std::cout << "== Dispatcher Test Ende ==" << std::endl;
 	return;
 }
 

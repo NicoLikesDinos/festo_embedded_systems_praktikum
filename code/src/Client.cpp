@@ -40,7 +40,7 @@ void Client::listen() {
         exit(EXIT_FAILURE);
     }
 
-    std::cout << "Empfangenes Event: " << msg.value.sival_int << std::endl;
+    std::cout << "[Client] Empfangenes Event: " << (int)msg.code << " Wert: " << msg.value.sival_int << std::endl;
 }
 
 void Client::sendMessageToDispatcher(int code, int value) {
