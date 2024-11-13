@@ -18,6 +18,8 @@
 #define REGISTER_MASK (1 << 6)
 #define GET_EVENT_TYPE(code) (code & (~REGISTER_MASK))
 #define REGISTER_CHECK(code) (code & REGISTER_MASK)
+#define UNREGISER_CHECK(value) (value & ~INT_MAX)
+#define GET_CHANNEL_ID(value) (value & INT_MAX)
 #define IS_SYSTEM_MESSAGE(code) (code < _PULSE_CODE_MINAVAIL || code > _PULSE_CODE_MAXAVAIL)
 
 Dispatcher::Dispatcher() {
@@ -36,20 +38,20 @@ Dispatcher::~Dispatcher() {
 
 
 void Dispatcher::run() {
-    _pulse msg;
-    int rcvid;
-
     while (true) {
-        int rcvid = MsgReceivePulse(m_attach->chid, &msg, sizeof(_pulse), nullptr);
-        if (rcvid < 0 || IS_SYSTEM_MESSAGE(msg.code)) {
+        _pulse msg;
+        if (MsgReceivePulse(m_attach->chid, &msg, sizeof(_pulse), nullptr) < 0 || IS_SYSTEM_MESSAGE(msg.code)) {
+        	if (_PULSE_CODE_DISCONNECT == msg.code) {
+        		ConnectDetach(msg.scoid);
+        	}
             continue;
         }
 
         if (REGISTER_CHECK(msg.code)) {
-            if (msg.value.sival_int == DISPATCHER_UNREGISTER_MESSAGE) {
-                unregisterClient(msg.scoid, GET_EVENT_TYPE(msg.code));
+            if (UNREGISER_CHECK(msg.value.sival_int)) {
+                unregisterClient(GET_CHANNEL_ID(msg.value.sival_int), GET_EVENT_TYPE(msg.code));
             }else {
-                registerClient(msg.scoid, msg.value.sival_int, GET_EVENT_TYPE(msg.code));
+                registerClient(GET_CHANNEL_ID(msg.value.sival_int), msg.value.sival_int, GET_EVENT_TYPE(msg.code));
             }
         }else if (msg.code == DISPATCHER_TEST_EVENT) {
             dispatchEvent(msg.code, msg.value.sival_int);
@@ -69,6 +71,7 @@ void Dispatcher::registerClient(int scoid, int choid, int event_type) {
 }
 
 void Dispatcher::unregisterClient(int scoid, int event_type) {
+	// liste wird rückwärts geloopt damit elemente ohne probleme entfernt werden können
     for (int i = m_clients.size(); --i >= 0; ) {
         if (m_clients[i].client_id == scoid && m_clients[i].event_type == event_type) {
             m_clients.erase(m_clients.begin()+i);

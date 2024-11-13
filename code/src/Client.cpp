@@ -63,5 +63,5 @@ void Client::subscribe(int event_type) {
 }
 
 void Client::unsubscribe(int event_type) {
-    sendMessageToDispatcher(event_type | REGISTER_MASK, DISPATCHER_UNREGISTER_MESSAGE);
+    sendMessageToDispatcher(event_type | REGISTER_MASK, m_coid | ~INT_MAX);
 }
