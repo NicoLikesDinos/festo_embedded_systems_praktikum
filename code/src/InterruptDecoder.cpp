@@ -54,7 +54,7 @@
 
 #define BITMASK_DEBOUNCE_REGISTER 0xFFFFFF00
 
-InterruptDecoder::InterruptDecoder() : chanID(0), conID(0), port0BaseAddr(0), oldRegister(0), receivingRunning(false), interruptID(0){
+InterruptDecoder::InterruptDecoder() : Client(), chanID(0), conID(0), port0BaseAddr(0), oldRegister(0), receivingRunning(false), interruptID(0){
 	printf("Decoder created\n");
 }
 
@@ -172,12 +172,12 @@ int InterruptDecoder::initInerruptDecoder(){
 }
 
 int InterruptDecoder::runInterruptDecoder(){
-	receivingThread = std::thread(&InterruptDecoder::receivingRoutine, this, chanID);
+	receivingThread = std::thread(&InterruptDecoder::handleEvents, this);
 
 	return 0;
 }
 
-void InterruptDecoder::receivingRoutine(int channelID){
+void InterruptDecoder::handleEvents(){
 	ThreadCtl( _NTO_TCTL_IO, 0);	//Request IO privileges
 
 	_pulse msg;
@@ -186,9 +186,9 @@ void InterruptDecoder::receivingRoutine(int channelID){
 	printf("Message thread started.\n");
 
 	while (receivingRunning) {
-		printf("I'm running, waiting on channel %x \n", channelID);
+		printf("I'm running, waiting on channel %x \n", chanID);
 
-		int recvid = MsgReceivePulse(channelID, &msg, sizeof(_pulse), nullptr);
+		int recvid = MsgReceivePulse(chanID, &msg, sizeof(_pulse), nullptr);
 		printf("msgRecived\n");
 		if (recvid < 0) {
 			perror("MsgReceivePulse failed!");
@@ -235,90 +235,110 @@ void InterruptDecoder::handleInterrupt(void){
 	//Check E-Stop
 	if(BIT_MASK(BUTTON_EMERGENCY) & intrStatusReg){
 		if(BIT_MASK(BUTTON_EMERGENCY) & newRegister){
-			//send E_STOP value 0 = nicht ausgelöst
+			//send E_STOP value 0 = not executed
+			sendEvent(E_STOP, 0);
 		}else{
-			//send E_STOP value 1 = ausgelöst
+			//send E_STOP value 1 = executed
+			sendEvent(E_STOP, 1);
 		}
 	}
 
 	//Check Reset
 	if(BIT_MASK(BUTTON_RESET) & intrStatusReg){
 		if(BIT_MASK(BUTTON_RESET) & newRegister){
-			//send RESET_BUTTON value 1 = ausgelöst
+			//send RESET_BUTTON value 1 = executed
+			sendEvent(RESET_BUTTON, 1);
 		}else{
-			//send RESET_BUTTON value 0 = nicht ausgelöst
+			//send RESET_BUTTON value 0 = not executed
+			sendEvent(RESET_BUTTON, 0);
 		}
 	}
 
 	//Check Stop
 	if(BIT_MASK(BUTTON_STOP) & intrStatusReg){
 		if(BIT_MASK(BUTTON_STOP) & newRegister){
-			//send STOP_BUTTON value 0 = nicht ausgelöst
+			//send STOP_BUTTON value 0 = not executed
+			sendEvent(STOP_BUTTON, 0);
 		}else{
-			//send STOP_BUTTON value 1 = ausgelöst
+			//send STOP_BUTTON value 1 = executed
+			sendEvent(STOP_BUTTON, 1);
 		}
 	}
 
 	//Check Start
 	if(BIT_MASK(BUTTON_START) & intrStatusReg){
 		if(BIT_MASK(BUTTON_START) & newRegister){
-			//send START_BUTTON value 1 = ausgelöst
+			//send START_BUTTON value 1 = executed
+			sendEvent(START_BUTTON, 1);
 		}else{
-			//send START_BUTTON value 0 = nicht ausgelöst
+			//send START_BUTTON value 0 = not executed
+			sendEvent(START_BUTTON, 0);
 		}
 	}
 
 	//Check LS1
 	if(BIT_MASK(LS_1) & intrStatusReg){
 		if(BIT_MASK(LS_1) & newRegister){
-			//send LS1 value 0 = nicht unterbrochen
+			//send LS1 value 0 = not disrupted
+			sendEvent(LS1, 0);
 		}else{
-			//send LS1 value 1 = unterbrochen
+			//send LS1 value 1 = disrupted
+			sendEvent(LS1, 1);
 		}
 	}
 
 	//Check LS2
 	if(BIT_MASK(LS_2) & intrStatusReg){
 		if(BIT_MASK(LS_2) & newRegister){
-			//send LS2 value 0 = nicht unterbrochen
+			//send LS2 value 0 = not disrupted
+			sendEvent(LS2, 0);
 		}else{
-			//send LS2 value 1 = unterbrochen
+			//send LS2 value 1 = disrupted
+			sendEvent(LS1, 1);
 		}
 	}
 
 	//Check LS3
 	if(BIT_MASK(LS_3) & intrStatusReg){
 		if(BIT_MASK(LS_3) & newRegister){
-			//send LS1 value 0 = nicht unterbrochen
+			//send LS3 value 0 = not disrupted
+			sendEvent(LS3, 0);
 		}else{
-			//send LS1 value 1 = unterbrochen
+			//send LS3 value 1 = disrupted
+			sendEvent(LS3, 1);
 		}
 	}
 
 	//Check LS4
 	if(BIT_MASK(LS_4) & intrStatusReg){
 		if(BIT_MASK(LS_4) & newRegister){
-			//send LS4 value 0 = nicht unterbrochen
+			//send LS4 value 0 = not disrupted
+			sendEvent(LS4, 0);
 		}else{
-			//send LS4 value 1 = unterbrochen
+			//send LS4 value 1 = disrupted
+			sendEvent(LS4, 1);
 		}
 	}
 
 	//Check METAL_DETECTOR
 	if(BIT_MASK(METAL_DETECTOR) & intrStatusReg){
 		if(BIT_MASK(METAL_DETECTOR) & newRegister){
-			//send METAL value 1 = Metall erkannt
+			//send METAL value 1 = Metal detected
+			sendEvent(METAL, 1);
 		}else{
-			//send METAL value 0 = nicht Metall erkannt
+			//send METAL value 0 = no Metal detected
+			sendEvent(METAL, 0);
 		}
 	}
 
 	//Check METAL_DETECTOR_JUNCTION
 	if(BIT_MASK(METAL_DETECTOR_JUNCTION) & intrStatusReg){
 		if(BIT_MASK(METAL_DETECTOR_JUNCTION) & newRegister){
-			//send JUNCTION_SENSOR value 1 = Metall erkannt, Junction offen
+			//send JUNCTION_SENSOR value 1 = Metal detected, Junction open
+			sendEvent(JUNCTION_SENSOR, 1);
 		}else{
-			//send JUNCTION_SENSOR value 0 = nicht Metall erkannt, Junction zu
+			//send JUNCTION_SENSOR value 0 = no Metal detected, Junction closed
+			sendEvent(JUNCTION_SENSOR, 0);
 		}
 	}
 

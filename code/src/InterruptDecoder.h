@@ -36,7 +36,7 @@ private:
 	uint32_t oldRegister;
 	bool receivingRunning;
 	int interruptID;
-	void receivingRoutine(int channelID);
+	void handleEvents(void);
 	void handleInterrupt(void);
 	struct sigevent intr_event;
 	std::thread receivingThread;

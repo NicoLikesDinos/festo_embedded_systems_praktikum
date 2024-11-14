@@ -4,6 +4,8 @@
  *  Created on: 08.11.2024
  *      Author: Nico, Paul
  */
+#ifndef CLIENT_H_
+#define CLIENT_H_
 
 class Client {
 public:
@@ -28,3 +30,5 @@ protected:
 private:
     void sendSubscriptionMessage(int code, int value);
 };
+
+#endif
