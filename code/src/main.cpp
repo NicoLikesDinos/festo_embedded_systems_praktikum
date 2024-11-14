@@ -61,6 +61,17 @@ public:
 		std::cout << "[TestClient] Unsubscribe von event " << _PULSE_CODE_MINAVAIL + 4 << std::endl;
 		unsubscribe(_PULSE_CODE_MINAVAIL + 4);
 	}
+
+	void interruptTest() {
+		for (int i = 1; i < 11; i++) {
+			subscribe(_PULSE_CODE_MINAVAIL + i);
+		}
+
+		while (true) {
+			Event event = listen();
+			std::cout << "[TestClient] Event recieved " << event.type << " value " << event.value << std::endl;
+		}
+	}
 };
 
 void TestDispatcher() {
@@ -85,10 +96,14 @@ void TestDispatcher() {
 }
 
 void TestDecoder() {
+	Dispatcher dispatcher;
 	InterruptDecoder *Decoder;
 	Decoder = new InterruptDecoder;
 	Decoder->initInerruptDecoder();
 	Decoder->runInterruptDecoder();
+
+	TestClient client;
+	std::thread(&TestClient::interruptTest, &client).detach();
 
 	std::cout << "Decoder da\n" << std::endl;
 
@@ -124,7 +139,7 @@ int main() {
 
 	std::cout << "Sensors initialized!" << std::endl;
 
-	TestDispatcher();
+	//TestDispatcher();
 
 	TestDecoder();
 
