@@ -35,8 +35,6 @@ Dispatcher::~Dispatcher() {
     name_detach(m_attach, 0);
 }
 
-
-
 void Dispatcher::run() {
     while (true) {
         _pulse msg;
