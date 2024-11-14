@@ -8,7 +8,7 @@
 class Client {
 public:
     Client();
-    ~Client();
+    virtual ~Client();
 protected:
     struct Event {
     	int type;

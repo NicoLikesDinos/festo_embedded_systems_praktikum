@@ -7,6 +7,53 @@
 
 #include "InterruptDecoder.h"
 
+#define INTR_GPIO_PORT0 97
+#define GPIO_PORT0 0x44E07000
+#define GPIO_REGISTER_LENGHT 0x1000
+#define GPIO_OE 0x134
+#define GPIO_IN 0x138
+#define GPIO_DEBOUNCENABLE 0x150
+#define GPIO_DEBOUNCINGTIME 0x154
+
+/* GPIO register offsets (spruh73l.pdf S.4877) */
+#define GPIO_LEVELDETECT0 0x140
+#define GPIO_LEVELDETECT1 0x144
+#define GPIO_RISINGDETECT 0x148
+#define GPIO_FALLINGDETECT 0x14C
+
+//status welcher pin interrupt ausgeloest hat
+#define GPIO_IRQSTATUS_0 0x2C
+#define GPIO_IRQSTATUS_1 0x30
+#define GPIO_IRQSTATUS_SET_0 0x34
+#define GPIO_IRQSTATUS_SET_1 0x38
+
+/* Sensors pin mapping (Aufgabenbeschreibung o. Schaltplan) */
+#define LS_1 2
+#define LS_2 5
+#define LS_3 20
+#define LS_4 15
+
+#define METAL_DETECTOR 7
+#define METAL_DETECTOR_JUNCTION 14
+
+#define BUTTON_START 22
+#define BUTTON_STOP 23
+#define BUTTON_RESET 26
+#define BUTTON_EMERGENCY 27
+
+#define BIT_MASK(x) (0x1 << (x))
+
+#define ALL_LIGHTBARRIERS BIT_MASK(LS_1)|BIT_MASK(LS_2)|BIT_MASK(LS_3)|BIT_MASK(LS_4)
+#define ALL_BUTTONS BIT_MASK(BUTTON_START)|BIT_MASK(BUTTON_STOP)|BIT_MASK(BUTTON_RESET)|BIT_MASK(BUTTON_EMERGENCY)
+#define ALL_SENSORS BIT_MASK(METAL_DETECTOR)|BIT_MASK(METAL_DETECTOR_JUNCTION)|ALL_LIGHTBARRIERS|ALL_BUTTONS
+
+#define PULSE_STOP_THREAD _PULSE_CODE_MINAVAIL + 1
+#define PULSE_INTR_ON_PORT0 _PULSE_CODE_MINAVAIL + 2
+
+#define DEBOUNCE_TIME 30
+
+#define BITMASK_DEBOUNCE_REGISTER 0xFFFFFF00
+
 InterruptDecoder::InterruptDecoder() : chanID(0), conID(0), port0BaseAddr(0), oldRegister(0), receivingRunning(false), interruptID(0){
 	printf("Decoder created\n");
 }
@@ -92,7 +139,9 @@ int InterruptDecoder::initInerruptDecoder(){
 	//debouncing
 	out32((uintptr_t) (port0BaseAddr + GPIO_DEBOUNCENABLE), ALL_BUTTONS);
 	temp = in32((uintptr_t) (port0BaseAddr + GPIO_DEBOUNCINGTIME));
-	temp |= 30;
+	temp &= BITMASK_DEBOUNCE_REGISTER;
+	//debounce-Zeit
+	temp |= DEBOUNCE_TIME;
 	out32((uintptr_t) (port0BaseAddr + GPIO_DEBOUNCINGTIME), temp);
 
 	oldRegister = in32(port0BaseAddr + GPIO_IN);
@@ -182,6 +231,100 @@ void InterruptDecoder::handleInterrupt(void){
 	uint32_t newRegister = (oldRegister ^ (uint32_t)intrStatusReg);
 
 	uint32_t mask = 1;
+
+	//Check E-Stop
+	if(BIT_MASK(BUTTON_EMERGENCY) & intrStatusReg){
+		if(BIT_MASK(BUTTON_EMERGENCY) & newRegister){
+			//send E_STOP value 0 = nicht ausgelöst
+		}else{
+			//send E_STOP value 1 = ausgelöst
+		}
+	}
+
+	//Check Reset
+	if(BIT_MASK(BUTTON_RESET) & intrStatusReg){
+		if(BIT_MASK(BUTTON_RESET) & newRegister){
+			//send RESET_BUTTON value 1 = ausgelöst
+		}else{
+			//send RESET_BUTTON value 0 = nicht ausgelöst
+		}
+	}
+
+	//Check Stop
+	if(BIT_MASK(BUTTON_STOP) & intrStatusReg){
+		if(BIT_MASK(BUTTON_STOP) & newRegister){
+			//send STOP_BUTTON value 0 = nicht ausgelöst
+		}else{
+			//send STOP_BUTTON value 1 = ausgelöst
+		}
+	}
+
+	//Check Start
+	if(BIT_MASK(BUTTON_START) & intrStatusReg){
+		if(BIT_MASK(BUTTON_START) & newRegister){
+			//send START_BUTTON value 1 = ausgelöst
+		}else{
+			//send START_BUTTON value 0 = nicht ausgelöst
+		}
+	}
+
+	//Check LS1
+	if(BIT_MASK(LS_1) & intrStatusReg){
+		if(BIT_MASK(LS_1) & newRegister){
+			//send LS1 value 0 = nicht unterbrochen
+		}else{
+			//send LS1 value 1 = unterbrochen
+		}
+	}
+
+	//Check LS2
+	if(BIT_MASK(LS_2) & intrStatusReg){
+		if(BIT_MASK(LS_2) & newRegister){
+			//send LS2 value 0 = nicht unterbrochen
+		}else{
+			//send LS2 value 1 = unterbrochen
+		}
+	}
+
+	//Check LS3
+	if(BIT_MASK(LS_3) & intrStatusReg){
+		if(BIT_MASK(LS_3) & newRegister){
+			//send LS1 value 0 = nicht unterbrochen
+		}else{
+			//send LS1 value 1 = unterbrochen
+		}
+	}
+
+	//Check LS4
+	if(BIT_MASK(LS_4) & intrStatusReg){
+		if(BIT_MASK(LS_4) & newRegister){
+			//send LS4 value 0 = nicht unterbrochen
+		}else{
+			//send LS4 value 1 = unterbrochen
+		}
+	}
+
+	//Check METAL_DETECTOR
+	if(BIT_MASK(METAL_DETECTOR) & intrStatusReg){
+		if(BIT_MASK(METAL_DETECTOR) & newRegister){
+			//send METAL value 1 = Metall erkannt
+		}else{
+			//send METAL value 0 = nicht Metall erkannt
+		}
+	}
+
+	//Check METAL_DETECTOR_JUNCTION
+	if(BIT_MASK(METAL_DETECTOR_JUNCTION) & intrStatusReg){
+		if(BIT_MASK(METAL_DETECTOR_JUNCTION) & newRegister){
+			//send JUNCTION_SENSOR value 1 = Metall erkannt, Junction offen
+		}else{
+			//send JUNCTION_SENSOR value 0 = nicht Metall erkannt, Junction zu
+		}
+	}
+
+	/*
+	 * For testing reasons:
+	 */
 	for (int pin = 0; pin < 32; pin++) {
 		//unsigned int mask = (uint32_t) BIT_MASK(pin);
 		if (intrStatusReg == mask) {
