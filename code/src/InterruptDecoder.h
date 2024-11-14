@@ -34,8 +34,10 @@ private:
 	int conID;
 	uintptr_t port0BaseAddr;
 	uint32_t oldRegister;
+	uint32_t newRegister;
 	bool receivingRunning;
 	int interruptID;
+	int recvid;
 	void handleEvents(void);
 	void handleInterrupt(void);
 	struct sigevent intr_event;
