@@ -14,7 +14,8 @@ protected:
     int m_chanid;
 
     void listen();
-    void sendMessageToDispatcher(int code, int value);
+    void sendEvent(int code, int value);
+    void sendSubscriptionMessage(int code, int value);
     void subscribe(int event_type);
     void unsubscribe(int event_type);
 };

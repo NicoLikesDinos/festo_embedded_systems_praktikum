@@ -43,25 +43,40 @@ void Client::listen() {
     std::cout << "[Client] Empfangenes Event: " << (int)msg.code << " Wert: " << msg.value.sival_int << std::endl;
 }
 
-void Client::sendMessageToDispatcher(int code, int value) {
-    int dispatcher_coid = name_open(DISPATCHER_NAME, 0);
-    if (dispatcher_coid < 0) {
+void Client::sendEvent(int code, int value) {
+    int dispatcherCoid = name_open(DISPATCHER_NAME, 0);
+    if (dispatcherCoid < 0) {
         perror("name_open");
         exit(EXIT_FAILURE);
     }
 
-    if (MsgSendPulse(dispatcher_coid, -1, code, value) < 0) {
+    if (MsgSendPulse(dispatcherCoid, -1, code, value) < 0) {
         perror("MsgSend");
         exit(EXIT_FAILURE);
     }
 
-    name_close(dispatcher_coid);
+    name_close(dispatcherCoid);
+}
+
+void Client::sendSubscriptionMessage(int code, int value) {
+	int dispatcherSubscriptionCoid = name_open(DISPATCHER_SUBSCRIBE, 0);
+	if (dispatcherSubscriptionCoid < 0) {
+		perror("name_open");
+		exit(EXIT_FAILURE);
+	}
+
+	if (MsgSendPulse(dispatcherSubscriptionCoid, -1, code, value) < 0) {
+		perror("MsgSend");
+		exit(EXIT_FAILURE);
+	}
+
+	name_close(dispatcherSubscriptionCoid);
 }
 
 void Client::subscribe(int event_type) {
-    sendMessageToDispatcher(event_type | REGISTER_MASK, m_coid);
+	sendSubscriptionMessage(event_type | SUBSCRIBE_MASK, m_coid);
 }
 
 void Client::unsubscribe(int event_type) {
-    sendMessageToDispatcher(event_type | REGISTER_MASK, m_coid | ~INT_MAX);
+	sendSubscriptionMessage(event_type & ~SUBSCRIBE_MASK, m_coid);
 }

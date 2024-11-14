@@ -23,7 +23,7 @@ class TestClient : Client {
 public:
 	void sendTestEvent() {
 		std::cout << "[TestClient] Sende Event " << _PULSE_CODE_MINAVAIL + 3 << " mit Wert " << 187 << " an den Dispatcher" << std::endl;
-		sendMessageToDispatcher(_PULSE_CODE_MINAVAIL + 3, 187);
+		sendEvent(_PULSE_CODE_MINAVAIL + 3, 187);
 	}
 
 	void reciveTestEvent() {
@@ -40,7 +40,6 @@ void TestDispatcher() {
 	std::cout << "== Dispatcher Test ==" << std::endl;
 
 	Dispatcher dispatcher;
-	std::thread(&Dispatcher::run, &dispatcher).detach();
 
 	sleep(1);
 

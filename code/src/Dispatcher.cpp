@@ -9,54 +9,100 @@
 #include <cstring>
 #include <cstdlib>
 #include "Dispatcher.h"
+#include "Events.h"
 
 #define MAX_CLIENTS 10
-#define DISPATCHER_NAME "dispatcher"
 #define DISPATCHER_TEST_EVENT _PULSE_CODE_MINAVAIL + 3
 #define DISPATCHER_UNREGISTER_MESSAGE -1
 
-#define REGISTER_MASK (1 << 6)
-#define GET_EVENT_TYPE(code) (code & (~REGISTER_MASK))
-#define REGISTER_CHECK(code) (code & REGISTER_MASK)
-#define UNREGISER_CHECK(value) (value & ~INT_MAX)
-#define GET_CHANNEL_ID(value) (value & INT_MAX)
+#define GET_EVENT_TYPE(code) (code & (~SUBSCRIBE_MASK))
+#define SUBSCRIBE_CHECK(code) (code & SUBSCRIBE_MASK)
 #define IS_SYSTEM_MESSAGE(code) (code < _PULSE_CODE_MINAVAIL || code > _PULSE_CODE_MAXAVAIL)
 
 Dispatcher::Dispatcher() {
-    m_attach = name_attach(NULL, DISPATCHER_NAME, 0);
-    if (m_attach == NULL) {
-        perror("name_attach");
+    m_dispatchChannel = name_attach(NULL, DISPATCHER_NAME, 0);
+    if (m_dispatchChannel == NULL) {
+        perror("m_dispatchChannel");
         exit(EXIT_FAILURE);
     }
+
+    m_subscribeChannel = name_attach(NULL, DISPATCHER_SUBSCRIBE, 0);
+    if (m_subscribeChannel == NULL) {
+        perror("m_subscribeChannel");
+        exit(EXIT_FAILURE);
+    }
+
+	m_dispatchThread = std::thread(&Dispatcher::dispatchRoutine, this);
+	m_subscriptionThread = std::thread(&Dispatcher::subscriptionRoutine, this);
+
     std::cout << "[Dispatcher] Gestartet..." << std::endl;
 }
 
 Dispatcher::~Dispatcher() {
-    name_detach(m_attach, 0);
+	// beiden threads wird KILL_THREAD gesendet
+	int coid = name_open(DISPATCHER_NAME, 0);
+	if (coid != -1)
+	{
+		MsgSendPulse(coid, -1, KILL_THREAD, 0);
+	}
+
+	coid = name_open(DISPATCHER_SUBSCRIBE, 0);
+	if (coid != -1)
+	{
+		MsgSendPulse(coid, -1, KILL_THREAD, 0);
+	}
+
+	// auf beide threads warten
+    m_dispatchThread.join();
+    m_subscriptionThread.join();
+
+    // beide channel schließen
+    name_detach(m_dispatchChannel, 0);
+    name_detach(m_subscribeChannel, 0);
 }
 
-void Dispatcher::run() {
+void Dispatcher::dispatchRoutine() {
     while (true) {
         _pulse msg;
-        if (MsgReceivePulse(m_attach->chid, &msg, sizeof(_pulse), nullptr) < 0 || IS_SYSTEM_MESSAGE(msg.code)) {
+        if (MsgReceivePulse(m_dispatchChannel->chid, &msg, sizeof(_pulse), nullptr) < 0 || IS_SYSTEM_MESSAGE(msg.code)) {
         	if (_PULSE_CODE_DISCONNECT == msg.code) {
         		ConnectDetach(msg.scoid);
         	}
             continue;
         }
 
-        if (REGISTER_CHECK(msg.code)) {
-            if (UNREGISER_CHECK(msg.value.sival_int)) {
-                unregisterClient(GET_CHANNEL_ID(msg.value.sival_int), GET_EVENT_TYPE(msg.code));
-            }else {
-                registerClient(GET_CHANNEL_ID(msg.value.sival_int), msg.value.sival_int, GET_EVENT_TYPE(msg.code));
-            }
-        }else if (msg.code == DISPATCHER_TEST_EVENT) {
+        if (msg.code == KILL_THREAD) {
+        	return;
+        }
+        else if (msg.code == DISPATCHER_TEST_EVENT) {
             dispatchEvent(msg.code, msg.value.sival_int);
-        }else{
+        }
+        else {
             std::cout << "[Dispatcher] Unknown event received - no handler implemented" << std::endl;
         }
     }
+}
+
+void Dispatcher::subscriptionRoutine() {
+	 while (true) {
+		_pulse msg;
+		if (MsgReceivePulse(m_subscribeChannel->chid, &msg, sizeof(_pulse), nullptr) < 0 || IS_SYSTEM_MESSAGE(msg.code)) {
+			if (_PULSE_CODE_DISCONNECT == msg.code) {
+				ConnectDetach(msg.scoid);
+			}
+			continue;
+		}
+
+        if (msg.code == KILL_THREAD) {
+        	return;
+        }
+		else if (SUBSCRIBE_CHECK(msg.code)) {
+			registerClient(msg.value.sival_int, msg.value.sival_int, GET_EVENT_TYPE(msg.code));
+		}
+		else {
+			unregisterClient(msg.value.sival_int, GET_EVENT_TYPE(msg.code));
+		}
+	 }
 }
 
 void Dispatcher::registerClient(int scoid, int choid, int event_type) {
