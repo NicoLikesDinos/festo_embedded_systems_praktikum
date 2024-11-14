@@ -31,9 +31,15 @@ private:
     std::vector<ClientData> m_clients;
     std::thread m_dispatchThread;
     std::thread m_subscriptionThread;
+
+    // internal method to subscribe
     void registerClient(int coid, int choid, int event_type);
+    // internal method to unsubscribe
     void unregisterClient(int scoid, int event_type);
+    // internal method to dispatch a event to subscribers
     void dispatchEvent(int event_type, int value);
+    // the dispatch thread will run here
     void dispatchRoutine();
+    // the subscription thread will run here
     void subscriptionRoutine();
 };

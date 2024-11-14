@@ -25,7 +25,7 @@ public:
 		std::cout << "[TestClient] Sende Event " << _PULSE_CODE_MINAVAIL + 3 << " mit Wert " << 187 << " an den Dispatcher" << std::endl;
 		sendEvent(_PULSE_CODE_MINAVAIL + 3, 187);
 
-		std::cout << "[TestClient] Sende Event " << _PULSE_CODE_MINAVAIL + 4 << " mit Wert " << 0xAFFE << " an den Dispatcher" << std::endl;
+		std::cout << "[TestClient] Sende Event " << _PULSE_CODE_MINAVAIL + 4 << " mit Wert 0x" << std::hex << 0xAFFE << " an den Dispatcher" << std::endl;
 		sendEvent(_PULSE_CODE_MINAVAIL + 4, 0xAFFE);
 	}
 
@@ -38,6 +38,7 @@ public:
 
 		std::cout << "[TestClient] Starte mit listen..." << std::endl;
 
+		// kleine schleife, weil wir zwei test events schicken
 		for (int i = 0; i < 2; i++)
 		{
 			Event event = listen();
