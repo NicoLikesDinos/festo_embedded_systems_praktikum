@@ -74,12 +74,12 @@ void Dispatcher::dispatchRoutine() {
         if (msg.code == KILL_THREAD) {
         	return;
         }
-        else if (msg.code == DISPATCHER_TEST_EVENT) {
+        //else if (msg.code == DISPATCHER_TEST_EVENT) {
             dispatchEvent(msg.code, msg.value.sival_int);
-        }
-        else {
-            std::cout << "[Dispatcher] Unknown event received - no handler implemented" << std::endl;
-        }
+        //}
+        //else {
+        //    std::cout << "[Dispatcher] Unknown event received - no handler implemented" << std::endl;
+        //}
     }
 }
 

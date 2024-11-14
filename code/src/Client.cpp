@@ -32,7 +32,7 @@ Client::~Client() {
     ConnectDetach(m_chanid);
 }
 
-void Client::listen() {
+Client::Event Client::listen() {
     _pulse msg;
 
     if (MsgReceivePulse(m_chanid, &msg, sizeof(_pulse), nullptr) < 0) {
@@ -40,7 +40,9 @@ void Client::listen() {
         exit(EXIT_FAILURE);
     }
 
-    std::cout << "[Client] Empfangenes Event: " << (int)msg.code << " Wert: " << msg.value.sival_int << std::endl;
+    std::cout << "[Client] Empfangenes Event " << (int)msg.code << " Wert " << msg.value.sival_int << std::endl;
+
+    return { msg.code, msg.value.sival_int };
 }
 
 void Client::sendEvent(int code, int value) {
@@ -78,5 +80,5 @@ void Client::subscribe(int event_type) {
 }
 
 void Client::unsubscribe(int event_type) {
-	sendSubscriptionMessage(event_type & ~SUBSCRIBE_MASK, m_coid);
+	sendSubscriptionMessage(event_type, m_coid);
 }

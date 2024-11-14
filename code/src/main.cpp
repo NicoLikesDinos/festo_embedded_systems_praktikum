@@ -24,15 +24,41 @@ public:
 	void sendTestEvent() {
 		std::cout << "[TestClient] Sende Event " << _PULSE_CODE_MINAVAIL + 3 << " mit Wert " << 187 << " an den Dispatcher" << std::endl;
 		sendEvent(_PULSE_CODE_MINAVAIL + 3, 187);
+
+		std::cout << "[TestClient] Sende Event " << _PULSE_CODE_MINAVAIL + 4 << " mit Wert " << 0xAFFE << " an den Dispatcher" << std::endl;
+		sendEvent(_PULSE_CODE_MINAVAIL + 4, 0xAFFE);
 	}
 
-	void reciveTestEvent() {
+	void handleEvents() {
 		std::cout << "[TestClient] Subscribe auf event " << _PULSE_CODE_MINAVAIL + 3 << std::endl;
 		subscribe(_PULSE_CODE_MINAVAIL + 3);
+
+		std::cout << "[TestClient] Subscribe auf event " << _PULSE_CODE_MINAVAIL + 4 << std::endl;
+		subscribe(_PULSE_CODE_MINAVAIL + 4);
+
 		std::cout << "[TestClient] Starte mit listen..." << std::endl;
-		listen();
+
+		for (int i = 0; i < 2; i++)
+		{
+			Event event = listen();
+
+			std::cout << "[TestClient] Event recieved" << std::endl;
+
+			switch (event.type)
+			{
+			case _PULSE_CODE_MINAVAIL + 3:
+				std::cout << "[TestClient] Handle event. Type " << event.type << std::endl;
+				break;
+			case _PULSE_CODE_MINAVAIL + 4:
+				std::cout << "[TestClient] Handle different event. Type " << event.type << " value 0x" << std::hex << event.value << std::endl;
+			}
+		}
+
 		std::cout << "[TestClient] Unsubscribe von event " << _PULSE_CODE_MINAVAIL + 3 << std::endl;
 		unsubscribe(_PULSE_CODE_MINAVAIL + 3);
+
+		std::cout << "[TestClient] Unsubscribe von event " << _PULSE_CODE_MINAVAIL + 4 << std::endl;
+		unsubscribe(_PULSE_CODE_MINAVAIL + 4);
 	}
 };
 
@@ -44,7 +70,7 @@ void TestDispatcher() {
 	sleep(1);
 
 	TestClient client1;
-	std::thread clientThread = std::thread(&TestClient::reciveTestEvent, &client1);
+	std::thread clientThread = std::thread(&TestClient::handleEvents, &client1);
 
 	sleep(1);
 

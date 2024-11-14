@@ -10,10 +10,17 @@ public:
     Client();
     ~Client();
 protected:
+    struct Event {
+    	int type;
+    	int value;
+    };
+
     int m_coid;
     int m_chanid;
 
-    void listen();
+    virtual void handleEvents() = 0;
+
+    Event listen();
     void sendEvent(int code, int value);
     void sendSubscriptionMessage(int code, int value);
     void subscribe(int event_type);
