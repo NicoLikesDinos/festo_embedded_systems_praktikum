@@ -1,0 +1,34 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/24.7.17 Chrome/128.0.6613.36 Electron/32.0.1 Safari/537.36" version="24.7.17">
+  <diagram name="Seite-1" id="Xz8b-XSwAGbUawSRjLTg">
+    <mxGraphModel dx="1050" dy="621" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="dQmb1OKvaus2Bx65m1Sn-30" value="" style="fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;marginBottom=0;rounded=1;absoluteArcSize=1;arcSize=22;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="710" y="180" width="200" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="dQmb1OKvaus2Bx65m1Sn-31" value="state" style="html=1;align=center;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;fontSize=11;" vertex="1" parent="dQmb1OKvaus2Bx65m1Sn-30">
+          <mxGeometry width="200" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="dQmb1OKvaus2Bx65m1Sn-32" value="" style="line;strokeWidth=0.25;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;fontSize=11;" vertex="1" parent="dQmb1OKvaus2Bx65m1Sn-30">
+          <mxGeometry y="20" width="200" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="dQmb1OKvaus2Bx65m1Sn-34" value="entry&amp;nbsp;/&amp;nbsp;&lt;div style=&quot;font-size: 11px;&quot;&gt;do /&amp;nbsp;&lt;/div&gt;&lt;div style=&quot;font-size: 11px;&quot;&gt;exit /&lt;/div&gt;" style="html=1;align=left;spacing=0;spacingLeft=10;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;fontSize=11;" vertex="1" parent="dQmb1OKvaus2Bx65m1Sn-30">
+          <mxGeometry y="28" width="200" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="dQmb1OKvaus2Bx65m1Sn-38" value="" style="fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;marginBottom=0;rounded=1;absoluteArcSize=1;arcSize=22;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="140" y="180" width="200" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="dQmb1OKvaus2Bx65m1Sn-39" value="state" style="html=1;align=center;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;fontSize=11;" vertex="1" parent="dQmb1OKvaus2Bx65m1Sn-38">
+          <mxGeometry width="200" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="dQmb1OKvaus2Bx65m1Sn-40" value="" style="line;strokeWidth=0.25;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;fontSize=11;" vertex="1" parent="dQmb1OKvaus2Bx65m1Sn-38">
+          <mxGeometry y="20" width="200" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="dQmb1OKvaus2Bx65m1Sn-41" value="entry&amp;nbsp;/&amp;nbsp;&lt;div style=&quot;font-size: 11px;&quot;&gt;do /&amp;nbsp;&lt;/div&gt;&lt;div style=&quot;font-size: 11px;&quot;&gt;exit /&lt;/div&gt;" style="html=1;align=left;spacing=0;spacingLeft=10;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;fontSize=11;" vertex="1" parent="dQmb1OKvaus2Bx65m1Sn-38">
+          <mxGeometry y="28" width="200" height="62" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
