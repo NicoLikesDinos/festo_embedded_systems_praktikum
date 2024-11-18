@@ -76,7 +76,7 @@ public:
 };
 
 void DispatcherTest() {
-	std::cout << "== Dispatcher Test ==" << std::endl;
+	std::cout << "[DispatcherTest] == Dispatcher Test ==" << std::endl;
 
 	Dispatcher dispatcher;
 
@@ -92,7 +92,7 @@ void DispatcherTest() {
 
 	clientThread.join();
 
-	std::cout << "== Dispatcher Test Ende ==" << std::endl;
+	std::cout << "[DispatcherTest] == Dispatcher Test Ende ==" << std::endl;
 	return;
 }
 
@@ -136,7 +136,6 @@ int main(int argc, char** args) {
 	DecoderTest();
 
 	bool isPusher = pusherTest(&sensors, &actors);
-
 	bool drive = false;
 
 //	struct PartPacket {
