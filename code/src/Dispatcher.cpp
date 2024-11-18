@@ -108,7 +108,7 @@ void Dispatcher::subscriptionRoutine() {
 void Dispatcher::registerClient(int scoid, int choid, int event_type) {
     if (m_clients.size() < MAX_CLIENTS) {
         m_clients.push_back({event_type, choid, scoid});
-        std::cout << "[Dispatcher] Client " << scoid << " für Event Typ " << event_type << " registriert." << std::endl;
+        //std::cout << "[Dispatcher] Client " << scoid << " für Event Typ " << event_type << " registriert." << std::endl;
     } else {
         std::cout << "[Dispatcher] Maximale Anzahl von Clients erreicht." << std::endl;
     }

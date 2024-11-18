@@ -11,11 +11,13 @@ class Client {
 public:
     Client();
     virtual ~Client();
-protected:
+
     struct Event {
     	int type;
     	int value;
     };
+    
+protected:
 
     int m_coid;
     int m_chanid;

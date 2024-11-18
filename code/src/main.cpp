@@ -4,6 +4,7 @@
 #include <hw/inout.h>
 #include <sys/neutrino.h>
 #include <sys/dispatch.h>
+#include <gtest/gtest.h>
 
 #include "Actors.h"
 #include "Sensors.h"
@@ -112,18 +113,17 @@ void TestDecoder() {
 	delete Decoder;
 }
 
-int main() {
+int main(int argc, char** args) {
+	::testing::InitGoogleTest(&argc, args);
+	if (RUN_ALL_TESTS() < 0) {
+		std::cout << "Tests failed!" << std::endl;
+	}
+
 	std::cout << "Hello World!!!" << std::endl;
 
 	ThreadCtl( _NTO_TCTL_IO, 0);
 
 	Actors actors;
-	if (!actors.init()) {
-		std::cout << "Actor init failed!" << std::endl;
-		return -1;
-	}
-
-	std::cout << "Actors initialized!" << std::endl;
 
 	Sensors sensors;
 	if (!sensors.initSensors()) {

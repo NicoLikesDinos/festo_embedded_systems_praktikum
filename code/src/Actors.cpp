@@ -7,6 +7,7 @@
 
 #include "Actors.h"
 
+#include <iostream>
 #include <sys/mman.h>
 #include <hw/inout.h>
 #include <sys/neutrino.h>
@@ -36,25 +37,31 @@
 #define DRIVE_STOP 15
 
 Actors::Actors() :
-m_setSnapshotGPIO1 (0),	m_setSnapshotGPIO2 (0), m_clearSnapshotGPIO1 (0), m_clearSnapshotGPIO2 (0), m_mappedGPIO1 (0),	m_mappedGPIO2 (0){
-}
-
-Actors::~Actors() {
-	// TODO Auto-generated destructor stub
-}
-
-bool Actors::init() {
+m_setSnapshotGPIO1 (0),	m_setSnapshotGPIO2 (0), m_clearSnapshotGPIO1 (0), m_clearSnapshotGPIO2 (0)
+{
 	m_mappedGPIO1 = mmap_device_io(MAP_IO_SIZE, GPIO_BANK_1);
 	if (MAP_DEVICE_FAILED == m_mappedGPIO1) {
-		return false;
+		perror("[Actors] MAP_DEVICE_FAILED");
+		exit(EXIT_FAILURE);
 	}
 
 	m_mappedGPIO2 = mmap_device_io(MAP_IO_SIZE, GPIO_BANK_2);
 	if (MAP_DEVICE_FAILED == m_mappedGPIO2) {
-		return false;
+		perror("[Actors] MAP_DEVICE_FAILED");
+		exit(EXIT_FAILURE);
+	}
+}
+
+Actors::~Actors() {
+	if ((int)MAP_DEVICE_FAILED == munmap_device_io(m_mappedGPIO1, MAP_IO_SIZE)) {
+		perror("[Actors] UNMAP_DEVICE_FAILED");
+		exit(EXIT_FAILURE);
 	}
 
-	return true;
+	if ((int)MAP_DEVICE_FAILED == munmap_device_io(m_mappedGPIO2, MAP_IO_SIZE)) {
+		perror("[Actors] UNMAP_DEVICE_FAILED");
+		exit(EXIT_FAILURE);
+	}
 }
 
 void Actors::update() {
