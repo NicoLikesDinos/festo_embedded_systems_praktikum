@@ -98,19 +98,16 @@ void DispatcherTest() {
 
 void DecoderTest() {
 	Dispatcher dispatcher;
-	InterruptDecoder *Decoder;
-	Decoder = new InterruptDecoder;
-	Decoder->initInerruptDecoder();
-	Decoder->runInterruptDecoder();
+	InterruptDecoder Decoder;
+	Decoder.initInerruptDecoder();
+	Decoder.runInterruptDecoder();
 
 	TestClient client;
 	std::thread(&TestClient::interruptTest, &client).detach();
 
-	std::cout << "[DecoderTest] Decoder and TestClient running\n" << std::endl;
+	std::cout << "[DecoderTest] Decoder and TestClient running" << std::endl;
 
 	sleep(100);
-
-	delete Decoder;
 }
 
 int main(int argc, char** args) {
