@@ -75,7 +75,7 @@ public:
 	}
 };
 
-void TestDispatcher() {
+void DispatcherTest() {
 	std::cout << "== Dispatcher Test ==" << std::endl;
 
 	Dispatcher dispatcher;
@@ -96,7 +96,7 @@ void TestDispatcher() {
 	return;
 }
 
-void TestDecoder() {
+void DecoderTest() {
 	Dispatcher dispatcher;
 	InterruptDecoder *Decoder;
 	Decoder = new InterruptDecoder;
@@ -106,7 +106,7 @@ void TestDecoder() {
 	TestClient client;
 	std::thread(&TestClient::interruptTest, &client).detach();
 
-	std::cout << "Decoder da\n" << std::endl;
+	std::cout << "[DecoderTest] Decoder and TestClient running\n" << std::endl;
 
 	sleep(100);
 
@@ -116,10 +116,10 @@ void TestDecoder() {
 int main(int argc, char** args) {
 	::testing::InitGoogleTest(&argc, args);
 	if (RUN_ALL_TESTS() < 0) {
-		std::cout << "Tests failed!" << std::endl;
+		std::cout << "[Main] Tests failed!" << std::endl;
 	}
 
-	std::cout << "Hello World!!!" << std::endl;
+	std::cout << "[Main] Hello World!!!" << std::endl;
 
 	ThreadCtl( _NTO_TCTL_IO, 0);
 
@@ -127,21 +127,21 @@ int main(int argc, char** args) {
 
 	Sensors sensors;
 	if (!sensors.initSensors()) {
-		std::cout << "Sensor init failed!" << std::endl;
+		std::cout << "[Main] Sensor init failed!" << std::endl;
 		return -1;
 	}
 
 	HeightSensor heightSensor;
 	if (!heightSensor.init()) {
-		std::cout << "HeightSensor init failed!" << std::endl;
+		std::cout << "[Main] HeightSensor init failed!" << std::endl;
 		return -1;
 	}
 
-	std::cout << "Sensors initialized!" << std::endl;
+	std::cout << "[Main] Sensors and actors initialized!" << std::endl;
 
-	//TestDispatcher();
+	//DispatcherTest();
 
-	TestDecoder();
+	DecoderTest();
 
 	bool isPusher = pusherTest(&sensors, &actors);
 
@@ -166,7 +166,7 @@ int main(int argc, char** args) {
 		clock_t timestamp = std::clock();
 		clock_t timestampSec = timestamp / (CLOCKS_PER_SEC / 10);
 
-		std::cout << "Hoehe: " << heightSensor.getHeight() << std::endl;
+		std::cout << "[Main] Hoehe: " << heightSensor.getHeight() << std::endl;
 
 		if (!drive) {
 			actors.lightGreenOn();

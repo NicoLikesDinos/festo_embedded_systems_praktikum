@@ -16,13 +16,13 @@
 Client::Client() {
     m_chanid = ChannelCreate(0);
     if (m_chanid == -1) {
-        perror("channel create");
+        perror("[Client] channel create");
         exit(EXIT_FAILURE);
     }
     
     m_coid = ConnectAttach(0, 0, m_chanid, _NTO_SIDE_CHANNEL, 0);
     if (m_coid == -1) {
-        perror("ConnectAttach");
+        perror("[Client] ConnectAttach");
         exit(EXIT_FAILURE);
     }
 }
@@ -36,7 +36,7 @@ Client::Event Client::listen() {
     _pulse msg;
 
     if (MsgReceivePulse(m_chanid, &msg, sizeof(_pulse), nullptr) < 0) {
-        perror("MsgReceive");
+        perror("[Client] MsgReceive");
         exit(EXIT_FAILURE);
     }
 
@@ -48,12 +48,12 @@ Client::Event Client::listen() {
 void Client::sendEvent(int code, int value) {
     int dispatcherCoid = name_open(DISPATCHER_NAME, 0);
     if (dispatcherCoid < 0) {
-        perror("name_open");
+        perror("[Client] name_open");
         exit(EXIT_FAILURE);
     }
 
     if (MsgSendPulse(dispatcherCoid, -1, code, value) < 0) {
-        perror("MsgSend");
+        perror("[Client] MsgSend");
         exit(EXIT_FAILURE);
     }
 
@@ -63,12 +63,12 @@ void Client::sendEvent(int code, int value) {
 void Client::sendSubscriptionMessage(int code, int value) {
 	int dispatcherSubscriptionCoid = name_open(DISPATCHER_SUBSCRIBE, 0);
 	if (dispatcherSubscriptionCoid < 0) {
-		perror("name_open");
+		perror("[Client] name_open");
 		exit(EXIT_FAILURE);
 	}
 
 	if (MsgSendPulse(dispatcherSubscriptionCoid, -1, code, value) < 0) {
-		perror("MsgSend");
+		perror("[Client] MsgSend");
 		exit(EXIT_FAILURE);
 	}
 

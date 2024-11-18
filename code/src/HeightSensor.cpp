@@ -44,7 +44,7 @@ void HeightSensor::receivingRoutine(int channelID, ADC* adc)
   _pulse msg;
   bool receivingRunning = true;
 
-  printf("Message thread started.\n");
+  printf("[HeightSensor] Message thread started.\n");
 
   while (receivingRunning)
   {
@@ -52,7 +52,7 @@ void HeightSensor::receivingRoutine(int channelID, ADC* adc)
 
     if (recvid < 0)
     {
-      perror("MsgReceivePulse failed!");
+      perror("[HeightSensor] MsgReceivePulse failed!");
       return;
     }
 
@@ -62,7 +62,7 @@ void HeightSensor::receivingRoutine(int channelID, ADC* adc)
       // Stop thread while it blocks.
       if (msg.code == PULSE_STOP_THREAD)
       {
-        printf("Thread kill code received!\n");
+        printf("[HeightSensor] Thread kill code received!\n");
         receivingRunning = false;
         continue;
       }
@@ -70,7 +70,7 @@ void HeightSensor::receivingRoutine(int channelID, ADC* adc)
       // ADC interrupt value.
       if (msg.code == PULSE_ADC_SAMLING_DONE)
       {
-        printf("Value from adc with value %d!\n", msg.value);
+        printf("[HeightSensor] Value from adc with value %d!\n", msg.value);
         setHeight(msg.value.sival_int);
         //if (messuring)
         	adc->sample();
@@ -80,7 +80,7 @@ void HeightSensor::receivingRoutine(int channelID, ADC* adc)
     }
   }
 
-  printf("Message thread stops...\n");
+  printf("[HeightSensor] Message thread stops...\n");
 }
 
 bool HeightSensor::startMeasurement() {
@@ -88,14 +88,14 @@ bool HeightSensor::startMeasurement() {
 	m_chanID = ChannelCreate(0); // Create channel to receive interrupt pulse messages.
 	if (m_chanID < 0)
 	{
-		perror("Could not create a channel!\n");
+		perror("[HeightSensor] Could not create a channel!\n");
 		return true;
 	}
 
 	m_conID = ConnectAttach(0, 0, m_chanID, _NTO_SIDE_CHANNEL, 0); // Connect to channel.
 	if (m_conID < 0)
 	{
-		perror("Could not connect to channel!");
+		perror("[HeightSensor] Could not connect to channel!");
 		return true;
 	}
 
@@ -135,14 +135,14 @@ bool HeightSensor::stopMeasurement() {
 	int detach_status = ConnectDetach(m_conID);
 	if (detach_status != EOK)
 	{
-		perror("Detaching channel failed!");
+		perror("[HeightSensor] Detaching channel failed!");
 		return false;
 	}
 
 	int destroy_status = ChannelDestroy(m_chanID);
 	if (destroy_status != EOK)
 	{
-		perror("Destroying channel failed!");
+		perror("[HeightSensor] Destroying channel failed!");
 		return false;
 	}
 
