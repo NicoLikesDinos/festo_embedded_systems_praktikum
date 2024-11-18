@@ -124,16 +124,11 @@ int main(int argc, char** args) {
 	ThreadCtl( _NTO_TCTL_IO, 0);
 
 	Actors actors;
+	HeightSensor heightSensor;
 
 	Sensors sensors;
 	if (!sensors.initSensors()) {
 		std::cout << "[Main] Sensor init failed!" << std::endl;
-		return -1;
-	}
-
-	HeightSensor heightSensor;
-	if (!heightSensor.init()) {
-		std::cout << "[Main] HeightSensor init failed!" << std::endl;
 		return -1;
 	}
 

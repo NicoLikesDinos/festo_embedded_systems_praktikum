@@ -19,8 +19,8 @@ public:
 	virtual ~HeightSensor();
 
 	bool init();
-	bool startMeasurement();
-	bool stopMeasurement();
+	void startMeasurement();
+	void stopMeasurement();
 
 	int getHeight();
 	float getHeightMM();
