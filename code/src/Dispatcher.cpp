@@ -59,6 +59,8 @@ Dispatcher::~Dispatcher() {
     // beide channel schließen
     name_detach(m_dispatchChannel, 0);
     name_detach(m_subscribeChannel, 0);
+
+    std::cout << "[Dispatcher] Destructor" << std::endl;
 }
 
 void Dispatcher::dispatchRoutine() {

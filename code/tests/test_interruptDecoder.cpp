@@ -1,20 +1,26 @@
 #include <gtest/gtest.h>
 #include <iostream>
 
-#include "InterruptDecoder.h"
-#include "Events.h"
-#include "Client.h"
-#include "Dispatcher.h"
+#include "../src/InterruptDecoder.h"
+#include "../src/Events.h"
+#include "../src/Client.h"
+#include "../src/Dispatcher.h"
 
 using namespace std;
 
 class GTestClient : Client {
 public:
-	Client::Event interruptTest() {
+	~GTestClient() {
+	    std::cout << "[GTestClient] Destructor" << std::endl;
+	}
+
+	GTestClient() {
 		for (int i = 1; i < 11; i++) {
 			subscribe(_PULSE_CODE_MINAVAIL + i);
 		}
-        
+	}
+
+	Client::Event interruptTest() {
         return listen();
 	}
 
@@ -23,9 +29,9 @@ public:
 
 class test_interruptDecoder : public ::testing::Test{
 protected:
-    InterruptDecoder decoder;
     Dispatcher dispatcher;
     GTestClient client;
+    InterruptDecoder decoder;
     
     void SetUp() override {
         decoder.initInerruptDecoder();
@@ -53,6 +59,7 @@ TEST_F(test_interruptDecoder, TestLS1) {
 TEST_F(test_interruptDecoder, TestLS2) {
     std::cout << "LS2\n" << std::endl;
     Client::Event event = client.interruptTest();
+
 
     EXPECT_EQ(event.type, LS2);
     EXPECT_EQ(event.value, 1);

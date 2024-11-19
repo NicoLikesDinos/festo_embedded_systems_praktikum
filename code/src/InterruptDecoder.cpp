@@ -72,6 +72,8 @@ InterruptDecoder::~InterruptDecoder() {
 	MsgSendPulse(conID, -1, PULSE_STOP_THREAD, 0); //using prio of calling thread.
 	receivingThread.join();
 
+	printf("Joined\n");
+
 	// Close channel
 	int detach_status = ConnectDetach(conID);
 	if(detach_status != EOK){
@@ -83,6 +85,9 @@ InterruptDecoder::~InterruptDecoder() {
 		perror("[InterruptDecoder] Destroying channel failed!");
 		exit(EXIT_FAILURE);
 	}
+
+
+	printf("InterruptDecoder gone\n");
 }
 
 int InterruptDecoder::initInerruptDecoder(){
