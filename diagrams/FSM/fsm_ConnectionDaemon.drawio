@@ -1,6 +1,6 @@
 <mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/24.7.17 Chrome/128.0.6613.36 Electron/32.0.1 Safari/537.36" version="24.7.17">
   <diagram name="Seite-1" id="FePWiAiy42liUubXEyIB">
-    <mxGraphModel dx="1816" dy="1828" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+    <mxGraphModel dx="1551" dy="1597" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -15,20 +15,6 @@
         </mxCell>
         <mxCell id="GprcHlKFHtZm4BfF-qwo-4" value="entry&amp;nbsp;/ ..&lt;div style=&quot;font-size: 11px;&quot;&gt;do / waitForMsg()&lt;/div&gt;&lt;div style=&quot;font-size: 11px;&quot;&gt;exit / ..&lt;/div&gt;" style="html=1;align=left;spacing=0;spacingLeft=10;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;fontSize=11;" parent="GprcHlKFHtZm4BfF-qwo-1" vertex="1">
           <mxGeometry y="28" width="200" height="62" as="geometry" />
-        </mxCell>
-        <mxCell id="M0zab7eVzishGThy539l-62" style="edgeStyle=orthogonalEdgeStyle;shape=connector;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0;exitDx=0;exitDy=0;entryX=1;entryY=0.75;entryDx=0;entryDy=0;strokeColor=default;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=11;fontColor=default;labelBackgroundColor=default;endArrow=open;endFill=0;" parent="GprcHlKFHtZm4BfF-qwo-1" source="GprcHlKFHtZm4BfF-qwo-4" target="GprcHlKFHtZm4BfF-qwo-4" edge="1">
-          <mxGeometry relative="1" as="geometry">
-            <Array as="points">
-              <mxPoint x="200" y="8" />
-              <mxPoint x="290" y="8" />
-              <mxPoint x="290" y="75" />
-            </Array>
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="M0zab7eVzishGThy539l-63" value="ESTOP_EXT / msgSend(E_STOP)" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Helvetica;fontSize=11;fontColor=default;labelBackgroundColor=default;" parent="M0zab7eVzishGThy539l-62" vertex="1" connectable="0">
-          <mxGeometry x="-0.001" relative="1" as="geometry">
-            <mxPoint as="offset" />
-          </mxGeometry>
         </mxCell>
         <mxCell id="M0zab7eVzishGThy539l-6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.25;entryY=0;entryDx=0;entryDy=0;endArrow=open;endFill=0;" parent="1" source="M0zab7eVzishGThy539l-1" target="GprcHlKFHtZm4BfF-qwo-2" edge="1">
           <mxGeometry relative="1" as="geometry" />
