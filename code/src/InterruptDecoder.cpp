@@ -72,8 +72,6 @@ InterruptDecoder::~InterruptDecoder() {
 	MsgSendPulse(conID, -1, PULSE_STOP_THREAD, 0); //using prio of calling thread.
 	receivingThread.join();
 
-	printf("Joined\n");
-
 	// Close channel
 	int detach_status = ConnectDetach(conID);
 	if(detach_status != EOK){
@@ -85,15 +83,12 @@ InterruptDecoder::~InterruptDecoder() {
 		perror("[InterruptDecoder] Destroying channel failed!");
 		exit(EXIT_FAILURE);
 	}
-
-
-	printf("InterruptDecoder gone\n");
 }
 
 int InterruptDecoder::initInerruptDecoder(){
 	/* ### Setup ### */
 	ThreadCtl(_NTO_TCTL_IO, 0);	//Request IO privileges for process.
-	printf("[InterruptDecoder] start init Decoder \n");
+	//printf("[InterruptDecoder] start init Decoder \n");
 	// Request interrupt and IO abilities.
 	int procmgr_status = procmgr_ability(
 		0,
@@ -122,7 +117,7 @@ int InterruptDecoder::initInerruptDecoder(){
 		perror("[InterruptDecoder] Could not connect to channel!");
 		return EXIT_FAILURE;
 	}
-	printf("[InterruptDecoder] channel: %x connection: %x \n", chanID, conID);
+	//printf("[InterruptDecoder] channel: %x connection: %x \n", chanID, conID);
 
 	/* ### Register interrupts by OS. ### */
 
@@ -151,7 +146,7 @@ int InterruptDecoder::initInerruptDecoder(){
 
 	oldRegister = in32(port0BaseAddr + GPIO_IN);
 
-	printf("[InterruptDecoder] ALL_SENSORS %x \n", ALL_SENSORS);
+	//printf("[InterruptDecoder] ALL_SENSORS %x \n", ALL_SENSORS);
 	// Enable interrupts on pins.
 	out32((uintptr_t) port0BaseAddr + GPIO_IRQSTATUS_SET_1, ALL_SENSORS);
 
@@ -160,19 +155,19 @@ int InterruptDecoder::initInerruptDecoder(){
 
 	//	(for rising edge detection)
 	temp = in32((uintptr_t) (port0BaseAddr + GPIO_RISINGDETECT));			//Read current config.
-	printf("[InterruptDecoder] temp old rising %x \n", temp);
+	//printf("[InterruptDecoder] temp old rising %x \n", temp);
 	temp |= ALL_SENSORS;													//Add desired pins.
-	printf("[InterruptDecoder] temp new rising %x \n", temp);
+	//printf("[InterruptDecoder] temp new rising %x \n", temp);
 	out32((uintptr_t) (port0BaseAddr + GPIO_RISINGDETECT), temp);			//Write new config back.
 
 	// 	(for falling edge detection)
 	temp = in32((uintptr_t) (port0BaseAddr + GPIO_FALLINGDETECT));			//Read current config.
-	printf("[InterruptDecoder] temp old falling %x \n", temp);
+	//printf("[InterruptDecoder] temp old falling %x \n", temp);
 	temp |= ALL_SENSORS;													//Add desired pins.
-	printf("[InterruptDecoder] temp new falling %x \n", temp);
+	//printf("[InterruptDecoder] temp new falling %x \n", temp);
 	out32((uintptr_t) (port0BaseAddr + GPIO_FALLINGDETECT), temp);			//Write new config back.
 
-	printf("[InterruptDecoder] initDone\n");
+	//printf("[InterruptDecoder] initDone\n");
 	return 0;
 }
 
@@ -188,13 +183,13 @@ void InterruptDecoder::handleEvents(){
 	_pulse msg;
 	receivingRunning = true;
 
-	printf("[InterruptDecoder] Message thread started.\n");
+	//printf("[InterruptDecoder] Message thread started.\n");
 
 	while (receivingRunning) {
-		printf("[InterruptDecoder] I'm running, waiting on channel %x \n", chanID);
+		//printf("[InterruptDecoder] I'm running, waiting on channel %x \n", chanID);
 
 		int recvid = MsgReceivePulse(chanID, &msg, sizeof(_pulse), nullptr);
-		printf("[InterruptDecoder] msgRecived\n");
+		//printf("[InterruptDecoder] msgRecived\n");
 		if (recvid < 0) {
 			perror("[InterruptDecoder] MsgReceivePulse failed!");
 			exit(EXIT_FAILURE);
@@ -216,7 +211,7 @@ void InterruptDecoder::handleEvents(){
 		}
 	}
 
-	printf("[InterruptDecoder] Message thread stops...\n");
+	//printf("[InterruptDecoder] Message thread stops...\n");
 }
 
 void InterruptDecoder::handleInterrupt(void){
@@ -226,7 +221,7 @@ void InterruptDecoder::handleInterrupt(void){
 	out32(uintptr_t(port0BaseAddr + GPIO_IRQSTATUS_1), 0xffffffff);	//clear all interrupts.
 	InterruptUnmask(INTR_GPIO_PORT0, interruptID);					//unmask interrupt.
 
-	printf("[InterruptDecoder] interrupt came\n");
+	//printf("[InterruptDecoder] interrupt came\n");
 
 	//uint32_t unchanged = oldRegister & (~intrStatusReg);
 	//uint32_t changed = oldRegister & intrStatusReg;
@@ -355,7 +350,7 @@ void InterruptDecoder::handleInterrupt(void){
 		if (intrStatusReg == mask) {
 			int current_level = (in32((uintptr_t) port0BaseAddr + GPIO_IN) >> pin) & 0x1;
 			int expected_level = (newRegister >> pin) & 0x1;
-			printf("[InterruptDecoder] Interrupt on pin %d, now expected %d, now real %d\n", pin, expected_level, current_level);
+			//printf("[InterruptDecoder] Interrupt on pin %d, now expected %d, now real %d\n", pin, expected_level, current_level);
 		}
 		mask = mask << 1;
 	}
