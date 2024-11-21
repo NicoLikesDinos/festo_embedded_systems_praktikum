@@ -1,19 +1,21 @@
-#include <iostream>
 #include "SensorContext.h"
+#include "util.h"
 
-SensorContext::SensorContext(int SensorKontextID, const char* SensorKontextName)
-: m_sensorKontextID(SensorKontextID), m_sensorKontextName(SensorKontextName)
+#include <iostream>
+
+SensorContext::SensorContext(std::vector<int> SensorKontextID, const char* SensorKontextName)
+: m_sensorEventIDs(SensorKontextID), m_sensorKontextName(SensorKontextName)
 {
-    m_kontextCHID = name_attach(NULL, SensorKontextName , 0);
-    if (m_kontextCHID == NULL) {
+    m_contextCHID = name_attach(NULL, SensorKontextName , 0);
+    if (m_contextCHID == NULL) {
         perror("m_dispatchChannel");
         exit(EXIT_FAILURE);
     }
 
 	m_subscriptionThread = std::thread(&SensorContext::subscriptionRoutine, this);
-    m_dispatchThread = std::thread(&SensorContext::forwardRoutine, this);
+    m_dispatchThread = std::thread(&SensorContext::forwardingEventRoutine, this);
 
-    std::cout << "[Dispatcher] Gestartet..." << std::endl;
+    std::cout << "[SensorContext] Started..." << std::endl;
 }
 
 SensorContext::~SensorContext() {
@@ -23,15 +25,13 @@ SensorContext::~SensorContext() {
         MsgSendPulse(coid, -1, KILL_THREAD, 0);
     }
 
-    // auf beide threads warten
     m_subscriptionThread.join();
-
-    // beide channel schließen
-    name_detach(m_kontextCHID, 0);
+    name_detach(m_contextCHID, 0);
 
     kill();
+    m_dispatchThread.join();
 
-    std::cout << "[Dispatcher] Destructor" << std::endl;
+    std::cout << "[SensorContext] Destructor" << std::endl;
 }
 
 void SensorContext::registerPiece(int coid) {
@@ -42,24 +42,22 @@ void SensorContext::unregisterPiece(int coid) {
     m_pieces.remove(coid);
 }
 
-void SensorContext::forwardEvent(int event_type, int value) {
+void SensorContext::forwardEvent(int eventType, int value) {
     if(m_pieces.empty()) {
     	// if im error zustand
     		// return
     	// if im normalen modus
     		// fehler and dispatcher schicken
+    	return;
     }
-    MsgSendPulse(m_pieces.front(), -1, event_type, value);
+    MsgSendPulse(m_pieces.front(), -1, eventType, value);
 }
 
 void SensorContext::subscriptionRoutine() {
     while (true) {
-        _pulse msg;
-        if (MsgReceivePulse(m_kontextCHID->chid, &msg, sizeof(_pulse), nullptr) < 0 || IS_SYSTEM_MESSAGE(msg.code)) {
-            if (_PULSE_CODE_DISCONNECT == msg.code) {
-                ConnectDetach(msg.scoid);
-            }
-            continue;
+    	_pulse msg;
+        if (!receiveAppPulse(m_contextCHID->chid, &msg, sizeof(_pulse), nullptr)) {
+        	continue;
         }
 
         if (msg.code == KILL_THREAD) {
@@ -74,10 +72,14 @@ void SensorContext::subscriptionRoutine() {
     }
 }
 
-void SensorContext::forwardRoutine(){
-	subscribe(m_sensorKontextID);
+void SensorContext::forwardingEventRoutine() {
+
+	for (auto& eventType : m_sensorEventIDs) {
+		subscribe(eventType);
+	}
+
     while (true) {
-        Client::Event event = listen();
+        DispatcherClient::Event event = listen();
 
         if (event.type == KILL_THREAD) {
         	return;

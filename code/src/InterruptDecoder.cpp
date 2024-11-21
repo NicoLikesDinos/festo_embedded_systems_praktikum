@@ -54,7 +54,7 @@
 
 #define BITMASK_DEBOUNCE_REGISTER 0xFFFFFF00
 
-InterruptDecoder::InterruptDecoder() : Client(), chanID(0), conID(0), port0BaseAddr(0), oldRegister(0), receivingRunning(false), interruptID(0){
+InterruptDecoder::InterruptDecoder() : DispatcherClient(), chanID(0), conID(0), port0BaseAddr(0), oldRegister(0), receivingRunning(false), interruptID(0){
 	printf("[InterruptDecoder] Decoder created\n");
 }
 
@@ -280,10 +280,10 @@ void InterruptDecoder::handleInterrupt(void){
 	if(BIT_MASK(LS_1) & intrStatusReg){
 		if(BIT_MASK(LS_1) & newRegister){
 			//send LS1 value 0 = not disrupted
-			sendEvent(LS1, 0);
+			sendEvent(LB1, 0);
 		}else{
 			//send LS1 value 1 = disrupted
-			sendEvent(LS1, 1);
+			sendEvent(LB1, 1);
 		}
 	}
 
@@ -291,10 +291,10 @@ void InterruptDecoder::handleInterrupt(void){
 	if(BIT_MASK(LS_2) & intrStatusReg){
 		if(BIT_MASK(LS_2) & newRegister){
 			//send LS2 value 0 = not disrupted
-			sendEvent(LS2, 0);
+			sendEvent(LB2, 0);
 		}else{
 			//send LS2 value 1 = disrupted
-			sendEvent(LS1, 1);
+			sendEvent(LB1, 1);
 		}
 	}
 
@@ -302,10 +302,10 @@ void InterruptDecoder::handleInterrupt(void){
 	if(BIT_MASK(LS_3) & intrStatusReg){
 		if(BIT_MASK(LS_3) & newRegister){
 			//send LS3 value 0 = not disrupted
-			sendEvent(LS3, 0);
+			sendEvent(LB3, 0);
 		}else{
 			//send LS3 value 1 = disrupted
-			sendEvent(LS3, 1);
+			sendEvent(LB3, 1);
 		}
 	}
 
@@ -313,10 +313,10 @@ void InterruptDecoder::handleInterrupt(void){
 	if(BIT_MASK(LS_4) & intrStatusReg){
 		if(BIT_MASK(LS_4) & newRegister){
 			//send LS4 value 0 = not disrupted
-			sendEvent(LS4, 0);
+			sendEvent(LB4, 0);
 		}else{
 			//send LS4 value 1 = disrupted
-			sendEvent(LS4, 1);
+			sendEvent(LB4, 1);
 		}
 	}
 
@@ -345,6 +345,7 @@ void InterruptDecoder::handleInterrupt(void){
 	/*
 	 * For testing reasons:
 	 */
+	/*
 	for (int pin = 0; pin < 32; pin++) {
 		//unsigned int mask = (uint32_t) BIT_MASK(pin);
 		if (intrStatusReg == mask) {
@@ -354,5 +355,6 @@ void InterruptDecoder::handleInterrupt(void){
 		}
 		mask = mask << 1;
 	}
+	*/
 	oldRegister = newRegister;
 }

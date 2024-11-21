@@ -7,10 +7,10 @@
 #ifndef CLIENT_H_
 #define CLIENT_H_
 
-class Client {
+class DispatcherClient {
 public:
-    Client();
-    virtual ~Client();
+    DispatcherClient();
+    virtual ~DispatcherClient();
 
     struct Event {
     	int type;
@@ -22,7 +22,7 @@ protected:
     int m_coid;
     int m_chanid;
 
-    virtual void handleEvents() = 0;
+    //virtual void handleEvents() = 0;
 
     Event listen();
     void sendEvent(int code, int value);

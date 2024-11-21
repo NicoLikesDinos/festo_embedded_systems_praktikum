@@ -10,6 +10,7 @@
 #include <cstdlib>
 #include "Dispatcher.h"
 #include "Events.h"
+#include "util.h"
 
 #define MAX_CLIENTS 10
 #define DISPATCHER_TEST_EVENT _PULSE_CODE_MINAVAIL + 3
@@ -64,12 +65,9 @@ Dispatcher::~Dispatcher() {
 
 void Dispatcher::dispatchRoutine() {
     while (true) {
-        _pulse msg;
-        if (MsgReceivePulse(m_dispatchChannel->chid, &msg, sizeof(_pulse), nullptr) < 0 || IS_SYSTEM_MESSAGE(msg.code)) {
-        	if (_PULSE_CODE_DISCONNECT == msg.code) {
-        		ConnectDetach(msg.scoid);
-        	}
-            continue;
+    	_pulse msg;
+        if (!receiveAppPulse(m_dispatchChannel->chid, &msg, sizeof(_pulse), nullptr)) {
+        	continue;
         }
 
         if (msg.code == KILL_THREAD) {
@@ -86,13 +84,10 @@ void Dispatcher::dispatchRoutine() {
 
 void Dispatcher::subscriptionRoutine() {
 	 while (true) {
-		_pulse msg;
-		if (MsgReceivePulse(m_subscribeChannel->chid, &msg, sizeof(_pulse), nullptr) < 0 || IS_SYSTEM_MESSAGE(msg.code)) {
-			if (_PULSE_CODE_DISCONNECT == msg.code) {
-				ConnectDetach(msg.scoid);
-			}
-			continue;
-		}
+    	_pulse msg;
+        if (!receiveAppPulse(m_subscribeChannel->chid, &msg, sizeof(_pulse), nullptr)) {
+        	continue;
+        }
 
         if (msg.code == KILL_THREAD) {
         	return;

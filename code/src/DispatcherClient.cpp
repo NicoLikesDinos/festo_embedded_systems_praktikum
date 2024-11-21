@@ -5,16 +5,17 @@
  *      Author: Nico, Paul
  */
 
+#include "DispatcherClient.h"
+
 #include <iostream>
 #include <string>
 #include <cstring>
 #include <sys/neutrino.h>
 #include <sys/dispatch.h>
-#include "Client.h"
 #include "Dispatcher.h"
 #include "Events.h"
 
-Client::Client() {
+DispatcherClient::DispatcherClient() {
     m_chanid = ChannelCreate(0);
     if (m_chanid == -1) {
         perror("[Client] channel create");
@@ -28,12 +29,12 @@ Client::Client() {
     }
 }
 
-Client::~Client() {
+DispatcherClient::~DispatcherClient() {
     ConnectDetach(m_coid);
     ConnectDetach(m_chanid);
 }
 
-Client::Event Client::listen() {
+DispatcherClient::Event DispatcherClient::listen() {
     _pulse msg;
 
     if (MsgReceivePulse(m_chanid, &msg, sizeof(_pulse), nullptr) < 0) {
@@ -46,7 +47,7 @@ Client::Event Client::listen() {
     return { msg.code, msg.value.sival_int };
 }
 
-void Client::sendEvent(int code, int value) {
+void DispatcherClient::sendEvent(int code, int value) {
     int dispatcherCoid = name_open(DISPATCHER_NAME, 0);
     if (dispatcherCoid < 0) {
         perror("[Client] name_open");
@@ -61,7 +62,7 @@ void Client::sendEvent(int code, int value) {
     name_close(dispatcherCoid);
 }
 
-void Client::sendSubscriptionMessage(int code, int value) {
+void DispatcherClient::sendSubscriptionMessage(int code, int value) {
 	int dispatcherSubscriptionCoid = name_open(DISPATCHER_SUBSCRIBE, 0);
 	if (dispatcherSubscriptionCoid < 0) {
 		perror("[Client] name_open");
@@ -76,15 +77,15 @@ void Client::sendSubscriptionMessage(int code, int value) {
 	name_close(dispatcherSubscriptionCoid);
 }
 
-void Client::subscribe(int event_type) {
+void DispatcherClient::subscribe(int event_type) {
 	sendSubscriptionMessage(event_type | SUBSCRIBE_MASK, m_coid);
 }
 
-void Client::unsubscribe(int event_type) {
+void DispatcherClient::unsubscribe(int event_type) {
 	sendSubscriptionMessage(event_type, m_coid);
 }
 
-void Client::kill() {
+void DispatcherClient::kill() {
     if (MsgSendPulse(m_coid, -1, KILL_THREAD, 0) < 0) {
         perror("[Client] MsgSend");
         exit(EXIT_FAILURE);

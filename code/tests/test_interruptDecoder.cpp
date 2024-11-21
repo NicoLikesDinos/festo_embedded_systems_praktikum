@@ -3,12 +3,12 @@
 
 #include "../src/InterruptDecoder.h"
 #include "../src/Events.h"
-#include "../src/Client.h"
 #include "../src/Dispatcher.h"
+#include "../src/DispatcherClient.h"
 
 using namespace std;
 
-class GTestClient : Client {
+class GTestClient : DispatcherClient {
 public:
 	~GTestClient() {
 	    std::cout << "[GTestClient] Destructor" << std::endl;
@@ -20,7 +20,7 @@ public:
 		}
 	}
 
-	Client::Event interruptTest() {
+	DispatcherClient::Event interruptTest() {
         return listen();
 	}
 
@@ -45,7 +45,7 @@ protected:
 
 TEST_F(test_interruptDecoder, TestLS1) {
     std::cout << "LS1 1\n" << std::endl;
-    Client::Event event = client.interruptTest();
+    DispatcherClient::Event event = client.interruptTest();
 
     EXPECT_EQ(event.type, LS1);
     EXPECT_EQ(event.value, 1);
@@ -58,7 +58,7 @@ TEST_F(test_interruptDecoder, TestLS1) {
 
 TEST_F(test_interruptDecoder, TestLS2) {
     std::cout << "LS2\n" << std::endl;
-    Client::Event event = client.interruptTest();
+    DispatcherClient::Event event = client.interruptTest();
 
 
     EXPECT_EQ(event.type, LS2);
@@ -72,7 +72,7 @@ TEST_F(test_interruptDecoder, TestLS2) {
 
 TEST_F(test_interruptDecoder, TestLS3) {
     std::cout << "LS3\n" << std::endl;
-    Client::Event event = client.interruptTest();
+    DispatcherClient::Event event = client.interruptTest();
 
     EXPECT_EQ(event.type, LS3);
     EXPECT_EQ(event.value, 1);
@@ -85,7 +85,7 @@ TEST_F(test_interruptDecoder, TestLS3) {
 
 TEST_F(test_interruptDecoder, TestLS4) {
     std::cout << "LS4\n" << std::endl;
-    Client::Event event = client.interruptTest();
+    DispatcherClient::Event event = client.interruptTest();
 
     EXPECT_EQ(event.type, LS4);
     EXPECT_EQ(event.value, 1);
@@ -98,7 +98,7 @@ TEST_F(test_interruptDecoder, TestLS4) {
 
 TEST_F(test_interruptDecoder, TestMetal) {
     std::cout << "Metal\n" << std::endl;
-    Client::Event event = client.interruptTest();
+    DispatcherClient::Event event = client.interruptTest();
 
     EXPECT_EQ(event.type, METAL);
     EXPECT_EQ(event.value, 1);
@@ -111,7 +111,7 @@ TEST_F(test_interruptDecoder, TestMetal) {
 
 TEST_F(test_interruptDecoder, TestJunction) {
     std::cout << "Junction\n" << std::endl;
-    Client::Event event = client.interruptTest();
+    DispatcherClient::Event event = client.interruptTest();
 
     EXPECT_EQ(event.type, JUNCTION_SENSOR);
     EXPECT_EQ(event.value, 1);
@@ -124,7 +124,7 @@ TEST_F(test_interruptDecoder, TestJunction) {
 
 TEST_F(test_interruptDecoder, TestEStop) {
     std::cout << "EStop" << std::endl;
-    Client::Event event = client.interruptTest();
+    DispatcherClient::Event event = client.interruptTest();
 
     EXPECT_EQ(event.type, E_STOP);
     EXPECT_EQ(event.value, 1);
@@ -137,7 +137,7 @@ TEST_F(test_interruptDecoder, TestEStop) {
 
 TEST_F(test_interruptDecoder, TestStartButton) {
     std::cout << "StartButton\n" << std::endl;
-    Client::Event event = client.interruptTest();
+    DispatcherClient::Event event = client.interruptTest();
 
     EXPECT_EQ(event.type, START_BUTTON);
     EXPECT_EQ(event.value, 1);
@@ -150,7 +150,7 @@ TEST_F(test_interruptDecoder, TestStartButton) {
 
 TEST_F(test_interruptDecoder, TestStopButton) {
     std::cout << "StopButton\n" << std::endl;
-    Client::Event event = client.interruptTest();
+    DispatcherClient::Event event = client.interruptTest();
 
     EXPECT_EQ(event.type, STOP_BUTTON);
     EXPECT_EQ(event.value, 1);
@@ -163,7 +163,7 @@ TEST_F(test_interruptDecoder, TestStopButton) {
 
 TEST_F(test_interruptDecoder, TestResetButton) {
     std::cout << "ResetButton\n" << std::endl;
-    Client::Event event = client.interruptTest();
+    DispatcherClient::Event event = client.interruptTest();
 
     EXPECT_EQ(event.type, RESET_BUTTON);
     EXPECT_EQ(event.value, 1);

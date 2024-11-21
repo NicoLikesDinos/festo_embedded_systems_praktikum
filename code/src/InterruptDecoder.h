@@ -18,11 +18,11 @@
 
 #include <sys/mman.h>
 #include <hw/inout.h>
+#include "DispatcherClient.h"
 #include "Events.h"
-#include "Client.h"
 
 
-class InterruptDecoder:Client {
+class InterruptDecoder:DispatcherClient {
 public:
 	InterruptDecoder();
 	virtual ~InterruptDecoder();

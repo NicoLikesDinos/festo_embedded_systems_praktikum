@@ -11,7 +11,7 @@
 #include "InterruptDecoder.h"
 #include "HeightSensor.h"
 #include "Dispatcher.h"
-#include "Client.h"
+#include "DispatcherClient.h"
 #include "SensorContext.h"
 
 bool pusherTest(Sensors* sensors, Actors* actors) {
@@ -21,7 +21,7 @@ bool pusherTest(Sensors* sensors, Actors* actors) {
 	return sensors->getMetalDetectJunction();
 }
 
-class TestClient : Client {
+class TestClient : DispatcherClient {
 public:
 	void sendTestEvent() {
 		std::cout << "[TestClient] Sende Event " << _PULSE_CODE_MINAVAIL + 1 << " mit Wert " << 187 << " an den Dispatcher" << std::endl;
@@ -71,8 +71,18 @@ public:
 
 		while (true) {
 			Event event = listen();
-			std::cout << "[TestClient] Event recieved " << event.type << " value " << event.value << std::endl;
+
+			if (event.type == KILL_THREAD) {
+				std::cout << "[TestClient] Kill message received" << std::endl;
+				break;
+			}
+
+			std::cout << "[TestClient] Event received " << event.type << " value " << event.value << std::endl;
 		}
+	}
+
+	void stopThread() {
+		kill();
 	}
 };
 
@@ -86,13 +96,16 @@ void DispatcherTest() {
 	//TestClient client1;
 	//std::thread clientThread = std::thread(&TestClient::handleEvents, &client1);
 
-	SensorContext kontext(1, "testKontext");
+	SensorContext context({1, 4}, "testContext");
 
 	sleep(1);
 
 	TestClient client2;
 	client2.sendTestEvent();
 
+	sleep(1);
+
+	//client1.stopThread();
 	//clientThread.join();
 
 	std::cout << "[DispatcherTest] == Dispatcher Test Ende ==" << std::endl;
@@ -106,11 +119,14 @@ void DecoderTest() {
 	Decoder.runInterruptDecoder();
 
 	TestClient client;
-	std::thread(&TestClient::interruptTest, &client).detach();
+	std::thread clientThread  = std::thread(&TestClient::interruptTest, &client);
 
 	std::cout << "[DecoderTest] Decoder and TestClient running" << std::endl;
 
 	sleep(100);
+
+	client.stopThread();
+	clientThread.join();
 }
 
 int main(int argc, char** args) {
@@ -130,6 +146,8 @@ int main(int argc, char** args) {
 	std::cout << "[Main] Sensors and actors initialized!" << std::endl;
 
 	DispatcherTest();
+
+	return 0;
 
 	//DecoderTest();
 

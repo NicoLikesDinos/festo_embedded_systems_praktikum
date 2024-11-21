@@ -6,6 +6,8 @@
  */
 
 #include "HeightSensor.h"
+#include "util.h"
+#include "Events.h"
 
 #include <iostream>
 #include <chrono>
@@ -24,7 +26,9 @@
 #define PULSE_STOP_THREAD _PULSE_CODE_MINAVAIL + 1
 #define PULSE_ADC_SAMLING_DONE _PULSE_CODE_MINAVAIL + 2
 
-HeightSensor::HeightSensor() : m_height(0) {
+HeightSensor::HeightSensor()
+: m_height(0), m_shouldSend(0), m_beltMeasurementCount(0)
+{
 	m_chanID = ChannelCreate(0); // Create channel to receive interrupt pulse messages.
 	if (m_chanID < 0)
 	{
@@ -122,14 +126,30 @@ void HeightSensor::stopMeasurement() {
 	MsgSendPulse(m_conID, -1, PULSE_STOP_THREAD, 0);
 	m_receivingThread.join();
 }
+
 int HeightSensor::getHeight() {
 	return m_height;
 }
 
-float HeightSensor::getHeightMM() {
-	return (3650.f - (float)m_height) * (1.f / 665.f);
-}
-
 void HeightSensor::setHeight(int digitalValue) {
 	m_height = digitalValue;
+
+	// wenn der gemessende wert nicht der bandhöhe entspricht
+	if (!isInToleranceRel<int>(m_height, 3650, 0.1f, 0.1f)) {
+		// dann setze shouldSent auf true
+		m_shouldSend = true;
+	}
+	// sonst wenn vorher gesendet wurde
+	else if (m_shouldSend) {
+		// dann zähle wie oft der band wert gesendet wird
+		m_beltMeasurementCount++;
+		// und gucke dass nicht mehr als drei band werte gesendet werden
+		if (m_beltMeasurementCount > 3) {
+			m_shouldSend = false;
+		}
+	}
+
+	if (m_shouldSend) {
+		sendEvent(HS_SAMPLE, m_height);
+	}
 }
