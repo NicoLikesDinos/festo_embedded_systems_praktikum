@@ -1,7 +1,7 @@
-#include "SensorKontext.h"
 #include <iostream>
+#include "SensorContext.h"
 
-SensorKontext::SensorKontext(int SensorKontextID, const char* SensorKontextName)
+SensorContext::SensorContext(int SensorKontextID, const char* SensorKontextName)
 : m_sensorKontextID(SensorKontextID), m_sensorKontextName(SensorKontextName)
 {
     m_kontextCHID = name_attach(NULL, SensorKontextName , 0);
@@ -10,13 +10,13 @@ SensorKontext::SensorKontext(int SensorKontextID, const char* SensorKontextName)
         exit(EXIT_FAILURE);
     }
 
-	m_subscriptionThread = std::thread(&SensorKontext::subscriptionRoutine, this);
-    m_dispatchThread = std::thread(&SensorKontext::forwardRoutine, this);
+	m_subscriptionThread = std::thread(&SensorContext::subscriptionRoutine, this);
+    m_dispatchThread = std::thread(&SensorContext::forwardRoutine, this);
 
     std::cout << "[Dispatcher] Gestartet..." << std::endl;
 }
 
-SensorKontext::~SensorKontext() {
+SensorContext::~SensorContext() {
     // thread wird KILL_THREAD gesendet
     int coid = name_open(m_sensorKontextName, 0);
     if (coid != -1) {
@@ -34,16 +34,15 @@ SensorKontext::~SensorKontext() {
     std::cout << "[Dispatcher] Destructor" << std::endl;
 }
 
-
-void SensorKontext::registerPiece(int coid) {
+void SensorContext::registerPiece(int coid) {
     m_pieces.push_back(coid);
 }
 
-void SensorKontext::unregisterPiece(int coid) {
+void SensorContext::unregisterPiece(int coid) {
     m_pieces.remove(coid);
 }
 
-void SensorKontext::forwardEvent(int event_type, int value) {
+void SensorContext::forwardEvent(int event_type, int value) {
     if(m_pieces.empty()) {
     	// if im error zustand
     		// return
@@ -53,7 +52,7 @@ void SensorKontext::forwardEvent(int event_type, int value) {
     MsgSendPulse(m_pieces.front(), -1, event_type, value);
 }
 
-void SensorKontext::subscriptionRoutine() {
+void SensorContext::subscriptionRoutine() {
     while (true) {
         _pulse msg;
         if (MsgReceivePulse(m_kontextCHID->chid, &msg, sizeof(_pulse), nullptr) < 0 || IS_SYSTEM_MESSAGE(msg.code)) {
@@ -75,7 +74,7 @@ void SensorKontext::subscriptionRoutine() {
     }
 }
 
-void SensorKontext::forwardRoutine(){
+void SensorContext::forwardRoutine(){
 	subscribe(m_sensorKontextID);
     while (true) {
         Client::Event event = listen();

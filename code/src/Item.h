@@ -1,7 +1,7 @@
-class Piece {
+class Item {
     public:
-        Piece();
-        virtual ~Piece();
+        Item();
+        virtual ~Item();
         
         int32_t PieceID;
         int8_t PieceType;

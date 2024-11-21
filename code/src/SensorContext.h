@@ -6,21 +6,24 @@
 #include <sys/dispatch.h>
 #include <thread>
 
-class SensorKontext : public Client
+class SensorContext : public Client
 {
 public:
-    SensorKontext(int SensorKontextID, const char* SensorKontextName);
-    ~SensorKontext();
+    SensorContext(int SensorKontextID, const char* SensorKontextName);
+    ~SensorContext();
 
     void handleEvents() {}
 
 private:
-    int m_sensorKontextID;
+    std::vector<int> m_sensorEventIDs;
     const char* m_sensorKontextName;
+
+    std::list<int> m_pieces;// wird mit Channel IDs  der Werkstücke gefüllt
+
     name_attach_t* m_kontextCHID;
     std::thread m_dispatchThread;
     std::thread m_subscriptionThread;
-    std::list<int> m_pieces;// wird mit Channel IDs  der Werkstücke gefüllt
+
     void registerPiece(int coid);
     void unregisterPiece(int coid);
     void forwardEvent(int event_type, int value);

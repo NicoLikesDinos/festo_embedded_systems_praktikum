@@ -12,7 +12,7 @@
 #include "HeightSensor.h"
 #include "Dispatcher.h"
 #include "Client.h"
-#include "SensorKontext.h"
+#include "SensorContext.h"
 
 bool pusherTest(Sensors* sensors, Actors* actors) {
 	actors->deactivateJunction();
@@ -86,7 +86,7 @@ void DispatcherTest() {
 	//TestClient client1;
 	//std::thread clientThread = std::thread(&TestClient::handleEvents, &client1);
 
-	SensorKontext kontext(1, "testKontext");
+	SensorContext kontext(1, "testKontext");
 
 	sleep(1);
 
