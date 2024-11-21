@@ -1,6 +1,6 @@
 <mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 Edg/131.0.0.0" version="24.8.6">
   <diagram id="VsjwF-wpKb8xfwzYWsjp" name="Page-1">
-    <mxGraphModel dx="1512" dy="870" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+    <mxGraphModel dx="1429" dy="839" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -113,7 +113,7 @@
             <mxPoint x="1568" y="322.9999999999998" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="f6US1EKhj7jAiCuCNVsl-140" value="[validationNOK] /&amp;nbsp;&lt;br&gt;&lt;span style=&quot;text-wrap-mode: wrap; background-color: rgb(251, 251, 251);&quot;&gt;signalCalibrationError()&lt;/span&gt;" style="edgeStyle=orthogonalEdgeStyle;shape=connector;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.75;entryDx=0;entryDy=0;strokeColor=default;align=left;verticalAlign=bottom;fontFamily=Helvetica;fontSize=11;fontColor=default;labelBackgroundColor=default;endArrow=open;endFill=0;" parent="1" source="f6US1EKhj7jAiCuCNVsl-142" edge="1">
+        <mxCell id="f6US1EKhj7jAiCuCNVsl-140" value="[validationNOK] /&amp;nbsp;&lt;br&gt;&lt;span style=&quot;text-wrap-mode: wrap;&quot;&gt;blinkRed05hz()&lt;/span&gt;" style="edgeStyle=orthogonalEdgeStyle;shape=connector;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.75;entryDx=0;entryDy=0;strokeColor=default;align=left;verticalAlign=bottom;fontFamily=Helvetica;fontSize=11;fontColor=default;labelBackgroundColor=default;endArrow=open;endFill=0;" parent="1" source="f6US1EKhj7jAiCuCNVsl-142" edge="1">
           <mxGeometry x="-0.7436" relative="1" as="geometry">
             <mxPoint as="offset" />
             <mxPoint x="1568" y="505" as="targetPoint" />
@@ -127,7 +127,7 @@
         <mxCell id="f6US1EKhj7jAiCuCNVsl-142" value="" style="rhombus;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=11;fontColor=default;labelBackgroundColor=default;" parent="1" vertex="1">
           <mxGeometry x="1323" y="480" width="50" height="50" as="geometry" />
         </mxCell>
-        <mxCell id="f6US1EKhj7jAiCuCNVsl-143" value="&lt;font style=&quot;font-size: 10px;&quot;&gt;START_SHORT/ checkCalibrationData()&lt;/font&gt;" style="edgeStyle=orthogonalEdgeStyle;shape=connector;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=default;align=right;verticalAlign=bottom;fontFamily=Helvetica;fontSize=11;fontColor=default;labelBackgroundColor=default;endArrow=open;endFill=0;" parent="1" source="f6US1EKhj7jAiCuCNVsl-96" target="f6US1EKhj7jAiCuCNVsl-142" edge="1">
+        <mxCell id="f6US1EKhj7jAiCuCNVsl-143" value="&lt;font style=&quot;font-size: 10px;&quot;&gt;START_SHORT / checkCalibrationData()&lt;/font&gt;" style="edgeStyle=orthogonalEdgeStyle;shape=connector;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=default;align=right;verticalAlign=bottom;fontFamily=Helvetica;fontSize=11;fontColor=default;labelBackgroundColor=default;endArrow=open;endFill=0;" parent="1" source="f6US1EKhj7jAiCuCNVsl-96" target="f6US1EKhj7jAiCuCNVsl-142" edge="1">
           <mxGeometry x="0.3333" relative="1" as="geometry">
             <mxPoint as="offset" />
           </mxGeometry>
@@ -225,9 +225,6 @@
         </mxCell>
         <mxCell id="f6US1EKhj7jAiCuCNVsl-197" value="regular" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Helvetica;fontSize=11;fontColor=default;labelBackgroundColor=default;" parent="1" vertex="1">
           <mxGeometry x="1140" y="210" width="60" height="30" as="geometry" />
-        </mxCell>
-        <mxCell id="YTxiU6SwZgOeYFd9StJs-10" value="CONNECTION_EST innerhalb verarbeiten" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;fontFamily=Helvetica;fontSize=11;fontColor=default;labelBackgroundColor=default;size=19;align=left;" parent="1" vertex="1">
-          <mxGeometry x="858" y="158" width="142" height="82" as="geometry" />
         </mxCell>
         <mxCell id="BVauxNJpnE9_D5sDUkJ2-1" value="" style="shape=sumEllipse;perimeter=ellipsePerimeter;html=1;backgroundOutline=1;" parent="1" vertex="1">
           <mxGeometry x="1610" y="64" width="30" height="30" as="geometry" />
