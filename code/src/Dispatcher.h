@@ -35,7 +35,7 @@ private:
     // internal method to subscribe
     void registerClient(int coid, int choid, int event_type);
     // internal method to unsubscribe
-    void unregisterClient(int scoid, int event_type);
+    void unregisterClient(int coid, int eventType);
     // internal method to dispatch a event to subscribers
     void dispatchEvent(int event_type, int value);
     // the dispatch thread will run here

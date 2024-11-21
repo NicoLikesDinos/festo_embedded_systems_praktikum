@@ -1,9 +1,9 @@
 /*
- * Events.h
- *
- *  Created on: 14.11.2024
- *      Author: Paul
- */
+* Events.h
+*
+*  Created on: 14.11.2024
+*      Author: Paul
+*/
 
 #define ISR_MSG 0                   // InterruptEvent
 #define LB1 1                       // val: 0 not interrupted - val: 1 interrupted
@@ -33,7 +33,6 @@
 #define REQUEST_BELT_SPEED 25       // val: WS_ID, requested speed / unregister
 #define ERROR_CLR 26                // val: ERROR_CODE
 #define SORTING_ANSWER 27           // val: 0 false - val: 1 true
-#define ERROR_VALIDATE_DISTANCE 28  
+#define ERROR_VALIDATE_DISTANCE 28
 
 #define KILL_THREAD 63              // kill thread
-

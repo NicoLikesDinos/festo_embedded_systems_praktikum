@@ -7,54 +7,61 @@
 
 #include "Actors.h"
 
+#include <iostream>
 #include <sys/mman.h>
 #include <hw/inout.h>
 #include <sys/neutrino.h>
 
 #define MAP_IO_SIZE 0x1000
 
-#define GPIO_BANK_1 0x4804C000
-#define GPIO_BANK_2 0x481AC000
+#define GPIO_PORT_1 0x4804C000
+#define GPIO_PORT_2 0x481AC000
 
 #define GPIO_CLEAR 0x190
 #define GPIO_SET 0x194
 
-#define LIGHT_RED 16
-#define LIGHT_YELLOW 17
-#define LIGHT_GREEN 18
+#define GPIO2_LAMP_START 2
+#define GPIO2_LAMP_RESET 3
+#define GPIO2_LAMP_Q1 4
+#define GPIO2_LAMP_Q2 5
 
-#define LAMP_START 2
-#define LAMP_RESET 3
-#define LAMP_Q1 4
-#define LAMP_Q2 5
+#define GPIO1_DRIVE_FORWARD 12
+#define GPIO1_DRIVE_BACKWARD 13
+#define GPIO1_DRIVE_SLOW 14
+#define GPIO1_DRIVE_STOP 15
 
-#define JUNCTION 19
+#define GPIO1_LIGHT_RED 16
+#define GPIO1_LIGHT_YELLOW 17
+#define GPIO1_LIGHT_GREEN 18
 
-#define DRIVE_FORWARD 12
-#define DRIVE_BACKWARD 13
-#define DRIVE_SLOW 14
-#define DRIVE_STOP 15
+#define GPIO1_JUNCTION 19
 
 Actors::Actors() :
-m_setSnapshotGPIO1 (0),	m_setSnapshotGPIO2 (0), m_clearSnapshotGPIO1 (0), m_clearSnapshotGPIO2 (0), m_mappedGPIO1 (0),	m_mappedGPIO2 (0){
+m_setSnapshotGPIO1 (0),	m_setSnapshotGPIO2 (0), m_clearSnapshotGPIO1 (0), m_clearSnapshotGPIO2 (0)
+{
+	m_mappedGPIO1 = mmap_device_io(MAP_IO_SIZE, GPIO_PORT_1);
+	if (MAP_DEVICE_FAILED == m_mappedGPIO1) {
+		perror("[Actors] MAP_DEVICE_FAILED");
+		exit(EXIT_FAILURE);
+	}
+
+	m_mappedGPIO2 = mmap_device_io(MAP_IO_SIZE, GPIO_PORT_2);
+	if (MAP_DEVICE_FAILED == m_mappedGPIO2) {
+		perror("[Actors] MAP_DEVICE_FAILED");
+		exit(EXIT_FAILURE);
+	}
 }
 
 Actors::~Actors() {
-	// TODO Auto-generated destructor stub
-}
-
-bool Actors::init() {
-	m_mappedGPIO1 = mmap_device_io(MAP_IO_SIZE, GPIO_BANK_1);
-	if (MAP_DEVICE_FAILED == m_mappedGPIO1) {
-		return false;
+	if ((int)MAP_DEVICE_FAILED == munmap_device_io(m_mappedGPIO1, MAP_IO_SIZE)) {
+		perror("[Actors] UNMAP_DEVICE_FAILED");
+		exit(EXIT_FAILURE);
 	}
 
-	m_mappedGPIO2 = mmap_device_io(MAP_IO_SIZE, GPIO_BANK_2);
-	if (MAP_DEVICE_FAILED == m_mappedGPIO2) {
-		return false;
+	if ((int)MAP_DEVICE_FAILED == munmap_device_io(m_mappedGPIO2, MAP_IO_SIZE)) {
+		perror("[Actors] UNMAP_DEVICE_FAILED");
+		exit(EXIT_FAILURE);
 	}
-
-	return true;
 }
 
 void Actors::update() {
@@ -91,100 +98,100 @@ void Actors::clearBitGPIO2(char bit) {
 }
 
 void Actors::lightRedOn() {
-	setBitGPIO1(LIGHT_RED);
+	setBitGPIO1(GPIO1_LIGHT_RED);
 }
 
 void Actors::lightYellowOn() {
-	setBitGPIO1(LIGHT_YELLOW);
+	setBitGPIO1(GPIO1_LIGHT_YELLOW);
 }
 
 void Actors::lightGreenOn() {
-	setBitGPIO1(LIGHT_GREEN);
+	setBitGPIO1(GPIO1_LIGHT_GREEN);
 }
 
 void Actors::lightRedOff() {
-	clearBitGPIO1(LIGHT_RED);
+	clearBitGPIO1(GPIO1_LIGHT_RED);
 }
 
 void Actors::lightYellowOff() {
-	clearBitGPIO1(LIGHT_YELLOW);
+	clearBitGPIO1(GPIO1_LIGHT_YELLOW);
 }
 
 void Actors::lightGreenOff() {
-	clearBitGPIO1(LIGHT_GREEN);
+	clearBitGPIO1(GPIO1_LIGHT_GREEN);
 }
 
 void Actors::lampStartOn() {
-	setBitGPIO2(LAMP_START);
+	setBitGPIO2(GPIO2_LAMP_START);
 }
 
 void Actors::lampResetOn() {
-	setBitGPIO2(LAMP_RESET);
+	setBitGPIO2(GPIO2_LAMP_RESET);
 }
 
 void Actors::lampQ1On() {
-	setBitGPIO2(LAMP_Q1);
+	setBitGPIO2(GPIO2_LAMP_Q1);
 }
 
 void Actors::lampQ2On() {
-	setBitGPIO2(LAMP_Q2);
+	setBitGPIO2(GPIO2_LAMP_Q2);
 }
 
 void Actors::lampStartOff() {
-	clearBitGPIO2(LAMP_START);
+	clearBitGPIO2(GPIO2_LAMP_START);
 }
 
 void Actors::lampResetOff() {
-	clearBitGPIO2(LAMP_RESET);
+	clearBitGPIO2(GPIO2_LAMP_RESET);
 }
 
 void Actors::lampQ1Off() {
-	clearBitGPIO2(LAMP_Q1);
+	clearBitGPIO2(GPIO2_LAMP_Q1);
 }
 
 void Actors::lampQ2Off() {
-	clearBitGPIO2(LAMP_Q2);
+	clearBitGPIO2(GPIO2_LAMP_Q2);
 }
 
 
 void Actors::activateJunction() {
-	setBitGPIO1(JUNCTION);
+	setBitGPIO1(GPIO1_JUNCTION);
 }
 
 void Actors::deactivateJunction() {
-	clearBitGPIO1(JUNCTION);
+	clearBitGPIO1(GPIO1_JUNCTION);
 }
 
 void Actors::driveForward() {
-	clearBitGPIO1(DRIVE_SLOW);
-	clearBitGPIO1(DRIVE_STOP);
-	clearBitGPIO1(DRIVE_BACKWARD);
+	clearBitGPIO1(GPIO1_DRIVE_SLOW);
+	clearBitGPIO1(GPIO1_DRIVE_STOP);
+	clearBitGPIO1(GPIO1_DRIVE_BACKWARD);
 
-	setBitGPIO1(DRIVE_FORWARD);
+	setBitGPIO1(GPIO1_DRIVE_FORWARD);
 }
 
 void Actors::driveBackward() {
-	clearBitGPIO1(DRIVE_SLOW);
-	clearBitGPIO1(DRIVE_STOP);
-	clearBitGPIO1(DRIVE_FORWARD);
+	clearBitGPIO1(GPIO1_DRIVE_SLOW);
+	clearBitGPIO1(GPIO1_DRIVE_STOP);
+	clearBitGPIO1(GPIO1_DRIVE_FORWARD);
 
-	setBitGPIO1(DRIVE_BACKWARD);
+	setBitGPIO1(GPIO1_DRIVE_BACKWARD);
 }
 
 void Actors::driveForwardSlow() {
 	driveForward();
-	setBitGPIO1(DRIVE_SLOW);
+	setBitGPIO1(GPIO1_DRIVE_SLOW);
 }
 
 void Actors::driveBackwardSlow() {
 	driveBackward();
-	setBitGPIO1(DRIVE_SLOW);
+	setBitGPIO1(GPIO1_DRIVE_SLOW);
 }
 
 void Actors::driveStop() {
-	clearBitGPIO1(DRIVE_SLOW);
-	clearBitGPIO1(DRIVE_BACKWARD);
-	clearBitGPIO1(DRIVE_FORWARD);
+	clearBitGPIO1(GPIO1_DRIVE_SLOW);
+	clearBitGPIO1(GPIO1_DRIVE_BACKWARD);
+	clearBitGPIO1(GPIO1_DRIVE_FORWARD);
 
-	setBitGPIO1(DRIVE_STOP);
+	setBitGPIO1(GPIO1_DRIVE_STOP);
 }

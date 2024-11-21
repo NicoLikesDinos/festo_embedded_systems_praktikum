@@ -4,13 +4,15 @@
 #include <hw/inout.h>
 #include <sys/neutrino.h>
 #include <sys/dispatch.h>
+#include <gtest/gtest.h>
 
 #include "Actors.h"
 #include "Sensors.h"
 #include "InterruptDecoder.h"
 #include "HeightSensor.h"
 #include "Dispatcher.h"
-#include "Client.h"
+#include "DispatcherClient.h"
+#include "SensorContext.h"
 
 bool pusherTest(Sensors* sensors, Actors* actors) {
 	actors->deactivateJunction();
@@ -19,11 +21,11 @@ bool pusherTest(Sensors* sensors, Actors* actors) {
 	return sensors->getMetalDetectJunction();
 }
 
-class TestClient : Client {
+class TestClient : DispatcherClient {
 public:
 	void sendTestEvent() {
-		std::cout << "[TestClient] Sende Event " << _PULSE_CODE_MINAVAIL + 3 << " mit Wert " << 187 << " an den Dispatcher" << std::endl;
-		sendEvent(_PULSE_CODE_MINAVAIL + 3, 187);
+		std::cout << "[TestClient] Sende Event " << _PULSE_CODE_MINAVAIL + 1 << " mit Wert " << 187 << " an den Dispatcher" << std::endl;
+		sendEvent(_PULSE_CODE_MINAVAIL + 1, 187);
 
 		std::cout << "[TestClient] Sende Event " << _PULSE_CODE_MINAVAIL + 4 << " mit Wert 0x" << std::hex << 0xAFFE << " an den Dispatcher" << std::endl;
 		sendEvent(_PULSE_CODE_MINAVAIL + 4, 0xAFFE);
@@ -69,82 +71,87 @@ public:
 
 		while (true) {
 			Event event = listen();
-			std::cout << "[TestClient] Event recieved " << event.type << " value " << event.value << std::endl;
+
+			if (event.type == KILL_THREAD) {
+				std::cout << "[TestClient] Kill message received" << std::endl;
+				break;
+			}
+
+			std::cout << "[TestClient] Event received " << event.type << " value " << event.value << std::endl;
 		}
+	}
+
+	void stopThread() {
+		kill();
 	}
 };
 
-void TestDispatcher() {
-	std::cout << "== Dispatcher Test ==" << std::endl;
+void DispatcherTest() {
+	std::cout << "[DispatcherTest] == Dispatcher Test ==" << std::endl;
 
 	Dispatcher dispatcher;
 
 	sleep(1);
 
-	TestClient client1;
-	std::thread clientThread = std::thread(&TestClient::handleEvents, &client1);
+	//TestClient client1;
+	//std::thread clientThread = std::thread(&TestClient::handleEvents, &client1);
+
+	SensorContext context({1, 4}, "testContext");
 
 	sleep(1);
 
 	TestClient client2;
 	client2.sendTestEvent();
 
-	clientThread.join();
+	sleep(1);
 
-	std::cout << "== Dispatcher Test Ende ==" << std::endl;
+	//client1.stopThread();
+	//clientThread.join();
+
+	std::cout << "[DispatcherTest] == Dispatcher Test Ende ==" << std::endl;
 	return;
 }
 
-void TestDecoder() {
+void DecoderTest() {
 	Dispatcher dispatcher;
-	InterruptDecoder *Decoder;
-	Decoder = new InterruptDecoder;
-	Decoder->initInerruptDecoder();
-	Decoder->runInterruptDecoder();
+	InterruptDecoder Decoder;
+	Decoder.initInerruptDecoder();
+	Decoder.runInterruptDecoder();
 
 	TestClient client;
-	std::thread(&TestClient::interruptTest, &client).detach();
+	std::thread clientThread  = std::thread(&TestClient::interruptTest, &client);
 
-	std::cout << "Decoder da\n" << std::endl;
+	std::cout << "[DecoderTest] Decoder and TestClient running" << std::endl;
 
 	sleep(100);
 
-	delete Decoder;
+	client.stopThread();
+	clientThread.join();
 }
 
-int main() {
-	std::cout << "Hello World!!!" << std::endl;
+int main(int argc, char** args) {
+	std::cout << "[Main] Hello World!!!" << std::endl;
 
 	ThreadCtl( _NTO_TCTL_IO, 0);
 
 	Actors actors;
-	if (!actors.init()) {
-		std::cout << "Actor init failed!" << std::endl;
-		return -1;
-	}
-
-	std::cout << "Actors initialized!" << std::endl;
+	HeightSensor heightSensor;
 
 	Sensors sensors;
 	if (!sensors.initSensors()) {
-		std::cout << "Sensor init failed!" << std::endl;
+		std::cout << "[Main] Sensor init failed!" << std::endl;
 		return -1;
 	}
 
-	HeightSensor heightSensor;
-	if (!heightSensor.init()) {
-		std::cout << "HeightSensor init failed!" << std::endl;
-		return -1;
-	}
+	std::cout << "[Main] Sensors and actors initialized!" << std::endl;
 
-	std::cout << "Sensors initialized!" << std::endl;
+	DispatcherTest();
 
-	//TestDispatcher();
+	return 0;
 
-	TestDecoder();
+	//DecoderTest();
 
 	bool isPusher = pusherTest(&sensors, &actors);
-
 	bool drive = false;
 
 //	struct PartPacket {
@@ -166,7 +173,7 @@ int main() {
 		clock_t timestamp = std::clock();
 		clock_t timestampSec = timestamp / (CLOCKS_PER_SEC / 10);
 
-		std::cout << "Hoehe: " << heightSensor.getHeight() << std::endl;
+		std::cout << "[Main] Hoehe: " << heightSensor.getHeight() << std::endl;
 
 		if (!drive) {
 			actors.lightGreenOn();

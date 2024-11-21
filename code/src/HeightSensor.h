@@ -9,21 +9,21 @@
 #define SRC_HEIGHTSENSOR_H_
 
 #include <thread>
+#include "DispatcherClient.h"
 
 class ADC;
 class TSCADC;
 
-class HeightSensor {
+class HeightSensor : public DispatcherClient {
 public:
 	HeightSensor();
 	virtual ~HeightSensor();
 
 	bool init();
-	bool startMeasurement();
-	bool stopMeasurement();
+	void startMeasurement();
+	void stopMeasurement();
 
 	int getHeight();
-	float getHeightMM();
 
 private:
 	void receivingRoutine(int channelID, ADC *adc);
@@ -31,6 +31,8 @@ private:
 	void setHeight(int digitalValue);
 
 	int m_height;
+	int m_shouldSend;
+	int m_beltMeasurementCount;
 
 	int m_chanID;
 	int m_conID;

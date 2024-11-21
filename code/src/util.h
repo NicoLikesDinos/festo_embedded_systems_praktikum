@@ -1,0 +1,37 @@
+/*
+ * util.h
+ *
+ *  Created on: 21.11.2024
+ *      Author: Nico
+ */
+
+#ifndef SRC_UTIL_H_
+#define SRC_UTIL_H_
+
+//
+// hier können mehr nützliche funktionen geschrieben werden, die in mehreren klassen benutzt werden.
+//
+
+
+/**
+ * @brief This function checks if value is within tolerance of the expected value
+ */
+template<typename T>
+bool isInToleranceAbs(T value, T expected, T positiveTolerance, T negativeTolerance) {
+	return expected - negativeTolerance < value && value < expected + positiveTolerance;
+}
+
+/**
+ * @brief This function checks if value is within tolerance of the expected value. Tolerance is given as a fraction of expected (0.f to 1.f)
+ */
+template<typename T>
+bool isInToleranceRel(T value, T expected, float positiveTolerancePercentage, float negativeTolerancePercentage) {
+	// hier caste ich den value zu float um ihn dann mit dem prozent wert zu multiplizieren. nicht so schön aber T wird wahrscheinlich immer nur ein int sein
+	return isInToleranceAbs(value, expected, (T)((float)expected * positiveTolerancePercentage), (T)((float)expected * negativeTolerancePercentage));
+}
+
+bool receiveAppPulse(int chid, void* pulse, int pulseSize, struct _msg_info* msgInfo);
+
+const char* sysPulseCodeToString(int code);
+
+#endif /* SRC_UTIL_H_ */

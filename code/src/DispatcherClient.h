@@ -7,25 +7,28 @@
 #ifndef CLIENT_H_
 #define CLIENT_H_
 
-class Client {
+class DispatcherClient {
 public:
-    Client();
-    virtual ~Client();
-protected:
+    DispatcherClient();
+    virtual ~DispatcherClient();
+
     struct Event {
     	int type;
     	int value;
     };
+    
+protected:
 
     int m_coid;
     int m_chanid;
 
-    virtual void handleEvents() = 0;
+    //virtual void handleEvents() = 0;
 
     Event listen();
     void sendEvent(int code, int value);
     void subscribe(int event_type);
     void unsubscribe(int event_type);
+    void kill();
 
 private:
     void sendSubscriptionMessage(int code, int value);
