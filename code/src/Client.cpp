@@ -12,6 +12,7 @@
 #include <sys/dispatch.h>
 #include "Client.h"
 #include "Dispatcher.h"
+#include "Events.h"
 
 Client::Client() {
     m_chanid = ChannelCreate(0);
@@ -81,4 +82,11 @@ void Client::subscribe(int event_type) {
 
 void Client::unsubscribe(int event_type) {
 	sendSubscriptionMessage(event_type, m_coid);
+}
+
+void Client::kill() {
+    if (MsgSendPulse(m_coid, -1, KILL_THREAD, 0) < 0) {
+        perror("[Client] MsgSend");
+        exit(EXIT_FAILURE);
+    }
 }

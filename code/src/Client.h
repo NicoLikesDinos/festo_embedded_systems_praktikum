@@ -28,6 +28,7 @@ protected:
     void sendEvent(int code, int value);
     void subscribe(int event_type);
     void unsubscribe(int event_type);
+    void kill();
 
 private:
     void sendSubscriptionMessage(int code, int value);

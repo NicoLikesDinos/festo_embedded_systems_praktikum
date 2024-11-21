@@ -4,6 +4,7 @@
  *  Created on: 14.11.2024
  *      Author: Paul
  */
+#define IS_SYSTEM_MESSAGE(code) (code < _PULSE_CODE_MINAVAIL || code > _PULSE_CODE_MAXAVAIL)
 
 #define ISR_MSG 0           // InterruptEvent
 #define LS1 1               // val: 0 not interrupted - val: 1 interrupted

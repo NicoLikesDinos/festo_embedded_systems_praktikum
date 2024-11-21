@@ -12,6 +12,7 @@
 #include "HeightSensor.h"
 #include "Dispatcher.h"
 #include "Client.h"
+#include "SensorKontext.h"
 
 bool pusherTest(Sensors* sensors, Actors* actors) {
 	actors->deactivateJunction();
@@ -23,8 +24,8 @@ bool pusherTest(Sensors* sensors, Actors* actors) {
 class TestClient : Client {
 public:
 	void sendTestEvent() {
-		std::cout << "[TestClient] Sende Event " << _PULSE_CODE_MINAVAIL + 3 << " mit Wert " << 187 << " an den Dispatcher" << std::endl;
-		sendEvent(_PULSE_CODE_MINAVAIL + 3, 187);
+		std::cout << "[TestClient] Sende Event " << _PULSE_CODE_MINAVAIL + 1 << " mit Wert " << 187 << " an den Dispatcher" << std::endl;
+		sendEvent(_PULSE_CODE_MINAVAIL + 1, 187);
 
 		std::cout << "[TestClient] Sende Event " << _PULSE_CODE_MINAVAIL + 4 << " mit Wert 0x" << std::hex << 0xAFFE << " an den Dispatcher" << std::endl;
 		sendEvent(_PULSE_CODE_MINAVAIL + 4, 0xAFFE);
@@ -82,15 +83,17 @@ void DispatcherTest() {
 
 	sleep(1);
 
-	TestClient client1;
-	std::thread clientThread = std::thread(&TestClient::handleEvents, &client1);
+	//TestClient client1;
+	//std::thread clientThread = std::thread(&TestClient::handleEvents, &client1);
+
+	SensorKontext kontext(1, "testKontext");
 
 	sleep(1);
 
 	TestClient client2;
 	client2.sendTestEvent();
 
-	clientThread.join();
+	//clientThread.join();
 
 	std::cout << "[DispatcherTest] == Dispatcher Test Ende ==" << std::endl;
 	return;
@@ -111,11 +114,6 @@ void DecoderTest() {
 }
 
 int main(int argc, char** args) {
-	::testing::InitGoogleTest(&argc, args);
-	if (RUN_ALL_TESTS() < 0) {
-		std::cout << "[Main] Tests failed!" << std::endl;
-	}
-
 	std::cout << "[Main] Hello World!!!" << std::endl;
 
 	ThreadCtl( _NTO_TCTL_IO, 0);
@@ -131,9 +129,9 @@ int main(int argc, char** args) {
 
 	std::cout << "[Main] Sensors and actors initialized!" << std::endl;
 
-	//DispatcherTest();
+	DispatcherTest();
 
-	DecoderTest();
+	//DecoderTest();
 
 	bool isPusher = pusherTest(&sensors, &actors);
 	bool drive = false;

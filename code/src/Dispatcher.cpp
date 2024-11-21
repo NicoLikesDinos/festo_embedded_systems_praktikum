@@ -17,7 +17,6 @@
 
 #define GET_EVENT_TYPE(code) (code & (~SUBSCRIBE_MASK))
 #define SUBSCRIBE_CHECK(code) (code & SUBSCRIBE_MASK)
-#define IS_SYSTEM_MESSAGE(code) (code < _PULSE_CODE_MINAVAIL || code > _PULSE_CODE_MAXAVAIL)
 
 Dispatcher::Dispatcher() {
     m_dispatchChannel = name_attach(NULL, DISPATCHER_NAME, 0);
@@ -35,7 +34,7 @@ Dispatcher::Dispatcher() {
 	m_dispatchThread = std::thread(&Dispatcher::dispatchRoutine, this);
 	m_subscriptionThread = std::thread(&Dispatcher::subscriptionRoutine, this);
 
-    std::cout << "[Dispatcher] Gestartet..." << std::endl;
+    std::cout << "[Dispatcher] Started..." << std::endl;
 }
 
 Dispatcher::~Dispatcher() {
@@ -60,7 +59,7 @@ Dispatcher::~Dispatcher() {
     name_detach(m_dispatchChannel, 0);
     name_detach(m_subscribeChannel, 0);
 
-    std::cout << "[Dispatcher] Destructor" << std::endl;
+    std::cout << "[Dispatcher] Destroyed" << std::endl;
 }
 
 void Dispatcher::dispatchRoutine() {
@@ -112,23 +111,23 @@ void Dispatcher::registerClient(int scoid, int choid, int event_type) {
         m_clients.push_back({event_type, choid, scoid});
         //std::cout << "[Dispatcher] Client " << scoid << " für Event Typ " << event_type << " registriert." << std::endl;
     } else {
-        std::cout << "[Dispatcher] Maximale Anzahl von Clients erreicht." << std::endl;
+        std::cout << "[Dispatcher] Maximum client count reached." << std::endl;
     }
 }
 
-void Dispatcher::unregisterClient(int scoid, int event_type) {
+void Dispatcher::unregisterClient(int coid, int eventType) {
 	// liste wird rückwärts geloopt damit elemente ohne probleme entfernt werden können
     for (int i = m_clients.size(); --i >= 0; ) {
-        if (m_clients[i].client_id == scoid && m_clients[i].event_type == event_type) {
+        if (m_clients[i].client_id == coid && m_clients[i].event_type == eventType) {
             m_clients.erase(m_clients.begin()+i);
         }
     }
 }
 
-void Dispatcher::dispatchEvent(int event_type, int value) {
+void Dispatcher::dispatchEvent(int eventType, int value) {
     for (const auto& client : m_clients) {
-        if (client.event_type == event_type) {
-            MsgSendPulse(client.client_coid, -1, event_type, value);
+        if (client.event_type == eventType) {
+            MsgSendPulse(client.client_coid, -1, eventType, value);
         }
     }
 }
