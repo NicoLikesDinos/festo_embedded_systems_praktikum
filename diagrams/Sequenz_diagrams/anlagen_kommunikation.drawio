@@ -495,8 +495,8 @@
       </root>
     </mxGraphModel>
   </diagram>
-  <diagram id="B9W_UGKmPx-8sSUzlbV0" name="Werkstückübergabe">
-    <mxGraphModel dx="1050" dy="621" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+  <diagram id="B9W_UGKmPx-8sSUzlbV0" name="DEPRECATED Werkstückübergabe">
+    <mxGraphModel dx="1050" dy="1790" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -739,6 +739,9 @@
             </Array>
             <mxPoint x="167" y="801" as="targetPoint" />
           </mxGeometry>
+        </mxCell>
+        <mxCell id="IhZcMVvsLhDwyl_Z9iqA-1" value="DEPRECATED" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;" vertex="1" parent="1">
+          <mxGeometry x="70" y="-90" width="180" height="50" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>
