@@ -1,17 +1,26 @@
 <mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 Edg/131.0.0.0" version="24.8.6">
   <diagram id="VsjwF-wpKb8xfwzYWsjp" name="Page-1">
-    <mxGraphModel dx="165" dy="630" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+    <mxGraphModel dx="648" dy="818" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="f6US1EKhj7jAiCuCNVsl-176" value="ESTOP" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.25;exitDx=0;exitDy=0;verticalAlign=bottom;align=left;endArrow=open;endFill=0;edgeStyle=orthogonalEdgeStyle;" parent="1" source="f6US1EKhj7jAiCuCNVsl-174" edge="1">
-          <mxGeometry x="-0.8655" relative="1" as="geometry">
+        <mxCell id="f6US1EKhj7jAiCuCNVsl-176" value="ESTOP" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.25;exitDx=0;exitDy=0;verticalAlign=top;align=left;endArrow=open;endFill=0;edgeStyle=orthogonalEdgeStyle;" parent="1" source="f6US1EKhj7jAiCuCNVsl-174" edge="1">
+          <mxGeometry x="-0.9645" relative="1" as="geometry">
             <mxPoint x="1698" y="120" as="targetPoint" />
             <Array as="points">
               <mxPoint x="2060" y="393" />
               <mxPoint x="2060" y="120" />
             </Array>
-            <mxPoint y="-1" as="offset" />
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="vMoba4acqrw1_6NFC1HW-3" value="ESTOP_EXT" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=1;entryY=0;entryDx=0;entryDy=0;endArrow=open;endFill=0;verticalAlign=top;" edge="1" parent="1" source="f6US1EKhj7jAiCuCNVsl-174" target="BVauxNJpnE9_D5sDUkJ2-1">
+          <mxGeometry x="-0.9202" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2090" y="595" />
+              <mxPoint x="2090" y="68" />
+            </Array>
+            <mxPoint as="offset" />
           </mxGeometry>
         </mxCell>
         <mxCell id="f6US1EKhj7jAiCuCNVsl-174" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;arcSize=2;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;" parent="1" vertex="1">
@@ -222,7 +231,7 @@
         <mxCell id="YTxiU6SwZgOeYFd9StJs-10" value="CONNECTION_EST innerhalb verarbeiten" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;fontFamily=Helvetica;fontSize=11;fontColor=default;labelBackgroundColor=default;size=19;align=left;" parent="1" vertex="1">
           <mxGeometry x="858" y="158" width="142" height="82" as="geometry" />
         </mxCell>
-        <mxCell id="BVauxNJpnE9_D5sDUkJ2-1" value="" style="shape=sumEllipse;perimeter=ellipsePerimeter;html=1;backgroundOutline=1;" vertex="1" parent="1">
+        <mxCell id="BVauxNJpnE9_D5sDUkJ2-1" value="" style="shape=sumEllipse;perimeter=ellipsePerimeter;html=1;backgroundOutline=1;" parent="1" vertex="1">
           <mxGeometry x="1610" y="64" width="30" height="30" as="geometry" />
         </mxCell>
       </root>
