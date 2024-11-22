@@ -1,10 +1,10 @@
-<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 Edg/131.0.0.0" version="24.8.6">
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 Edg/131.0.0.0" version="24.8.8">
   <diagram name="Seite-1" id="Xz8b-XSwAGbUawSRjLTg">
-    <mxGraphModel dx="2770" dy="992" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+    <mxGraphModel dx="1310" dy="835" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="-YbZjvbf-UJ-yhnwrl2S-1" value="fsm: Anlage_sub_ESTOP" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;fontFamily=Helvetica;fontSize=11;fontColor=default;labelBackgroundColor=default;width=159;height=40;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;" parent="1" vertex="1">
+        <mxCell id="-YbZjvbf-UJ-yhnwrl2S-1" value="fsm: Anlage_sub_ConnectionLost" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;fontFamily=Helvetica;fontSize=11;fontColor=default;labelBackgroundColor=default;width=159;height=40;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;" parent="1" vertex="1">
           <mxGeometry x="40" y="998" width="760" height="1340" as="geometry" />
         </mxCell>
         <mxCell id="-YbZjvbf-UJ-yhnwrl2S-2" value="&lt;span style=&quot;text-wrap-mode: wrap;&quot;&gt;CONNECTION_LOST&lt;/span&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;verticalAlign=bottom;endArrow=open;endFill=0;fontSize=11;align=left;" parent="1" source="-YbZjvbf-UJ-yhnwrl2S-3" target="-YbZjvbf-UJ-yhnwrl2S-5" edge="1">
@@ -288,6 +288,9 @@
         </mxCell>
         <mxCell id="OaUgEiZZ2SYyRTsTi7cF-100" value="Bevorzugt" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;" parent="1" vertex="1">
           <mxGeometry x="210" y="597" width="80" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="F_64ov5giIE9v2LDThmO-1" value="Diagramme nicht benötigt" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;" vertex="1" parent="1">
+          <mxGeometry x="40" y="480" width="80" height="100" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>
