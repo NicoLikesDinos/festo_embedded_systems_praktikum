@@ -13,6 +13,7 @@
 #include "Dispatcher.h"
 #include "DispatcherClient.h"
 #include "SensorContext.h"
+#include "MotorContext.h"
 
 bool pusherTest(Sensors* sensors, Actors* actors) {
 	actors->deactivateJunction();
@@ -105,6 +106,7 @@ void DispatcherTest() {
 
 	sleep(1);
 
+
 	//client1.stopThread();
 	//clientThread.join();
 
@@ -134,6 +136,8 @@ int main(int argc, char** args) {
 
 	ThreadCtl( _NTO_TCTL_IO, 0);
 
+	g_actors = new Actors();
+
 	Actors actors;
 	HeightSensor heightSensor;
 
@@ -146,6 +150,8 @@ int main(int argc, char** args) {
 	std::cout << "[Main] Sensors and actors initialized!" << std::endl;
 
 	DispatcherTest();
+
+	std::cout << "hi" << std::endl;
 
 	return 0;
 

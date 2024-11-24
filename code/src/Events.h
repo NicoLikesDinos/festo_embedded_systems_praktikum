@@ -5,6 +5,9 @@
 *      Author: Paul
 */
 
+#ifndef EVENTS_H
+#define EVENTS_H
+
 #define ISR_MSG 0                   // InterruptEvent
 #define LB1 1                       // val: 0 not interrupted - val: 1 interrupted
 #define LB2 2                       // val: 0 not interrupted - val: 1 interrupted
@@ -34,5 +37,10 @@
 #define ERROR_CLR 26                // val: ERROR_CODE
 #define SORTING_ANSWER 27           // val: 0 false - val: 1 true
 #define ERROR_VALIDATE_DISTANCE 28
+#define START_BUTTON_PRESSED 29		// val: 0 short press - val: 1 long press
+#define STOP_BUTTON_PRESSED 30		// val: 0 short press - val: 1 long press
+#define RESET_BUTTON_PRESSED 31		// val: 0 short press - val: 1 long press
 
 #define KILL_THREAD 63              // kill thread
+
+#endif

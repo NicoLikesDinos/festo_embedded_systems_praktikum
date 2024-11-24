@@ -59,4 +59,6 @@ private:
 	void clearBitGPIO2(char bit);
 };
 
+extern Actors* g_actors;
+
 #endif /* SRC_ACTORS_H_ */

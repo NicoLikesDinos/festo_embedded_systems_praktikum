@@ -36,6 +36,8 @@
 
 #define GPIO1_JUNCTION 19
 
+Actors* g_actors;
+
 Actors::Actors() :
 m_setSnapshotGPIO1 (0),	m_setSnapshotGPIO2 (0), m_clearSnapshotGPIO1 (0), m_clearSnapshotGPIO2 (0)
 {
@@ -80,21 +82,29 @@ void Actors::update() {
 void Actors::setBitGPIO1(char bit) {
 	m_setSnapshotGPIO1 |= 1 << bit;
 	m_clearSnapshotGPIO1 &= ~(1 << bit);
+
+	update();
 }
 
 void Actors::setBitGPIO2(char bit) {
 	m_setSnapshotGPIO2 |= 1 << bit;
 	m_clearSnapshotGPIO2 &= ~(1 << bit);
+
+	update();
 }
 
 void Actors::clearBitGPIO1(char bit) {
 	m_clearSnapshotGPIO1 |= 1 << bit;
 	m_setSnapshotGPIO1 &= ~(1 << bit);
+
+	update();
 }
 
 void Actors::clearBitGPIO2(char bit) {
 	m_clearSnapshotGPIO2 |= 1 << bit;
 	m_setSnapshotGPIO2 &= ~(1 << bit);
+
+	update();
 }
 
 void Actors::lightRedOn() {
