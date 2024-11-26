@@ -6,6 +6,7 @@
  */
 
 #include "InterruptDecoder.h"
+#include "util.h"
 
 #define INTR_GPIO_PORT0 97
 #define GPIO_PORT0 0x44E07000
@@ -55,7 +56,7 @@
 #define BITMASK_DEBOUNCE_REGISTER 0xFFFFFF00
 
 InterruptDecoder::InterruptDecoder() : DispatcherClient(), chanID(0), conID(0), port0BaseAddr(0), oldRegister(0), newRegister(0),
-receivingRunning(false), interruptID(0), recvid(-1) {
+receivingRunning(false), interruptID(0), recvid(-1), intrStatusReg(0){
 	printf("[InterruptDecoder] Decoder created\n");
 }
 
@@ -63,24 +64,24 @@ InterruptDecoder::~InterruptDecoder() {
 	/* ### Cleaning up. */
 
 	// Detach interrupts.
-	int intr_detach_status = InterruptDetach(interruptID);
-	if(intr_detach_status != EOK){
+	int intrDetachStatus = InterruptDetach(interruptID);
+	if(intrDetachStatus != EOK){
 		perror("[InterruptDecoder] Detaching interrupt failed!");
 		exit(EXIT_FAILURE);
 	}
 
 	// Stop receiving thread.
-	MsgSendPulse(conID, -1, PULSE_STOP_THREAD, 0); //using prio of calling thread.
+	MsgSendPulse(conID, -1, KILL_THREAD, 0); //using prio of calling thread.
 	receivingThread.join();
 
 	// Close channel
-	int detach_status = ConnectDetach(conID);
-	if(detach_status != EOK){
+	int detachStatus = ConnectDetach(conID);
+	if(detachStatus != EOK){
 		perror("[InterruptDecoder] Detaching channel failed!");
 		exit(EXIT_FAILURE);
 	}
-	int destroy_status = ChannelDestroy(chanID);
-	if(destroy_status != EOK){
+	int destroyStatus = ChannelDestroy(chanID);
+	if(destroyStatus != EOK){
 		perror("[InterruptDecoder] Destroying channel failed!");
 		exit(EXIT_FAILURE);
 	}
@@ -91,7 +92,7 @@ int InterruptDecoder::initInerruptDecoder(){
 	ThreadCtl(_NTO_TCTL_IO, 0);	//Request IO privileges for process.
 	//printf("[InterruptDecoder] start init Decoder \n");
 	// Request interrupt and IO abilities.
-	int procmgr_status = procmgr_ability(
+	int procmgrStatus = procmgr_ability(
 		0,
 		PROCMGR_ADN_ROOT | PROCMGR_AOP_ALLOW | PROCMGR_AID_INTERRUPT,
 		PROCMGR_ADN_NONROOT | PROCMGR_AOP_ALLOW | PROCMGR_AID_INTERRUPT,
@@ -99,7 +100,7 @@ int InterruptDecoder::initInerruptDecoder(){
 		PROCMGR_ADN_NONROOT | PROCMGR_AOP_ALLOW | PROCMGR_AID_IO,
 		PROCMGR_AID_EOL
 	);
-	if(procmgr_status != EOK){
+	if(procmgrStatus != EOK){
 		perror("[InterruptDecoder] Requested abilities failed or denied!");
 		exit(EXIT_FAILURE);
 	}
@@ -122,8 +123,8 @@ int InterruptDecoder::initInerruptDecoder(){
 
 	/* ### Register interrupts by OS. ### */
 
-	SIGEV_PULSE_INIT(&intr_event, conID, SIGEV_PULSE_PRIO_INHERIT, PULSE_INTR_ON_PORT0, 0);
-	interruptID = InterruptAttachEvent(INTR_GPIO_PORT0, &intr_event, 0);
+	SIGEV_PULSE_INIT(&intrEvent, conID, SIGEV_PULSE_PRIO_INHERIT, PULSE_INTR_ON_PORT0, 0);
+	interruptID = InterruptAttachEvent(INTR_GPIO_PORT0, &intrEvent, 0);
 	if (interruptID < 0) {
 		perror("[InterruptDecoder] Interrupt was not able to be attached!");
 		return EXIT_FAILURE;
@@ -187,37 +188,28 @@ void InterruptDecoder::handleEvents(){
 	//printf("[InterruptDecoder] Message thread started.\n");
 
 	while (receivingRunning) {
+		if(! receiveAppPulse(chanID, &msg, sizeof(_pulse), nullptr)){
+			continue;
+		}
 		//printf("[InterruptDecoder] I'm running, waiting on channel %x \n", chanID);
 
-		int recvid = MsgReceivePulse(chanID, &msg, sizeof(_pulse), nullptr);
-		//printf("[InterruptDecoder] msgRecived\n");
-		if (recvid < 0) {
-			perror("[InterruptDecoder] MsgReceivePulse failed!");
-			exit(EXIT_FAILURE);
+
+		//Stop thread while it blocks.
+		if (msg.code == KILL_THREAD) {
+			printf("[InterruptDecoder] Thread kill code received!\n");
+			receivingRunning = false;
 		}
 
-		if (recvid == 0) {	//pulse received.
-
-			//Stop thread while it blocks.
-			if (msg.code == PULSE_STOP_THREAD) {
-				printf("[InterruptDecoder] Thread kill code received!\n");
-				receivingRunning = false;
-			}
-
-			if (msg.code == PULSE_INTR_ON_PORT0){
-				handleInterrupt();
-			}
-
-			// Do not ignore OS pulses!
+		if (msg.code == PULSE_INTR_ON_PORT0){
+			handleInterrupt();
 		}
 	}
-
 	//printf("[InterruptDecoder] Message thread stops...\n");
 }
 
 void InterruptDecoder::handleInterrupt(){
 
-	unsigned int intrStatusReg = in32(uintptr_t(port0BaseAddr + GPIO_IRQSTATUS_1));
+	intrStatusReg = in32(uintptr_t(port0BaseAddr + GPIO_IRQSTATUS_1));
 
 	out32(uintptr_t(port0BaseAddr + GPIO_IRQSTATUS_1), 0xffffffff);	//clear all interrupts.
 	InterruptUnmask(INTR_GPIO_PORT0, interruptID);					//unmask interrupt.

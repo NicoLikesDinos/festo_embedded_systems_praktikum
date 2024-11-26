@@ -38,7 +38,8 @@ private:
 	bool receivingRunning;
 	int interruptID;
 	int recvid;
-	struct sigevent intr_event;
+	unsigned int intrStatusReg;
+	struct sigevent intrEvent;
 	std::thread receivingThread;
 
 	void handleEvents();
