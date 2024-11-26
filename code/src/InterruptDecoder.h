@@ -38,10 +38,11 @@ private:
 	bool receivingRunning;
 	int interruptID;
 	int recvid;
-	void handleEvents(void);
-	void handleInterrupt(void);
 	struct sigevent intr_event;
 	std::thread receivingThread;
+
+	void handleEvents();
+	void handleInterrupt();
 };
 
 #endif /* SRC_INTERRUPTDECODER_H_ */

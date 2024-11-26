@@ -33,7 +33,7 @@ private:
     std::thread m_subscriptionThread;
 
     // internal method to subscribe
-    void registerClient(int coid, int choid, int event_type);
+    void registerClient(int coid, int choid, int eventType);
     // internal method to unsubscribe
     void unregisterClient(int coid, int eventType);
     // internal method to dispatch a event to subscribers

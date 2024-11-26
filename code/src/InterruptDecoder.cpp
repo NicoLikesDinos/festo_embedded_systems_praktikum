@@ -215,7 +215,7 @@ void InterruptDecoder::handleEvents(){
 	//printf("[InterruptDecoder] Message thread stops...\n");
 }
 
-void InterruptDecoder::handleInterrupt(void){
+void InterruptDecoder::handleInterrupt(){
 
 	unsigned int intrStatusReg = in32(uintptr_t(port0BaseAddr + GPIO_IRQSTATUS_1));
 

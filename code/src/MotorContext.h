@@ -52,8 +52,8 @@ private:
 
 	bool m_running;
 
-	void unregisterItem(uint16_t);
-	void registerItem(BeltSpeedMessage message);
+	void unregisterItem(uint16_t itemId);
+	void registerItem(const BeltSpeedMessage& message);
 	void setMotorSpeed();
 	void motorHandlingRoutine();
 	void motorTickRoutine();

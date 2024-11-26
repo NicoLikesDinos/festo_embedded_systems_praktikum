@@ -45,7 +45,7 @@ void MotorContext::unregisterItem(uint16_t itemId) {
 	}
 }
 
-void MotorContext::registerItem(BeltSpeedMessage message) {
+void MotorContext::registerItem(const BeltSpeedMessage& message) {
 	unregisterItem(message.itemId);
 	if (message.speed >= STOP && message.speed <= FAST) {
 		m_requests[message.speed].push_back(message.itemId);
@@ -61,7 +61,7 @@ void MotorContext::setMotorSpeed() {
 		m_speed = SLOW;
 		g_actors->driveForwardSlow();
 	}
-	else if  (!m_requests[FAST].empty()) {
+	else if (!m_requests[FAST].empty()) {
 		m_speed = FAST;
 		g_actors->driveForward();
 	}

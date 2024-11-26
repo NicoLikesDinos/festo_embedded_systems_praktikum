@@ -26,10 +26,6 @@ public:
 	int getHeight();
 
 private:
-	void receivingRoutine(int channelID, ADC *adc);
-
-	void setHeight(int digitalValue);
-
 	int m_height;
 	int m_shouldSend;
 	int m_beltMeasurementCount;
@@ -39,6 +35,9 @@ private:
 	std::thread m_receivingThread;
 	TSCADC* m_tsc;
 	ADC* m_adc;
+
+	void receivingRoutine(int channelID, ADC *adc);
+	void setHeight(int digitalValue);
 };
 
 #endif /* SRC_HEIGHTSENSOR_H_ */

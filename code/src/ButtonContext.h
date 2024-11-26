@@ -29,7 +29,6 @@ private:
 	};
 
 	std::thread m_buttonHandlingThread;
-
 	std::chrono::time_point<std::chrono::system_clock> m_buttonPressedTimestamps[BUTTON_COUNT];
 
 	void handleButton(int button, int pressedEvent, int value);
