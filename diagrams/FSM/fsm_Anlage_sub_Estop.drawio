@@ -1,6 +1,6 @@
-<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 Edg/131.0.0.0" version="24.8.8">
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 Edg/131.0.0.0" version="24.9.1">
   <diagram name="Page-1" id="6ei2X8PDG_W4_1lRlSM3">
-    <mxGraphModel dx="-445" dy="771" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+    <mxGraphModel dx="-146" dy="778" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -243,7 +243,7 @@
         <mxCell id="pe2DXmU3q2PBcpUcImmB-108" value="" style="html=1;align=left;spacing=0;spacingLeft=10;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;fontSize=11;" parent="pe2DXmU3q2PBcpUcImmB-101" vertex="1">
           <mxGeometry y="90" width="200" height="20" as="geometry" />
         </mxCell>
-        <mxCell id="pe2DXmU3q2PBcpUcImmB-109" value="&lt;span style=&quot;text-align: right;&quot;&gt;E_STOP(value:0)&lt;/span&gt;&lt;span style=&quot;text-align: right;&quot;&gt;&amp;nbsp;&lt;/span&gt;/ lightsRedOn()" style="edgeStyle=orthogonalEdgeStyle;shape=connector;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=default;align=left;verticalAlign=top;fontFamily=Helvetica;fontSize=11;fontColor=default;labelBackgroundColor=default;endArrow=open;endFill=0;entryX=0.75;entryY=0;entryDx=0;entryDy=0;" parent="1" source="pe2DXmU3q2PBcpUcImmB-108" target="pe2DXmU3q2PBcpUcImmB-43" edge="1">
+        <mxCell id="pe2DXmU3q2PBcpUcImmB-109" value="&lt;span style=&quot;text-align: right;&quot;&gt;E_STOP(value:0)&lt;/span&gt;&lt;span style=&quot;text-align: right;&quot;&gt;&amp;nbsp;&lt;/span&gt;&lt;div&gt;/ lightsRedOn(),&amp;nbsp;&lt;span style=&quot;text-wrap-mode: wrap;&quot;&gt;send(EXT_ESTOP_0)&lt;/span&gt;&lt;/div&gt;" style="edgeStyle=orthogonalEdgeStyle;shape=connector;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=default;align=left;verticalAlign=top;fontFamily=Helvetica;fontSize=11;fontColor=default;labelBackgroundColor=default;endArrow=open;endFill=0;entryX=0.75;entryY=0;entryDx=0;entryDy=0;" parent="1" source="pe2DXmU3q2PBcpUcImmB-108" target="pe2DXmU3q2PBcpUcImmB-43" edge="1">
           <mxGeometry relative="1" as="geometry">
             <mxPoint x="2290" y="1759" as="targetPoint" />
           </mxGeometry>
@@ -286,8 +286,8 @@
             <mxPoint as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="pe2DXmU3q2PBcpUcImmB-122" value="RESET_SHORT&amp;nbsp;&lt;span style=&quot;&quot;&gt;/ lightsRedOff(), send(E_STOP_CLR)&lt;/span&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;endArrow=open;endFill=0;align=left;verticalAlign=top;" parent="1" source="pe2DXmU3q2PBcpUcImmB-119" target="pe2DXmU3q2PBcpUcImmB-25" edge="1">
-          <mxGeometry x="0.2336" y="-5" relative="1" as="geometry">
+        <mxCell id="pe2DXmU3q2PBcpUcImmB-122" value="RESET_SHORT&amp;nbsp;&lt;div&gt;&lt;span style=&quot;&quot;&gt;/ lightsRedOff(), send(E_STOP_CLR),&amp;nbsp;&lt;/span&gt;&lt;span style=&quot;text-align: center;&quot;&gt;send(EXT_ESTOP_Q0)&lt;/span&gt;&lt;/div&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;endArrow=open;endFill=0;align=left;verticalAlign=top;" parent="1" source="pe2DXmU3q2PBcpUcImmB-119" target="pe2DXmU3q2PBcpUcImmB-25" edge="1">
+          <mxGeometry x="0.3815" relative="1" as="geometry">
             <mxPoint as="offset" />
           </mxGeometry>
         </mxCell>

@@ -1,6 +1,6 @@
-<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 Edg/131.0.0.0" version="24.8.8">
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 Edg/131.0.0.0" version="24.9.1">
   <diagram name="Seite-1" id="WiZP0lj6tp84KoDmZ-5B">
-    <mxGraphModel dx="1950" dy="1885" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="0" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+    <mxGraphModel dx="3317" dy="2327" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="0" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -303,7 +303,7 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="bnFcRfPJd7BWDbQG2fv5-59" value="fsm: accept item from festo1 on festo2" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;width=130;height=60;" parent="1" vertex="1">
-          <mxGeometry x="680" y="-1040" width="1200" height="780" as="geometry" />
+          <mxGeometry x="680" y="-1040" width="1200" height="740" as="geometry" />
         </mxCell>
         <mxCell id="bnFcRfPJd7BWDbQG2fv5-60" value="" style="fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;marginBottom=0;rounded=1;absoluteArcSize=1;arcSize=22;fontSize=11;" parent="1" vertex="1">
           <mxGeometry x="1160" y="-400" width="200" height="90" as="geometry" />
