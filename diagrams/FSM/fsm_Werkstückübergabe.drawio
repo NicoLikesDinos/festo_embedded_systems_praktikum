@@ -1,6 +1,6 @@
 <mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 Edg/131.0.0.0" version="24.9.1">
   <diagram name="Seite-1" id="WiZP0lj6tp84KoDmZ-5B">
-    <mxGraphModel dx="2469" dy="2234" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="0" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+    <mxGraphModel dx="1956" dy="1902" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="0" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -116,7 +116,7 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="bnFcRfPJd7BWDbQG2fv5-2" value="EXT_TRANSFER_LOST&amp;nbsp;&lt;div&gt;/ deleteItem(),&amp;nbsp;&lt;/div&gt;&lt;div&gt;send(ERROR_ITEM_LOST),&amp;nbsp;&lt;/div&gt;&lt;div&gt;send(REQUEST_BELT_SPEED(not fast)&lt;/div&gt;" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" parent="bnFcRfPJd7BWDbQG2fv5-1" vertex="1" connectable="0">
+        <mxCell id="bnFcRfPJd7BWDbQG2fv5-2" value="EXT_TRANSFER_LOST&amp;nbsp;&lt;div&gt;/ send(ERROR_ITEM_LOST),&amp;nbsp;&lt;/div&gt;&lt;div&gt;send(REQUEST_BELT_SPEED(not fast)&lt;/div&gt;" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" parent="bnFcRfPJd7BWDbQG2fv5-1" vertex="1" connectable="0">
           <mxGeometry x="-0.0061" y="-2" relative="1" as="geometry">
             <mxPoint x="238" y="169" as="offset" />
           </mxGeometry>
@@ -228,10 +228,13 @@
             <mxPoint y="1" as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="bnFcRfPJd7BWDbQG2fv5-34" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;endArrow=open;endFill=0;" parent="1" source="bnFcRfPJd7BWDbQG2fv5-17" target="bnFcRfPJd7BWDbQG2fv5-29" edge="1">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="bnFcRfPJd7BWDbQG2fv5-34" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;endArrow=open;endFill=0;" parent="1" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="945" y="-674.5" as="sourcePoint" />
+            <mxPoint x="1160" y="-674.5" as="targetPoint" />
+          </mxGeometry>
         </mxCell>
-        <mxCell id="bnFcRfPJd7BWDbQG2fv5-56" value="ERROR_CLR&lt;div&gt;/ send(EXT_ITEM_ACK)&lt;/div&gt;&lt;div&gt;send(MESSAGE_INIT_ITEM)&lt;br&gt;&lt;/div&gt;" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Helvetica;fontSize=11;fontColor=default;labelBackgroundColor=default;" parent="bnFcRfPJd7BWDbQG2fv5-34" vertex="1" connectable="0">
+        <mxCell id="bnFcRfPJd7BWDbQG2fv5-56" value="ERROR_CLR&lt;div&gt;/ send(EXT_ITEM_ACK)&lt;/div&gt;&lt;div&gt;send(MESSAGE_INIT_ITEM)&lt;br&gt;&lt;/div&gt;" style="edgeLabel;html=1;align=center;verticalAlign=top;resizable=0;points=[];fontFamily=Helvetica;fontSize=11;fontColor=default;labelBackgroundColor=default;" parent="bnFcRfPJd7BWDbQG2fv5-34" vertex="1" connectable="0">
           <mxGeometry x="-0.0154" relative="1" as="geometry">
             <mxPoint as="offset" />
           </mxGeometry>
@@ -330,6 +333,17 @@
         </mxCell>
         <mxCell id="bnFcRfPJd7BWDbQG2fv5-67" value="ERROR_CLR&amp;nbsp;&lt;div&gt;/ send(EXT_SYNC_BELT_CONT)&lt;/div&gt;" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Helvetica;fontSize=11;fontColor=default;labelBackgroundColor=default;" parent="bnFcRfPJd7BWDbQG2fv5-65" vertex="1" connectable="0">
           <mxGeometry x="-0.3714" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="3hql5yloIrKNY_z8fY3e-3" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;endArrow=open;endFill=0;verticalAlign=bottom;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="945" y="-724.5" as="sourcePoint" />
+            <mxPoint x="1160" y="-724.5" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="3hql5yloIrKNY_z8fY3e-4" value="END_BELT_MSG&lt;div&gt;/ send(EXT_ITEM_ACK)&lt;/div&gt;&lt;div&gt;send(MESSAGE_INIT_ITEM)&lt;br&gt;&lt;/div&gt;" style="edgeLabel;html=1;align=center;verticalAlign=bottom;resizable=0;points=[];fontFamily=Helvetica;fontSize=11;fontColor=default;labelBackgroundColor=default;" vertex="1" connectable="0" parent="3hql5yloIrKNY_z8fY3e-3">
+          <mxGeometry x="-0.0154" relative="1" as="geometry">
             <mxPoint as="offset" />
           </mxGeometry>
         </mxCell>
