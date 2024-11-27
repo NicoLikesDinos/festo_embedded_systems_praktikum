@@ -1,6 +1,6 @@
-<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 Edg/131.0.0.0" version="24.9.1">
+<mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/24.7.17 Chrome/128.0.6613.36 Electron/32.0.1 Safari/537.36" version="24.7.17">
   <diagram name="Seite-1" id="WiZP0lj6tp84KoDmZ-5B">
-    <mxGraphModel dx="3317" dy="2327" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="0" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+    <mxGraphModel dx="1635" dy="1647" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="0" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -281,9 +281,9 @@
         <mxCell id="bnFcRfPJd7BWDbQG2fv5-44" style="edgeStyle=orthogonalEdgeStyle;shape=connector;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.75;exitDx=0;exitDy=0;entryX=0;entryY=0.75;entryDx=0;entryDy=0;strokeColor=default;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=11;fontColor=default;labelBackgroundColor=default;endArrow=open;endFill=0;" parent="1" source="bnFcRfPJd7BWDbQG2fv5-29" target="bnFcRfPJd7BWDbQG2fv5-21" edge="1">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="bnFcRfPJd7BWDbQG2fv5-55" value="ERROR[any] / send(EXT_SYNC_BELT_STOP)" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Helvetica;fontSize=11;fontColor=default;labelBackgroundColor=default;" parent="bnFcRfPJd7BWDbQG2fv5-44" vertex="1" connectable="0">
+        <mxCell id="bnFcRfPJd7BWDbQG2fv5-55" value="ERROR[any, except ERROR_ITEM_LOST]&amp;nbsp;&lt;div&gt;/ send(EXT_SYNC_BELT_STOP)&lt;/div&gt;" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Helvetica;fontSize=11;fontColor=default;labelBackgroundColor=default;" parent="bnFcRfPJd7BWDbQG2fv5-44" vertex="1" connectable="0">
           <mxGeometry x="-0.2252" relative="1" as="geometry">
-            <mxPoint x="31" y="-8" as="offset" />
+            <mxPoint x="31" y="-16" as="offset" />
           </mxGeometry>
         </mxCell>
         <mxCell id="bnFcRfPJd7BWDbQG2fv5-47" style="edgeStyle=orthogonalEdgeStyle;shape=connector;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;strokeColor=default;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=11;fontColor=default;labelBackgroundColor=default;endArrow=open;endFill=0;" parent="1" source="bnFcRfPJd7BWDbQG2fv5-13" target="bnFcRfPJd7BWDbQG2fv5-6" edge="1">
@@ -308,7 +308,7 @@
         <mxCell id="bnFcRfPJd7BWDbQG2fv5-60" value="" style="fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;marginBottom=0;rounded=1;absoluteArcSize=1;arcSize=22;fontSize=11;" parent="1" vertex="1">
           <mxGeometry x="1160" y="-400" width="200" height="90" as="geometry" />
         </mxCell>
-        <mxCell id="bnFcRfPJd7BWDbQG2fv5-61" value="error whle in LB1" style="html=1;align=center;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;fontSize=11;" parent="bnFcRfPJd7BWDbQG2fv5-60" vertex="1">
+        <mxCell id="bnFcRfPJd7BWDbQG2fv5-61" value="error while in LB1" style="html=1;align=center;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;fontSize=11;" parent="bnFcRfPJd7BWDbQG2fv5-60" vertex="1">
           <mxGeometry width="200" height="20" as="geometry" />
         </mxCell>
         <mxCell id="bnFcRfPJd7BWDbQG2fv5-62" value="" style="line;strokeWidth=0.25;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;fontSize=11;" parent="bnFcRfPJd7BWDbQG2fv5-60" vertex="1">
