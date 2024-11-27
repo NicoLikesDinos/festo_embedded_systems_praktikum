@@ -3,3 +3,4 @@ code/.cproject
 code/.project
 code/build
 .project
+*.bkp

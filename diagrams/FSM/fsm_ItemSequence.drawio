@@ -1,0 +1,43 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 Edg/131.0.0.0" version="24.9.1">
+  <diagram name="Seite-1" id="9Jgo57gjiIuuu1Bhk8vu">
+    <mxGraphModel dx="1282" dy="661" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="oshfECgMBmxziq5HMmAK-5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;endArrow=open;endFill=0;" parent="1" source="oshfECgMBmxziq5HMmAK-1" target="oshfECgMBmxziq5HMmAK-2" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="oshfECgMBmxziq5HMmAK-1" value="" style="ellipse;fillColor=strokeColor;html=1;" parent="1" vertex="1">
+          <mxGeometry x="100" y="105" width="30" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="oshfECgMBmxziq5HMmAK-6" value="Typ B" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;endArrow=open;endFill=0;" parent="1" source="oshfECgMBmxziq5HMmAK-2" target="oshfECgMBmxziq5HMmAK-4" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="oshfECgMBmxziq5HMmAK-2" value="B0" style="html=1;align=center;verticalAlign=top;rounded=1;absoluteArcSize=1;arcSize=10;dashed=0;whiteSpace=wrap;" parent="1" vertex="1">
+          <mxGeometry x="200" y="100" width="140" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="oshfECgMBmxziq5HMmAK-8" value="Typ B" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=1;entryDx=0;entryDy=0;endArrow=open;endFill=0;" parent="1" source="oshfECgMBmxziq5HMmAK-3" target="oshfECgMBmxziq5HMmAK-2" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="oshfECgMBmxziq5HMmAK-3" value="B2" style="html=1;align=center;verticalAlign=top;rounded=1;absoluteArcSize=1;arcSize=10;dashed=0;whiteSpace=wrap;" parent="1" vertex="1">
+          <mxGeometry x="200" y="200" width="140" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="oshfECgMBmxziq5HMmAK-7" value="Typ C" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=1;entryY=0.5;entryDx=0;entryDy=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;endArrow=open;endFill=0;" parent="1" source="oshfECgMBmxziq5HMmAK-4" target="oshfECgMBmxziq5HMmAK-3" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="oshfECgMBmxziq5HMmAK-4" value="C1" style="html=1;align=center;verticalAlign=top;rounded=1;absoluteArcSize=1;arcSize=10;dashed=0;whiteSpace=wrap;" parent="1" vertex="1">
+          <mxGeometry x="400" y="150" width="140" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="oshfECgMBmxziq5HMmAK-9" value="fsm: Item_sequence" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;recursiveResize=0;container=1;collapsible=0;width=160;" parent="1" vertex="1">
+          <mxGeometry x="40" y="40" width="520" height="240" as="geometry" />
+        </mxCell>
+        <mxCell id="oshfECgMBmxziq5HMmAK-10" value="&lt;p style=&quot;margin:0in;font-family:Calibri;font-size:11.0pt&quot;&gt;Pseudocode für Anlage1:&lt;/p&gt;&lt;p style=&quot;margin:0in;font-family:Calibri;font-size:11.0pt&quot;&gt;&lt;br&gt;&lt;/p&gt;&lt;p style=&quot;margin:0in;font-family:Calibri;font-size:11.0pt&quot;&gt;Expected;&lt;/p&gt;&lt;p style=&quot;margin:0in;font-family:Calibri;font-size:11.0pt&quot;&gt;vector V2; //on2&lt;/p&gt;&lt;p style=&quot;margin:0in;font-family:Calibri;font-size:11.0pt&quot;&gt;vector V1; //on1&lt;/p&gt;&lt;p style=&quot;margin:0in;font-family:Calibri;font-size:11.0pt&quot;&gt;&lt;br&gt;&lt;/p&gt;&lt;p style=&quot;margin: 0in; font-family: Calibri; font-size: 11pt;&quot;&gt;for (int i = size(V2); i &amp;gt;= 0; i--){&lt;/p&gt;&lt;p style=&quot;margin: 0in 0in 0in 0.375in; font-family: Calibri; font-size: 11pt;&quot;&gt;if (v2[i] .matches(Expected)){&lt;/p&gt;&lt;p style=&quot;margin: 0in 0in 0in 0.75in; font-family: Calibri; font-size: 11pt;&quot;&gt;Switch(Expected):{&lt;/p&gt;&lt;p style=&quot;margin: 0in 0in 0in 1.125in; font-family: Calibri; font-size: 11pt;&quot;&gt;Case:&lt;br&gt;B0: Expected = C1; break;&lt;/p&gt;&lt;p style=&quot;margin: 0in 0in 0in 1.125in; font-family: Calibri; font-size: 11pt;&quot;&gt;Case:&lt;br&gt;C1: Expected = B2; break;&lt;/p&gt;&lt;p style=&quot;margin: 0in 0in 0in 1.125in; font-family: Calibri; font-size: 11pt;&quot;&gt;Case:&lt;br&gt;B2: Expected = B0; break;&lt;/p&gt;&lt;p style=&quot;margin: 0in 0in 0in 1.125in; font-family: Calibri; font-size: 11pt;&quot;&gt;Default:&lt;br&gt;printf(&quot;error \n&quot;);&lt;/p&gt;&lt;p style=&quot;margin: 0in 0in 0in 0.75in; font-family: Calibri; font-size: 11pt;&quot;&gt;}&lt;/p&gt;&lt;p style=&quot;margin: 0in 0in 0in 0.375in; font-family: Calibri; font-size: 11pt;&quot;&gt;}&lt;/p&gt;&lt;p style=&quot;margin: 0in; font-family: Calibri; font-size: 11pt;&quot;&gt;}&lt;/p&gt;&lt;p style=&quot;margin:0in;font-family:Calibri;font-size:11.0pt&quot;&gt;&lt;br&gt;&lt;/p&gt;&lt;p style=&quot;margin:0in;font-family:Calibri;font-size:11.0pt&quot;&gt;for (int i = size(V1); i &amp;gt;= 0; i--){&lt;/p&gt;&lt;p style=&quot;margin:0in;margin-left:.375in;font-family:Calibri;font-size:11.0pt&quot;&gt;if (v1[i] .matches(Expected)){&lt;/p&gt;&lt;p style=&quot;margin:0in;margin-left:.75in;font-family:Calibri;font-size:11.0pt&quot;&gt;Switch(Expected):{&lt;/p&gt;&lt;p style=&quot;margin:0in;margin-left:1.125in;font-family:Calibri;font-size:11.0pt&quot;&gt;Case:&lt;br&gt;B0: Expected = C1; break;&lt;/p&gt;&lt;p style=&quot;margin:0in;margin-left:1.125in;font-family:Calibri;font-size:11.0pt&quot;&gt;Case:&lt;br&gt;C1: Expected = B2; break;&lt;/p&gt;&lt;p style=&quot;margin:0in;margin-left:1.125in;font-family:Calibri;font-size:11.0pt&quot;&gt;Case:&lt;br&gt;B2: Expected = B0; break;&lt;/p&gt;&lt;p style=&quot;margin:0in;margin-left:1.125in;font-family:Calibri;font-size:11.0pt&quot;&gt;Default:&lt;br&gt;printf(&quot;error \n&quot;);&lt;/p&gt;&lt;p style=&quot;margin:0in;margin-left:.75in;font-family:Calibri;font-size:11.0pt&quot;&gt;}&lt;/p&gt;&lt;p style=&quot;margin:0in;margin-left:.375in;font-family:Calibri;font-size:11.0pt&quot;&gt;}&lt;/p&gt;&lt;p style=&quot;margin: 0in; font-family: Calibri; font-size: 11pt;&quot;&gt;}&lt;/p&gt;" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;align=left;" parent="1" vertex="1">
+          <mxGeometry x="40" y="320" width="300" height="640" as="geometry" />
+        </mxCell>
+        <mxCell id="oshfECgMBmxziq5HMmAK-12" value="Anlage1 Braucht einen Vector für alle Werkstücke auf dem weg von L2 bis zur Übergabe (V1).&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;V2 ist der Vektor für alle Werkstücke auf Anlage 2 (idr. 1 Werkstück).&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;Expected ist was am Ende von Anlage2 erwartet wird.&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;Anlage 2 Macht ähnlichen SwitchCase und darf expected eben erst bei erfolgreichem transport bis zu L3-2 updaten.&lt;/div&gt;" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;align=left;" parent="1" vertex="1">
+          <mxGeometry x="400" y="360" width="200" height="360" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
