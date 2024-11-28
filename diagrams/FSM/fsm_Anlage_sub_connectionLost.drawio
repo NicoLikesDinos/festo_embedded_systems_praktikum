@@ -1,6 +1,6 @@
-<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 Edg/131.0.0.0" version="24.8.8">
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 Edg/131.0.0.0" version="24.9.2">
   <diagram name="Seite-1" id="Xz8b-XSwAGbUawSRjLTg">
-    <mxGraphModel dx="1310" dy="835" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+    <mxGraphModel dx="2782" dy="1542" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -289,8 +289,59 @@
         <mxCell id="OaUgEiZZ2SYyRTsTi7cF-100" value="Bevorzugt" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;" parent="1" vertex="1">
           <mxGeometry x="210" y="597" width="80" height="100" as="geometry" />
         </mxCell>
-        <mxCell id="F_64ov5giIE9v2LDThmO-1" value="Diagramme nicht benötigt" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;" vertex="1" parent="1">
+        <mxCell id="F_64ov5giIE9v2LDThmO-1" value="Diagramme nicht benötigt" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;" parent="1" vertex="1">
           <mxGeometry x="40" y="480" width="80" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="PTfiDISx3DReczK0s32t-18" value="CONNECTION_EST" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;endArrow=open;endFill=0;align=left;verticalAlign=top;" edge="1" parent="1" source="PTfiDISx3DReczK0s32t-1" target="PTfiDISx3DReczK0s32t-10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="PTfiDISx3DReczK0s32t-1" value="" style="fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;marginBottom=0;rounded=1;absoluteArcSize=1;arcSize=22;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1160" y="240" width="200" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="PTfiDISx3DReczK0s32t-2" value="WaitingForConnectionEst" style="html=1;align=center;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;fontSize=11;" vertex="1" parent="PTfiDISx3DReczK0s32t-1">
+          <mxGeometry width="200" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="PTfiDISx3DReczK0s32t-3" value="" style="line;strokeWidth=0.25;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;fontSize=11;" vertex="1" parent="PTfiDISx3DReczK0s32t-1">
+          <mxGeometry y="20" width="200" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="PTfiDISx3DReczK0s32t-4" value="" style="html=1;align=left;spacing=0;spacingLeft=10;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;fontSize=11;" vertex="1" parent="PTfiDISx3DReczK0s32t-1">
+          <mxGeometry y="28" width="200" height="10" as="geometry" />
+        </mxCell>
+        <mxCell id="PTfiDISx3DReczK0s32t-5" value="entry&amp;nbsp;/ &lt;span style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;ledShowConnectionLost()&lt;/span&gt;" style="html=1;align=left;spacing=0;spacingLeft=10;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;fontSize=11;" vertex="1" parent="PTfiDISx3DReczK0s32t-1">
+          <mxGeometry y="38" width="200" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="PTfiDISx3DReczK0s32t-6" value="do &lt;span style=&quot;white-space: pre; font-size: 11px;&quot;&gt;&#x9;&lt;/span&gt;&amp;nbsp;/ --" style="html=1;align=left;spacing=0;spacingLeft=10;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;fontSize=11;" vertex="1" parent="PTfiDISx3DReczK0s32t-1">
+          <mxGeometry y="70" width="200" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="PTfiDISx3DReczK0s32t-7" value="exit&lt;span style=&quot;white-space: pre; font-size: 11px;&quot;&gt;&#x9;&lt;/span&gt;&amp;nbsp;/ --" style="html=1;align=left;spacingLeft=10;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;fontSize=11;" vertex="1" parent="PTfiDISx3DReczK0s32t-1">
+          <mxGeometry y="84" width="200" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="PTfiDISx3DReczK0s32t-8" value="" style="html=1;align=left;spacing=0;spacingLeft=10;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;fontSize=11;" vertex="1" parent="PTfiDISx3DReczK0s32t-1">
+          <mxGeometry y="100" width="200" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="PTfiDISx3DReczK0s32t-9" value="" style="fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;marginBottom=0;rounded=1;absoluteArcSize=1;arcSize=22;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1160" y="440" width="200" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="PTfiDISx3DReczK0s32t-10" value="CheckOnEstop" style="html=1;align=center;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;fontSize=11;" vertex="1" parent="PTfiDISx3DReczK0s32t-9">
+          <mxGeometry width="200" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="PTfiDISx3DReczK0s32t-11" value="" style="line;strokeWidth=0.25;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;fontSize=11;" vertex="1" parent="PTfiDISx3DReczK0s32t-9">
+          <mxGeometry y="20" width="200" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="PTfiDISx3DReczK0s32t-12" value="" style="html=1;align=left;spacing=0;spacingLeft=10;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;fontSize=11;" vertex="1" parent="PTfiDISx3DReczK0s32t-9">
+          <mxGeometry y="28" width="200" height="10" as="geometry" />
+        </mxCell>
+        <mxCell id="PTfiDISx3DReczK0s32t-13" value="entry&amp;nbsp;/ &lt;span style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;ledShowConnectionLost()&lt;/span&gt;" style="html=1;align=left;spacing=0;spacingLeft=10;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;fontSize=11;" vertex="1" parent="PTfiDISx3DReczK0s32t-9">
+          <mxGeometry y="38" width="200" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="PTfiDISx3DReczK0s32t-14" value="do &lt;span style=&quot;white-space: pre; font-size: 11px;&quot;&gt;&#x9;&lt;/span&gt;&amp;nbsp;/ --" style="html=1;align=left;spacing=0;spacingLeft=10;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;fontSize=11;" vertex="1" parent="PTfiDISx3DReczK0s32t-9">
+          <mxGeometry y="70" width="200" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="PTfiDISx3DReczK0s32t-15" value="exit&lt;span style=&quot;white-space: pre; font-size: 11px;&quot;&gt;&#x9;&lt;/span&gt;&amp;nbsp;/ --" style="html=1;align=left;spacingLeft=10;spacing=0;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;fontSize=11;" vertex="1" parent="PTfiDISx3DReczK0s32t-9">
+          <mxGeometry y="84" width="200" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="PTfiDISx3DReczK0s32t-16" value="" style="html=1;align=left;spacing=0;spacingLeft=10;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;fontSize=11;" vertex="1" parent="PTfiDISx3DReczK0s32t-9">
+          <mxGeometry y="100" width="200" height="20" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>

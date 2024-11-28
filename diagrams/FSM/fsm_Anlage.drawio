@@ -1,6 +1,6 @@
-<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 Edg/131.0.0.0" version="24.9.1">
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 Edg/131.0.0.0" version="24.9.2">
   <diagram id="VsjwF-wpKb8xfwzYWsjp" name="Page-1">
-    <mxGraphModel dx="235" dy="689" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+    <mxGraphModel dx="-19" dy="448" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -200,19 +200,18 @@
         <mxCell id="f6US1EKhj7jAiCuCNVsl-191" value="&lt;font style=&quot;font-size: 11px;&quot; face=&quot;Helvetica&quot;&gt;ERROR =&amp;nbsp;&lt;br&gt;&lt;span style=&quot;line-height: 107%;&quot;&gt;- ERROR_PIECE_LOST&lt;/span&gt;&lt;/font&gt;&lt;div style=&quot;&quot;&gt;&lt;font style=&quot;font-size: 11px;&quot; face=&quot;Helvetica&quot;&gt;- ERROR_UNEXPECTED_EVENT&lt;/font&gt;&lt;/div&gt;&lt;div style=&quot;&quot;&gt;&lt;font style=&quot;font-size: 11px;&quot; face=&quot;Helvetica&quot;&gt;&lt;span style=&quot;line-height: 107%;&quot;&gt;- ERROR_SWITCHED_PIECE&lt;/span&gt;&lt;/font&gt;&lt;/div&gt;&lt;div style=&quot;&quot;&gt;&lt;span style=&quot;line-height: 107%;&quot;&gt;&lt;span style=&quot;line-height: 107%;&quot;&gt;&lt;font style=&quot;font-size: 11px;&quot; face=&quot;Helvetica&quot;&gt;- ERROR_SORTING&lt;/font&gt;&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;&quot;&gt;&lt;span style=&quot;line-height: 107%;&quot;&gt;&lt;span style=&quot;line-height: 107%;&quot;&gt;&lt;span style=&quot;line-height: 107%;&quot;&gt;&lt;font style=&quot;font-size: 11px;&quot; face=&quot;Helvetica&quot;&gt;- ERROR_STUCK_ITEM&lt;/font&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;&quot;&gt;&lt;span style=&quot;line-height: 107%;&quot;&gt;&lt;span style=&quot;line-height: 107%;&quot;&gt;&lt;span style=&quot;line-height: 107%;&quot;&gt;&lt;span style=&quot;line-height: 107%;&quot;&gt;&lt;font style=&quot;font-size: 11px;&quot; face=&quot;Helvetica&quot;&gt;- ERROR_TOO_HIGH&lt;/font&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;fontFamily=Helvetica;fontSize=11;fontColor=default;labelBackgroundColor=default;size=19;align=left;" parent="1" vertex="1">
           <mxGeometry x="1798" y="668" width="180" height="132" as="geometry" />
         </mxCell>
+        <mxCell id="BpkV5AhHaQMn7W0EIPKO-2" value="&lt;span style=&quot;text-align: right;&quot;&gt;CONNECTION_LOST&lt;/span&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=1;entryY=0.25;entryDx=0;entryDy=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;endArrow=open;endFill=0;verticalAlign=bottom;" edge="1" parent="1" source="f6US1EKhj7jAiCuCNVsl-192" target="t5dCTXH8jG-GiEaamKX--1">
+          <mxGeometry x="-0.5811" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1598" y="40" />
+              <mxPoint x="1240" y="40" />
+              <mxPoint x="1240" y="70" />
+            </Array>
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
         <mxCell id="f6US1EKhj7jAiCuCNVsl-192" value="Estop" style="shape=umlState;rounded=1;verticalAlign=top;spacingTop=5;umlStateSymbol=collapseState;absoluteArcSize=1;arcSize=10;html=1;whiteSpace=wrap;" parent="1" vertex="1">
           <mxGeometry x="1498" y="80" width="200" height="80" as="geometry" />
-        </mxCell>
-        <mxCell id="f6US1EKhj7jAiCuCNVsl-196" value="CONNECTION_EST" style="edgeStyle=orthogonalEdgeStyle;shape=connector;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=default;align=left;verticalAlign=top;fontFamily=Helvetica;fontSize=11;fontColor=default;labelBackgroundColor=default;endArrow=open;endFill=0;" parent="1" target="BVauxNJpnE9_D5sDUkJ2-1" edge="1">
-          <mxGeometry x="-1" relative="1" as="geometry">
-            <mxPoint as="offset" />
-            <Array as="points">
-              <mxPoint x="1240" y="120" />
-              <mxPoint x="1240" y="40" />
-              <mxPoint x="1625" y="40" />
-            </Array>
-            <mxPoint x="1199.9999999999995" y="118.00000000000011" as="sourcePoint" />
-          </mxGeometry>
         </mxCell>
         <mxCell id="f6US1EKhj7jAiCuCNVsl-195" value="CONNECTION_LOST" style="edgeStyle=orthogonalEdgeStyle;shape=connector;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.25;exitDx=0;exitDy=0;strokeColor=default;align=right;verticalAlign=top;fontFamily=Helvetica;fontSize=11;fontColor=default;labelBackgroundColor=default;endArrow=open;endFill=0;" parent="1" source="f6US1EKhj7jAiCuCNVsl-174" edge="1">
           <mxGeometry x="-0.8142" relative="1" as="geometry">
@@ -273,6 +272,25 @@
         </mxCell>
         <mxCell id="mxu4fR9M4RF40nhhy-qR-8" value="" style="html=1;align=left;spacing=0;spacingLeft=10;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;fontSize=11;" parent="mxu4fR9M4RF40nhhy-qR-1" vertex="1">
           <mxGeometry y="100" width="200" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="BpkV5AhHaQMn7W0EIPKO-4" value="CONNECTION_EST" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;endArrow=open;endFill=0;verticalAlign=top;align=left;" edge="1" parent="1" source="t5dCTXH8jG-GiEaamKX--5" target="BpkV5AhHaQMn7W0EIPKO-6">
+          <mxGeometry x="-1" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1260" y="94" />
+              <mxPoint x="1260" y="50" />
+              <mxPoint x="1513" y="50" />
+            </Array>
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="BpkV5AhHaQMn7W0EIPKO-6" value="" style="shape=sumEllipse;perimeter=ellipsePerimeter;html=1;backgroundOutline=1;" vertex="1" parent="1">
+          <mxGeometry x="1498" y="64" width="30" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="BpkV5AhHaQMn7W0EIPKO-7" value="&lt;span style=&quot;font-size: 11px; text-wrap-mode: wrap; background-color: rgb(255, 255, 255);&quot;&gt;external&lt;/span&gt;&lt;br style=&quot;font-size: 11px; text-wrap-mode: wrap;&quot;&gt;&lt;span style=&quot;font-size: 11px; text-wrap-mode: wrap; background-color: rgb(255, 255, 255);&quot;&gt;EStop&lt;/span&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1620" y="24" width="60" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="BpkV5AhHaQMn7W0EIPKO-8" value="&lt;span style=&quot;font-size: 11px; text-wrap-mode: wrap; background-color: rgb(255, 255, 255);&quot;&gt;conEst&lt;/span&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1448" y="64" width="60" height="30" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>
