@@ -1,13 +1,13 @@
 <mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 Edg/131.0.0.0" version="24.9.3">
   <diagram name="Page-1" id="0Sy_dFANfY8i77GZ0EFy">
-    <mxGraphModel dx="1669" dy="-244" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+    <mxGraphModel dx="1758" dy="-267" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
         <mxCell id="e0h0ifeokAitCfkpU9v--29" value="fsm: Anlage_sub_OperationError" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;fontFamily=Helvetica;fontSize=11;fontColor=default;labelBackgroundColor=default;width=170;height=40;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;" parent="1" vertex="1">
           <mxGeometry x="720" y="1170" width="930" height="870" as="geometry" />
         </mxCell>
-        <mxCell id="HM9wHx6Gb5rldggYTLUe-169" value="&lt;div style=&quot;text-wrap-mode: wrap; background-color: rgb(251, 251, 251);&quot;&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;evalItemToDelete(),&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;text-wrap-mode: wrap; background-color: rgb(251, 251, 251);&quot;&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;evalErrorDetectable()&lt;/span&gt;&lt;/div&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;verticalAlign=bottom;endArrow=open;endFill=0;fontSize=11;align=left;" parent="1" source="HM9wHx6Gb5rldggYTLUe-170" target="HM9wHx6Gb5rldggYTLUe-200" edge="1">
+        <mxCell id="HM9wHx6Gb5rldggYTLUe-169" value="&lt;div style=&quot;text-wrap-mode: wrap; background-color: rgb(251, 251, 251);&quot;&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;/ evalItemToDelete(),&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;text-wrap-mode: wrap; background-color: rgb(251, 251, 251);&quot;&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;evalErrorDetectable()&lt;/span&gt;&lt;/div&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;verticalAlign=bottom;endArrow=open;endFill=0;fontSize=11;align=left;" parent="1" source="HM9wHx6Gb5rldggYTLUe-170" target="HM9wHx6Gb5rldggYTLUe-200" edge="1">
           <mxGeometry relative="1" as="geometry">
             <mxPoint as="offset" />
             <mxPoint x="1221" y="1320" as="targetPoint" />
@@ -24,7 +24,7 @@
             <mxPoint as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="HM9wHx6Gb5rldggYTLUe-263" value="[Resolved Error Not Detectable]" style="edgeStyle=orthogonalEdgeStyle;shape=connector;rounded=0;orthogonalLoop=1;jettySize=auto;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=default;align=left;verticalAlign=bottom;fontFamily=Helvetica;fontSize=11;fontColor=default;labelBackgroundColor=default;endArrow=open;endFill=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" parent="1" edge="1" target="HM9wHx6Gb5rldggYTLUe-236" source="HM9wHx6Gb5rldggYTLUe-200">
+        <mxCell id="HM9wHx6Gb5rldggYTLUe-263" value="[Resolved Error Not Detectable]" style="edgeStyle=orthogonalEdgeStyle;shape=connector;rounded=0;orthogonalLoop=1;jettySize=auto;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=default;align=left;verticalAlign=bottom;fontFamily=Helvetica;fontSize=11;fontColor=default;labelBackgroundColor=default;endArrow=open;endFill=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" parent="1" source="HM9wHx6Gb5rldggYTLUe-200" target="HM9wHx6Gb5rldggYTLUe-236" edge="1">
           <mxGeometry x="-1" y="-1" relative="1" as="geometry">
             <mxPoint x="1261" y="1469" as="sourcePoint" />
             <mxPoint x="1379" y="1509" as="targetPoint" />
