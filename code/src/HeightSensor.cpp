@@ -19,9 +19,9 @@
 #include "adc/ADC.h"
 #include "adc/TSCADC.h"
 
-#define BIT_MASK(x) (0x1 << (x))
+#include "FestoDefines.h"
 
-#define ADC_BASE 0x44E0D000
+#define BIT_MASK(x) (0x1 << (x))
 
 #define PULSE_STOP_THREAD _PULSE_CODE_MINAVAIL + 1
 #define PULSE_ADC_SAMLING_DONE _PULSE_CODE_MINAVAIL + 2

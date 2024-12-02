@@ -29,43 +29,43 @@ void Sensors::update() {
 }
 
 bool Sensors::getLs1() {
-	return !isBitSetGPIO0(LS_1);
+	return !isBitSetGPIO0(GPIO0_LB_1);
 }
 
 bool Sensors::getLs2() {
-	return !isBitSetGPIO0(LS_2);
+	return !isBitSetGPIO0(GPIO0_LB_2);
 }
 
 bool Sensors::getLs3() {
-	return !isBitSetGPIO0(LS_3);
+	return !isBitSetGPIO0(GPIO0_LB_3);
 }
 
 bool Sensors::getLs4() {
-	return !isBitSetGPIO0(LS_4);
+	return !isBitSetGPIO0(GPIO0_LB_4);
 }
 
 bool Sensors::getMetalDetectJunction(){
-	return isBitSetGPIO0(METAL_DETECTOR_JUNCTION);
+	return isBitSetGPIO0(GPIO0_METAL_DETECTOR_JUNCTION);
 }
 
 bool Sensors::getMetalDetect(){
-	return isBitSetGPIO0(METAL_DETECTOR);
+	return isBitSetGPIO0(GPIO0_METAL_DETECTOR);
 }
 
 bool Sensors::getButtonStart(){
-	return isBitSetGPIO0(BUTTON_START);
+	return isBitSetGPIO0(GPIO0_BUTTON_START);
 }
 
 bool Sensors::getButtonStop(){
-	return !isBitSetGPIO0(BUTTON_STOP);
+	return !isBitSetGPIO0(GPIO0_BUTTON_STOP);
 }
 
 bool Sensors::getButtonReset(){
-	return isBitSetGPIO0(BUTTON_RESET);
+	return isBitSetGPIO0(GPIO0_BUTTON_RESET);
 }
 
 bool Sensors::getEmergency(){
-	return !isBitSetGPIO0(BUTTON_EMERGENCY);
+	return !isBitSetGPIO0(GPIO0_BUTTON_EMERGENCY);
 }
 
 

@@ -13,18 +13,18 @@
 #define GPIO_BANK_0 0x44E07000
 #define GPIO_IN 0x138
 
-#define LS_1 2
-#define LS_2 5
-#define LS_3 20
-#define LS_4 15
+#define GPIO0_LB_1 2
+#define GPIO0_LB_2 5
+#define GPIO0_LB_3 20
+#define GPIO0_LB_4 15
 
-#define METAL_DETECTOR 7
-#define METAL_DETECTOR_JUNCTION 14
+#define GPIO0_METAL_DETECTOR 7
+#define GPIO0_METAL_DETECTOR_JUNCTION 14
 
-#define BUTTON_START 22
-#define BUTTON_STOP 23
-#define BUTTON_RESET 26
-#define BUTTON_EMERGENCY 27
+#define GPIO0_BUTTON_START 22
+#define GPIO0_BUTTON_STOP 23
+#define GPIO0_BUTTON_RESET 26
+#define GPIO0_BUTTON_EMERGENCY 27
 
 class Sensors {
 public:
