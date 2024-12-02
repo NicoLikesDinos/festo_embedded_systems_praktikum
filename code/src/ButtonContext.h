@@ -5,15 +5,15 @@
  *      Author: Paul und Nico
  */
 
+#ifndef SRC_BUTTONCONTEXT_H_
+#define SRC_BUTTONCONTEXT_H_
+
 #include "DispatcherClient.h"
 #include "Events.h"
 
 #include <vector>
 #include <thread>
 #include <chrono>
-
-#ifndef SRC_BUTTONCONTEXT_H_
-#define SRC_BUTTONCONTEXT_H_
 
 class ButtonContext : public DispatcherClient {
 public:

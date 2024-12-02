@@ -4,8 +4,8 @@
  *  Created on: 08.11.2024
  *      Author: Nico, Paul
  */
-#ifndef CLIENT_H_
-#define CLIENT_H_
+#ifndef SRC_CLIENT_H_
+#define SRC_CLIENT_H_
 
 class DispatcherClient {
 public:

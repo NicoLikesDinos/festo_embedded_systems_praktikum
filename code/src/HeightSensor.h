@@ -41,9 +41,6 @@ private:
 	std::ofstream m_logFile;
 	TSCADC* m_tsc;
 	ADC* m_adc;
-
-	void receivingRoutine(int channelID, ADC *adc);
-	void setHeight(int digitalValue);
 };
 
 #endif /* SRC_HEIGHTSENSOR_H_ */

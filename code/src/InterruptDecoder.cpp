@@ -9,8 +9,9 @@
 #include "util.h"
 #include "FestoDefines.h"
 
-InterruptDecoder::InterruptDecoder() : DispatcherClient(), m_chanID(0), m_conID(0), m_port0BaseAddr(0), m_oldRegister(0), m_newRegister(0),
-m_receivingRunning(false), m_interruptID(0), m_recvID(-1), intrStatusReg(0){
+InterruptDecoder::InterruptDecoder()
+: DispatcherClient(), m_chanID(0), m_conID(0), m_recvID(-1)
+{
 	printf("[InterruptDecoder] Decoder created\n");
 }
 
@@ -53,6 +54,7 @@ int InterruptDecoder::initInerruptDecoder() {
 		PROCMGR_ADN_NONROOT | PROCMGR_AOP_ALLOW | PROCMGR_AID_IO,
 		PROCMGR_AID_EOL
 	);
+
 	if(procmgrStatus != EOK){
 		perror("[InterruptDecoder] Requested abilities failed or denied!");
 		exit(EXIT_FAILURE);
@@ -122,7 +124,6 @@ int InterruptDecoder::initInerruptDecoder() {
 
 int InterruptDecoder::runInterruptDecoder() {
 	m_receivingThread = std::thread(&InterruptDecoder::handleEvents, this);
-
 	return 0;
 }
 
@@ -132,27 +133,21 @@ void InterruptDecoder::handleEvents() {
 	_pulse msg;
 	m_receivingRunning = true;
 
-	//printf("[InterruptDecoder] Message thread started.\n");
-
-	while (receivingRunning) {
-		if(! receiveAppPulse(chanID, &msg, sizeof(_pulse), nullptr)){
+	while (m_receivingRunning) {
+		if(!receiveAppPulse(m_chanID, &msg, sizeof(_pulse), nullptr)){
 			continue;
 		}
-		//printf("[InterruptDecoder] I'm running, waiting on channel %x \n", chanID);
-
 
 		//Stop thread while it blocks.
 		if (msg.code == KILL_THREAD) {
 			printf("[InterruptDecoder] Thread kill code received!\n");
-			receivingRunning = false;
+			m_receivingRunning = false;
 		}
 
 		if (msg.code == PULSE_INTR_ON_PORT0){
 			handleInterrupt();
 		}
 	}
-
-	//printf("[InterruptDecoder] Message thread stops...\n");
 }
 
 void InterruptDecoder::handleInterrupt(void) {

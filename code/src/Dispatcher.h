@@ -5,6 +5,9 @@
  *      Author: Nico, Paul
  */
 
+#ifndef SRC_DISPATCHER_H_
+#define SRC_DISPATCHER_H_
+
 #include <vector>
 #include <sys/neutrino.h>
 #include <sys/dispatch.h>
@@ -43,3 +46,5 @@ private:
     // the subscription thread will run here
     void subscriptionRoutine();
 };
+
+#endif // SRC_DISPATCHER_H_

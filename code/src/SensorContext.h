@@ -1,3 +1,6 @@
+#ifndef SRC_SENSOR_CONTEXT_
+#define SRC_SENSOR_CONTEXT_
+
 #include <queue>  
 #include "Events.h"
 #include <list>
@@ -30,3 +33,5 @@ private:
     void subscriptionRoutine();
     void forwardingEventRoutine();
 };
+
+#endif

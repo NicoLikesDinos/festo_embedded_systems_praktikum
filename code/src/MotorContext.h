@@ -14,7 +14,6 @@
 #include <vector>
 #include <thread>
 
-
 // dispatcher
 // liste mit wünschen
 // distanz berechnen

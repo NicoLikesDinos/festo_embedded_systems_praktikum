@@ -21,7 +21,6 @@
 #include "DispatcherClient.h"
 #include "Events.h"
 
-
 class InterruptDecoder:DispatcherClient {
 public:
 	InterruptDecoder();
@@ -30,16 +29,18 @@ public:
 	int runInterruptDecoder();
 
 private:
+	void handleEvents(void);
+	void handleInterrupt(void);
+
 	int m_chanID;
 	int m_conID;
+	int m_interruptID;
+	int m_recvID;
+
 	uintptr_t m_port0BaseAddr;
 	uint32_t m_oldRegister;
 	uint32_t m_newRegister;
 	bool m_receivingRunning;
-	int m_interruptID;
-	int m_recvID;
-	void handleEvents(void);
-	void handleInterrupt(void);
 	struct sigevent m_intrEvent;
 	std::thread m_receivingThread;
 };
