@@ -7,8 +7,8 @@
 
 #include "Actors.h"
 #include "MotorContext.h"
-#include <iostream>
 
+#include <iostream>
 #include <chrono>
 
 MotorContext::MotorContext() : m_speed(STOP), m_speedFast(0), m_speedSlow(0), m_distance(0), m_running(true) {

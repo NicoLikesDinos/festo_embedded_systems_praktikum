@@ -8,23 +8,21 @@
 #include "HeightSensor.h"
 #include "util.h"
 #include "Events.h"
+#include "FestoDefines.h"
 
 #include <iostream>
 #include <chrono>
 #include <ctime>
 #include <sstream>
+
+#include <hw/inout.h>
 #include <sys/mman.h>
 #include <sys/stat.h>
-#include <hw/inout.h>
 #include <sys/neutrino.h>
 #include <sys/procmgr.h>
 
 #include "adc/ADC.h"
 #include "adc/TSCADC.h"
-
-#include "FestoDefines.h"
-
-#define BIT_MASK(x) (0x1 << (x))
 
 #define PULSE_STOP_THREAD _PULSE_CODE_MINAVAIL + 1
 #define PULSE_ADC_SAMLING_DONE _PULSE_CODE_MINAVAIL + 2

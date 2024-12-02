@@ -7,8 +7,8 @@
 
 #include "Sensors.h"
 
-#include <sys/mman.h>
 #include <hw/inout.h>
+#include <sys/mman.h>
 #include <sys/procmgr.h>
 
 Sensors::Sensors() :

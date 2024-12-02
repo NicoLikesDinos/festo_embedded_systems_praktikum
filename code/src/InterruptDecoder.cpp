@@ -6,8 +6,10 @@
  */
 
 #include "InterruptDecoder.h"
-#include "util.h"
 #include "FestoDefines.h"
+#include "util.h"
+
+#define PULSE_INTR_ON_PORT0 _PULSE_CODE_MINAVAIL + 2
 
 InterruptDecoder::InterruptDecoder()
 : DispatcherClient(), m_chanID(0), m_conID(0), m_recvID(-1)
