@@ -30,18 +30,18 @@ public:
 	int runInterruptDecoder();
 
 private:
-	int chanID;
-	int conID;
-	uintptr_t port0BaseAddr;
-	uint32_t oldRegister;
-	uint32_t newRegister;
-	bool receivingRunning;
-	int interruptID;
-	int recvid;
+	int m_chanID;
+	int m_conID;
+	uintptr_t m_port0BaseAddr;
+	uint32_t m_oldRegister;
+	uint32_t m_newRegister;
+	bool m_receivingRunning;
+	int m_interruptID;
+	int m_recvID;
 	void handleEvents(void);
 	void handleInterrupt(void);
-	struct sigevent intr_event;
-	std::thread receivingThread;
+	struct sigevent m_intrEvent;
+	std::thread m_receivingThread;
 };
 
 #endif /* SRC_INTERRUPTDECODER_H_ */

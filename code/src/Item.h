@@ -3,7 +3,7 @@ class Item {
         Item();
         virtual ~Item();
         
-        int32_t PieceID;
-        int8_t PieceType;
+        int32_t m_pieceID;
+        int8_t m_pieceType;
         void evalState();
 };

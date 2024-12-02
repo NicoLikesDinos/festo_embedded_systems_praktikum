@@ -6,35 +6,12 @@
  */
 
 #include "Actors.h"
+#include "FestoDefines.h"
 
 #include <iostream>
 #include <sys/mman.h>
 #include <hw/inout.h>
 #include <sys/neutrino.h>
-
-#define MAP_IO_SIZE 0x1000
-
-#define GPIO_PORT_1 0x4804C000
-#define GPIO_PORT_2 0x481AC000
-
-#define GPIO_CLEAR 0x190
-#define GPIO_SET 0x194
-
-#define GPIO2_LAMP_START 2
-#define GPIO2_LAMP_RESET 3
-#define GPIO2_LAMP_Q1 4
-#define GPIO2_LAMP_Q2 5
-
-#define GPIO1_DRIVE_FORWARD 12
-#define GPIO1_DRIVE_BACKWARD 13
-#define GPIO1_DRIVE_SLOW 14
-#define GPIO1_DRIVE_STOP 15
-
-#define GPIO1_LIGHT_RED 16
-#define GPIO1_LIGHT_YELLOW 17
-#define GPIO1_LIGHT_GREEN 18
-
-#define GPIO1_JUNCTION 19
 
 Actors::Actors() :
 m_setSnapshotGPIO1 (0),	m_setSnapshotGPIO2 (0), m_clearSnapshotGPIO1 (0), m_clearSnapshotGPIO2 (0)

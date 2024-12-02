@@ -137,7 +137,7 @@ int main(int argc, char** args) {
 	Dispatcher dispatcher;
 
 	Actors actors;
-	HeightSensor heightSensor;
+	//HeightSensor heightSensor;
 
 	Sensors sensors;
 	if (!sensors.initSensors()) {
@@ -147,11 +147,10 @@ int main(int argc, char** args) {
 
 	std::cout << "[Main] Sensors and actors initialized!" << std::endl;
 
-	DispatcherTest();
-
-	return 0;
+	//DispatcherTest();
 
 	//DecoderTest();
+	//return 0;
 
 	bool isPusher = pusherTest(&sensors, &actors);
 	bool drive = false;
@@ -165,7 +164,7 @@ int main(int argc, char** args) {
 //
 //	std::cout << sizeof(PartPacket) << std::endl;
 
-	heightSensor.startMeasurement();
+	//heightSensor.startMeasurement();
 
 	while (true) {
 		// read
@@ -175,7 +174,7 @@ int main(int argc, char** args) {
 		clock_t timestamp = std::clock();
 		clock_t timestampSec = timestamp / (CLOCKS_PER_SEC / 10);
 
-		std::cout << "[Main] Hoehe: " << heightSensor.getHeight() << std::endl;
+		//std::cout << "[Main] Hoehe: " << heightSensor.getHeight() << std::endl;
 
 		if (!drive) {
 			actors.lightGreenOn();
@@ -216,7 +215,7 @@ int main(int argc, char** args) {
 		actors.update();
 	}
 
-	heightSensor.stopMeasurement();
+	//heightSensor.stopMeasurement();
 
 	return 0;
 }
