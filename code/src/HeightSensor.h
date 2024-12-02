@@ -9,6 +9,7 @@
 #define SRC_HEIGHTSENSOR_H_
 
 #include <thread>
+#include <fstream>
 #include "DispatcherClient.h"
 
 class ADC;
@@ -27,7 +28,7 @@ public:
 
 private:
 	void receivingRoutine(int channelID, ADC *adc);
-
+	void createLogFile();
 	void setHeight(int digitalValue);
 
 	int m_height;
@@ -37,6 +38,7 @@ private:
 	int m_chanID;
 	int m_conID;
 	std::thread m_receivingThread;
+	std::ofstream m_logFile;
 	TSCADC* m_tsc;
 	ADC* m_adc;
 };

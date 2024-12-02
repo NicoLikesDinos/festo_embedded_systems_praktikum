@@ -11,7 +11,10 @@
 
 #include <iostream>
 #include <chrono>
+#include <ctime>
+#include <sstream>
 #include <sys/mman.h>
+#include <sys/stat.h>
 #include <hw/inout.h>
 #include <sys/neutrino.h>
 #include <sys/procmgr.h>
@@ -25,6 +28,9 @@
 
 #define PULSE_STOP_THREAD _PULSE_CODE_MINAVAIL + 1
 #define PULSE_ADC_SAMLING_DONE _PULSE_CODE_MINAVAIL + 2
+
+#define LOG_FOLDER_NAME "ESEP-Team-1-1"
+#define LOG_FILE_NAME "Height_Log_"
 
 HeightSensor::HeightSensor()
 : m_height(0), m_shouldSend(0), m_beltMeasurementCount(0)
@@ -42,6 +48,8 @@ HeightSensor::HeightSensor()
 		perror("[HeightSensor] Could not connect to channel!");
 		exit(EXIT_FAILURE);
 	}
+
+	createLogFile();
 
 	m_tsc = new TSCADC();
 	m_adc = new ADC(*m_tsc);
@@ -62,8 +70,32 @@ HeightSensor::~HeightSensor() {
 		exit(EXIT_FAILURE);
 	}
 
+	if (m_logFile.is_open()) {
+		m_logFile.close();
+	}
+
 	delete m_tsc;
 	delete m_adc;
+}
+
+void HeightSensor::createLogFile() {
+	//ThreadCtl(_NTO_TCTL_IO, 0);
+
+	mkdir(LOG_FOLDER_NAME, 0777);
+
+	std::time_t now = std::time(nullptr);
+	std::tm* localTime = std::localtime(&now);
+
+	std::ostringstream filePath;
+	filePath << LOG_FOLDER_NAME << "/" << LOG_FILE_NAME
+			<< localTime->tm_mday << "."
+			<< (1 + localTime->tm_mon) << "."
+			<< (1900 + localTime->tm_year) << "_"
+			<< localTime->tm_hour << ":"
+			<< localTime->tm_min << ":"
+			<< localTime->tm_sec << ".csv";
+
+	m_logFile.open(filePath.str());
 }
 
 void HeightSensor::receivingRoutine(int channelID, ADC* adc)
@@ -133,6 +165,10 @@ int HeightSensor::getHeight() {
 
 void HeightSensor::setHeight(int digitalValue) {
 	m_height = digitalValue;
+
+	if (m_logFile.is_open()) {
+		m_logFile << digitalValue << ",";
+	}
 
 	// wenn der gemessende wert nicht der bandhöhe entspricht
 	if (!isInToleranceRel<int>(m_height, 3650, 0.1f, 0.1f)) {

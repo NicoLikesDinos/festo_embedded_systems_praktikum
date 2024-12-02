@@ -134,6 +134,8 @@ int main(int argc, char** args) {
 
 	ThreadCtl( _NTO_TCTL_IO, 0);
 
+	Dispatcher dispatcher;
+
 	Actors actors;
 	HeightSensor heightSensor;
 
