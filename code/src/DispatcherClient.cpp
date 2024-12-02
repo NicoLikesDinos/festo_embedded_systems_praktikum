@@ -77,12 +77,12 @@ void DispatcherClient::sendSubscriptionMessage(int code, int value) {
 	name_close(dispatcherSubscriptionCoid);
 }
 
-void DispatcherClient::subscribe(int event_type) {
-	sendSubscriptionMessage(event_type | SUBSCRIBE_MASK, m_coid);
+void DispatcherClient::subscribe(int eventType) {
+	sendSubscriptionMessage(eventType | SUBSCRIBE_MASK, m_coid);
 }
 
-void DispatcherClient::unsubscribe(int event_type) {
-	sendSubscriptionMessage(event_type, m_coid);
+void DispatcherClient::unsubscribe(int eventType) {
+	sendSubscriptionMessage(eventType, m_coid);
 }
 
 void DispatcherClient::kill() {

@@ -26,8 +26,8 @@ protected:
 
     Event listen();
     void sendEvent(int code, int value);
-    void subscribe(int event_type);
-    void unsubscribe(int event_type);
+    void subscribe(int eventType);
+    void unsubscribe(int eventType);
     void kill();
 
 private:

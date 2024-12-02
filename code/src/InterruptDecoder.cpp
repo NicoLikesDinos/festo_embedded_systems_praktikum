@@ -6,10 +6,11 @@
  */
 
 #include "InterruptDecoder.h"
+#include "util.h"
 #include "FestoDefines.h"
 
 InterruptDecoder::InterruptDecoder() : DispatcherClient(), m_chanID(0), m_conID(0), m_port0BaseAddr(0), m_oldRegister(0), m_newRegister(0),
-m_receivingRunning(false), m_interruptID(0), m_recvID(-1) {
+m_receivingRunning(false), m_interruptID(0), m_recvID(-1), intrStatusReg(0){
 	printf("[InterruptDecoder] Decoder created\n");
 }
 
@@ -22,7 +23,7 @@ InterruptDecoder::~InterruptDecoder() {
 	}
 
 	// Stop receiving thread.
-	MsgSendPulse(m_conID, -1, PULSE_STOP_THREAD, 0); //using prio of calling thread.
+	MsgSendPulse(m_conID, -1, KILL_THREAD, 0); //using prio of calling thread.
 	m_receivingThread.join();
 
 	// Close channel
@@ -32,8 +33,8 @@ InterruptDecoder::~InterruptDecoder() {
 		exit(EXIT_FAILURE);
 	}
 
-	int destroy_status = ChannelDestroy(m_chanID);
-	if(destroy_status != EOK){
+	int destroyStatus = ChannelDestroy(m_chanID);
+	if(destroyStatus != EOK){
 		perror("[InterruptDecoder] Destroying channel failed!");
 		exit(EXIT_FAILURE);
 	}
@@ -44,7 +45,7 @@ int InterruptDecoder::initInerruptDecoder() {
 	ThreadCtl(_NTO_TCTL_IO, 0);	//Request IO privileges for process.
 	//printf("[InterruptDecoder] start init Decoder \n");
 	// Request interrupt and IO abilities.
-	int procmgr_status = procmgr_ability(
+	int procmgrStatus = procmgr_ability(
 		0,
 		PROCMGR_ADN_ROOT | PROCMGR_AOP_ALLOW | PROCMGR_AID_INTERRUPT,
 		PROCMGR_ADN_NONROOT | PROCMGR_AOP_ALLOW | PROCMGR_AID_INTERRUPT,
@@ -52,8 +53,7 @@ int InterruptDecoder::initInerruptDecoder() {
 		PROCMGR_ADN_NONROOT | PROCMGR_AOP_ALLOW | PROCMGR_AID_IO,
 		PROCMGR_AID_EOL
 	);
-
-	if(procmgr_status != EOK){
+	if(procmgrStatus != EOK){
 		perror("[InterruptDecoder] Requested abilities failed or denied!");
 		exit(EXIT_FAILURE);
 	}
@@ -134,24 +134,25 @@ void InterruptDecoder::handleEvents() {
 
 	//printf("[InterruptDecoder] Message thread started.\n");
 
-	while (m_receivingRunning) {
-		int recvid = MsgReceivePulse(m_chanID, &msg, sizeof(_pulse), nullptr);
-		if (recvid < 0) {
-			perror("[InterruptDecoder] MsgReceivePulse failed!");
-			exit(EXIT_FAILURE);
+	while (receivingRunning) {
+		if(! receiveAppPulse(chanID, &msg, sizeof(_pulse), nullptr)){
+			continue;
+		}
+		//printf("[InterruptDecoder] I'm running, waiting on channel %x \n", chanID);
+
+
+		//Stop thread while it blocks.
+		if (msg.code == KILL_THREAD) {
+			printf("[InterruptDecoder] Thread kill code received!\n");
+			receivingRunning = false;
 		}
 
-		if (recvid == 0) {	//pulse received.
-			if (msg.code == PULSE_STOP_THREAD) {
-				printf("[InterruptDecoder] Thread kill code received!\n");
-				m_receivingRunning = false;
-			}
-
-			if (msg.code == PULSE_INTR_ON_PORT0){
-				handleInterrupt();
-			}
+		if (msg.code == PULSE_INTR_ON_PORT0){
+			handleInterrupt();
 		}
 	}
+
+	//printf("[InterruptDecoder] Message thread stops...\n");
 }
 
 void InterruptDecoder::handleInterrupt(void) {
