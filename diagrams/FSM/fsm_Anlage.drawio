@@ -1,6 +1,6 @@
 <mxfile host="65bd71144e">
     <diagram id="VsjwF-wpKb8xfwzYWsjp" name="Page-1">
-        <mxGraphModel dx="-128" dy="537" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+        <mxGraphModel dx="705" dy="997" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
             <root>
                 <mxCell id="0"/>
                 <mxCell id="1" parent="0"/>
@@ -151,8 +151,8 @@
                         <mxPoint as="offset"/>
                     </mxGeometry>
                 </mxCell>
-                <mxCell id="f6US1EKhj7jAiCuCNVsl-149" value="RESET_LONG /&lt;br&gt;&amp;nbsp;reset()" style="edgeStyle=orthogonalEdgeStyle;shape=connector;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=-0.002;entryY=-0.135;entryDx=0;entryDy=0;strokeColor=default;align=center;verticalAlign=top;fontFamily=Helvetica;fontSize=11;fontColor=default;labelBackgroundColor=default;endArrow=open;endFill=0;exitX=0;exitY=0;exitDx=0;exitDy=0;entryPerimeter=0;" parent="1" source="f6US1EKhj7jAiCuCNVsl-185" target="f6US1EKhj7jAiCuCNVsl-95" edge="1">
-                    <mxGeometry x="-0.8143" y="2" relative="1" as="geometry">
+                <mxCell id="f6US1EKhj7jAiCuCNVsl-149" value="RESET_LONG /&lt;br&gt;send(RESET_MACHINE)" style="edgeStyle=orthogonalEdgeStyle;shape=connector;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=-0.002;entryY=-0.135;entryDx=0;entryDy=0;strokeColor=default;align=center;verticalAlign=top;fontFamily=Helvetica;fontSize=11;fontColor=default;labelBackgroundColor=default;endArrow=open;endFill=0;exitX=0;exitY=0;exitDx=0;exitDy=0;entryPerimeter=0;" parent="1" source="f6US1EKhj7jAiCuCNVsl-185" target="f6US1EKhj7jAiCuCNVsl-95" edge="1">
+                    <mxGeometry x="-0.8408" y="2" relative="1" as="geometry">
                         <Array as="points">
                             <mxPoint x="1248" y="908"/>
                             <mxPoint x="1150" y="908"/>
