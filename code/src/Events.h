@@ -47,4 +47,20 @@ enum Event {
 	EVENT_COUNT,
 };
 
+struct ErrorPayload{
+	enum Positions : uint16_t{
+		UNKNOWN,
+		LB1,
+		LB2,
+		LB3,
+		LB4,
+		HEIGHT_SENSOR,
+		METAL_DETECTOR,
+		MAX_VAL_POSITIONS
+	};
+
+	uint16_t itemID;
+	Positions position;
+};
+
 #endif
