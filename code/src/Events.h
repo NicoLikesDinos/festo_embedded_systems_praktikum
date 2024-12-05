@@ -55,7 +55,6 @@ struct ErrorPayload{
 		LB3,
 		LB4,
 		HEIGHT_SENSOR,
-		METAL_DETECTOR,
 		MAX_VAL_POSITIONS
 	};
 

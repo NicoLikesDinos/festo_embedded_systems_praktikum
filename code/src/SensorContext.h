@@ -16,6 +16,7 @@ public:
     ~SensorContext();
 
     void handleEvents() {}
+    bool checkIfClear();
 
 private:
     std::vector<int> m_sensorEventIDs;
@@ -32,6 +33,14 @@ private:
     void forwardEvent(int eventType, int value);
     void subscriptionRoutine();
     void forwardingEventRoutine();
+};
+
+struct SensorContextReferences{
+	SensorContext *lb1;
+	SensorContext *lb2;
+	SensorContext *lb3;
+	SensorContext *lb4;
+	SensorContext *heightSensor;
 };
 
 #endif
