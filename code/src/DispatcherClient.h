@@ -32,7 +32,7 @@ protected:
     void kill();
 
 private:
-    void sendSubscriptionMessage(int code, int value);
+    void sendSubscriptionMessage(bool subscribe, int code, int value);
 };
 
 #endif

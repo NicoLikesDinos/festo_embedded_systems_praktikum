@@ -60,13 +60,13 @@ void ButtonContext::buttonHandlingRoutine() {
 
 		switch (event.type) {
 		case START_BUTTON:
-			handleButton(START, START_BUTTON_PRESSED_SHORT, START_BUTTON_PRESSED_LONG, event.value);
+			handleButton(START, START_SHORT, START_LONG, event.value);
 			break;
 		case STOP_BUTTON:
-			handleButton(STOP, STOP_BUTTON_PRESSED_SHORT, STOP_BUTTON_PRESSED_LONG, event.value);
+			handleButton(STOP, STOP_SHORT, STOP_LONG, event.value);
 			break;
 		case RESET_BUTTON:
-			handleButton(RESET, RESET_BUTTON_PRESSED_SHORT, RESET_BUTTON_PRESSED_LONG, event.value);
+			handleButton(RESET, RESET_SHORT, RESET_LONG, event.value);
 			break;
 		default:
 			break;

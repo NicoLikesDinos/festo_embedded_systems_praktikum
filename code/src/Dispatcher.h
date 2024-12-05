@@ -15,7 +15,7 @@
 
 #define DISPATCHER_NAME "dispatcher"
 #define DISPATCHER_SUBSCRIBE "dispatcher_subscribe"
-#define SUBSCRIBE_MASK (1 << 6)
+#define DISPATCHER_UNSUBSCRIBE "dispatcher_unsubscribe"
 
 class Dispatcher {
 public:
@@ -51,6 +51,7 @@ private:
     void extDispatchRoutine();
     // the subscription thread will run here
     void subscriptionRoutine();
+    void unsubscriptionRoutine();
 };
 
 #endif // SRC_DISPATCHER_H_

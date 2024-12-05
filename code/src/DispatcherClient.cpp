@@ -62,8 +62,8 @@ void DispatcherClient::sendEvent(int code, int value) {
     name_close(dispatcherCoid);
 }
 
-void DispatcherClient::sendSubscriptionMessage(int code, int value) {
-	int dispatcherSubscriptionCoid = name_open(DISPATCHER_SUBSCRIBE, 0);
+void DispatcherClient::sendSubscriptionMessage(bool subscribe, int code, int value) {
+	int dispatcherSubscriptionCoid = name_open(subscribe ? DISPATCHER_SUBSCRIBE : DISPATCHER_UNSUBSCRIBE, 0);
 	if (dispatcherSubscriptionCoid < 0) {
 		perror("[DispatcherClient] name_open");
 		exit(EXIT_FAILURE);
@@ -78,11 +78,11 @@ void DispatcherClient::sendSubscriptionMessage(int code, int value) {
 }
 
 void DispatcherClient::subscribe(int eventType) {
-	sendSubscriptionMessage(eventType | SUBSCRIBE_MASK, m_coid);
+	sendSubscriptionMessage(true, eventType, m_coid);
 }
 
 void DispatcherClient::unsubscribe(int eventType) {
-	sendSubscriptionMessage(eventType, m_coid);
+	sendSubscriptionMessage(false, eventType, m_coid);
 }
 
 void DispatcherClient::kill() {

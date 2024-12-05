@@ -24,9 +24,6 @@
 #define DISPATCHER_TEST_EVENT _PULSE_CODE_MINAVAIL + 3
 #define DISPATCHER_UNREGISTER_MESSAGE -1
 
-#define GET_EVENT_TYPE(code) (code & (~SUBSCRIBE_MASK))
-#define SUBSCRIBE_CHECK(code) (code & SUBSCRIBE_MASK)
-
 Dispatcher::Dispatcher() {
     std::cout << "[Dispatcher] Starting..." << std::endl;
 
@@ -50,9 +47,16 @@ Dispatcher::Dispatcher() {
         exit(EXIT_FAILURE);
     }
 
+    m_unsubscribeChannel = name_attach(NULL, DISPATCHER_UNSUBSCRIBE, 0);
+    if (m_subscribeChannel == NULL) {
+        perror("m_subscribeChannel");
+        exit(EXIT_FAILURE);
+    }
+
 	m_dispatchThread = std::thread(&Dispatcher::dispatchRoutine, this);
 	m_extDispatchThread = std::thread(&Dispatcher::extDispatchRoutine, this);
 	m_subscriptionThread = std::thread(&Dispatcher::subscriptionRoutine, this);
+	m_unsubscriptionThread = std::thread(&Dispatcher::unsubscriptionRoutine, this);
 }
 
 Dispatcher::~Dispatcher() {
@@ -75,15 +79,23 @@ Dispatcher::~Dispatcher() {
 		MsgSendPulse(coid, -1, KILL_THREAD, 0);
 	}
 
+	coid = name_open(DISPATCHER_UNSUBSCRIBE, 0);
+	if (coid != -1)
+	{
+		MsgSendPulse(coid, -1, KILL_THREAD, 0);
+	}
+
 	// auf beide threads warten
     m_dispatchThread.join();
     m_extDispatchThread.join();
     m_subscriptionThread.join();
+    m_unsubscriptionThread.join();
 
     // alle channel schließen
     name_detach(m_dispatchChannel, 0);
     name_detach(m_extDispatchChannelIn, 0);
     name_detach(m_subscribeChannel, 0);
+    name_detach(m_unsubscribeChannel, 0);
 
     std::cout << "[Dispatcher] Destroyed" << std::endl;
 }
@@ -145,13 +157,27 @@ void Dispatcher::subscriptionRoutine() {
         if (msg.code == KILL_THREAD) {
         	return;
         }
-		else if (SUBSCRIBE_CHECK(msg.code)) {
-			//std::cout << "[Dispatcher] got subscription to type: " << GET_EVENT_TYPE(msg.code) << std::endl;
-			registerClient(msg.value.sival_int, msg.value.sival_int, GET_EVENT_TYPE(msg.code));
-		}
-		else {
-			unregisterClient(msg.value.sival_int, GET_EVENT_TYPE(msg.code));
-		}
+
+        std::cout << "sub" << std::endl;
+
+        registerClient(msg.value.sival_int, msg.value.sival_int, msg.code);
+	 }
+}
+
+void Dispatcher::unsubscriptionRoutine() {
+	 while (true) {
+    	_pulse msg;
+        if (!receiveAppPulse(m_unsubscribeChannel->chid, &msg, sizeof(_pulse), nullptr)) {
+        	continue;
+        }
+
+        if (msg.code == KILL_THREAD) {
+        	return;
+        }
+
+        std::cout << "unsub" << std::endl;
+
+		unregisterClient(msg.value.sival_int, msg.code);
 	 }
 }
 

@@ -17,12 +17,12 @@
 enum InternalEvent {
 	INTERNAL_EVENT_START = -1,
 
-	START_BUTTON_PRESSED_SHORT,		// val: ignored
-	STOP_BUTTON_PRESSED_SHORT,		// val: ignored
-	RESET_BUTTON_PRESSED_SHORT,		// val: ignored
-	START_BUTTON_PRESSED_LONG,		// val: ignored
-	STOP_BUTTON_PRESSED_LONG,		// val: ignored
-	RESET_BUTTON_PRESSED_LONG,		// val: ignored
+	START_SHORT,					// val: ignored
+	STOP_SHORT,						// val: ignored
+	RESET_SHORT,					// val: ignored
+	START_LONG,						// val: ignored
+	STOP_LONG,						// val: ignored
+	RESET_LONG,						// val: ignored
 	HS_SAMPLING_RATE,				// val: rate in Hz
 	HS_SAMPLE,						// val: ADC value
 	MESSAGE_INIT_PIECE,				// val: struct item values
@@ -33,10 +33,6 @@ enum InternalEvent {
 	SORTING_ANSWER,					// val: 0 false - val: 1 true
 	CONNECTION_LOST,
 	CONNECTION_EST,
-	START_SHORT,
-	START_LONG,
-	RESET_SHORT,
-	RESET_LONG,
 	E_STOP_CLR,
 	LEAVING_MSG,
 
@@ -98,6 +94,7 @@ enum ExternalEvents {
 enum ControlEvent {
 	CONTROL_EVENT_START = EXTERNAL_EVENT_END - 1,
 
+	RESET_MACHINE,
 	SUBSCRIBE,						// val: channel_id
 	UNSUBSCRIBE,					// val: channel_id
 	NEW_ITEM,
