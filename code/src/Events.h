@@ -26,9 +26,12 @@ enum Event {
 	START_BUTTON,					// val: 0 not pressed - val: 1 pressed
 	STOP_BUTTON,					// val: 0 not pressed - val: 1 pressed
 	RESET_BUTTON,					// val: 0 not pressed - val: 1 pressed
-	START_BUTTON_PRESSED,			// val: 0 short press - val: 1 long press
-	STOP_BUTTON_PRESSED,			// val: 0 short press - val: 1 long press
-	RESET_BUTTON_PRESSED,			// val: 0 short press - val: 1 long press
+	START_BUTTON_PRESSED_SHORT,		// val: ignored
+	STOP_BUTTON_PRESSED_SHORT,		// val: ignored
+	RESET_BUTTON_PRESSED_SHORT,		// val: ignored
+	START_BUTTON_PRESSED_LONG,		// val: ignored
+	STOP_BUTTON_PRESSED_LONG,		// val: ignored
+	RESET_BUTTON_PRESSED_LONG,		// val: ignored
 	SUBSCRIBE,						// val: channel_id
 	UNSUBSCRIBE,					// val: channel_id
 	SORTING_REQUEST,				// val: on F1: 0-7 WS-type - on F2: both 0-7 WS-types and WS-ID

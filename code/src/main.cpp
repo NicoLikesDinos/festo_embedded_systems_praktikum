@@ -136,6 +136,9 @@ void DecoderTest() {
 int main(int argc, char** args) {
 	std::cout << "[Main] Hello World!!!" << std::endl;
 
+	Dispatcher dispatcher;
+	InterruptDecoder Decoder;
+
 	ThreadCtl( _NTO_TCTL_IO, 0);
 	//DecoderTest();
 	//DispatcherTest();
@@ -154,8 +157,6 @@ int main(int argc, char** args) {
 	std::cout << "[Main] Sensors and actors initialized!" << std::endl;
 
 	std::cout << "hi" << std::endl;
-
-	ItemAndSensorContextTest();
 
 	//return 0;
 

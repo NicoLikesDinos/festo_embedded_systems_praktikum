@@ -25,8 +25,3 @@ void Item::evalState() {
 	std::cout << "[Item:" << m_pieceID << "] received event. Type: " << event.type << std::endl;
 	*/
 }
-
-void Item::unsubscribe() {
-	unsubscribeContext(CONTEXT_NAME_LB1);
-	std::cout << "[Item:" << m_pieceID << "] unsubscribed " << std::endl;
-}
