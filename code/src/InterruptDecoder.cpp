@@ -85,7 +85,7 @@ int InterruptDecoder::initInerruptDecoder() {
 		perror("[InterruptDecoder] Interrupt was not able to be attached!");
 		return EXIT_FAILURE;
 	}
-	printf("[InterruptDecoder] interruptID is 0x \n", m_interruptID);
+	printf("[InterruptDecoder] interruptID is 0x%X \n", m_interruptID);
 
 	/* ### Configure registers to receive irq events. */
 	m_port0BaseAddr = mmap_device_io(MAP_IO_SIZE, GPIO_PORT_0);
@@ -134,6 +134,8 @@ void InterruptDecoder::handleEvents() {
 
 	_pulse msg;
 	m_receivingRunning = true;
+
+	printf("[InterruptDecoder] thread running!\n");
 
 	while (m_receivingRunning) {
 		if(!receiveAppPulse(m_chanID, &msg, sizeof(_pulse), nullptr)){

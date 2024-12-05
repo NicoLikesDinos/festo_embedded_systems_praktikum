@@ -32,7 +32,7 @@ std::map<int, const char*> sysPulseCode = {
 void handleQnxIoMsg(_pulse hdr, int rcvid){
 	if (hdr.type == _IO_CONNECT ) {
 		// QNX IO msg _IO_CONNECT was received; answer with EOK
-	    printf("Server received _IO_CONNECT (sync. msg) \n");
+	    //printf("Server received _IO_CONNECT (sync. msg) \n");
 	    MsgReply( rcvid, EOK, NULL, 0 );
 	    return;
 	}

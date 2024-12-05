@@ -12,7 +12,15 @@
 #include "Events.h"
 #include "util.h"
 
-#define MAX_CLIENTS 10
+#include "global.h"
+
+#define DISPATCHER_NAME_EXT_FESTO_1 "dispatcher_1"
+#define DISPATCHER_NAME_EXT_FESTO_2 "dispatcher_2"
+
+#define DISPATCHER_NAME_EXT_OWN (isFesto1 ? DISPATCHER_NAME_EXT_FESTO_1 : DISPATCHER_NAME_EXT_FESTO_2)
+#define DISPATCHER_NAME_EXT_OTHER (isFesto1 ? DISPATCHER_NAME_EXT_FESTO_2 : DISPATCHER_NAME_EXT_FESTO_1)
+
+#define MAX_CLIENTS 50
 #define DISPATCHER_TEST_EVENT _PULSE_CODE_MINAVAIL + 3
 #define DISPATCHER_UNREGISTER_MESSAGE -1
 
@@ -20,11 +28,21 @@
 #define SUBSCRIBE_CHECK(code) (code & SUBSCRIBE_MASK)
 
 Dispatcher::Dispatcher() {
+    std::cout << "[Dispatcher] Starting..." << std::endl;
+
     m_dispatchChannel = name_attach(NULL, DISPATCHER_NAME, 0);
     if (m_dispatchChannel == NULL) {
         perror("m_dispatchChannel");
         exit(EXIT_FAILURE);
     }
+
+    m_extDispatchChannelIn = name_attach(NULL, DISPATCHER_NAME_EXT_OWN, NAME_FLAG_ATTACH_GLOBAL);
+    if (m_extDispatchChannelIn == NULL) {
+    	printf("[Dispatcher] Warning! External dispatcher not found!\n");
+        //perror("m_extDispatchChannel");
+        //exit(EXIT_FAILURE);
+    }
+	std::cout << "[Dispatcher] " << DISPATCHER_NAME_EXT_OWN << " created" << std::endl;
 
     m_subscribeChannel = name_attach(NULL, DISPATCHER_SUBSCRIBE, 0);
     if (m_subscribeChannel == NULL) {
@@ -33,14 +51,19 @@ Dispatcher::Dispatcher() {
     }
 
 	m_dispatchThread = std::thread(&Dispatcher::dispatchRoutine, this);
+	m_extDispatchThread = std::thread(&Dispatcher::extDispatchRoutine, this);
 	m_subscriptionThread = std::thread(&Dispatcher::subscriptionRoutine, this);
-
-    std::cout << "[Dispatcher] Started..." << std::endl;
 }
 
 Dispatcher::~Dispatcher() {
-	// beiden threads wird KILL_THREAD gesendet
+	// allen threads wird KILL_THREAD gesendet
 	int coid = name_open(DISPATCHER_NAME, 0);
+	if (coid != -1)
+	{
+		MsgSendPulse(coid, -1, KILL_THREAD, 0);
+	}
+
+	coid = name_open(DISPATCHER_NAME_EXT_OWN, 0);
 	if (coid != -1)
 	{
 		MsgSendPulse(coid, -1, KILL_THREAD, 0);
@@ -54,10 +77,12 @@ Dispatcher::~Dispatcher() {
 
 	// auf beide threads warten
     m_dispatchThread.join();
+    m_extDispatchThread.join();
     m_subscriptionThread.join();
 
-    // beide channel schließen
+    // alle channel schließen
     name_detach(m_dispatchChannel, 0);
+    name_detach(m_extDispatchChannelIn, 0);
     name_detach(m_subscribeChannel, 0);
 
     std::cout << "[Dispatcher] Destroyed" << std::endl;
@@ -77,13 +102,36 @@ void Dispatcher::dispatchRoutine() {
             std::cout << "[Dispatcher] dispatchRoutine thread killed" << std::endl;
         	return;
         }
+
+        if (EXTERNAL_EVENT_START < msg.code && msg.code < EXTERNAL_EVENT_END) {
+        	//std::cout << "[Dispatcher] external event received" << std::endl;
+        	dispatchExtEvent(msg.code, msg.value.sival_int);
+        	continue;
+        }
+
         //else if (msg.code == DISPATCHER_TEST_EVENT) {
 		//std::cout << "[Dispatcher] dispatching event type: " << GET_EVENT_TYPE(msg.code) << std::endl;
-           dispatchEvent(msg.code, msg.value.sival_int);
+        dispatchEvent(msg.code, msg.value.sival_int);
         //}
         //else {
         //    std::cout << "[Dispatcher] Unknown event received - no handler implemented" << std::endl;
         //}
+    }
+}
+
+void Dispatcher::extDispatchRoutine() {
+    while (true) {
+    	_pulse msg;
+        if (!receiveAppPulse(m_extDispatchChannelIn->chid, &msg, sizeof(_pulse), nullptr)) {
+        	continue;
+        }
+
+        if (msg.code == KILL_THREAD) {
+            std::cout << "[Dispatcher] extDispatchRoutine thread killed" << std::endl;
+        	return;
+        }
+
+        dispatchEvent(msg.code, msg.value.sival_int);
     }
 }
 
@@ -131,4 +179,18 @@ void Dispatcher::dispatchEvent(int eventType, int value) {
             MsgSendPulse(client.client_coid, -1, eventType, value);
         }
     }
+}
+
+void Dispatcher::dispatchExtEvent(int eventType, int value) {
+	//std::cout << "[Dispatcher] Sending external message to " << DISPATCHER_NAME_EXT_OTHER << std::endl;
+	int externalCoId = name_open(DISPATCHER_NAME_EXT_OTHER, NAME_FLAG_ATTACH_GLOBAL);
+	if (externalCoId == -1) {
+		//std::cout << "[Dispatcher] Warning! " << DISPATCHER_NAME_EXT_OTHER << " could not be reached" << std::endl;
+		return;
+	}
+
+	//std::cout << "[Dispatcher] Message send to " << DISPATCHER_NAME_EXT_OTHER << std::endl;
+
+	MsgSendPulse(externalCoId, -1, eventType, value);
+	name_close(externalCoId);
 }
