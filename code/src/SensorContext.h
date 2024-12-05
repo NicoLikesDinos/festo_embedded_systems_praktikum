@@ -12,14 +12,14 @@
 class SensorContext : public DispatcherClient
 {
 public:
-    SensorContext(std::vector<int> SensorKontextID, const char* SensorKontextName);
+    SensorContext(std::vector<int> sensorKontextID, const char* sensorContextGNSName);
     ~SensorContext();
 
     void handleEvents() {}
 
 private:
     std::vector<int> m_sensorEventIDs;
-    const char* m_sensorKontextName;
+    const char* m_sensorContextGNSName;
 
     std::list<int> m_pieces;// wird mit Channel IDs der Werkstücke gefüllt
 

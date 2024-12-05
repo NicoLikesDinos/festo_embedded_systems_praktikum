@@ -18,13 +18,13 @@
 DispatcherClient::DispatcherClient() {
     m_chanid = ChannelCreate(0);
     if (m_chanid == -1) {
-        perror("[Client] channel create");
+        perror("[DispatcherClient] channel create");
         exit(EXIT_FAILURE);
     }
     
     m_coid = ConnectAttach(0, 0, m_chanid, _NTO_SIDE_CHANNEL, 0);
     if (m_coid == -1) {
-        perror("[Client] ConnectAttach");
+        perror("[DispatcherClient] ConnectAttach");
         exit(EXIT_FAILURE);
     }
 }
@@ -38,11 +38,11 @@ DispatcherClient::Event DispatcherClient::listen() {
     _pulse msg;
 
     if (MsgReceivePulse(m_chanid, &msg, sizeof(_pulse), nullptr) < 0) {
-        perror("[Client] MsgReceive");
+        perror("[DispatcherClient] MsgReceive");
         exit(EXIT_FAILURE);
     }
 
-    std::cout << "[Client] Empfangenes Event " << (int)msg.code << " Wert " << msg.value.sival_int << std::endl;
+    //std::cout << "[DispatcherClient] Empfangenes Event " << (int)msg.code << " Wert " << msg.value.sival_int << std::endl;
 
     return { msg.code, msg.value.sival_int };
 }
@@ -50,12 +50,12 @@ DispatcherClient::Event DispatcherClient::listen() {
 void DispatcherClient::sendEvent(int code, int value) {
     int dispatcherCoid = name_open(DISPATCHER_NAME, 0);
     if (dispatcherCoid < 0) {
-        perror("[Client] name_open");
+        perror("[DispatcherClient] name_open");
         exit(EXIT_FAILURE);
     }
 
     if (MsgSendPulse(dispatcherCoid, -1, code, value) < 0) {
-        perror("[Client] MsgSend");
+        perror("[DispatcherClient] MsgSend");
         exit(EXIT_FAILURE);
     }
 
@@ -65,12 +65,12 @@ void DispatcherClient::sendEvent(int code, int value) {
 void DispatcherClient::sendSubscriptionMessage(int code, int value) {
 	int dispatcherSubscriptionCoid = name_open(DISPATCHER_SUBSCRIBE, 0);
 	if (dispatcherSubscriptionCoid < 0) {
-		perror("[Client] name_open");
+		perror("[DispatcherClient] name_open");
 		exit(EXIT_FAILURE);
 	}
 
 	if (MsgSendPulse(dispatcherSubscriptionCoid, -1, code, value) < 0) {
-		perror("[Client] MsgSend");
+		perror("[DispatcherClient] MsgSend");
 		exit(EXIT_FAILURE);
 	}
 
@@ -87,7 +87,7 @@ void DispatcherClient::unsubscribe(int eventType) {
 
 void DispatcherClient::kill() {
     if (MsgSendPulse(m_coid, -1, KILL_THREAD, 0) < 0) {
-        perror("[Client] MsgSend");
+        perror("[DispatcherClient] MsgSend");
         exit(EXIT_FAILURE);
     }
 }

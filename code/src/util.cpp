@@ -59,11 +59,13 @@ bool receiveAppPulse(int chid, void* pulse, int pulseSize, struct _msg_info* msg
 				}
 				else {
 					printf("[util:recieveAppPulse] unexpected system pulse. Name \"%s\" Code %d Value %d\n", sysPulseCodeToString(msg->code), msg->code, msg->value.sival_int);
-					break;
 				}
+				continue;
 			}
 			else {
+				//std::cout << "[util:recieveAppPulse] received event type: " << (int)msg->code << std::endl;
 				gotAppPulse = true;
+				continue;
 			}
 		}
 		if ((_IO_BASE <= msg->type) && (msg->type <= _IO_MAX)) {
@@ -71,10 +73,9 @@ bool receiveAppPulse(int chid, void* pulse, int pulseSize, struct _msg_info* msg
 			handleQnxIoMsg(*msg, rcvid);
 			continue;
 		}
-		printf("Receiver: Unexpected message type 0x%04X\n", msg->type);
+		printf("Receiver: Unexpected message type 0x%04X, rcvid %X\n", msg->type, rcvid);
 		MsgError(rcvid,EPERM);
 	}
-
 
 	return gotAppPulse;
 }

@@ -8,6 +8,12 @@
 #ifndef EVENTS_H
 #define EVENTS_H
 
+#define CONTEXT_NAME_LB1 "LB1"
+#define CONTEXT_NAME_LB2 "LB2"
+#define CONTEXT_NAME_LB3 "LB3"
+#define CONTEXT_NAME_LB4 "LB4"
+// ... all context gns names here ... //
+
 enum Event {
 	ISR_MSG,						// InterruptEvent
 	LB1,							// val: 0 not interrupted - val: 1 interrupted

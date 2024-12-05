@@ -3,10 +3,10 @@
 
 #include <iostream>
 
-SensorContext::SensorContext(std::vector<int> SensorKontextID, const char* SensorKontextName)
-: m_sensorEventIDs(SensorKontextID), m_sensorKontextName(SensorKontextName)
+SensorContext::SensorContext(std::vector<int> SensorKontextID, const char* sensorContextGNSName)
+: m_sensorEventIDs(SensorKontextID), m_sensorContextGNSName(sensorContextGNSName)
 {
-    m_contextCHID = name_attach(NULL, SensorKontextName , 0);
+    m_contextCHID = name_attach(NULL, m_sensorContextGNSName , 0);
     if (m_contextCHID == NULL) {
         perror("m_dispatchChannel");
         exit(EXIT_FAILURE);
@@ -20,7 +20,7 @@ SensorContext::SensorContext(std::vector<int> SensorKontextID, const char* Senso
 
 SensorContext::~SensorContext() {
     // thread wird KILL_THREAD gesendet
-    int coid = name_open(m_sensorKontextName, 0);
+    int coid = name_open(m_sensorContextGNSName, 0);
     if (coid != -1) {
         MsgSendPulse(coid, -1, KILL_THREAD, 0);
     }
@@ -75,11 +75,14 @@ void SensorContext::subscriptionRoutine() {
 void SensorContext::forwardingEventRoutine() {
 
 	for (auto& eventType : m_sensorEventIDs) {
+		//std::cout << "[SensorContext] forwardingEventRoutine subscribing to event.type: " << eventType << std::endl;
 		subscribe(eventType);
 	}
 
     while (true) {
         DispatcherClient::Event event = listen();
+
+        //std::cout << "[SensorContext] forwardingEventRoutine got event.type: " << event.type << std::endl;
 
         if (event.type == KILL_THREAD) {
         	return;

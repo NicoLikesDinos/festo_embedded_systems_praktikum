@@ -14,6 +14,8 @@
 #include "DispatcherClient.h"
 #include "SensorContext.h"
 #include "MotorContext.h"
+#include "SensorContext.h"
+#include "Item.h"
 
 bool pusherTest(Sensors* sensors, Actors* actors) {
 	actors->deactivateJunction();
@@ -135,8 +137,9 @@ int main(int argc, char** args) {
 	std::cout << "[Main] Hello World!!!" << std::endl;
 
 	ThreadCtl( _NTO_TCTL_IO, 0);
+	//DecoderTest();
+	//DispatcherTest();
 
-	Dispatcher dispatcher;
 	g_actors = new Actors();
 
 	Actors actors;
@@ -150,13 +153,10 @@ int main(int argc, char** args) {
 
 	std::cout << "[Main] Sensors and actors initialized!" << std::endl;
 
-	DispatcherTest();
-
 	std::cout << "hi" << std::endl;
 
-	return 0;
+	ItemAndSensorContextTest();
 
-	//DecoderTest();
 	//return 0;
 
 	bool isPusher = pusherTest(&sensors, &actors);

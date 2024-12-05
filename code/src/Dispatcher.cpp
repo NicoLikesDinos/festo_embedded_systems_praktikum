@@ -65,16 +65,21 @@ Dispatcher::~Dispatcher() {
 
 void Dispatcher::dispatchRoutine() {
     while (true) {
+        //std::cout << "[Dispatcher] starting brv" << std::endl;
     	_pulse msg;
         if (!receiveAppPulse(m_dispatchChannel->chid, &msg, sizeof(_pulse), nullptr)) {
+            //std::cout << "[Dispatcher] got sys message" << std::endl;
         	continue;
         }
+        //std::cout << "[Dispatcher] got app message" << std::endl;
 
         if (msg.code == KILL_THREAD) {
+            std::cout << "[Dispatcher] dispatchRoutine thread killed" << std::endl;
         	return;
         }
         //else if (msg.code == DISPATCHER_TEST_EVENT) {
-            dispatchEvent(msg.code, msg.value.sival_int);
+		//std::cout << "[Dispatcher] dispatching event type: " << GET_EVENT_TYPE(msg.code) << std::endl;
+           dispatchEvent(msg.code, msg.value.sival_int);
         //}
         //else {
         //    std::cout << "[Dispatcher] Unknown event received - no handler implemented" << std::endl;
@@ -93,6 +98,7 @@ void Dispatcher::subscriptionRoutine() {
         	return;
         }
 		else if (SUBSCRIBE_CHECK(msg.code)) {
+			//std::cout << "[Dispatcher] got subscription to type: " << GET_EVENT_TYPE(msg.code) << std::endl;
 			registerClient(msg.value.sival_int, msg.value.sival_int, GET_EVENT_TYPE(msg.code));
 		}
 		else {

@@ -17,6 +17,8 @@ public:
     	int value;
     };
     
+    void kill();
+
 protected:
 
     int m_coid;
@@ -28,7 +30,6 @@ protected:
     void sendEvent(int code, int value);
     void subscribe(int eventType);
     void unsubscribe(int eventType);
-    void kill();
 
 private:
     void sendSubscriptionMessage(int code, int value);
