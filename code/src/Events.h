@@ -35,6 +35,7 @@ enum InternalEvent {
 	CONNECTION_EST,
 	E_STOP_CLR,
 	LEAVING_MSG,
+	SET_LIGHT,						// val: light setting (enum - LightContext.h)
 
 	INTERNAL_EVENT_END
 };
