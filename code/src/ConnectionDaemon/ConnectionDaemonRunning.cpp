@@ -7,12 +7,7 @@
 
 #include "ConnectionDaemonRunning.h"
 
-ConnectionDaemonRunning::ConnectionDaemonRunning() {
-	// TODO Auto-generated constructor stub
 
-}
+ConnectionDaemonRunning::~ConnectionDaemonRunning() {}
 
-ConnectionDaemonRunning::~ConnectionDaemonRunning() {
-	// TODO Auto-generated destructor stub
-}
 

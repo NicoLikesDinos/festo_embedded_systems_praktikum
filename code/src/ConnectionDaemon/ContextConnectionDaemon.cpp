@@ -6,13 +6,21 @@
  */
 
 #include "ContextConnectionDaemon.h"
+#include "ConnectionDaemonPseudoStartState.h"
+#include "ContextConnectionDaemonData.h"
 
-ContextConnectionDaemon::ContextConnectionDaemon() {
-	// TODO Auto-generated constructor stub
+ContextConnectionDaemon::ContextConnectionDaemon(Actions *shared_action) : action(shared_action) {
+	state = new ConnectionDaemonPseudoStartState();
+	state->setData(&data);
+	state->setAction(shared_action);
 
+	state->enterViaPseudoStart();
 }
 
 ContextConnectionDaemon::~ContextConnectionDaemon() {
-	// TODO Auto-generated destructor stub
+	delete state;
 }
+
+
+
 

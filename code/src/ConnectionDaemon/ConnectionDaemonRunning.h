@@ -12,6 +12,8 @@ class ConnectionDaemonRunning : public BaseStateConnectionDaemon{
 public:
 	ConnectionDaemonRunning();
 	virtual ~ConnectionDaemonRunning();
+
+
 };
 
 #endif /* CONNECTIONDAEMON_CONNECTIONDAEMONRUNNING_H_ */

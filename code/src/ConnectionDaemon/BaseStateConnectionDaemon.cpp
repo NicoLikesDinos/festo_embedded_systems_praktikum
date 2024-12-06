@@ -6,7 +6,7 @@
  */
 
 #include "BaseStateConnectionDaemon.h"
-
+#include "ConnectionDaemonPseudoStartState.h".h"
 
 BaseStateConnectionDaemon::~BaseStateConnectionDaemon() {}
 
@@ -19,7 +19,6 @@ void BaseStateConnectionDaemon::setAction(ActionsConnectionDaemon *action){
 }
 
 void BaseStateConnectionDaemon::enterViaPseudoStart(){
-	//TODO: set First timer!
-    new(this) ConnectionDaemonRunning;
+    new(this) ConnectionDaemonPseudoStartState;
     enterByDefaultEntryPoint();
 }

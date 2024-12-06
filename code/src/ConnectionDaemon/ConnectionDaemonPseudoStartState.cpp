@@ -6,13 +6,18 @@
  */
 
 #include "ConnectionDaemonPseudoStartState.h"
+#include "ConnectionDaemonRunning.h"
 
 ConnectionDaemonPseudoStartState::ConnectionDaemonPseudoStartState() {
 	// TODO Auto-generated constructor stub
 
 }
 
-ConnectionDaemonPseudoStartState::~ConnectionDaemonPseudoStartState() {
-	// TODO Auto-generated destructor stub
+ConnectionDaemonPseudoStartState::~ConnectionDaemonPseudoStartState() {}
+
+void entry(){
+	//TODO: set First timer!
+	new(this) ConnectionDaemonRunning;
+	enterByDeafultEntryPoint();
 }
 
