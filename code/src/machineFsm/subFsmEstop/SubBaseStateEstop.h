@@ -9,6 +9,8 @@
 #define SRC_MACHINEFSM_SUBFSMESTOP_SUBBASESTATEESTOP_H_
 
 #include <iostream>
+#include "../ActionsMachine.h"
+#include "../ContextMachineData.h"
 #include"../subFsmCommon/TriggerProcessingState.h"
 
 
