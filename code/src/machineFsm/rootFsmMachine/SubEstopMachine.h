@@ -12,8 +12,23 @@
 
 class SubEstopMachine: public BaseStateRootMachine {
 public:
-	SubEstopMachine();
-	virtual ~SubEstopMachine();
+    void enterByDefaultEntryPoint() override;
+    void enterByConEstEntryPoint() override;
+    void enterByExternalEstopEntryPoint() override;
+
+    void leavingState() override;
+
+    void handleDefaultExit(const TriggerProcessingState &handled) override;
+
+    void entry() override;
+
+    void connectionLost(uint32_t val) override;
+    void extEstop(uint32_t val) override;
+    void intEstop(uint32_t val) override;
+    void extEstopReset(uint32_t val) override;
+    void resetShort(uint32_t val) override;
+
+    void timerEvent(uint32_t val) override;
 };
 
 #endif /* SRC_MACHINEFSM_ROOTFSMMACHINE_SUBESTOPMACHINE_H_ */

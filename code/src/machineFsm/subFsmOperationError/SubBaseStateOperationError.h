@@ -8,6 +8,7 @@
 #ifndef SRC_MACHINEFSM_SUBFSMOPERATIONERROR_SUBBASESTATEOPERATIONERROR_H_
 #define SRC_MACHINEFSM_SUBFSMOPERATIONERROR_SUBBASESTATEOPERATIONERROR_H_
 
+#include <iostream>
 #include"../subFsmCommon/TriggerProcessingState.h"
 
 class SubBaseStateOperationError {

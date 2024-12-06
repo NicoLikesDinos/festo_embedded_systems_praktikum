@@ -14,11 +14,11 @@ void SubExtEstopInit::entry(){
 TriggerProcessingState SubExtEstopInit::intEstop(uint32_t val){
 	if(val == 1){
 		leavingState();
-		action->send(EXT_ESTOP, 0);
+		action->send(EXT_ESTOP, 1);
 		new(this) SubEstopInBoth;
 		enterByDefaultEntryPoint();
 	}
-	return TriggerProcessingState::consumed;
+	return TriggerProcessingState::pending;
 }
 
 TriggerProcessingState SubExtEstopInit::extEstop(uint32_t val){
@@ -28,5 +28,5 @@ TriggerProcessingState SubExtEstopInit::extEstop(uint32_t val){
 		enterByDefaultEntryPoint();
 		return TriggerProcessingState::consumed;
 	}
-	return TriggerProcessingState::consumed;
+	return TriggerProcessingState::pending;
 }

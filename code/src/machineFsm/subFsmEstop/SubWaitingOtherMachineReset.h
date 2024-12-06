@@ -9,6 +9,12 @@
 #define SRC_MACHINEFSM_SUBFSMESTOP_SUBWAITINGOTHERMACHINERESET_H_
 
 class SubWaitingOtherMachineReset: public SubBaseStateEstop {
+
+	TriggerProcessingState extEstopReset(uint32_t val) override;
+
+	TriggerProcessingState intEstop(uint32_t val) override;
+
+	TriggerProcessingState extEstop(uint32_t val) override;
 };
 
 #endif /* SRC_MACHINEFSM_SUBFSMESTOP_SUBWAITINGOTHERMACHINERESET_H_ */
