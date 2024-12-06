@@ -18,7 +18,7 @@ void BaseStateConnectionDaemon::setAction(ActionsConnectionDaemon *action){
     this->action = action;
 }
 
-void BaseStateRootMachine::enterViaPseudoStart(){
+void BaseStateConnectionDaemon::enterViaPseudoStart(){
 	//TODO: set First timer!
     new(this) ConnectionDaemonRunning;
     enterByDefaultEntryPoint();

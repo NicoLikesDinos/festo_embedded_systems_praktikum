@@ -29,6 +29,12 @@ public:
 	// no enterViaDeepHistory possible here
 	// no end state so no handleDefaultExit
 
+
+	// entry/exit-actions
+	virtual void entry(){};
+	virtual void exit(){};
+
+
 	//Trigger
 	virtual void timerEventConCheck(uint32_t val){};
 	virtual void timerEventConCheckWaitTimeout(uint32_t val){};
