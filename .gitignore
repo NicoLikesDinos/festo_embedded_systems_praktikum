@@ -4,3 +4,8 @@ code/.project
 code/build
 .project
 *.bkp
+code/src/.cproject
+build/armv7le-debug/esesesese
+build/armv7le-debug/src/esesesese.d
+build/armv7le-debug/src/esesesese.o
+Makefile
