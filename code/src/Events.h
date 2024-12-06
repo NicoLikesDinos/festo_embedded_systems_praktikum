@@ -104,6 +104,7 @@ enum ControlEvent {
 	RUNNING,
 	PAUSE,
 	KILL_THREAD,
+	TIMER_EXPIRED,
 
 	CONTROL_EVENT_END
 };
