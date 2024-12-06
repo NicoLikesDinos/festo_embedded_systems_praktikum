@@ -119,6 +119,11 @@ struct ErrorPayload{
 		MAX_VAL_POSITIONS
 	};
 
+	// used to convert ErrorPayload to int for sendEvent()
+	operator int() {
+		return *(int*)this;
+	}
+
 	uint16_t itemID;
 	Positions position;
 };
