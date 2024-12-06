@@ -29,6 +29,9 @@ public:
     virtual void lampsShowCalibrationErrClr();
     virtual void lampsShowConnectionLost();
     virtual void lampsShowSolvedNoReset();
+    virtual void lampsShowEstop();
+    virtual void setLampsCheckSensorsClr();
+    virtual void setLampsWaitingEstopReset();
     virtual bool checkErrorSolved(ErrorPayload payload);
     virtual bool checkCalibrationData();
 };

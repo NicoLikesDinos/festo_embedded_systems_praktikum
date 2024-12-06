@@ -11,6 +11,11 @@
 #include "SubBaseStateEstop.h"
 
 class SubExtEstopInit: public SubBaseStateEstop {
+	void entry() override;
+
+	TriggerProcessingState intEstop(uint32_t val) override;
+
+	TriggerProcessingState extEstop(uint32_t val) override;
 };
 
 #endif /* SRC_MACHINEFSM_SUBFSMESTOP_SUBEXTESTOPINIT_H_ */
