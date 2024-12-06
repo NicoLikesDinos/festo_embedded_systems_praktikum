@@ -33,7 +33,7 @@ private:
 
     void registerPiece(int coid);
     void unregisterPiece(int coid);
-    void forwardEvent(int eventType, int value);
+    void forwardEvent(Event event);
     void subscriptionRoutine();
     void forwardingEventRoutine();
 };
