@@ -8,6 +8,8 @@
 #ifndef SRC_MACHINEFSM_ROOTFSMMACHINE_BASESTATEROOTMACHINE_H_
 #define SRC_MACHINEFSM_ROOTFSMMACHINE_BASESTATEROOTMACHINE_H_
 
+#include <iostream>
+
 class BaseStateRootMachine {
 protected:
     ContextMachineData *data;

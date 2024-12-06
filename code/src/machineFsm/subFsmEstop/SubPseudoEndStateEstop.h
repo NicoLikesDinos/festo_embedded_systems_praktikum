@@ -11,7 +11,7 @@
 
 class SubPseudoEndStateEstop: public SubBaseStateEstop {
 public:
-	bool isPseudoStartState() override {return true;};
+	bool isPseudoEndState() override {return true;};
 };
 
 

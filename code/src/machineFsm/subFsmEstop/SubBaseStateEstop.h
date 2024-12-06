@@ -8,7 +8,9 @@
 #ifndef SRC_MACHINEFSM_SUBFSMESTOP_SUBBASESTATEESTOP_H_
 #define SRC_MACHINEFSM_SUBFSMESTOP_SUBBASESTATEESTOP_H_
 
+#include <iostream>
 #include"../subFsmCommon/TriggerProcessingState.h"
+
 
 class SubBaseStateEstop {
 

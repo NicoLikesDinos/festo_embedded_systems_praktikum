@@ -7,3 +7,26 @@
 
 #include "SubExtEstopInit.h"
 
+void SubExtEstopInit::entry(){
+	action->lampsShowEstop();
+}
+
+TriggerProcessingState SubExtEstopInit::intEstop(uint32_t val){
+	if(val == 1){
+		leavingState();
+		action->send(EXT_ESTOP, 1);
+		new(this) SubEstopInBoth;
+		enterByDefaultEntryPoint();
+	}
+	return TriggerProcessingState::pending;
+}
+
+TriggerProcessingState SubExtEstopInit::extEstop(uint32_t val){
+	if(val == 0){
+		leavingState();
+		new(this) SubEstopInBoth;
+		enterByDefaultEntryPoint();
+		return TriggerProcessingState::consumed;
+	}
+	return TriggerProcessingState::pending;
+}

@@ -7,3 +7,32 @@
 
 #include "SubWaitingOwnMachineReset.h"
 
+TriggerProcessingState SubWaitingOwnMachineReset::resetShort(uint32_t val){
+	leavingState();
+	action->send(EXT_ESTOP_RESET);
+	action->setLampsEstopCleared();
+	action->send(E_STOP_CLR);
+	new(this) SubPseudoEndStateEstop;
+	enterByDefaultEntryPoint();
+	return TriggerProcessingState::endstatereached;
+}
+
+TriggerProcessingState SubWaitingOwnMachineReset::intEstop(uint32_t val){
+	if(val == 1){
+		leavingState();
+		new(this) SubIntEstopInit;
+		enterByDefaultEntryPoint();
+		return TriggerProcessingState::consumed;
+	}
+	return TriggerProcessingState::pending;
+}
+
+TriggerProcessingState SubWaitingOwnMachineReset::extEstop(uint32_t val){
+	if(val == 1){
+		leavingState();
+		new(this) SubExtEstopInit;
+		enterByDefaultEntryPoint();
+		return TriggerProcessingState::consumed;
+	}
+	return TriggerProcessingState::pending;
+}

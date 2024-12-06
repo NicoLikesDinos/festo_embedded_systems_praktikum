@@ -7,3 +7,40 @@
 
 #include "SubCheckSensorsClear.h"
 
+void SubCheckSensorsClear::entry(){
+	action->setLampsCheckSensorsClr();
+	action->setRepeatingTimer();
+}
+
+TriggerProcessingState SubCheckSensorsClear::timerEvent(uint32_t val){
+	if(val == action->allSensorsClear()){
+		leavingState();
+		action->stopRepeatingTimer();
+		action->setLampsWaitingEstopReset();
+		new(this) SubWaitingForReset;
+		enterByDefaultEntryPoint();
+	}
+	return TriggerProcessingState::consumed;
+}
+
+TriggerProcessingState SubCheckSensorsClear::intEstop(uint32_t val){
+	if(val == 1){
+		leavingState();
+		action->stopRepeatingTimer();
+		new(this) SubIntEstopInit;
+		enterByDefaultEntryPoint();
+		return TriggerProcessingState::consumed;
+	}
+	return TriggerProcessingState::pending;
+}
+
+TriggerProcessingState SubCheckSensorsClear::extEstop(uint32_t val){
+	if(val == 1){
+		leavingState();
+		action->stopRepeatingTimer();
+		new(this) SubExtEstopInit;
+		enterByDefaultEntryPoint();
+		return TriggerProcessingState::consumed;
+	}
+	return TriggerProcessingState::pending;
+}

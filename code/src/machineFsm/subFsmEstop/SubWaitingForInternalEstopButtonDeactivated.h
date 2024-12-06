@@ -11,6 +11,10 @@
 #include "SubBaseStateEstop.h"
 
 class SubWaitingForInternalEstopButtonDeactivated: public SubBaseStateEstop {
+
+	TriggerProcessingState intEstop(uint32_t val) override;
+
+	TriggerProcessingState extEstop(uint32_t val) override;
 };
 
 #endif /* SRC_MACHINEFSM_SUBFSMESTOP_SUBWAITINGFORINTERNALESTOPBUTTONDEACTIVATED_H_ */
