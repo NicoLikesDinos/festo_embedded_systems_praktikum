@@ -8,6 +8,8 @@
 #ifndef SRC_MACHINEFSM_ROOTFSMMACHINE_BASESTATEROOTMACHINE_H_
 #define SRC_MACHINEFSM_ROOTFSMMACHINE_BASESTATEROOTMACHINE_H_
 
+#include <iostream>
+
 class BaseStateRootMachine {
 protected:
     ContextMachineData *data;
@@ -27,6 +29,8 @@ public:
 
     virtual void enterByDefaultEntryPoint(){entry();};
     virtual void enterByDefaultEntryPoint(uint32_t val){entry();};
+    virtual void enterByConEstEntryPoint(){};
+    virtual void enterByExternalEstopEntryPoint(){};
 
     virtual void leavingState(){exit();};
 

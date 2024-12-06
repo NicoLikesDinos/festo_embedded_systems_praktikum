@@ -130,7 +130,7 @@ void DispatcherTest() {
 	//TestClient client1;
 	//std::thread clientThread = std::thread(&TestClient::handleEvents, &client1);
 
-	SensorContext context({1, 4}, "testContext");
+	SensorContext context({1, 4}, "testContext", ErrorPayload::Positions::UNKNOWN);
 
 	sleep(1);
 

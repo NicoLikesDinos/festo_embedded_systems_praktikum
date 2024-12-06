@@ -25,6 +25,7 @@ protected:
     //virtual void handleEvents() = 0;
 
     Event listen();
+    void sendEvent(Event event);
     void sendEvent(int code, int value);
     void subscribe(int eventType);
     void unsubscribe(int eventType);

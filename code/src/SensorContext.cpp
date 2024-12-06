@@ -3,8 +3,8 @@
 
 #include <iostream>
 
-SensorContext::SensorContext(std::vector<int> SensorKontextID, const char* sensorContextGNSName)
-: m_sensorEventIDs(SensorKontextID), m_sensorContextGNSName(sensorContextGNSName)
+SensorContext::SensorContext(std::vector<int> sensorEventIDs, const char* sensorContextGNSName, ErrorPayload::Positions sensorPosition)
+: m_sensorEventIDs(sensorEventIDs), m_sensorContextGNSName(sensorContextGNSName), m_sensorPosition(sensorPosition), m_sensorBlocked(false)
 {
     m_contextCHID = name_attach(NULL, m_sensorContextGNSName , 0);
     if (m_contextCHID == NULL) {
@@ -42,15 +42,18 @@ void SensorContext::unregisterPiece(int coid) {
     m_pieces.remove(coid);
 }
 
-void SensorContext::forwardEvent(int eventType, int value) {
+void SensorContext::forwardEvent(Event event) {
     if(m_pieces.empty()) {
-    	// if im error zustand
-    		// return
-    	// if im normalen modus
-    		// fehler and dispatcher schicken
-    	return;
+    	if (!m_errorState) {
+    		ErrorPayload errorPayload;
+			errorPayload.position = m_sensorPosition;
+			sendEvent(ERROR_UNEXPECTED_EVENT, *(int*)&errorPayload);
+    	}
     }
-    MsgSendPulse(m_pieces.front(), -1, eventType, value);
+    else
+    {
+    	MsgSendPulse(m_pieces.front(), -1, event.type, event.value);
+    }
 }
 
 void SensorContext::subscriptionRoutine() {
@@ -80,7 +83,7 @@ void SensorContext::forwardingEventRoutine() {
 	}
 
     while (true) {
-        DispatcherClient::Event event = listen();
+        Event event = listen();
 
         //std::cout << "[SensorContext] forwardingEventRoutine got event.type: " << event.type << std::endl;
 
@@ -88,16 +91,23 @@ void SensorContext::forwardingEventRoutine() {
         	return;
         }
 
-        // if event.type == error
-        	// fehler modus
-        // if event.type == error_clear
-        	// normaler modus
-
-        // if value == true
-        	// sensorblocked = true
-        // if value == false
-        	// sensorblocked = false
-
-        forwardEvent(event.type, event.value);
+        if (ERROR_EVENT_START < event.type && event.type < ERROR_EVENT_END) {
+        	if (m_errorState && event.type == ERROR_CLR) {
+        		// eigentlich war es so gedacht dass eine sensorContext klasse mehrere event typen verarbeiten kann. hier ist das momentan nicht möglich
+        		sendEvent(m_sensorEventIDs[0], m_sensorBlocked);
+        		m_errorState = false;
+        	}
+        	else {
+        		m_errorState = true;
+        	}
+        }
+        else {
+        	m_sensorBlocked = event.value;
+            forwardEvent(event);
+        }
     }
+}
+
+bool SensorContext::checkIfClear() {
+	return !m_sensorBlocked;
 }

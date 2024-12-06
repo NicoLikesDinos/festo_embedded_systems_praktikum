@@ -19,7 +19,7 @@ void ActionsMachine::send(Event event, int value = 0){
 
 
 void ActionsMachine::deleteItem(Event event){
-	sendEvent(event);
+	sendEvent(event);//send to delete Item
 }
 
 
@@ -29,16 +29,16 @@ bool ActionsMachine::checkErrorSolved(ErrorPayload payload){
 		return m_references.lb1->checkIfClear();
 		break;
 	case ErrorPayload::LB2:
-		return m_references.lb2->checkIfClean();
+		return m_references.lb2->checkIfClear();
 		break;
 	case ErrorPayload::LB3:
-		return m_references.lb3->checkIfClean();
+		return m_references.lb3->checkIfClear();
 		break;
 	case ErrorPayload::LB4:
-		return m_references.lb4->checkIfClean();
+		return m_references.lb4->checkIfClear();
 		break;
 	case ErrorPayload::HEIGHT_SENSOR:
-		return m_references.heightSensor->checkIfClean();
+		return m_references.heightSensor->checkIfClear();
 		break;
 	default:
 		std::cout << "checkErrorSolved no sensor to check!!!" << std::endl;

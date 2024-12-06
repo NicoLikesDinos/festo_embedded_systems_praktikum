@@ -25,11 +25,17 @@ public:
     virtual void lampsShowErrorClr();
     virtual void send(Event event, int value = 0);
     virtual void deleteItem(ErrorPayload payload);
+    virtual void deleteAllItems();
     virtual void lampsShowCalibrationError();
     virtual void lampsShowCalibrationErrClr();
     virtual void lampsShowConnectionLost();
     virtual void lampsShowSolvedNoReset();
+    virtual void lampsShowEstop();
+    virtual void setLampsEstopCleared();
+    virtual void setLampsCheckSensorsClr();
+    virtual void setLampsWaitingEstopReset();
     virtual bool checkErrorSolved(ErrorPayload payload);
+    virtual bool allSensorsClear();
     virtual bool checkCalibrationData();
 };
 

@@ -1,0 +1,37 @@
+/*
+ * SubWaitingOtherMachineReset.cpp
+ *
+ *  Created on: 06.12.2024
+ *      Author: pfks9
+ */
+
+#include "SubWaitingOtherMachineReset.h"
+
+TriggerProcessingState SubWaitingOtherMachineReset::extEstopReset(uint32_t val){
+	leavingState();
+	action->setLampsEstopCleared();
+	action->send(E_STOP_CLR);
+	new(this) SubPseudoEndStateEstop;
+	enterByDefaultEntryPoint();
+	return TriggerProcessingState::endstatereached;
+}
+
+TriggerProcessingState SubWaitingOtherMachineReset::intEstop(uint32_t val){
+	if(val == 1){
+		leavingState();
+		new(this) SubIntEstopInit;
+		enterByDefaultEntryPoint();
+		return TriggerProcessingState::consumed;
+	}
+	return TriggerProcessingState::pending;
+}
+
+TriggerProcessingState SubWaitingOtherMachineReset::extEstop(uint32_t val){
+	if(val == 1){
+		leavingState();
+		new(this) SubExtEstopInit;
+		enterByDefaultEntryPoint();
+		return TriggerProcessingState::consumed;
+	}
+	return TriggerProcessingState::pending;
+}

@@ -1,0 +1,47 @@
+/*
+ * SubWaitingForReset.cpp
+ *
+ *  Created on: 06.12.2024
+ *      Author: pfks9
+ */
+
+#include "SubWaitingForReset.h"
+
+void SubWaitingForReset::entry(){
+	action->deleteAllItems();
+}
+
+TriggerProcessingState SubWaitingForReset::resetShort(uint32_t val){
+	leavingState();
+	action->send(EXT_ESTOP_RESET);
+	new(this) SubWaitingOtherMachineReset;
+	enterByDefaultEntryPoint();
+	return TriggerProcessingState::consumed;
+}
+
+TriggerProcessingState SubWaitingForReset::extEstopReset(uint32_t val){
+	leavingState();
+	new(this) SubWaitingOwnMachineReset;
+	enterByDefaultEntryPoint();
+	return TriggerProcessingState::consumed;
+}
+
+TriggerProcessingState SubWaitingForReset::intEstop(uint32_t val){
+	if(val == 1){
+		leavingState();
+		new(this) SubIntEstopInit;
+		enterByDefaultEntryPoint();
+		return TriggerProcessingState::consumed;
+	}
+	return TriggerProcessingState::pending;
+}
+
+TriggerProcessingState SubWaitingForReset::extEstop(uint32_t val){
+	if(val == 1){
+		leavingState();
+		new(this) SubExtEstopInit;
+		enterByDefaultEntryPoint();
+		return TriggerProcessingState::consumed;
+	}
+	return TriggerProcessingState::pending;
+}

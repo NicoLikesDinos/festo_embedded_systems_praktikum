@@ -47,6 +47,10 @@ DispatcherClient::Event DispatcherClient::listen() {
     return { msg.code, msg.value.sival_int };
 }
 
+void DispatcherClient::sendEvent(Event event) {
+	sendEvent(event.type, event.value);
+}
+
 void DispatcherClient::sendEvent(int code, int value) {
     int dispatcherCoid = name_open(DISPATCHER_NAME, 0);
     if (dispatcherCoid < 0) {

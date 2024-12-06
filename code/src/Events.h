@@ -8,6 +8,8 @@
 #ifndef EVENTS_H
 #define EVENTS_H
 
+#include <iostream>
+
 #define CONTEXT_NAME_LB1 "LB1"
 #define CONTEXT_NAME_LB2 "LB2"
 #define CONTEXT_NAME_LB3 "LB3"
@@ -107,7 +109,7 @@ enum ControlEvent {
 };
 
 struct ErrorPayload{
-	enum Positions : uint16_t{
+	enum Positions : uint16_t {
 		UNKNOWN,
 		LB1,
 		LB2,
@@ -116,6 +118,11 @@ struct ErrorPayload{
 		HEIGHT_SENSOR,
 		MAX_VAL_POSITIONS
 	};
+
+	// used to convert ErrorPayload to int for sendEvent()
+	operator int() {
+		return *(int*)this;
+	}
 
 	uint16_t itemID;
 	Positions position;

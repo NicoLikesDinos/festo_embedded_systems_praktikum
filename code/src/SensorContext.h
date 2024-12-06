@@ -12,15 +12,15 @@
 class SensorContext : public DispatcherClient
 {
 public:
-    SensorContext(std::vector<int> sensorKontextID, const char* sensorContextGNSName);
+    SensorContext(std::vector<int> sensorEventIDs, const char* sensorContextGNSName, ErrorPayload::Positions sensorPosition);
     ~SensorContext();
 
-    void handleEvents() {}
     bool checkIfClear();
 
 private:
     std::vector<int> m_sensorEventIDs;
     const char* m_sensorContextGNSName;
+    ErrorPayload::Positions m_sensorPosition;
 
     std::list<int> m_pieces;// wird mit Channel IDs der Werkstücke gefüllt
 
@@ -28,9 +28,12 @@ private:
     std::thread m_dispatchThread;
     std::thread m_subscriptionThread;
 
+    bool m_sensorBlocked;
+    bool m_errorState;
+
     void registerPiece(int coid);
     void unregisterPiece(int coid);
-    void forwardEvent(int eventType, int value);
+    void forwardEvent(Event event);
     void subscriptionRoutine();
     void forwardingEventRoutine();
 };
