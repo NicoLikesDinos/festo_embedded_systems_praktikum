@@ -27,7 +27,7 @@ ButtonContext::~ButtonContext() {
 	m_buttonHandlingThread.join();
 }
 
-void ButtonContext::handleButton(int button, int pressedEvent, int value) {
+void ButtonContext::handleButton(int button, int shortPressedEvent, int longPressedEvent, int value) {
 	if (value == BUTTON_PRESSED) {
 		m_buttonPressedTimestamps[button] = std::chrono::system_clock::now();
 	}
@@ -40,10 +40,10 @@ void ButtonContext::handleButton(int button, int pressedEvent, int value) {
 		auto periode = std::chrono::duration_cast<std::chrono::seconds>(stopTime - m_buttonPressedTimestamps[button]).count();
 
 		if (periode < LONG_PRESS_SECONDS) {
-			sendEvent(pressedEvent, SHORT_PRESS_VALUE);
+			sendEvent(shortPressedEvent, SHORT_PRESS_VALUE);
 		}
 		else {
-			sendEvent(pressedEvent, LONG_PRESS_VALUE);
+			sendEvent(longPressedEvent, LONG_PRESS_VALUE);
 		}
 
 		m_buttonPressedTimestamps[button] = std::chrono::system_clock::time_point::min();
@@ -60,13 +60,13 @@ void ButtonContext::buttonHandlingRoutine() {
 
 		switch (event.type) {
 		case START_BUTTON:
-			handleButton(START, START_BUTTON_PRESSED, event.value);
+			handleButton(START, START_SHORT, START_LONG, event.value);
 			break;
 		case STOP_BUTTON:
-			handleButton(STOP, STOP_BUTTON_PRESSED, event.value);
+			handleButton(STOP, STOP_SHORT, STOP_LONG, event.value);
 			break;
 		case RESET_BUTTON:
-			handleButton(RESET, RESET_BUTTON_PRESSED, event.value);
+			handleButton(RESET, RESET_SHORT, RESET_LONG, event.value);
 			break;
 		default:
 			break;

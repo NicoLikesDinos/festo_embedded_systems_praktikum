@@ -8,7 +8,40 @@
 #ifndef EVENTS_H
 #define EVENTS_H
 
-enum Event {
+#define CONTEXT_NAME_LB1 "LB1"
+#define CONTEXT_NAME_LB2 "LB2"
+#define CONTEXT_NAME_LB3 "LB3"
+#define CONTEXT_NAME_LB4 "LB4"
+// ... all context gns names here ... //
+
+enum InternalEvent {
+	INTERNAL_EVENT_START = -1,
+
+	START_SHORT,					// val: ignored
+	STOP_SHORT,						// val: ignored
+	RESET_SHORT,					// val: ignored
+	START_LONG,						// val: ignored
+	STOP_LONG,						// val: ignored
+	RESET_LONG,						// val: ignored
+	HS_SAMPLING_RATE,				// val: rate in Hz
+	HS_SAMPLE,						// val: ADC value
+	MESSAGE_INIT_PIECE,				// val: struct item values
+	END_SLIDE_MSG,					// val: item values
+	END_BELT_MSG,					// val: item values
+	REQUEST_BELT_SPEED,				// val: WS_ID, requested speed / unregiste
+	SORTING_REQUEST,				// val: on F1: 0-7 WS-type - on F2: both 0-7 WS-types and WS-IDrF
+	SORTING_ANSWER,					// val: 0 false - val: 1 true
+	CONNECTION_LOST,
+	CONNECTION_EST,
+	E_STOP_CLR,
+	LEAVING_MSG,
+
+	INTERNAL_EVENT_END
+};
+
+enum HalEvents {
+	HAL_EVENT_START = INTERNAL_EVENT_END - 1,
+
 	ISR_MSG,						// InterruptEvent
 	LB1,							// val: 0 not interrupted - val: 1 interrupted
 	LB2,							// val: 0 not interrupted - val: 1 interrupted
@@ -20,19 +53,13 @@ enum Event {
 	START_BUTTON,					// val: 0 not pressed - val: 1 pressed
 	STOP_BUTTON,					// val: 0 not pressed - val: 1 pressed
 	RESET_BUTTON,					// val: 0 not pressed - val: 1 pressed
-	START_BUTTON_PRESSED,			// val: 0 short press - val: 1 long press
-	STOP_BUTTON_PRESSED,			// val: 0 short press - val: 1 long press
-	RESET_BUTTON_PRESSED,			// val: 0 short press - val: 1 long press
-	SUBSCRIBE,						// val: channel_id
-	UNSUBSCRIBE,					// val: channel_id
-	SORTING_REQUEST,				// val: on F1: 0-7 WS-type - on F2: both 0-7 WS-types and WS-ID
-	HS_SAMPLING_RATE,				// val: rate in Hz
-	HS_SAMPLE,						// val: ADC value
-	MESSAGE_INIT_PIECE,				// val: struct item values
-	END_SLIDE_MSG,					// val: item values
-	END_BELT_MSG,					// val: item values
-	REQUEST_BELT_SPEED,				// val: WS_ID, requested speed / unregister
-	SORTING_ANSWER,					// val: 0 false - val: 1 true
+
+	HAL_EVENT_END
+};
+
+enum ErrorEvents {
+	ERROR_EVENT_START = HAL_EVENT_END - 1,
+
 	ERROR_CLR,						// val: ERROR_CODE
 	ERROR_VALIDATE_DISTANCE,
 	ERROR_PIECE_LOST,				// val: position + WS_ID
@@ -42,9 +69,41 @@ enum Event {
 	ERROR_STUCK_ITEM,				// val: WS_ID
 	ERROR_TOO_HIGH,
 
+	ERROR_EVENT_END
+};
+
+enum ExternalEvents {
+	EXTERNAL_EVENT_START = ERROR_EVENT_END - 1,
+
+	TEST_EXT,
+	EXT_MTR_SPD_CHANGE,
+	EXT_ERRASE_CURRENT_ITEM,
+	EXT_UPDATE_END,
+	EXT_ITEM_RC,
+	EXT_SYNC_BELT_STOP,
+	EXT_SYNC_BELT_CONT,
+	EXT_TRANSFER_LOST,
+	EXT_ITEM_ACK,
+	EXT_ESTOP_RESET,
+	EXT_ESTOP,
+	EXT_ITEM_DATA,
+
+	EXTERNAL_EVENT_END
+};
+
+enum ControlEvent {
+	CONTROL_EVENT_START = EXTERNAL_EVENT_END - 1,
+
+	RESET_MACHINE,
+	SUBSCRIBE,						// val: channel_id
+	UNSUBSCRIBE,					// val: channel_id
+	NEW_ITEM,
+	DELETE_ITEM,
+	RUNNING,
+	PAUSE,
 	KILL_THREAD,
 
-	EVENT_COUNT,
+	CONTROL_EVENT_END
 };
 
 struct ErrorPayload{

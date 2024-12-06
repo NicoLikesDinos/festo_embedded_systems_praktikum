@@ -14,6 +14,11 @@
 #include "DispatcherClient.h"
 #include "SensorContext.h"
 #include "MotorContext.h"
+#include "SensorContext.h"
+#include "Item.h"
+
+#include "global.h"
+
 
 bool pusherTest(Sensors* sensors, Actors* actors) {
 	actors->deactivateJunction();
@@ -24,6 +29,30 @@ bool pusherTest(Sensors* sensors, Actors* actors) {
 
 class TestClient : DispatcherClient {
 public:
+	void sendExternalEvent(int value) {
+		std::cout << "[TestClient] send external event. type " << TEST_EXT << " value " << value << std::endl;
+		sendEvent(TEST_EXT, value);
+	}
+
+	void subscribeToEvent(int event) {
+		subscribe(event);
+	}
+
+	void receiveEvent() {
+		Actors actors;
+		Event event = listen();
+		if (event.value)
+		{
+			actors.driveForward();
+		}
+		else {
+			actors.driveStop();
+		}
+		actors.update();
+
+		std::cout << "[TestClient] received external event. type " << event.type << " value " << event.value << std::endl;
+	}
+
 	void sendTestEvent() {
 		std::cout << "[TestClient] Sende Event " << _PULSE_CODE_MINAVAIL + 1 << " mit Wert " << 187 << " an den Dispatcher" << std::endl;
 		sendEvent(_PULSE_CODE_MINAVAIL + 1, 187);
@@ -82,6 +111,10 @@ public:
 		}
 	}
 
+	Event jankyListen() {
+		return listen();
+	}
+
 	void stopThread() {
 		kill();
 	}
@@ -131,12 +164,75 @@ void DecoderTest() {
 	clientThread.join();
 }
 
-int main(int argc, char** args) {
-	std::cout << "[Main] Hello World!!!" << std::endl;
+void ExternalEventOutTest() {
+	std::cout << "[ExternalEventOutTest] Starting..." << std::endl;
+	Dispatcher dispatcher;
 
-	ThreadCtl( _NTO_TCTL_IO, 0);
+	InterruptDecoder Decoder;
+	Decoder.initInerruptDecoder();
+	Decoder.runInterruptDecoder();
+
+	TestClient client;
+	client.subscribeToEvent(START_BUTTON);
+	for (int i = 0; ; i++) {
+		DispatcherClient::Event event = client.jankyListen();
+		if (event.type == START_BUTTON)
+		{
+			client.sendExternalEvent(event.value);
+		}
+	}
+}
+
+void ExternalEventInTest() {
+	std::cout << "[ExternalEventInTest] Starting..." << std::endl;
+	Dispatcher dispatcher;
+	TestClient client;
+
+	client.subscribeToEvent(TEST_EXT);
+	while (true) {
+		client.receiveEvent();
+	}
+}
+
+int main(int argc, char** argv) {
+    if (argc < 2) {
+        printf("Usage %s -festo1 | -festo2\nEdit launch configuration -> Arguments: \"-festo1 | -festo2\"", argv[0]);
+        return -1;
+    }
+    else if (strcmp(argv[1], "-festo1") == 0) {
+    	isFesto1 = true;
+    	isFesto2 = false;
+    	festoNumber = 1;
+    	system("gns -s -Q");
+    }
+    else if (strcmp(argv[1], "-festo2") == 0) {
+    	isFesto1 = false;
+    	isFesto2 = true;
+    	festoNumber = 2;
+    	system("gns -Q");
+    }
+    else {
+        printf("Usage %s -festo1 | -festo2 \nEdit launch configuration -> Arguments: \"-festo1 | -festo2\"", argv[0]);
+        return -1;
+    }
+
+	std::cout << "[Main] Hello World from FESTO_" << festoNumber << "!" << std::endl;
+
+	if (isFesto1) {
+		ExternalEventOutTest();
+	}
+
+	if (isFesto2) {
+		ExternalEventInTest();
+	}
 
 	Dispatcher dispatcher;
+	InterruptDecoder Decoder;
+
+	ThreadCtl( _NTO_TCTL_IO, 0);
+	//DecoderTest();
+	//DispatcherTest();
+
 	g_actors = new Actors();
 
 	Actors actors;
@@ -150,13 +246,8 @@ int main(int argc, char** args) {
 
 	std::cout << "[Main] Sensors and actors initialized!" << std::endl;
 
-	DispatcherTest();
-
 	std::cout << "hi" << std::endl;
 
-	return 0;
-
-	//DecoderTest();
 	//return 0;
 
 	bool isPusher = pusherTest(&sensors, &actors);

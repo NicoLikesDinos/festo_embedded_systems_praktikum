@@ -15,7 +15,7 @@
 
 #define DISPATCHER_NAME "dispatcher"
 #define DISPATCHER_SUBSCRIBE "dispatcher_subscribe"
-#define SUBSCRIBE_MASK (1 << 6)
+#define DISPATCHER_UNSUBSCRIBE "dispatcher_unsubscribe"
 
 class Dispatcher {
 public:
@@ -30,10 +30,14 @@ private:
     };
 
     name_attach_t *m_dispatchChannel;
+    name_attach_t *m_extDispatchChannelIn;
     name_attach_t *m_subscribeChannel;
+    name_attach_t *m_unsubscribeChannel;
     std::vector<ClientData> m_clients;
     std::thread m_dispatchThread;
+    std::thread m_extDispatchThread;
     std::thread m_subscriptionThread;
+    std::thread m_unsubscriptionThread;
 
     // internal method to subscribe
     void registerClient(int coid, int choid, int eventType);
@@ -41,10 +45,13 @@ private:
     void unregisterClient(int coid, int eventType);
     // internal method to dispatch a event to subscribers
     void dispatchEvent(int event_type, int value);
+    void dispatchExtEvent(int eventType, int value);
     // the dispatch thread will run here
     void dispatchRoutine();
+    void extDispatchRoutine();
     // the subscription thread will run here
     void subscriptionRoutine();
+    void unsubscriptionRoutine();
 };
 
 #endif // SRC_DISPATCHER_H_
