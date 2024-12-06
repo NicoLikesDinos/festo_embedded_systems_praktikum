@@ -8,6 +8,8 @@
 #ifndef SRC_MACHINEFSM_CONTEXTMACHINE_H_
 #define SRC_MACHINEFSM_CONTEXTMACHINE_H_
 
+#include <iostream>
+
 class ContextMachine {
 private:
     BaseStateRootMachine *state; // current state of state machine
