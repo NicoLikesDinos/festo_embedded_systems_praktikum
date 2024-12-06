@@ -19,7 +19,7 @@ void ActionsMachine::send(Event event, int value = 0){
 
 
 void ActionsMachine::deleteItem(Event event){
-	sendEvent(event);
+	sendEvent(event);//send to delete Item
 }
 
 
