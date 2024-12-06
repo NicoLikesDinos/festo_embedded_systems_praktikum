@@ -4,7 +4,7 @@
  *  Created on: 06.12.2024
  *  Author: Paul
  */
-
+/*
 #ifndef SRC_LIGHT_CONTEXT_
 #define SRC_LIGHT_CONTEXT_
 
@@ -65,4 +65,4 @@ private:
     void lampsShowSlideFull();
 };
 
-#endif
+#endif */

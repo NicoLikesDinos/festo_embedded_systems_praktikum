@@ -4,7 +4,7 @@
  *  Created on: 06.12.2024
  *  Author: Paul
  */
-
+/*
 #include <sys/neutrino.h>
 #include <sys/dispatch.h>
 #include "Events.h"
@@ -18,7 +18,7 @@
 LightContext::LightContext(Actors *actors)
     :   m_runningEventHandlingRoutine(true), 
         m_runningLightHandlingRoutine(false),
-        m_actors(actors)
+        m_actors(actors),
         m_setLight{
             &LightContext::lampsShowEstop,
             &LightContext::setLampsCheckSensorsClr,
@@ -83,7 +83,7 @@ void LightContext::lampsShowEstop() {
 
     auto start = std::chrono::steady_clock::now();
     m_actors->lightRedOn;
-    long long sequence[250, 500];
+    long long sequence[] = {250, 500};
     while (m_runningLightHandlingRoutine){
         auto now = std::chrono::steady_clock::now();
         auto diff = std::chrono::duration_cast<std::chrono::milliseconds>(now - start).count();
@@ -168,3 +168,4 @@ void LightContext::lampsShowCalibrationError() {
 void LightContext::lampsShowSlideFull() {
 
 }
+*/
