@@ -39,7 +39,7 @@ void SubEstopMachine::leavingState() {
 
 void SubEstopMachine::connectionLost(uint32_t val){
 
-	TriggerProcessingState processingstate = subStateMachineOperationError->connectionLost(val);
+	TriggerProcessingState processingstate = subStateMachineEstop->connectionLost(val);
 
 	// check on end state has priority
 	if (processingstate == TriggerProcessingState::pending) {
@@ -51,55 +51,23 @@ void SubEstopMachine::connectionLost(uint32_t val){
 	}
 }
 
-
-
-
-
-
-
-void SubOperationErrorMachine::extEstop(uint32_t val){
-	if(val == 1){
-
-	    TriggerProcessingState processingstate = subStateMachineOperationError->extEstop(val);
-
-	    // check on end state has priority
-	    if (processingstate == TriggerProcessingState::pending) {
-	        leavingState();
-	        new(this) SubEstopMachine;
-	        enterByExternalEstopEntryPoint();
-	    }else{
-	    	perror("Error in SubOperationErrorMachine got extEstop but used internally");
-	    }
-	}else{
-		perror("Error in SubOperationErrorMachine got extEstop(val) != 1");
-	}
+void SubEstopMachine::extEstop(uint32_t val){
+	TriggerProcessingState processingstate = subStateMachineEstop->resetShort(val);
+	handleDefaultExit(processingstate);
 }
 
 void SubOperationErrorMachine::intEstop(uint32_t val){
-	if(val == 1){
-
-	    TriggerProcessingState processingstate = subStateMachineOperationError->extEstop(val);
-
-	    // check on end state has priority
-	    if (processingstate == TriggerProcessingState::pending) {
-	        leavingState();
-	        new(this) SubEstopMachine;
-	        enterByDefaultEntryPoint();
-	    }else{
-	    	perror("Error in SubOperationErrorMachine got intEstop but used internally");
-	    }
-	}else{
-		perror("Error in SubOperationErrorMachine got intEstop(val) != 1");
-	}
+	TriggerProcessingState processingstate = subStateMachineEstop->resetShort(val);
+	handleDefaultExit(processingstate);
 }
 
 void SubOperationErrorMachine::resetShort(uint32_t val) {
-    TriggerProcessingState processingstate = subStateMachineOperationError->resetShort(val);
+    TriggerProcessingState processingstate = subStateMachineEstop->resetShort(val);
     handleDefaultExit(processingstate);
 }
 
 void SubOperationErrorMachine::timerEvent(uint32_t val) {
 
-    TriggerProcessingState processingstate = subStateMachineOperationError->timerEvent(val);
+    TriggerProcessingState processingstate = subStateMachineEstop->timerEvent(val);
     handleDefaultExit(processingstate);
 }

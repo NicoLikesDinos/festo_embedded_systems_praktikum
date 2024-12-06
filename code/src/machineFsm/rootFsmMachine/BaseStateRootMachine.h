@@ -9,6 +9,10 @@
 #define SRC_MACHINEFSM_ROOTFSMMACHINE_BASESTATEROOTMACHINE_H_
 
 #include <iostream>
+#include "../ActionsMachine.h"
+#include "../ContextMachineData.h"
+#include "../subFsmOperationError/SubBaseStateOperationError.h"
+#include "../subFsmEstop/SubBaseStateEstop.h"
 
 class BaseStateRootMachine {
 protected:
