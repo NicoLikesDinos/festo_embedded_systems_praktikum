@@ -11,13 +11,12 @@
 #include <sys/neutrino.h>
 
 Timer::Timer() :
- m_timerSetup(false), m_connectionId(-1) {
-	// TODO Auto-generated constructor stub
+ m_connectionId(-1), m_timerSetup(false), m_timerId(0) {
 
 }
 
 Timer::~Timer() {
-	// TODO Auto-generated destructor stub
+
 }
 
 timespec Timer::makeTimespec(int millisec) {
