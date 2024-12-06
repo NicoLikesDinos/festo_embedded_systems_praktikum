@@ -28,11 +28,12 @@ public:
     virtual bool isPseudoEndState(){return false;};
 
     virtual void enterByDefaultEntryPoint(){entry();};
+    virtual void enterByConEstEntryPoint(){};
+    virtual void enterByExternalEstopEntryPoint(){};
 
     virtual void leavingState(){exit();};
 
     virtual void enterViaPseudoStart();
-    virtual void enterViaExternalEstop();
 
     virtual void entry(){};
     virtual void exit(){};

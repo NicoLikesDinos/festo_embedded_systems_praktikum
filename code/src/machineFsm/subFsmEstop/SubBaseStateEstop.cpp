@@ -7,12 +7,24 @@
 
 #include "SubBaseStateEstop.h"
 
-SubBaseStateEstop::SubBaseStateEstop() {
-	// TODO Auto-generated constructor stub
-
-}
-
 SubBaseStateEstop::~SubBaseStateEstop() {
-	// TODO Auto-generated destructor stub
 }
+
+void SubBaseStateEstop::enterViaPseudoStart(){
+    // entry to state machine
+	new(this) SubIntEstopInit;
+    // Action
+    enterByDefaultEntryPoint();              // Entry of initial state
+}
+
+void SubBaseStateEstop::enterByConEstEntryPoint(){
+	new(this) SubExtEstopInit;
+	enterByDefaultEntryPoint();
+}
+
+void SubBaseStateEstop::enterByExternalEstopEntryPoint(){
+	new(this) SubCheckSensorsClear;
+	enterByDefaultEntryPoint();
+}
+
 

@@ -23,21 +23,6 @@ void SubBaseStateOperationError::enterViaPseudoStart(uint32_t val){
 		perror("Unexpected for ErrorPayload Position");
 	}
     // Action
-    //new(this) Initioan;
     enterByDefaultEntryPoint();              // Entry of initial state
 }
 
-
-TriggerProcessingState SubBaseStateOperationError::tick(){
-    cout << "SubBase::tick called" << endl;
-
-    if(!isPseudoEndState()) {  // cannot be in pseude start state so only check on pseudo end state
-        // self transition on all states
-        leavingState();
-        // Transition action
-        enterViaDeepHistory();
-        return TriggerProcessingState::consumed;
-    } else {
-        return TriggerProcessingState::pending;
-    }
-}

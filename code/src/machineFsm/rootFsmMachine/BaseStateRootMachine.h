@@ -27,6 +27,8 @@ public:
 
     virtual void enterByDefaultEntryPoint(){entry();};
     virtual void enterByDefaultEntryPoint(uint32_t val){entry();};
+    virtual void enterByConEstEntryPoint(){};
+    virtual void enterByExternalEstopEntryPoint(){};
 
     virtual void leavingState(){exit();};
 
