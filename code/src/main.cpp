@@ -1,5 +1,6 @@
 #include <iostream>
 #include <stdint.h>
+#include <chrono>
 #include <sys/mman.h>
 #include <hw/inout.h>
 #include <sys/neutrino.h>
@@ -16,6 +17,7 @@
 #include "MotorContext.h"
 #include "SensorContext.h"
 #include "Item.h"
+#include "Timer.h"
 
 #include "global.h"
 
@@ -28,6 +30,9 @@ bool pusherTest(Sensors* sensors, Actors* actors) {
 }
 
 class TestClient : DispatcherClient {
+private:
+	Timer m_timer;
+
 public:
 	void sendExternalEvent(int value) {
 		std::cout << "[TestClient] send external event. type " << TEST_EXT << " value " << value << std::endl;
@@ -118,6 +123,31 @@ public:
 	void stopThread() {
 		kill();
 	}
+
+	void testTimer() {
+		auto startTime = std::chrono::system_clock::now();
+		m_timer.set(m_coid, 5000, 1000);
+		std::cout << "[TestClient] timer set" << std::endl;
+
+		Event event = listen();
+		if (event.type == STD_TIMER_EXPIRED) {
+			auto stopTime = std::chrono::system_clock::now();
+			auto periode = std::chrono::duration_cast<std::chrono::milliseconds>(stopTime - startTime).count();
+			std::cout << "[TestClient] timer expired for the first time after " << periode << "ms" << std::endl;
+		}
+
+		startTime = std::chrono::system_clock::now();
+
+		event = listen();
+		if (event.type == STD_TIMER_EXPIRED) {
+			auto stopTime = std::chrono::system_clock::now();
+			auto periode = std::chrono::duration_cast<std::chrono::milliseconds>(stopTime - startTime).count();
+			std::cout << "[TestClient] timer expired for the second time after " << periode << "ms" << std::endl;
+		}
+
+		m_timer.stop();
+		std::cout << "[TestClient] timer stopped" << std::endl;
+	}
 };
 
 void DispatcherTest() {
@@ -194,7 +224,21 @@ void ExternalEventInTest() {
 	}
 }
 
+void TimerTest() {
+	std::cout << "[TimerTest] == Timer Test ==" << std::endl;
+
+	Dispatcher dispatcher;
+	TestClient client;
+	client.testTimer();
+
+	std::cout << "[TimerTest] == Timer Test ==" << std::endl;
+}
+
 int main(int argc, char** argv) {
+	printf("jetzt\n");
+	sleep(10);
+	printf("jetzt\n");
+
     if (argc < 2) {
         printf("Usage %s -festo1 | -festo2\nEdit launch configuration -> Arguments: \"-festo1 | -festo2\"", argv[0]);
         return -1;
@@ -217,6 +261,8 @@ int main(int argc, char** argv) {
     }
 
 	std::cout << "[Main] Hello World from FESTO_" << festoNumber << "!" << std::endl;
+
+	TimerTest();
 
 	if (isFesto1) {
 		ExternalEventOutTest();

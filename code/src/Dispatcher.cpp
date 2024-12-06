@@ -211,7 +211,7 @@ void Dispatcher::dispatchExtEvent(int eventType, int value) {
 	//std::cout << "[Dispatcher] Sending external message to " << DISPATCHER_NAME_EXT_OTHER << std::endl;
 	int externalCoId = name_open(DISPATCHER_NAME_EXT_OTHER, NAME_FLAG_ATTACH_GLOBAL);
 	if (externalCoId == -1) {
-		//std::cout << "[Dispatcher] Warning! " << DISPATCHER_NAME_EXT_OTHER << " could not be reached" << std::endl;
+		std::cout << "[Dispatcher] Warning! " << DISPATCHER_NAME_EXT_OTHER << " could not be reached" << std::endl;
 		return;
 	}
 
