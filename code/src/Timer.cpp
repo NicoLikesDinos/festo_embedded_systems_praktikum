@@ -6,12 +6,12 @@
  */
 
 #include "Timer.h"
-#include "Events.h"
 
 #include <sys/dispatch.h>
 #include <sys/neutrino.h>
 
-Timer::Timer() {
+Timer::Timer() :
+ m_timerSetup(false), m_connectionId(-1) {
 	// TODO Auto-generated constructor stub
 
 }
@@ -23,17 +23,17 @@ Timer::~Timer() {
 timespec Timer::makeTimespec(int millisec) {
 	timespec spec;
 	spec.tv_sec = millisec / 1000;
-	spec.tv_nsec = millisec * 1000000 - spec.tv_sec * 1000000000;
+	spec.tv_nsec = millisec * 1000000 - millisec / 1000;
 	return spec;
 }
 
-void Timer::createTimer() {
+void Timer::createTimer(int timerExpiredEventType, int timerExpiredEventValue) {
 	SIGEV_PULSE_INIT (
 		&m_sigEvent,
 		m_connectionId,
 		SIGEV_PULSE_PRIO_INHERIT,
-		0,
-		TIMER_EXPIRED
+		timerExpiredEventType,
+		timerExpiredEventValue
 	);
 	
 	if(timer_create(CLOCK_REALTIME, &m_sigEvent, &m_timerId) != 0) {
@@ -53,17 +53,21 @@ void Timer::deleteTimer() {
 	m_timerSetup = false;
 }
 
-void Timer::set(int connectionId, int firstTimePeriod, int repeatingTimePeriod) {
+void Timer::set(int connectionId, int firstTimePeriodMS, int repeatingTimePeriodMS, int timerExpiredEventType, int timerExpiredEventValue) {
 	m_connectionId = connectionId;
 
 	if (m_timerSetup) {
 		deleteTimer();
 	}
 
-	createTimer();
+	createTimer(timerExpiredEventType, timerExpiredEventValue);
 
-	m_timer.it_value = makeTimespec(firstTimePeriod);
-	m_timer.it_interval = makeTimespec(repeatingTimePeriod);
+	if (repeatingTimePeriodMS < 0) {
+		repeatingTimePeriodMS = 0;
+	}
+
+	m_timer.it_value = makeTimespec(firstTimePeriodMS);
+	m_timer.it_interval = makeTimespec(repeatingTimePeriodMS);
 
 	if(timer_settime(m_timerId, 0 /*relative time*/, &m_timer, NULL) != 0) {
 		perror("[Timer] Setting timer failed");
