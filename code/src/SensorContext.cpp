@@ -42,17 +42,17 @@ void SensorContext::unregisterPiece(int coid) {
     m_pieces.remove(coid);
 }
 
-void SensorContext::forwardEvent(int eventType, int value) {
+void SensorContext::forwardEvent(Event event) {
     if(m_pieces.empty()) {
     	if (!m_errorState) {
     		ErrorPayload errorPayload;
 			errorPayload.position = m_sensorPosition;
-			sendEvent(ERROR_UNEXPECTED_EVENT, (int)errorPayload);
+			sendEvent(ERROR_UNEXPECTED_EVENT, *(int*)&errorPayload);
     	}
     }
     else
     {
-    	MsgSendPulse(m_pieces.front(), -1, eventType, value);
+    	MsgSendPulse(m_pieces.front(), -1, event.type, event.value);
     }
 }
 
@@ -103,7 +103,7 @@ void SensorContext::forwardingEventRoutine() {
         }
         else {
         	m_sensorBlocked = event.value;
-            forwardEvent(event.type, event.value);
+            forwardEvent(event);
         }
     }
 }
