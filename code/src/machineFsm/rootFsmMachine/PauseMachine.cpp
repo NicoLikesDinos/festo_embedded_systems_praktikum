@@ -1,0 +1,50 @@
+/*
+ * PauseMachine.cpp
+ *
+ *  Created on: 04.12.2024
+ *      Author: pfks9
+ */
+
+#include "PauseMachine.h"
+
+
+void PauseMachine::entry(){
+	action->send(Event::PAUSE);
+}
+
+void PauseMachine::resetLong(uint32_t val){
+	leavingState();
+	action->send(RESET_MACHINE);
+	new(this) IdleMachine;
+	enterByDefaultEntryPoint();
+}
+
+void PauseMachine::startShort(uint32_t val){
+	leavingState();
+	new(this) RunningMachine;
+	enterByDefaultEntryPoint();
+}
+
+void PauseMachine::connectionLost(uint32_t val){
+	leavingState();
+	new(this)WaitingForConnectionEstMachine;
+	enterByDefaultEntryPoint();
+}
+void PauseMachine::extEstop(uint32_t val){
+	if(val == 1){
+		leavingState();
+		new(this)SubEstopMachine;
+		enterByExternalEstopEntryPoint();
+	}else{
+		perror("Error in SubOperationErrorMachine got extEstop(val) != 1");
+	}
+}
+void PauseMachine::intEstop(uint32_t val){
+	if(val == 1){
+		leavingState();
+		new(this)SubEstopMachine;
+		enterByDefaultEntryPoint();
+	}else{
+		perror("Error in SubOperationErrorMachine got intEstop(val) != 1");
+	}
+}

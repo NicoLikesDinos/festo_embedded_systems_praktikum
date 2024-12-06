@@ -1,0 +1,20 @@
+/*
+ * SubWaitingForFirstResetNonDetect.cpp
+ *
+ *  Created on: 04.12.2024
+ *      Author: pfks9
+ */
+
+#include "SubWaitingForFirstResetNonDetect.h"
+
+
+void SubWaitingForFirstResetNonDetect::entry() {
+	action->lampsShowWaitingForFirstReset();
+}
+
+TriggerProcessingState SubWaitingForFirstResetNonDetect::resetShort(uint32_t val) {
+    leavingState();
+    new(this) SubWaitingForResetToContinueNonDetect;
+    enterByDefaultEntryPoint();
+    return TriggerProcessingState::consumed;
+}

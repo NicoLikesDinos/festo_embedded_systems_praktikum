@@ -1,0 +1,80 @@
+/*
+ * RunningMachine.cpp
+ *
+ *  Created on: 04.12.2024
+ *      Author: pfks9
+ */
+
+#include "RunningMachine.h"
+
+void RunningMachine::entry(){
+	action->send(Event::RUNNING);
+}
+
+void RunningMachine::stopShort(uint32_t val) {
+	leavingState();
+	new(this) PauseMachine;
+	enterByDefaultEntryPoint();
+}
+
+void RunningMachine::errorItemLost(uint32_t val) {
+	leavingState();
+	new(this) SubOperationErrorMachine;
+	enterByDefaultEntryPoint(val);
+}
+
+void RunningMachine::errorUnexpectedEvent(uint32_t val){
+	leavingState();
+	new(this) SubOperationErrorMachine;
+	enterByDefaultEntryPoint(val);
+}
+
+void RunningMachine::errorSwitchedItem(uint32_t val){
+	leavingState();
+	new(this) SubOperationErrorMachine;
+	enterByDefaultEntryPoint(val);
+}
+
+void RunningMachine::errorSorting(uint32_t val){
+	leavingState();
+	new(this) SubOperationErrorMachine;
+	enterByDefaultEntryPoint(val);
+}
+
+void RunningMachine::errorStuckItem(uint32_t val){
+	leavingState();
+	new(this) SubOperationErrorMachine;
+	enterByDefaultEntryPoint(val);
+}
+
+void RunningMachine::errorTooHigh(uint32_t val){
+	leavingState();
+	new(this) SubOperationErrorMachine;
+	enterByDefaultEntryPoint(val);
+}
+
+void RunningMachine::connectionLost(uint32_t val){
+	leavingState();
+	new(this)WaitingForConnectionEstMachine;
+	enterByDefaultEntryPoint();
+}
+
+void RunningMachine::extEstop(uint32_t val){
+	if(val == 1){
+		leavingState();
+		new(this)SubEstopMachine;
+		enterByExternalEstopEntryPoint();
+	}else{
+		perror("Error in SubOperationErrorMachine got extEstop(val) != 1");
+	}
+}
+
+void RunningMachine::intEstop(uint32_t val){
+	if(val == 1){
+		leavingState();
+		new(this)SubEstopMachine;
+		enterByDefaultEntryPoint();
+	}else{
+		perror("Error in SubOperationErrorMachine got intEstop(val) != 1");
+	}
+}
