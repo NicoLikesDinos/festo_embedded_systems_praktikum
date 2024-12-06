@@ -11,10 +11,14 @@
 #include "LightContext.h"
 #include <iostream>
 
-#define MILISECONDS_500 500
-#define MILISECONDS_1000 1000
+#define MILLISECONDS_500 500
+#define MILLISECONDS_1000 1000
+#define RED 0
+#define YELLOW 1
+#define GREEN 2
 #define TURN_OFF 0
 #define TURN_ON 1
+#define MILLI_TO_MICROSECONDS(x) (x*1000)
 
 LightContext::LightContext(Actors *actors)
     :   m_runningEventHandlingRoutine(true), 
@@ -39,13 +43,14 @@ LightContext::LightContext(Actors *actors)
 }
 
 LightContext::~LightContext() {
+	unsubscribe(SET_LIGHT);
 	m_runningEventHandlingRoutine = false;
 	kill();
 	m_eventHandlingThread.join();
 }
 
 void LightContext::eventHandlingRoutine() {
-    LightSetting req_setting;
+	subscribe(SET_LIGHT);
 	while (m_runningEventHandlingRoutine) {
 		DispatcherClient::Event event = listen();
 
@@ -53,14 +58,11 @@ void LightContext::eventHandlingRoutine() {
             m_runningLightHandlingRoutine = false;
             m_lightHandlingThread.join();
         }
-
 		if (event.type == KILL_THREAD) {
 			return;
 		}
-
-        req_setting = (LightSetting) event.type;
-		if (LightSetting::START < req_setting && req_setting < LightSetting::END) {
-			m_lightHandlingThread = std::thread(m_setLight[req_setting], this);
+		if (LightSetting::START < event.type && event.type < LightSetting::END) {
+			m_lightHandlingThread = std::thread(m_setLight[event.type], this);
             m_runningLightHandlingRoutine = true;
 		}else {
             perror("LightContext: Invalid light setting");
@@ -79,17 +81,99 @@ void LightContext::turnOffAllLights(){
     //m_actors->lampStartOff;       NOT USED
 }
 
+void LightContext::blinkSingleLamp(int light_color, int frequency){
+	int next_action = TURN_OFF;
+	auto start = std::chrono::steady_clock::now();
+	while (m_runningLightHandlingRoutine){
+		auto now = std::chrono::steady_clock::now();
+		auto diff = std::chrono::duration_cast<std::chrono::milliseconds>(now - start).count();
+		if (diff > MILLISECONDS_1000){
+			if (next_action == TURN_OFF){
+				switch (light_color) {
+				case GREEN:
+					m_actors->lightGreenOff();
+					break;
+				case YELLOW:
+					m_actors->lightYellowOff();
+					break;
+				case RED:
+					m_actors->lightRedOff();
+					break;
+				default:
+					break;
+				}
+				next_action = TURN_ON;
+			}else if (next_action == TURN_ON){
+				switch (light_color) {
+				case GREEN:
+					m_actors->lightGreenOn();
+					break;
+				case YELLOW:
+					m_actors->lightYellowOn();
+					break;
+				case RED:
+					m_actors->lightRedOn();
+					break;
+				default:
+					break;
+				}
+				next_action = TURN_OFF;
+			}
+			start = now;
+		}
+		usleep(MILLI_TO_MICROSECONDS(100));
+	}
+}
+
+void LightContext::blinkTwoLampsAlternating(int light_color_1, int light_color_2, int frequency){
+	int next_action = TURN_OFF;
+	auto start = std::chrono::steady_clock::now();
+	while (m_runningLightHandlingRoutine){
+		auto now = std::chrono::steady_clock::now();
+		auto diff = std::chrono::duration_cast<std::chrono::milliseconds>(now - start).count();
+		if (diff > MILLISECONDS_1000){
+			if (next_action == TURN_OFF){
+				switch (1) {
+				case GREEN:
+					m_actors->lightGreenOff();
+					break;
+				case YELLOW:
+					m_actors->lightYellowOff();
+					break;
+				case RED:
+					m_actors->lightRedOff();
+					break;
+				default:
+					break;
+				}
+				next_action = TURN_ON;
+			}else if (next_action == TURN_ON){
+				switch (1) {
+				case GREEN:
+					m_actors->lightGreenOn();
+					break;
+				case YELLOW:
+					m_actors->lightYellowOn();
+					break;
+				case RED:
+					m_actors->lightRedOn();
+					break;
+				default:
+					break;
+				}
+				next_action = TURN_OFF;
+			}
+			start = now;
+		}
+		usleep(MILLI_TO_MICROSECONDS(100));
+	}
+}
+
 void LightContext::lampsShowEstop() {
     turnOffAllLights();
 
     auto start = std::chrono::steady_clock::now();
     m_actors->lightRedOn();
-    long long sequence[] = {250, 500};
-    while (m_runningLightHandlingRoutine){
-        auto now = std::chrono::steady_clock::now();
-        auto diff = std::chrono::duration_cast<std::chrono::milliseconds>(now - start).count();
-        usleep(100 * 1000);
-    }
 }
 
 void LightContext::setLampsCheckSensorsClr() {
@@ -114,52 +198,51 @@ void LightContext::setLampsEstopCleared() {
 void LightContext::lampsShowWaitingFirstReset() {
     turnOffAllLights();
 
-    m_actors->lampQ1On();
-    m_actors->lightRedOn();
-
-    int next_action = TURN_OFF;
-    auto start = std::chrono::steady_clock::now();
-    while (m_runningLightHandlingRoutine){
-        auto now = std::chrono::steady_clock::now();
-        auto diff = std::chrono::duration_cast<std::chrono::milliseconds>(now - start).count();
-        if (diff > MILISECONDS_1000){
-            if (next_action == TURN_OFF){
-                m_actors->lightRedOff();
-                next_action = TURN_ON;
-            }else if (next_action == TURN_ON){
-                m_actors->lightRedOn();
-                next_action = TURN_OFF;
-            }
-        }
-        usleep(100 * 1000);
-    }
+    m_actors->lampQ2On();
+    blinkSingleLamp(RED, MILLISECONDS_1000);
 }
 
 void LightContext::lampsShowSolvedNoReset() {
     turnOffAllLights();
+
+    blinkSingleLamp(RED, MILLISECONDS_500);
 }
 
 void LightContext::lampsShowWaitingErrorSolved() {
     turnOffAllLights();
+
+    m_actors->lightRedOn();
 }
 
 void LightContext::lampsShowWaitingResetContinue() {
     turnOffAllLights();
+
+    m_actors->lightRedOn();
+    m_actors->lampQ1On();
 }
 
 void LightContext::lampsShowErrorClr() {
     turnOffAllLights();
+
+    m_actors->lightGreenOn();
 }
 
 void LightContext::lampsShowConnectionLost() {
     turnOffAllLights();
+
+    //alternateRedYellow2hz
 }
 
 void LightContext::lampsShowCalibrationError() {
     turnOffAllLights();
+
+    //not yet decided
 }
 
 void LightContext::lampsShowSlideFull() {
+	turnOffAllLights();
 
+	m_actors->lightGreenOn();
+	blinkSingleLamp(YELLOW, MILLISECONDS_1000);
 }
 

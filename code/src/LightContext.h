@@ -51,7 +51,8 @@ private:
     void eventHandlingRoutine();
 	void lightHandlingRoutine();
     void turnOffAllLights();
-
+    void blinkSingleLamp(int light_color, int frequency);
+    void blinkTwoLampsAlternating(int light_color_1, int light_color_2, int frequency);
     void lampsShowEstop();
     void setLampsCheckSensorsClr();
     void setLampsWaitingEstopReset(); 
