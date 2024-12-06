@@ -17,6 +17,7 @@ MotorContext::MotorContext() : m_speed(STOP), m_speedFast(0), m_speedSlow(0), m_
 }
 
 MotorContext::~MotorContext() {
+	unsubscribe(REQUEST_BELT_SPEED);
 	m_running = false;
 	kill();
 	m_motorHandlingThread.join();
@@ -72,6 +73,7 @@ void MotorContext::setMotorSpeed() {
 }
 
 void MotorContext::motorHandlingRoutine() {
+	subscribe(REQUEST_BELT_SPEED);
 	while (m_running) {
 		DispatcherClient::Event event = listen();
 

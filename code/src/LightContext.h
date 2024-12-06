@@ -4,7 +4,7 @@
  *  Created on: 06.12.2024
  *  Author: Paul
  */
-/*
+
 #ifndef SRC_LIGHT_CONTEXT_
 #define SRC_LIGHT_CONTEXT_
 
@@ -13,22 +13,20 @@
 #include "DispatcherClient.h"
 #include "Actors.h"
 
-typedef void (LightContext::* fmptr)();
-
 enum LightSetting {
     START = -1,
 
-    ESTOP,
-    CHECK_SENSORS_CLR,
-    WAITING_ESTOP_RESET,
-    ESTOP_CLEARED,
-    WAITING_FIRST_RESET,
-    SOLVED_NO_RESET,
-    WAITING_ERROR_SOLVED,
-    WAITING_RESET_CONTINUE,
-    ERROR_CLR,
-    CONNECTION_LOST,
-    CONNECTION_ERROR,
+    LIGHT_ESTOP,
+	LIGHT_CHECK_SENSORS_CLR,
+	LIGHT_WAITING_ESTOP_RESET,
+	LIGHT_ESTOP_CLEARED,
+	LIGHT_WAITING_FIRST_RESET,
+	LIGHT_SOLVED_NO_RESET,
+	LIGHT_WAITING_ERROR_SOLVED,
+	LIGHT_WAITING_RESET_CONTINUE,
+	LIGHT_ERROR_CLR,
+	LIGHT_CONNECTION_LOST,
+	LIGHT_CONNECTION_ERROR,
 
     END
 };
@@ -40,14 +38,17 @@ public:
 	virtual ~LightContext();
 
 private:
+	typedef void (LightContext::* fmptr) ();
+
 	bool m_runningEventHandlingRoutine;
     bool m_runningLightHandlingRoutine;
     Actors *m_actors = nullptr;
-    vector<fmptr> m_setLight;
+    std::vector<fmptr> m_setLight;
 
     std::thread m_eventHandlingThread;
     std::thread m_lightHandlingThread;
 
+    void eventHandlingRoutine();
 	void lightHandlingRoutine();
     void turnOffAllLights();
 
@@ -65,4 +66,4 @@ private:
     void lampsShowSlideFull();
 };
 
-#endif */
+#endif
