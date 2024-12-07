@@ -1,23 +1,31 @@
 /*
- * ContextItem.cpp
+ * ContextItem.h
  *
  *  Created on: 06.12.2024
  *      Author: LH
  */
 
-#ifndef SRC_MACHINEFSM_CONTEXTMACHINE_H_
-#define SRC_MACHINEFSM_CONTEXTMACHINE_H_
+#ifndef SRC_ITEMFSM_CONTEXTITEM_H_
+#define SRC_ITEMFSM_CONTEXTITEM_H_
 
-class ContextMachine {
+class ContextItem {
 private:
-    BaseStateRootMachine *state; // current state of state machine
-    ActionsMachine *action;
-    ContextMachineData data;
+    BaseStateItem *state; // current state of state machine
+    ActionsItem *action;
+    ContextItemData data;
 public:
     ContextItem(Actions *shared_action);
     virtual ~ContextItem();
 
-    //events für Calibration fehlt noch
+    void lightBarrier1(uint32_t val);
+    void heightSensorSample(uint32_t val);
+    void lightBarrier2(uint32_t val);
+    void metal(uint32_t val);
+    void sortingAnswer(uint32_t val);
+    void lightBarrier3(uint32_t val);
+    void lightBarrier4(uint32_t val);
+    void timerEvent(uint32_t val);
+
 };
 
-#endif /* SRC_MACHINEFSM_CONTEXTMACHINE_H_ */
+#endif /* SRC_ITEMFSM_CONTEXTITEM_H_ */

@@ -5,95 +5,58 @@
  *      Author: LH
  */
 
-#include "ContextMachine.h"
+#include "ContextItem.h"
 
-ContextMachine::ContextMachine(Actions *shared_action) : action(shared_action) {
-    state = new PseudoStartStateRootMachine();
+ContextItem::ContextItem(Actions *shared_action) : action(shared_action) {
+	state = new PseudoStartStateItem();
 
-    state->initSubStateMachines();
+	//no sub state machines
+	//state->initSubStateMachines();
 
-    // all state pointer should be initialised now
-    state->setData(&data);
-    state->setAction(shared_action);
+	// all state pointer should be initialised now
+	state->setData(&data);
+	state->setAction(shared_action);
 
-    // ready to go ...
-    state->enterViaPseudoStart();  // Start state machine with initial transition
+	// ready to go ...
+	state->enterViaPseudoStart();  // Start state machine with initial transition
 }
 
-ContextMachine::~ContextMachine() {
-    delete state;
+ContextItem::~ContextItem() {
+	delete state;
 }
 
 // forward all events
-void ContextMachine::startLong(uint32_t val) {
-	state->startLong(val);
+
+void ContextItem::lightBarrier1(uint32_t val) {
+	state->lightBarrier1(val);
 }
 
-void ContextMachine::startShort(uint32_t val) {
-	state->startShort(val);
+void ContextItem::heightSensorSample(uint32_t val) {
+	state->heightSensorSample(val);
 }
 
-void ContextMachine::errorItemLost(uint32_t val) {
-	state->errorItemLost(val);
+void ContextItem::lightBarrier2(uint32_t val) {
+	state->lightBarrier2(val);
 }
 
-void ContextMachine::errorUnexpectedEvent(uint32_t val) {
-	state->errorUnexpectedEvent(val);
+void ContextItem::metal(uint32_t val) {
+	state->metal(val);
 }
 
-void ContextMachine::errorSwitchedItem(uint32_t val) {
-	state->errorSwitchedItem(val);
+void ContextItem::sortingAnswer(uint32_t val) {
+	state->sortingAnswer(val);
 }
 
-void ContextMachine::errorSorting(uint32_t val) {
-	state->errorSorting(val);
+void ContextItem::lightBarrier3(uint32_t val) {
+	state->lightBarrier3(val);
 }
 
-void ContextMachine::errorStuckItem(uint32_t val) {
-	state->errorStuckItem(val);
+void ContextItem::lightBarrier4(uint32_t val) {
+	state->lightBarrier4(val);
 }
 
-void ContextMachine::errorTooHigh(uint32_t val) {
-	state->errorTooHigh(val);
-}
-
-void ContextMachine::stopShort(uint32_t val) {
-	state->stopShort(val);
-}
-
-void ContextMachine::resetLong(uint32_t val) {
-	state->resetLong(val);
-}
-
-void ContextMachine::resetShort(uint32_t val) {
-	state->resetShort(val);
-}
-
-void ContextMachine::connectionLost(uint32_t val) {
-	state->connectionLost(val);
-}
-
-void ContextMachine::connectionEst(uint32_t val) {
-	state->connectionEst(val);
-}
-
-
-
-void ContextMachine::intEstop(uint32_t val) {
-	state->intEstopDeactivated(val);
-}
-
-void ContextMachine::extEstop(uint32_t val) {
-	state->extEstopDeactivated(val);
-}
-
-void ContextMachine::extEstopReset(uint32_t val) {
-	state->extEstopReset(val);
-}
-
-
-void ContextMachine::timerEvent(uint32_t val) {
+void ContextItem::timerEvent(uint32_t val) {
 	state->timerEvent(val);
 }
 
-//events für Calibration fehlt noch
+//void ContextItem::errorItemLost(uint32_t val) {
