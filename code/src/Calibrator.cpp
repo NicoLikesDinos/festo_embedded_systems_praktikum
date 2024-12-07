@@ -7,26 +7,21 @@
 
 #include "Calibrator.h"
 #include "global.h"
-#include "MotorContext.h"
 #include "LightContext.h"
 
 #include <unistd.h>
 
 #define ID_FOR_MOTOR 0xAAAA
 #define SLEEPTIME 250000 //250 ms
-#define EXPECTED_STRAIGHT_EVENTS 10
-#define EXPECTED_SORTING_EVENTS 10
+#define EXPECTED_STRAIGHT_EVENTS 0x3FF
+#define EXPECTED_SORTING_EVENTS 0x3FF
 
 Calibrator::Calibrator() :
 m_running(true), m_waitingForAnswer(false), m_cycle(0),
 festo1Fast(0), festo1Slow(0), festo1FastSlide(0), festo1SlowSlide(0),
 festo2Fast(0), festo2Slow(0), festo2FastSlide(0), festo2SlowSlide(0) {
 
-	if(isFesto1){
-		m_CalibratorThread = std::thread(&Calibrator::CalibrationRoutine, this);
-	}else{
-		m_CalibratorThread = std::thread(&Calibrator::CalibrationFesto2, this);
-	}
+	m_calibrationThread = std::thread(&Calibrator::CalibrationRoutine, this);
 }
 
 Calibrator::~Calibrator() {
@@ -47,7 +42,7 @@ void Calibrator::CalibrationRoutine() {
 
 		if(event.type == CALIBRATION && event.value == 1){
 			m_waitingForAnswer = true;
-			m_syncCalibrationThread = std::thread(&Calibrator::syncCalibration(), this);
+			m_syncCalibrationThread = std::thread(&Calibrator::syncCalibration, this);
 			sendEvent(SET_LIGHT,LIGHT_CALIBRATION_SYNCING);
 		}
 		if(event.type == EXT_CALIBRATION){
@@ -59,7 +54,7 @@ void Calibrator::CalibrationRoutine() {
 				if(isFesto1){
 					m_getDataThread = std::thread(&Calibrator::calibrationFesto1Straight, this, &festo1Fast, MotorContext::FAST);
 				}else{
-					m_getDataThread = std::thread(&Calibrator::calibrationFesto1Straight, this, &festo2Fast, MotorContext::FAST);
+					m_getDataThread = std::thread(&Calibrator::calibrationFesto2Straight, this, &festo2Fast, MotorContext::FAST);
 				}
 
 				m_getDataThread.join();
@@ -71,7 +66,7 @@ void Calibrator::CalibrationRoutine() {
 				if(isFesto1){
 					m_getDataThread = std::thread(&Calibrator::calibrationFesto1Straight, this, &festo1Slow, MotorContext::SLOW);
 				}else{
-					m_getDataThread = std::thread(&Calibrator::calibrationFesto1Straight, this, &festo2Slow, MotorContext::SLOW);
+					m_getDataThread = std::thread(&Calibrator::calibrationFesto2Straight, this, &festo2Slow, MotorContext::SLOW);
 				}
 				m_getDataThread.join();
 				m_cycle++;
@@ -80,9 +75,9 @@ void Calibrator::CalibrationRoutine() {
 			case 2:
 				sendEvent(SET_LIGHT,LIGHT_CALIBRATION_RUNNING);
 				if(isFesto1){
-					m_getDataThread = std::thread(&Calibrator::calibrationFesto1Straight, this, &festo1FastSlide, MotorContext::FAST);
+					m_getDataThread = std::thread(&Calibrator::calibrationFestoSorting, this, &festo1FastSlide, MotorContext::FAST);
 				}else{
-					m_getDataThread = std::thread(&Calibrator::calibrationFesto1Straight, this, &festo2FastSlide, MotorContext::FAST);
+					m_getDataThread = std::thread(&Calibrator::calibrationFestoSorting, this, &festo2FastSlide, MotorContext::FAST);
 				}
 				m_getDataThread.join();
 				m_cycle++;
@@ -91,9 +86,9 @@ void Calibrator::CalibrationRoutine() {
 			case 3:
 				sendEvent(SET_LIGHT,LIGHT_CALIBRATION_RUNNING);
 				if(isFesto1){
-					m_getDataThread = std::thread(&Calibrator::calibrationFesto1Straight, this, &festo1SlowSlide, MotorContext::SLOW);
+					m_getDataThread = std::thread(&Calibrator::calibrationFestoSorting, this, &festo1SlowSlide, MotorContext::SLOW);
 				}else{
-					m_getDataThread = std::thread(&Calibrator::calibrationFesto1Straight, this, &festo2SlowSlide, MotorContext::SLOW);
+					m_getDataThread = std::thread(&Calibrator::calibrationFestoSorting, this, &festo2SlowSlide, MotorContext::SLOW);
 				}
 				m_getDataThread.join();
 				evalCalibrationData();
@@ -112,10 +107,10 @@ void Calibrator::syncCalibration(){
 }
 
 void Calibrator::calibrationFesto1Straight(CalibrationFesto1 *calibrationData, MotorContext::BeltSpeed speed){
-	int cnt = 0;
-	MotorContext::BeltSpeedMessage beltSpeed = MotorContext::BeltSpeedMessage((uint16_t) ID_FOR_MOTOR, speed);
+	uint32_t flags = 0;
+	MotorContext::BeltSpeedMessage beltSpeed = MotorContext::BeltSpeedMessage((unit16_t)ID_FOR_MOTOR, speed);
 	sendEvent(REQUEST_BELT_SPEED, beltSpeed);
-	while(cnt < EXPECTED_STRAIGHT_EVENTS){
+	while(flags != EXPECTED_STRAIGHT_EVENTS){
 		DispatcherClient::Event event = listen();
 		if(event.type == KILL_THREAD){
 			m_running = false;
@@ -130,47 +125,52 @@ void Calibrator::calibrationFesto1Straight(CalibrationFesto1 *calibrationData, M
 		case LB1:
 			if(event.value == 0){
 				calibrationData->lb1Free = MotorContext::getBeltCount();
+				flags |= (0x1 >> ST1_LB1_FREE);
 			}else{
 				calibrationData->lb1Detected = MotorContext::getBeltCount();
+				flags |= (0x1 >> ST1_LB1_DETECTED);
 			}
-			cnt++;
 			break;
 
 		case LB2:
 			if(event.value == 0){
 				calibrationData->lb2Free = MotorContext::getBeltCount();
+				flags |= (0x1 >> ST1_LB2_FREE);
 			}else{
 				calibrationData->lb2Detected = MotorContext::getBeltCount();
+				flags |= (0x1 >> ST1_LB2_DETECTED);
 			}
-			cnt++;
 			break;
 
 		case LB3:
 			if(event.value == 0){
 				calibrationData->lb3Free = MotorContext::getBeltCount();
+				flags |= (0x1 >> ST1_LB3_FREE);
 			}else{
 				calibrationData->lb3Detected = MotorContext::getBeltCount();
+				flags |= (0x1 >> ST1_LB3_DETECTED);
 			}
 			sendEvent(EXT_LB3, event.value);
-			cnt++;
 			break;
 
 		case HS_SAMPLE:
 			if(event.value == 0){
 				calibrationData->hsFree = MotorContext::getBeltCount();
+				flags |= (0x1 >> ST1_HS_FREE);
 			}else{
 				calibrationData->hsDetected = MotorContext::getBeltCount();
+				flags |= (0x1 >> ST1_HS_DETECTED);
 			}
-			cnt++;
 			break;
 
 		case EXT_LB1:
 			if(event.value == 0){
 				calibrationData->lb1F2Free = MotorContext::getBeltCount();
+				flags |= (0x1 >> ST1_EXT_LB1_FREE);
 			}else{
 				calibrationData->lb1F2Detected = MotorContext::getBeltCount();
+				flags |= (0x1 >> ST1_EXT_LB1_DETECTED);
 			}
-			cnt++;
 			break;
 
 		default:
@@ -180,11 +180,12 @@ void Calibrator::calibrationFesto1Straight(CalibrationFesto1 *calibrationData, M
 	}
 }
 
-void Calibrator::calibrationFesto1Sorting(CalibrationFesto1 *calibrationData, MotorContext::BeltSpeed){
-	int cnt = 0;
+
+void Calibrator::calibrationFesto2Straight(CalibrationFesto1 *calibrationData, MotorContext::BeltSpeed speed){
+	uint32_t flags = 0;
 	MotorContext::BeltSpeedMessage beltSpeed = MotorContext::BeltSpeedMessage((uint16_t) ID_FOR_MOTOR, speed);
 	sendEvent(REQUEST_BELT_SPEED, beltSpeed);
-	while(cnt < EXPECTED_SORTING_EVENTS){
+	while(flags != EXPECTED_STRAIGHT_EVENTS){
 		DispatcherClient::Event event = listen();
 		if(event.type == KILL_THREAD){
 			m_running = false;
@@ -199,78 +200,12 @@ void Calibrator::calibrationFesto1Sorting(CalibrationFesto1 *calibrationData, Mo
 		case LB1:
 			if(event.value == 0){
 				calibrationData->lb1Free = MotorContext::getBeltCount();
+				flags |= (0x1 >> ST2_LB1_FREE);
 			}else{
 				calibrationData->lb1Detected = MotorContext::getBeltCount();
-			}
-			cnt++;
-			break;
-
-		case LB2:
-			if(event.value == 0){
-				calibrationData->lb2Free = MotorContext::getBeltCount();
-			}else{
-				calibrationData->lb2Detected = MotorContext::getBeltCount();
-			}
-			cnt++;
-			break;
-
-		case METAL:
-			if(event.value == 0){
-				calibrationData->MetalFree = MotorContext::getBeltCount();
-			}else{
-				calibrationData->MetalDetected = MotorContext::getBeltCount();
-			}
-			cnt++;
-			break;
-
-		case HS_SAMPLE:
-			if(event.value == 0){
-				calibrationData->hsFree = MotorContext::getBeltCount();
-			}else{
-				calibrationData->hsDetected = MotorContext::getBeltCount();
-			}
-			cnt++;
-			break;
-
-		case LB4:
-			if(event.value == 0){
-				calibrationData->lb4Free = MotorContext::getBeltCount();
-			}else{
-				calibrationData->lb4Detected = MotorContext::getBeltCount();
-			}
-			cnt++;
-			break;
-
-		default:
-			printf("got unexpected event while Calibration!!");
-		}
-	}
-}
-
-void Calibrator::calibrationFesto2Straight(CalibrationFesto1 *calibrationData, MotorContext::BeltSpeed){
-	int cnt = 0;
-	MotorContext::BeltSpeedMessage beltSpeed = MotorContext::BeltSpeedMessage((uint16_t) ID_FOR_MOTOR, speed);
-	sendEvent(REQUEST_BELT_SPEED, beltSpeed);
-	while(cnt < EXPECTED_STRAIGHT_EVENTS){
-		DispatcherClient::Event event = listen();
-		if(event.type == KILL_THREAD){
-			m_running = false;
-			return;
-		}
-
-		if(event.type == EXT_CALIBRATION){
-			continue;
-		}
-
-		switch(event.type){
-		case LB1:
-			if(event.value == 0){
-				calibrationData->lb1Free = MotorContext::getBeltCount();
-			}else{
-				calibrationData->lb1Detected = MotorContext::getBeltCount();
+				flags |= (0x1 >> ST2_LB1_DETECTED);
 			}
 			sendEvent(EXT_LB1, event.value);
-			cnt++;
 			break;
 
 		case LB2:
@@ -316,13 +251,13 @@ void Calibrator::calibrationFesto2Straight(CalibrationFesto1 *calibrationData, M
 	}
 }
 
-void Calibrator::calibrationFesto2Sorting(CalibrationFesto1 *calibrationData, MotorContext::BeltSpeed){
-	int cnt = 0;
+
+void Calibrator::calibrationFestoSorting(CalibrationFesto1 *calibrationData, MotorContext::BeltSpeed speed){
+	uint32_t flags = EXPECTED_SORTING_EVENTS;
 	MotorContext::BeltSpeedMessage beltSpeed = MotorContext::BeltSpeedMessage((uint16_t) ID_FOR_MOTOR, speed);
 	sendEvent(REQUEST_BELT_SPEED, beltSpeed);
-	while(cnt < EXPECTED_SORTING_EVENTS){
+	while(flags != 0){
 		DispatcherClient::Event event = listen();
-
 		if(event.type == KILL_THREAD){
 			m_running = false;
 			return;
@@ -383,7 +318,6 @@ void Calibrator::calibrationFesto2Sorting(CalibrationFesto1 *calibrationData, Mo
 		}
 	}
 }
-
 void Calibrator::evalCalibrationData(){
 	//ToDo
 }

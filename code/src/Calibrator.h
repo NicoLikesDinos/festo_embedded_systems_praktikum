@@ -10,6 +10,7 @@
 
 #include "DispatcherClient.h"
 #include "Events.h"
+#include "MotorContext.h"
 #include <iostream>
 #include <chrono>
 #include <vector>
@@ -49,6 +50,47 @@ struct CalibrationFesto2{
 	uint32_t lb4Free;
 };
 
+
+enum straigthEvents1{
+	ST1_LB1_DETECTED,
+	ST1_LB1_FREE,
+	ST1_LB2_DETECTED,
+	ST1_LB2_FREE,
+	ST1_LB3_DETECTED,
+	ST1_LB3_FREE,
+	ST1_HS_DETECTED,
+	ST1_HS_FREE,
+	ST1_EXT_LB1_DETECTED,
+	ST1_EXT_LB1_FREE,
+};
+
+enum straigthEvents2{
+	ST2_LB1_DETECTED,
+	ST2_LB1_FREE,
+	ST2_LB2_DETECTED,
+	ST2_LB2_FREE,
+	ST2_LB3_DETECTED,
+	ST2_LB3_FREE,
+	ST2_HS_DETECTED,
+	ST2_HS_FREE,
+	ST2_EXT_LB3_DETECTED,
+	ST2_EXT_LB3_FREE,
+};
+
+enum sortingEvents{
+	SRT_LB1_DETECTED,
+	SRT_LB1_FREE,
+	SRT_LB2_DETECTED,
+	SRT_LB2_FREE,
+	SRT_LB4_DETECTED,
+	SRT_LB4_FREE,
+	SRT_HS_DETECTED,
+	SRT_HS_FREE,
+	SRT_METAL_DETECTED,
+	SRT_METAL_FREE,
+};
+
+
 class Calibrator: public DispatcherClient {
 public:
 	Calibrator();
@@ -74,7 +116,11 @@ private:
 	std::thread m_getDataThread;
 
 	void CalibrationRoutine();
+	void syncCalibration();
 	void calibrationFesto1Straight(CalibrationFesto1 *calibrationData, MotorContext::BeltSpeed);
+	void calibrationFesto2Straight(CalibrationFesto1 *calibrationData, MotorContext::BeltSpeed);
+	void calibrationFestoSorting(CalibrationFesto1 *calibrationData, MotorContext::BeltSpeed);
+	void evalCalibrationData();
 };
 
 #endif /* SRC_CALIBRATOR_H_ */
