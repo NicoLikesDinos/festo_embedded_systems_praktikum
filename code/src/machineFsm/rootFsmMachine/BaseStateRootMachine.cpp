@@ -10,7 +10,7 @@
 
 BaseStateRootMachine::~BaseStateRootMachine() {
     delete subStateMachineEstop;
-    delete subStateMachineCalibration;
+    //delete subStateMachineCalibration;
     delete subStateMachineOperationError;
 }
 
@@ -19,8 +19,8 @@ void BaseStateRootMachine::initSubStateMachines(){
     subStateMachineEstop = new SubPseudoStartStateEstop();
     subStateMachineEstop->initSubStateMachines();
 
-    subStateMachineCalibration = new SubPseudoStartStateCalibration();
-    subStateMachineCalibration->initSubStateMachines();
+    //subStateMachineCalibration = new SubPseudoStartStateCalibration();
+    //subStateMachineCalibration->initSubStateMachines();
 
     subStateMachineOperationError = new SubPseudoStartStateOperationError();
     subStateMachineOperationError->initSubStateMachines();
@@ -30,7 +30,7 @@ void BaseStateRootMachine::setData(ContextMachineData *data){
     this->data = data;
 
     subStateMachineEstop->setData(data);
-	subStateMachineCalibration->setData(data);
+	//subStateMachineCalibration->setData(data);
 	subStateMachineOperationError->setData(data);
 }
 
@@ -38,7 +38,7 @@ void BaseStateRootMachine::setAction(ActionsMachine *action){
     this->action = action;
 
     subStateMachineEstop->setAction(action);
-    subStateMachineCalibration->setAction(action);
+    //subStateMachineCalibration->setAction(action);
     subStateMachineOperationError->setAction(action);
 }
 

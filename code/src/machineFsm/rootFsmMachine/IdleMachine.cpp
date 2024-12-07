@@ -13,7 +13,7 @@ void IdleMachine::entry(){
 
 void IdleMachine::startLong(uint32_t val){
 	leavingState();
-	new(this) SubCalibrationMachine;
+	new(this) CalibrationMachine;
 	enterByDefaultEntryPoint();
 }
 

@@ -19,7 +19,7 @@ protected:
     ContextMachineData *data;
     ActionsMachine *action;
     SubBaseStateEstop *subStateMachineEstop;
-    SubBaseStateCalibration *subStateMachineCalibration;
+    //SubBaseStateCalibration *subStateMachineCalibration;
     SubBaseStateOperationError *subStateMachineOperationError;
 
 public:
@@ -61,6 +61,7 @@ public:
     virtual void resetShort(uint32_t val){};
     virtual void connectionLost(uint32_t val){};
     virtual void connectionEst(uint32_t val){};
+    virtual void calibration(uint32_t val){};
 
     virtual void intEstop(uint32_t val){};
     virtual void extEstop(uint32_t val){};

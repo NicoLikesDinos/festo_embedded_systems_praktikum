@@ -77,6 +77,10 @@ void ContextMachine::connectionEst(uint32_t val) {
 	state->connectionEst(val);
 }
 
+void ContextMachine::calibration(uint32_t val) {
+	state->calibration(val);
+}
+
 
 
 void ContextMachine::intEstop(uint32_t val) {
