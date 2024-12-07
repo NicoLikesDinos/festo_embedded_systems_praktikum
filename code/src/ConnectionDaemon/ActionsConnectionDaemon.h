@@ -10,8 +10,8 @@
 
 class ActionsConnectionDaemon : public DispatcherClient {
 public:
-	ActionsConnectionDaemon();
 	virtual ~ActionsConnectionDaemon();
+	virtual void
 };
 
 #endif /* CONNECTIONDAEMON_ACTIONSCONNECTIONDAEMON_H_ */

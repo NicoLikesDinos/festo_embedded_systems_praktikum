@@ -8,10 +8,13 @@
 #ifndef CONNECTIONDAEMON_BASESTATECONNECTIONDAEMON_H_
 #define CONNECTIONDAEMON_BASESTATECONNECTIONDAEMON_H_
 
+#include "ActionsConnectionDaemon.h"
+#include "ContextConnectionDaemonData.h"
+
 class BaseStateConnectionDaemon {
 protected:
-	ContextData *data;
-	Actions *action;
+	ContextConnectionDaemonData *data;
+	ActionsConnectionDaemon *action;
 public:
 	BaseStateConnectionDaemon();
 	virtual ~BaseStateConnectionDaemon();
