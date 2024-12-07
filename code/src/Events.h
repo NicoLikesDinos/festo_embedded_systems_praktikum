@@ -90,6 +90,9 @@ enum ExternalEvents {
 	EXT_ESTOP_RESET,
 	EXT_ESTOP,
 	EXT_ITEM_DATA,
+	EXT_CALIBRATION,
+	EXT_LB1,						//needed for Calibration
+	EXT_LB3,						//needed for Calibration
 
 	EXTERNAL_EVENT_END
 };
@@ -104,7 +107,7 @@ enum ControlEvent {
 	DELETE_ITEM,
 	RUNNING,
 	PAUSE,
-	CALIBRATION,
+	CALIBRATION,					// val: 0 calibration done - val: 1 start calibration
 	KILL_THREAD,
 	STD_TIMER_EXPIRED,
 
