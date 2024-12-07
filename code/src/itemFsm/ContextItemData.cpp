@@ -1,18 +1,18 @@
 /*
- * ContextMachineData.cpp
+ * ContextItemData.cpp
  *
- *  Created on: 04.12.2024
- *      Author: pfks9
+ *  Created on: 09.12.2024
+ *      Author: LH
  */
 
-#include "ContextMachineData.h"
+#include "ContextItemData.h"
 
-ContextMachineData::ContextMachineData() {
+
+ContextItemData::ContextItemData() {
 	// TODO Auto-generated constructor stub
 
 }
 
-ContextMachineData::~ContextMachineData() {
+ContextItemData::~ContextItemData() {
 	// TODO Auto-generated destructor stub
 }
-

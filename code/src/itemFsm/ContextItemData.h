@@ -1,21 +1,17 @@
 /*
- * ContextMachineData.h
+ * ContextItemData.h	
  *
- *  Created on: 04.12.2024
- *      Author: pfks9
- */
-
-#ifndef SRC_MACHINEFSM_CONTEXTMACHINEDATA_H_
-#define SRC_MACHINEFSM_CONTEXTMACHINEDATA_H_
+ * Created on: 06.12.2024	
+ * 		Author: LH
+ * */
+#ifndef SRC_ITEMFSM_CONTEXTITEMDATA_H_
+#define SRC_ITEMFSM_CONTEXTITEMDATA_H_
 
 #include "../Events.h"
-
-class ContextMachineData {
+#include <list>
+class ContextItemData {
 public:
-	ContextMachineData();
-	virtual ~ContextMachineData();
-	ErrorPayload errorPayload;
-
+	ContextItemData();
+	virtual ~ContextItemData();
+	std::list<int> heightSensorSamples;
 };
-
-#endif /* SRC_MACHINEFSM_CONTEXTMACHINEDATA_H_ */
