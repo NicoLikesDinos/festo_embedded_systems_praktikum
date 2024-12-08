@@ -10,16 +10,17 @@
 #include "LightContext.h"
 
 #include <unistd.h>
+#include <stdint.h>
 
 #define ID_FOR_MOTOR 0xAAAA
 #define SLEEPTIME 250000 //250 ms
 #define EXPECTED_STRAIGHT_EVENTS 0x3FF
 #define EXPECTED_SORTING_EVENTS 0x3FF
 
-Calibrator::Calibrator() :
-m_running(true), m_waitingForAnswer(false), m_cycle(0),
+Calibrator::Calibrator(MotorContext *motorContext) :
+m_running(true), m_waitingForAnswer(false), m_cycle(0), m_motorContext(motorContext)/*,
 festo1Fast(0), festo1Slow(0), festo1FastSlide(0), festo1SlowSlide(0),
-festo2Fast(0), festo2Slow(0), festo2FastSlide(0), festo2SlowSlide(0) {
+festo2Fast(0), festo2Slow(0), festo2FastSlide(0), festo2SlowSlide(0)*/ {
 
 	m_calibrationThread = std::thread(&Calibrator::CalibrationRoutine, this);
 }
@@ -108,7 +109,7 @@ void Calibrator::syncCalibration(){
 
 void Calibrator::calibrationFesto1Straight(CalibrationFesto1 *calibrationData, MotorContext::BeltSpeed speed){
 	uint32_t flags = 0;
-	MotorContext::BeltSpeedMessage beltSpeed = MotorContext::BeltSpeedMessage((unit16_t)ID_FOR_MOTOR, speed);
+	MotorContext::BeltSpeedMessage beltSpeed = MotorContext::BeltSpeedMessage((uint16_t)ID_FOR_MOTOR, speed);
 	sendEvent(REQUEST_BELT_SPEED, beltSpeed);
 	while(flags != EXPECTED_STRAIGHT_EVENTS){
 		DispatcherClient::Event event = listen();
@@ -123,52 +124,52 @@ void Calibrator::calibrationFesto1Straight(CalibrationFesto1 *calibrationData, M
 
 		switch(event.type){
 		case LB1:
-			if((event.value == 0) && (flags & (0x1 << ST1_LB1_FREE) == 0 )){
-				calibrationData->lb1Free = MotorContext::getBeltCount();
+			if((event.value == 0) && ((flags & (0x1 << ST1_LB1_FREE)) == 0 )){
+				calibrationData->lb1Free = m_motorContext->getBeltCount();
 				flags |= (0x1 << ST1_LB1_FREE);
-			}else if ((event.value == 1) && (flags & (0x1 << ST1_LB1_DETECTED) == 0 )){
-				calibrationData->lb1Detected = MotorContext::getBeltCount();
+			}else if ((event.value == 1) && ((flags & (0x1 << ST1_LB1_DETECTED)) == 0 )){
+				calibrationData->lb1Detected = m_motorContext->getBeltCount();
 				flags |= (0x1 << ST1_LB1_DETECTED);
 			}
 			break;
 
 		case LB2:
-			if((event.value == 0) && (flags & (0x1 << ST1_LB2_FREE) == 0 )){
-				calibrationData->lb2Free = MotorContext::getBeltCount();
+			if((event.value == 0) && ((flags & (0x1 << ST1_LB2_FREE)) == 0 )){
+				calibrationData->lb2Free = m_motorContext->getBeltCount();
 				flags |= (0x1 << ST1_LB2_FREE);
-			}else if ((event.value == 1) && (flags & (0x1 << ST1_LB2_DETECTED) == 0 )){
-				calibrationData->lb2Detected = MotorContext::getBeltCount();
+			}else if ((event.value == 1) && ((flags & (0x1 << ST1_LB2_DETECTED)) == 0 )){
+				calibrationData->lb2Detected = m_motorContext->getBeltCount();
 				flags |= (0x1 << ST1_LB2_DETECTED);
 			}
 			break;
 
 		case LB3:
-			if((event.value == 0) && (flags & (0x1 << ST1_LB3_FREE) == 0 )){
-				calibrationData->lb3Free = MotorContext::getBeltCount();
+			if((event.value == 0) && ((flags & (0x1 << ST1_LB3_FREE)) == 0 )){
+				calibrationData->lb3Free = m_motorContext->getBeltCount();
 				flags |= (0x1 << ST1_LB3_FREE);
-			}else if ((event.value == 1) && (flags & (0x1 << ST1_LB3_DETECTED) == 0 )){
-				calibrationData->lb3Detected = MotorContext::getBeltCount();
+			}else if ((event.value == 1) && ((flags & (0x1 << ST1_LB3_DETECTED)) == 0 )){
+				calibrationData->lb3Detected = m_motorContext->getBeltCount();
 				flags |= (0x1 << ST1_LB3_DETECTED);
 			}
 			sendEvent(EXT_LB3, event.value);
 			break;
 
 		case HS_SAMPLE:
-			if((event.value == 0) && (flags & (0x1 << ST1_HS_FREE) == 0 )){
-				calibrationData->hsFree = MotorContext::getBeltCount();
+			if((event.value == 0) && ((flags & (0x1 << ST1_HS_FREE)) == 0 )){
+				calibrationData->hsFree = m_motorContext->getBeltCount();
 				flags |= (0x1 << ST1_HS_FREE);
-			}else if ((event.value == 1) && (flags & (0x1 << ST1_HS_DETECTED) == 0 )){
-				calibrationData->hsDetected = MotorContext::getBeltCount();
+			}else if ((event.value == 1) && ((flags & (0x1 << ST1_HS_DETECTED)) == 0 )){
+				calibrationData->hsDetected = m_motorContext->getBeltCount();
 				flags |= (0x1 << ST1_HS_DETECTED);
 			}
 			break;
 
 		case EXT_LB1:
-			if((event.value == 0) && (flags & (0x1 << ST1_EXT_LB1_FREE) == 0 )){
-				calibrationData->lb1F2Free = MotorContext::getBeltCount();
+			if((event.value == 0) && ((flags & (0x1 << ST1_EXT_LB1_FREE)) == 0 )){
+				calibrationData->lb1F2Free = m_motorContext->getBeltCount();
 				flags |= (0x1 << ST1_EXT_LB1_FREE);
-			}else if ((event.value == 1) && (flags & (0x1 << ST1_EXT_LB1_DETECTED) == 0 )){
-				calibrationData->lb1F2Detected = MotorContext::getBeltCount();
+			}else if ((event.value == 1) && ((flags & (0x1 << ST1_EXT_LB1_DETECTED)) == 0 )){
+				calibrationData->lb1F2Detected = m_motorContext->getBeltCount();
 				flags |= (0x1 << ST1_EXT_LB1_DETECTED);
 			}
 			break;
@@ -181,7 +182,7 @@ void Calibrator::calibrationFesto1Straight(CalibrationFesto1 *calibrationData, M
 }
 
 
-void Calibrator::calibrationFesto2Straight(CalibrationFesto1 *calibrationData, MotorContext::BeltSpeed speed){
+void Calibrator::calibrationFesto2Straight(CalibrationFesto2 *calibrationData, MotorContext::BeltSpeed speed){
 	uint32_t flags = 0;
 	MotorContext::BeltSpeedMessage beltSpeed = MotorContext::BeltSpeedMessage((uint16_t) ID_FOR_MOTOR, speed);
 	sendEvent(REQUEST_BELT_SPEED, beltSpeed);
@@ -198,52 +199,52 @@ void Calibrator::calibrationFesto2Straight(CalibrationFesto1 *calibrationData, M
 
 		switch(event.type){
 		case LB1:
-			if((event.value == 0) && (flags & (0x1 << ST2_LB1_FREE) == 0 )){
-				calibrationData->lb1Free = MotorContext::getBeltCount();
+			if((event.value == 0) && ((flags & (0x1 << ST2_LB1_FREE)) == 0 )){
+				calibrationData->lb1Free = m_motorContext->getBeltCount();
 				flags |= (0x1 << ST2_LB1_FREE);
-			}else if ((event.value == 1) && (flags & (0x1 << ST2_LB1_DETECTED) == 0 )){
-				calibrationData->lb1Detected = MotorContext::getBeltCount();
+			}else if ((event.value == 1) && ((flags & (0x1 << ST2_LB1_DETECTED)) == 0 )){
+				calibrationData->lb1Detected = m_motorContext->getBeltCount();
 				flags |= (0x1 << ST2_LB1_DETECTED);
 			}
 			sendEvent(EXT_LB1, event.value);
 			break;
 
 		case LB2:
-			if((event.value == 0) && (flags & (0x1 << ST2_LB2_FREE) == 0 )){
-				calibrationData->lb2Free = MotorContext::getBeltCount();
+			if((event.value == 0) && ((flags & (0x1 << ST2_LB2_FREE)) == 0 )){
+				calibrationData->lb2Free = m_motorContext->getBeltCount();
 				flags |= (0x1 << ST2_LB2_FREE);
-			}else if ((event.value == 1) && (flags & (0x1 << ST2_LB2_DETECTED) == 0 )){
-				calibrationData->lb2Detected = MotorContext::getBeltCount();
+			}else if ((event.value == 1) && ((flags & (0x1 << ST2_LB2_DETECTED)) == 0 )){
+				calibrationData->lb2Detected = m_motorContext->getBeltCount();
 				flags |= (0x1 << ST2_LB2_DETECTED);
 			}
 			break;
 
 		case LB3:
-			if((event.value == 0) && (flags & (0x1 << ST2_LB3_FREE) == 0 )){
-				calibrationData->lb3Free = MotorContext::getBeltCount();
+			if((event.value == 0) && ((flags & (0x1 << ST2_LB3_FREE)) == 0 )){
+				calibrationData->lb3Free = m_motorContext->getBeltCount();
 				flags |= (0x1 << ST2_LB3_FREE);
-			}else if ((event.value == 1) && (flags & (0x1 << ST2_LB3_DETECTED) == 0 )){
-				calibrationData->lb3Detected = MotorContext::getBeltCount();
+			}else if ((event.value == 1) && ((flags & (0x1 << ST2_LB3_DETECTED)) == 0 )){
+				calibrationData->lb3Detected = m_motorContext->getBeltCount();
 				flags |= (0x1 << ST2_LB3_DETECTED);
 			}
 			break;
 
 		case HS_SAMPLE:
-			if((event.value == 0) && (flags & (0x1 << ST2_HS_FREE) == 0 )){
-				calibrationData->hsFree = MotorContext::getBeltCount();
+			if((event.value == 0) && ((flags & (0x1 << ST2_HS_FREE)) == 0 )){
+				calibrationData->hsFree = m_motorContext->getBeltCount();
 				flags |= (0x1 << ST2_HS_FREE);
-			}else if ((event.value == 1) && (flags & (0x1 << ST2_HS_DETECTED) == 0 )){
-				calibrationData->hsDetected = MotorContext::getBeltCount();
+			}else if ((event.value == 1) && ((flags & (0x1 << ST2_HS_DETECTED)) == 0 )){
+				calibrationData->hsDetected = m_motorContext->getBeltCount();
 				flags |= (0x1 << ST2_HS_DETECTED);
 			}
 			break;
 
 		case EXT_LB3:
-			if((event.value == 0) && (flags & (0x1 << ST2_EXT_LB3_FREE) == 0 )){
-				calibrationData->lb3F1Free = MotorContext::getBeltCount();
+			if((event.value == 0) && ((flags & (0x1 << ST2_EXT_LB3_FREE)) == 0 )){
+				calibrationData->lb3F1Free = m_motorContext->getBeltCount();
 				flags |= (0x1 << ST2_EXT_LB3_FREE);
-			}else if ((event.value == 1) && (flags & (0x1 << ST2_EXT_LB3_DETECTED) == 0 )){
-				calibrationData->lb3F1Detected = MotorContext::getBeltCount();
+			}else if ((event.value == 1) && ((flags & (0x1 << ST2_EXT_LB3_DETECTED)) == 0 )){
+				calibrationData->lb3F1Detected = m_motorContext->getBeltCount();
 				flags |= (0x1 << ST2_EXT_LB3_DETECTED);
 			}
 			break;
@@ -273,55 +274,53 @@ void Calibrator::calibrationFestoSorting(CalibrationFesto1 *calibrationData, Mot
 
 		switch(event.type){
 		case LB1:
-			if((event.value == 0) && (flags & (0x1 << SRT_LB1_FREE) == 0 )){
-				calibrationData->lb1Free = MotorContext::getBeltCount();
+			if((event.value == 0) && ((flags & (0x1 << SRT_LB1_FREE)) == 0 )){
+				calibrationData->lb1Free = m_motorContext->getBeltCount();
 				flags |= (0x1 << SRT_LB1_FREE);
-			}else if ((event.value == 1) && (flags & (0x1 << SRT_LB1_DETECTED) == 0 )){
-				calibrationData->lb1Detected = MotorContext::getBeltCount();
+			}else if ((event.value == 1) && ((flags & (0x1 << SRT_LB1_DETECTED)) == 0 )){
+				calibrationData->lb1Detected = m_motorContext->getBeltCount();
 				flags |= (0x1 << SRT_LB1_DETECTED);
 			}
 			break;
 
 		case LB2:
-			if((event.value == 0) && (flags & (0x1 << SRT_LB2_FREE) == 0 )){
-				calibrationData->lb2Free = MotorContext::getBeltCount();
+			if((event.value == 0) && ((flags & (0x1 << SRT_LB2_FREE)) == 0 )){
+				calibrationData->lb2Free = m_motorContext->getBeltCount();
 				flags |= (0x1 << SRT_LB2_FREE);
-			}else if ((event.value == 1) && (flags & (0x1 << SRT_LB2_DETECTED) == 0 )){
-				calibrationData->lb2Detected = MotorContext::getBeltCount();
+			}else if ((event.value == 1) && ((flags & (0x1 << SRT_LB2_DETECTED)) == 0 )){
+				calibrationData->lb2Detected = m_motorContext->getBeltCount();
 				flags |= (0x1 << SRT_LB2_DETECTED);
 			}
 			break;
 
 		case METAL:
-			if((event.value == 0) && (flags & (0x1 << SRT_METAL_FREE) == 0 )){
-				calibrationData->MetalFree = MotorContext::getBeltCount();
+			if((event.value == 0) && ((flags & (0x1 << SRT_METAL_FREE)) == 0 )){
+				calibrationData->MetalFree = m_motorContext->getBeltCount();
 				flags |= (0x1 << SRT_METAL_FREE);
-			}else if ((event.value == 1) && (flags & (0x1 << SRT_METAL_DETECTED) == 0 )){
-				calibrationData->MetalDetected = MotorContext::getBeltCount();
+			}else if ((event.value == 1) && ((flags & (0x1 << SRT_METAL_DETECTED)) == 0 )){
+				calibrationData->MetalDetected = m_motorContext->getBeltCount();
 				flags |= (0x1 << SRT_METAL_DETECTED);
 			}
 			break;
 
 		case HS_SAMPLE:
-			if((event.value == 0) && (flags & (0x1 << SRT_HS_FREE) == 0 )){
-				calibrationData->hsFree = MotorContext::getBeltCount();
+			if((event.value == 0) && ((flags & (0x1 << SRT_HS_FREE)) == 0 )){
+				calibrationData->hsFree = m_motorContext->getBeltCount();
 				flags |= (0x1 << SRT_HS_FREE);
-			}else if ((event.value == 1) && (flags & (0x1 << SRT_HS_DETECTED) == 0 )){
-				calibrationData->hsDetected = MotorContext::getBeltCount();
+			}else if ((event.value == 1) && ((flags & (0x1 << SRT_HS_DETECTED)) == 0 )){
+				calibrationData->hsDetected = m_motorContext->getBeltCount();
 				flags |= (0x1 << SRT_METAL_DETECTED);
 			}
-			cnt++;
 			break;
 
 		case LB4:
-			if((event.value == 0) && (flags & (0x1 << SRT_LB4_FREE) == 0 )){
-				calibrationData->lb4Free = MotorContext::getBeltCount();
+			if((event.value == 0) && ((flags & (0x1 << SRT_LB4_FREE)) == 0 )){
+				calibrationData->lb4Free = m_motorContext->getBeltCount();
 				flags |= (0x1 << SRT_LB4_FREE);
-			}else if ((event.value == 1) && (flags & (0x1 << SRT_LB4_DETECTED) == 0 )){
-				calibrationData->lb4Detected = MotorContext::getBeltCount();
+			}else if ((event.value == 1) && ((flags & (0x1 << SRT_LB4_DETECTED)) == 0 )){
+				calibrationData->lb4Detected = m_motorContext->getBeltCount();
 				flags |= (0x1 << SRT_LB4_DETECTED);
 			}
-			cnt++;
 			break;
 
 		default:

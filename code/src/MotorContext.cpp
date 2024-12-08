@@ -114,3 +114,7 @@ void MotorContext::motorTickRoutine() {
 		}
 	}
 }
+
+uint32_t MotorContext::getBeltCount(){
+	return m_distance;
+}

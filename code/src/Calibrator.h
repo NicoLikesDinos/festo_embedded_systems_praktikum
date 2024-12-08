@@ -93,13 +93,15 @@ enum sortingEvents{
 
 class Calibrator: public DispatcherClient {
 public:
-	Calibrator();
+	Calibrator(MotorContext *motorContext);
 	virtual ~Calibrator();
 
 private:
 	bool m_running;
 	bool m_waitingForAnswer;
 	int m_cycle;		//even = Waiting 1 = Fast, 3 = Slow, 5 = FastSlide, 7 = SlowSlide
+
+	MotorContext *m_motorContext;
 
 	CalibrationFesto1 festo1Fast;
 	CalibrationFesto1 festo1Slow;
@@ -118,7 +120,7 @@ private:
 	void CalibrationRoutine();
 	void syncCalibration();
 	void calibrationFesto1Straight(CalibrationFesto1 *calibrationData, MotorContext::BeltSpeed);
-	void calibrationFesto2Straight(CalibrationFesto1 *calibrationData, MotorContext::BeltSpeed);
+	void calibrationFesto2Straight(CalibrationFesto2 *calibrationData, MotorContext::BeltSpeed);
 	void calibrationFestoSorting(CalibrationFesto1 *calibrationData, MotorContext::BeltSpeed);
 	void evalCalibrationData();
 };

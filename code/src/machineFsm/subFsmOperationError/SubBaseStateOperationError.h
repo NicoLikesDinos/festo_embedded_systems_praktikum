@@ -9,9 +9,10 @@
 #define SRC_MACHINEFSM_SUBFSMOPERATIONERROR_SUBBASESTATEOPERATIONERROR_H_
 
 #include <iostream>
+#include "../../Events.h"
 #include "../ActionsMachine.h"
 #include "../ContextMachineData.h"
-#include"../subFsmCommon/TriggerProcessingState.h"
+#include"../../subFsmCommon/TriggerProcessingState.h"
 
 class SubBaseStateOperationError {
 

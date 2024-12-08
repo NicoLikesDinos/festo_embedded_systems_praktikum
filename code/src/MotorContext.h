@@ -38,6 +38,7 @@ public:
 
 	void setSpeedFast(uint32_t speedFast);
 	void setSpeedSlow(uint32_t speedSlow);
+	uint32_t getBeltCount();
 
 private:
 	std::vector<uint16_t>m_requests[3];

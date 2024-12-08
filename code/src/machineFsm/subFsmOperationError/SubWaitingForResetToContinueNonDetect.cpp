@@ -16,7 +16,7 @@ void SubWaitingForResetToContinueNonDetect::entry() {
 TriggerProcessingState SubWaitingForResetToContinueNonDetect::resetShort(uint32_t val) {
     leavingState();
     action->lampsShowErrorClr();
-    action->send(Event::ERROR_CLR);
+    action->send(ErrorEvents::ERROR_CLR);
     new(this) SubPseudoEndStateOperationError;
     enterByDefaultEntryPoint();
     return TriggerProcessingState::endstatereached;
