@@ -7,10 +7,9 @@
 
 #include "SensingHeight.h"
 
-void SensingHeight::entry() {
-    action->moveSlow();
-}
-void SensingHeight::exit() {
-    action->moveFast();
-}
 
+void SensingHeight::heightSensorSample(uint32_t val) {
+    if(val =! "BeltHeight") { // TODO: BeltHeight not implemented yet
+
+    }
+}

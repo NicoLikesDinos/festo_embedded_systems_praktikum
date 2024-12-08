@@ -43,6 +43,7 @@ public:
     virtual void enterMetalValue();
     virtual void timerEvent();
     virtual void unregisterFromAll();
+    virtual void addSample();
     
 
 

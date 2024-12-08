@@ -10,8 +10,8 @@
 #include "../Events.h"
 #include <list>
 class ContextItemData {
-public:
-	ContextItemData();
-	virtual ~ContextItemData();
-	std::list<int> heightSensorSamples;
+	public:
+		ContextItemData();
+		virtual ~ContextItemData();
+		std::list<int> heightSensorSamples;
 };

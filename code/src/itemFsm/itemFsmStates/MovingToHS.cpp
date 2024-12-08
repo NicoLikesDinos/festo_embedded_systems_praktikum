@@ -16,7 +16,9 @@ void MovingToHS::exit() {
 void MovingToHS::heightSensorSample(uint32_t val) {
     if(val =! "BeltHeight") { // TODO: BeltHeight not implemented yet
         if(validateDistance() == "ok") { //TODO: validateDistance not implemented yet
+            action->moveSlow();
             leavingState();
+            data->heightSensorSamples.push_back(val);//first height sensor sample
             new(this) SensingHeight;
             enterByDefaultEntryPoint();
         } else {
@@ -30,7 +32,7 @@ void MovingToHS::timerEvent(uint32_t val) {
         action->send(Event::ERRPR_ITEM_LOST);
         action->send(Event::LEAVING_MSG);
         leavingState();
-        new(this) Pse;
+        new(this) PseudoEndStateItem;//TODO: Question: is this needed?
     } else if (checkPotentialDistance() == true) {
             leavingState();
             new(this) SensingHeight;
