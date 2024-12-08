@@ -263,11 +263,11 @@ void LightContext::lampsShowSlideFull() {
 void lampsShowCalibrationRunning(){
 	turnOffAllLights();
 
-	blinkTwoLamps(LightColor::RED, LightColor::YELLOW, MILLISECONDS_500);
+	blinkLamp(LightColor::GREEN, MILLISECONDS_1000);
 }
 
 void lampsShowCalibrationSyncing() {
 	turnOffAllLights();
 
-	blinkLamp(LightColor::GREEN, MILLISECONDS_1000);
+    blinkTwoLamps(LightColor::RED, LightColor::YELLOW, MILLISECONDS_500);
 }
