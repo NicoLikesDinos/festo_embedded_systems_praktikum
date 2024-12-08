@@ -4,3 +4,4 @@ code/.project
 code/build
 .project
 *.bkp
+.vscode/settings.json
