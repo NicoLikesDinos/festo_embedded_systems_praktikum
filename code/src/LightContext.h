@@ -27,6 +27,8 @@ enum LightSetting {
 	LIGHT_ERROR_CLR,
 	LIGHT_CONNECTION_LOST,
 	LIGHT_CONNECTION_ERROR,
+    LIGHT_CALIBRATION_RUNNING,
+    LIGHT_CALIBRATION_SYNCING,
 
     END
 };
@@ -75,6 +77,7 @@ private:
     void toggleLamp(LightColor color, Action action);
 
     void blinkLamp(LightColor color, int frequency);
+    void blinkTwoLamps(LightColor color_1, LightColor color_2, int frequency);
     void blinkTwoLampsAlternating(LightColor color_1, LightColor color_2, int frequency);
     void lampsShowEstop();
     void setLampsCheckSensorsClr();
@@ -88,6 +91,8 @@ private:
     void lampsShowConnectionLost(); 
     void lampsShowCalibrationError(); 
     void lampsShowSlideFull();
+    void lampsShowCalibrationRunning(); 
+    void lampsShowCalibrationSyncing();
 };
 
 #endif

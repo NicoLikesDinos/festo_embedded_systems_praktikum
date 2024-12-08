@@ -32,7 +32,9 @@ LightContext::LightContext(Actors *actors)
             &LightContext::lampsShowErrorClr,
             &LightContext::lampsShowConnectionLost,
             &LightContext::lampsShowCalibrationError,
-            &LightContext::lampsShowSlideFull
+            &LightContext::lampsShowSlideFull,
+            &LightContext::lampsShowCalibrationRunning,
+            &LightContext::lampsShowCalibrationSyncing
         } 
 {
 	m_eventHandlingThread = std::thread(&LightContext::eventHandlingRoutine, this);
@@ -113,6 +115,24 @@ void LightContext::blinkLamp(LightColor color, int frequency) {
 
         if (diff > frequency) {
             toggleLamp(color, next_action);
+            next_action = (next_action == Action::TURN_OFF) ? Action::TURN_ON : Action::TURN_OFF;
+            start = now;
+        }
+        usleep(MILLI_TO_MICROSECONDS(100));
+    }
+}
+
+void LightContext::blinkTwoLamps(LightColor color_1, LightColor color_2, int frequency) {
+    Action next_action = Action::TURN_OFF;
+    auto start = std::chrono::steady_clock::now();
+
+    while (m_runningLightHandlingRoutine) {
+        auto now = std::chrono::steady_clock::now();
+        auto diff = std::chrono::duration_cast<std::chrono::milliseconds>(now - start).count();
+
+        if (diff > frequency) {
+            toggleLamp(color_1, next_action);
+            toggleLamp(color_2, next_action);
             next_action = (next_action == Action::TURN_OFF) ? Action::TURN_ON : Action::TURN_OFF;
             start = now;
         }
@@ -240,3 +260,14 @@ void LightContext::lampsShowSlideFull() {
 	blinkLamp(LightColor::YELLOW, MILLISECONDS_1000);
 }
 
+void lampsShowCalibrationRunning(){
+	turnOffAllLights();
+
+	blinkTwoLamps(LightColor::RED, LightColor::YELLOW, MILLISECONDS_500);
+}
+
+void lampsShowCalibrationSyncing() {
+	turnOffAllLights();
+
+	blinkLamp(LightColor::GREEN, MILLISECONDS_1000);
+}
