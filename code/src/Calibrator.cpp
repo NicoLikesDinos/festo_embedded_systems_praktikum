@@ -12,13 +12,14 @@
 #include <unistd.h>
 #include <stdint.h>
 
+#define FACTOR_BELTCOUNT 2
 #define ID_FOR_MOTOR 0xAAAA
 #define SLEEPTIME 250000 //250 ms
 #define EXPECTED_STRAIGHT_EVENTS 0x3FF
 #define EXPECTED_SORTING_EVENTS 0x3FF
 
 Calibrator::Calibrator(MotorContext *motorContext) :
-m_running(true), m_waitingForAnswer(false), m_cycle(0), m_motorContext(motorContext)/*,
+m_running(true), m_waitingForAnswer(false), m_cycle(0), m_beltHeight(0), m_itemHeight(0), m_digitPerMillimeter(0), m_motorContext(motorContext)/*,
 festo1Fast(0), festo1Slow(0), festo1FastSlide(0), festo1SlowSlide(0),
 festo2Fast(0), festo2Slow(0), festo2FastSlide(0), festo2SlowSlide(0)*/ {
 
@@ -34,6 +35,9 @@ Calibrator::~Calibrator() {
 
 
 void Calibrator::CalibrationRoutine() {
+	m_motorContext->setSpeedFast(FACTOR_BELTCOUNT);
+	m_motorContext->setSpeedSlow(FACTOR_BELTCOUNT);
+	heightCalibration();
 	while (m_running) {
 		DispatcherClient::Event event = listen();
 
@@ -94,6 +98,7 @@ void Calibrator::CalibrationRoutine() {
 				m_getDataThread.join();
 				evalCalibrationData();
 				m_cycle = 0;
+				sendEvent(CALIBRATION, 0);
 				break;
 			}
 		}
@@ -328,10 +333,68 @@ void Calibrator::calibrationFestoSorting(CalibrationFesto1 *calibrationData, Mot
 		}
 	}
 }
+
+void Calibrator::heightCalibration(){
+	int cnt = 0;
+	bool estop = false;
+	DispatcherClient::Event event;
+
+	//Todo: Request Unfiltered Height Values
+
+	//take 100 belt samples and take average
+	while((cnt < 100)&& !estop){
+		event = listen();
+		if(event.type == HS_SAMPLE){
+			if (cnt != 0){
+				m_beltHeight = event.value;
+			}else{
+				m_beltHeight = m_beltHeight + (int) ( (1.0/ (double)cnt) * (event.value - (int) m_beltHeight) );
+			}
+			cnt++;
+		}else if ((event.type == E_STOP)||(event.type == EXT_ESTOP)||(event.type == CONNECTION_LOST)){
+			estop = true;
+			m_running = false;
+		}
+	}
+	//wait for start button
+	while((event.type != START_BUTTON)&& !estop){
+		event = listen();
+
+		if ((event.type == E_STOP)||(event.type == EXT_ESTOP)||(event.type == CONNECTION_LOST)){
+			estop = true;
+			m_running = false;
+		}
+	}
+	//take 100 samples with item
+	while((cnt < 100)&& !estop){
+		event = listen();
+		if(event.type == HS_SAMPLE){
+			if (cnt != 0){
+				m_itemHeight = event.value;
+			}else{
+				m_itemHeight = m_itemHeight + (int) ( (1.0/ (double)cnt) * (event.value - (int) m_itemHeight) );
+			}
+			cnt++;
+		}else if ((event.type == E_STOP)||(event.type == EXT_ESTOP)||(event.type == CONNECTION_LOST)){
+			estop = true;
+			m_running = false;
+		}
+	}
+	m_digitPerMillimeter = (m_beltHeight - m_itemHeight) / 21;
+	//set height Values for public to use
+
+	//Todo: Request Filtered Height Values again
+
+	//signal done
+
+}
+
 void Calibrator::evalCalibrationData(){
 	if(isFesto1){
 		uint32_t beltCountFast = festo1Fast.lb3Free - festo1Fast.lb1Free;
 		uint32_t beltCountSlow = festo1Slow.lb3Free - festo1Slow.lb1Free;
 		uint32_t factor = beltCountSlow/beltCountFast;
+		m_motorContext->setSpeedFast(factor);
 	}
 }
+

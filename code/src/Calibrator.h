@@ -100,6 +100,9 @@ private:
 	bool m_running;
 	bool m_waitingForAnswer;
 	int m_cycle;		//even = Waiting 1 = Fast, 3 = Slow, 5 = FastSlide, 7 = SlowSlide
+	uint32_t m_beltHeight;
+	uint32_t m_itemHeight;
+	uint32_t m_digitPerMillimeter;
 
 	MotorContext *m_motorContext;
 
@@ -123,6 +126,7 @@ private:
 	void calibrationFesto2Straight(CalibrationFesto2 *calibrationData, MotorContext::BeltSpeed);
 	void calibrationFestoSorting(CalibrationFesto1 *calibrationData, MotorContext::BeltSpeed);
 	void evalCalibrationData();
+	void heightCalibration();
 };
 
 #endif /* SRC_CALIBRATOR_H_ */
