@@ -117,7 +117,14 @@ enum ControlEvent {
 	CONTROL_EVENT_END
 };
 
-struct ErrorPayload{
+struct MessagePrototypePayload {
+	// used to convert payload to int for sendEvent()
+	operator int() {
+		return *(int*)this;
+	}
+};
+
+struct ErrorPayload : public MessagePrototypePayload {
 	enum Positions : uint16_t {
 		UNKNOWN,
 		LB1,
@@ -127,11 +134,6 @@ struct ErrorPayload{
 		HEIGHT_SENSOR,
 		MAX_VAL_POSITIONS
 	};
-
-	// used to convert ErrorPayload to int for sendEvent()
-	operator int() {
-		return *(int*)this;
-	}
 
 	uint16_t itemID;
 	Positions position;

@@ -114,7 +114,7 @@ void Calibrator::syncCalibration(){
 
 void Calibrator::calibrationFesto1Straight(CalibrationFesto1 *calibrationData, MotorContext::BeltSpeed speed){
 	uint32_t flags = 0;
-	MotorContext::BeltSpeedMessage beltSpeed = MotorContext::BeltSpeedMessage((uint16_t)ID_FOR_MOTOR, speed);
+	MotorContext::BeltSpeedMessage beltSpeed = { ID_FOR_MOTOR, speed };
 	sendEvent(REQUEST_BELT_SPEED, beltSpeed);
 	while(flags != EXPECTED_STRAIGHT_EVENTS){
 		DispatcherClient::Event event = listen();
@@ -189,7 +189,7 @@ void Calibrator::calibrationFesto1Straight(CalibrationFesto1 *calibrationData, M
 
 void Calibrator::calibrationFesto2Straight(CalibrationFesto2 *calibrationData, MotorContext::BeltSpeed speed){
 	uint32_t flags = 0;
-	MotorContext::BeltSpeedMessage beltSpeed = MotorContext::BeltSpeedMessage((uint16_t) ID_FOR_MOTOR, speed);
+	MotorContext::BeltSpeedMessage beltSpeed = { ID_FOR_MOTOR, speed };
 	sendEvent(REQUEST_BELT_SPEED, beltSpeed);
 	while(flags != EXPECTED_STRAIGHT_EVENTS){
 		DispatcherClient::Event event = listen();
@@ -264,7 +264,7 @@ void Calibrator::calibrationFesto2Straight(CalibrationFesto2 *calibrationData, M
 
 void Calibrator::calibrationFestoSorting(CalibrationFesto1 *calibrationData, MotorContext::BeltSpeed speed){
 	uint32_t flags = EXPECTED_SORTING_EVENTS;
-	MotorContext::BeltSpeedMessage beltSpeed = MotorContext::BeltSpeedMessage((uint16_t) ID_FOR_MOTOR, speed);
+	MotorContext::BeltSpeedMessage beltSpeed = { ID_FOR_MOTOR, speed };
 	sendEvent(REQUEST_BELT_SPEED, beltSpeed);
 	while(flags != 0){
 		DispatcherClient::Event event = listen();
