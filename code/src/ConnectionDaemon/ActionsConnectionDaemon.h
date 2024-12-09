@@ -14,10 +14,12 @@
 class ActionsConnectionDaemon : public DispatcherClient {
 public:
 	virtual ~ActionsConnectionDaemon();
-	virtual void send(Event event, int value = 0);
 	virtual void setConCheckWaitTimeoutTimer();
 	virtual void stopConCheckWaitTimeoutTimer();
 	virtual void setConCheckTimer();
+	virtual void sendConnectionLost();
+	virtual void sendConnectionEst();
+	virtual void sendExtCheckCon();
 
 };
 

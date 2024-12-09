@@ -93,6 +93,7 @@ enum ExternalEvents {
 	EXT_CALIBRATION,
 	EXT_LB1,						//needed for Calibration
 	EXT_LB3,						//needed for Calibration
+	EXT_CHECK_CON,
 
 	EXTERNAL_EVENT_END
 };
