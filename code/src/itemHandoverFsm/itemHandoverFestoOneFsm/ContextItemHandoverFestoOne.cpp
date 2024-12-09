@@ -7,7 +7,7 @@
 
 #include "ContextItemHandoverFestoOne.h"
 
-ContextItemHandoverFestOne::ContextItemHandoverFestOne(Actions *shared_action){
+ContextItemHandoverFestoOne::ContextItemHandoverFestoOne(ActionsItemHandoverFestoOne *shared_action){
     state = new PseudoStartStateItemHandoverFestoOne();
 
     // all state pointer should be initialised now
@@ -18,42 +18,42 @@ ContextItemHandoverFestOne::ContextItemHandoverFestOne(Actions *shared_action){
     state->enterViaPseudoStart();  // Start state machine with initial transition
 }
 
-ContextItemHandoverFestOne::~ContextItemHandoverFestOne(){
+ContextItemHandoverFestoOne::~ContextItemHandoverFestoOne(){
     delete state;
 }
 
-void ContextItemHandoverFestOne::endBeltMsg(uint32_t val){
+void ContextItemHandoverFestoOne::endBeltMsg(uint32_t val){
     state->endBeltMsg(val);
 }
 
-void ContextItemHandoverFestOne::estopClear(uint32_t val){
+void ContextItemHandoverFestoOne::estopClear(uint32_t val){
     state->estopClear(val);
 }
 
-void ContextItemHandoverFestOne::resetMachine(uint32_t val){
+void ContextItemHandoverFestoOne::resetMachine(uint32_t val){
     state->resetMachine(val);
 }
 
-void ContextItemHandoverFestOne::extItemAck(uint32_t val){
+void ContextItemHandoverFestoOne::extItemAck(uint32_t val){
     state->extItemAck(val);
 }
 
-void ContextItemHandoverFestOne::extItemRc(uint32_t val){
+void ContextItemHandoverFestoOne::extItemRc(uint32_t val){
     state->extItemRc(val);
 }
 
-void ContextItemHandoverFestOne::extSyncBeltCont(uint32_t val){
+void ContextItemHandoverFestoOne::extSyncBeltCont(uint32_t val){
     state->extSyncBeltCont(val);
 }
 
-void ContextItemHandoverFestOne::extSyncBeltStop(uint32_t val){
+void ContextItemHandoverFestoOne::extSyncBeltStop(uint32_t val){
     state->extSyncBeltStop(val);
 }
 
-void ContextItemHandoverFestOne::extTransferLost(uint32_t val){
+void ContextItemHandoverFestoOne::extTransferLost(uint32_t val){
     state->extTransferLost(val);
 }
 
-void ContextItemHandoverFestOne::extTransferLost(uint32_t val){
+void ContextItemHandoverFestoOne::extTransferLost(uint32_t val){
     state->extTransferLost(val);
 }

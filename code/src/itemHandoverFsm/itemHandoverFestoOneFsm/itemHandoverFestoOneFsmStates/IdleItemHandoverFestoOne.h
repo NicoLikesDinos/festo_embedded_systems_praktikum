@@ -1,0 +1,21 @@
+/*
+ *  IdleItemHandoverFestoOne.h
+ *
+ *  Created on: 09.12.2024
+ *  Author: Paul
+ */
+
+#ifndef SRC_ITEMHANDOVERFSM_ITEMHANDOVERFESTOONEFSM_ITEMHANDOVERFESTOONEFSMSTATES_IDLEITEMHANDOVERFESTOONE_H_
+#define SRC_ITEMHANDOVERFSM_ITEMHANDOVERFESTOONEFSM_ITEMHANDOVERFESTOONEFSMSTATES_IDLEITEMHANDOVERFESTOONE_H_
+
+#include "BaseStateItemHandoverFestoOne.h"
+
+class IdleItemHandoverFestoOne : public BaseStateItemHandoverFestoOne {
+public:
+    virtual ~IdleItemHandoverFestoOne();
+
+    // Trigger
+    void endBeltMsg(uint32_t val);
+};
+
+#endif /* SRC_ITEMHANDOVERFSM_ITEMHANDOVERFESTOONEFSM_ITEMHANDOVERFESTOONEFSMSTATES_IDLEITEMHANDOVERFESTOONE_H_ */

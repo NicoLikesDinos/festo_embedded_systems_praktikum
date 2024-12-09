@@ -13,14 +13,14 @@
 #include "ActionsItemHandoverFestoOne.h"
 #include "ContextItemHandoverDataFestoOne.h"
 
-class ContextItemHandoverFestOne {
+class ContextItemHandoverFestoOne {
 private:
     BaseStateItemHandoverFestoOne *state; // current state of state machine
     ActionsItemHandoverFestoOne *action;
     ContextItemHandoverDataFestoOne data;
 public:
-    ContextItemHandoverFestOne(Actions *shared_action);
-    virtual ~ContextItemHandoverFestOne();
+    ContextItemHandoverFestoOne(ActionsItemHandoverFestoOne *shared_action);
+    virtual ~ContextItemHandoverFestoOne();
 
     void endBeltMsg(uint32_t val);
     void estopClear(uint32_t val);
