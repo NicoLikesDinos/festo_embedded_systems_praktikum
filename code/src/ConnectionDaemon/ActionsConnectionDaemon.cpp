@@ -7,12 +7,21 @@
 
 #include "ActionsConnectionDaemon.h"
 
-ActionsConnectionDaemon::ActionsConnectionDaemon() {
-	// TODO Auto-generated constructor stub
+
+ActionsConnectionDaemon::~ActionsConnectionDaemon() {}
+
+void send(Event event, int value = 0){
+
+
+}
+void setConCheckWaitTimeoutTimer(){
 
 }
 
-ActionsConnectionDaemon::~ActionsConnectionDaemon() {
-	// TODO Auto-generated destructor stub
+void stopConCheckWaitTimeoutTimer(){
+
 }
 
+void setConCheckTimer(){
+
+}

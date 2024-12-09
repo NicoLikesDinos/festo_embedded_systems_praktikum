@@ -110,6 +110,8 @@ enum ControlEvent {
 	CALIBRATION,					// val: 0 calibration done - val: 1 start calibration
 	KILL_THREAD,
 	STD_TIMER_EXPIRED,
+	TIMER_EVENT_CONCHECK,
+	TIMER_EVENT_CONCHECK_WAIT_TIMEOUT,
 
 	CONTROL_EVENT_END
 };

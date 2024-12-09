@@ -8,10 +8,17 @@
 #ifndef CONNECTIONDAEMON_ACTIONSCONNECTIONDAEMON_H_
 #define CONNECTIONDAEMON_ACTIONSCONNECTIONDAEMON_H_
 
+#include "../Events.h"
+#include "../DispatcherClient.h"
+
 class ActionsConnectionDaemon : public DispatcherClient {
 public:
 	virtual ~ActionsConnectionDaemon();
-	virtual void
+	virtual void send(Event event, int value = 0);
+	virtual void setConCheckWaitTimeoutTimer();
+	virtual void stopConCheckWaitTimeoutTimer();
+	virtual void setConCheckTimer();
+
 };
 
 #endif /* CONNECTIONDAEMON_ACTIONSCONNECTIONDAEMON_H_ */
