@@ -16,8 +16,6 @@ class BaseStateConnectionDaemon {
 protected:
 	ContextConnectionDaemonData *data;
 	ActionsConnectionDaemon *action;
-	Timer *conCheckTimer;
-	Timer *waitTimeoutTimer;
 
 public:
 	BaseStateConnectionDaemon();
@@ -25,8 +23,6 @@ public:
 
 	void setData(ContextMachineData *data);
 	void setAction(ActionsMachine *action);
-	void BaseStateConnectionDaemon::setConCheckTimer(ActionsConnectionDaemon *timer);
-	void BaseStateConnectionDaemon::setWaitTimeoutTimer(ActionsConnectionDaemon *timer)
 
 	virtual bool isPseudoStartState() {return false;};
 
