@@ -10,17 +10,23 @@
 
 #include "ActionsConnectionDaemon.h"
 #include "ContextConnectionDaemonData.h"
+#include "../Timer.h"
 
 class BaseStateConnectionDaemon {
 protected:
 	ContextConnectionDaemonData *data;
 	ActionsConnectionDaemon *action;
+	Timer *conCheckTimer;
+	Timer *waitTimeoutTimer;
+
 public:
 	BaseStateConnectionDaemon();
 	virtual ~BaseStateConnectionDaemon();
 
 	void setData(ContextMachineData *data);
 	void setAction(ActionsMachine *action);
+	void BaseStateConnectionDaemon::setConCheckTimer(ActionsConnectionDaemon *timer);
+	void BaseStateConnectionDaemon::setWaitTimeoutTimer(ActionsConnectionDaemon *timer)
 
 	virtual bool isPseudoStartState() {return false;};
 
