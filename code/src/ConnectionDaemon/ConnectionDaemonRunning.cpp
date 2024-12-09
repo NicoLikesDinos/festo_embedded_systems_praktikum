@@ -6,7 +6,7 @@
  */
 
 #include "ConnectionDaemonRunning.h"
-
+#include "BaseStateConnectionDaemon.h"
 
 ConnectionDaemonRunning::~ConnectionDaemonRunning() {}
 

@@ -11,15 +11,23 @@
 #include "../Events.h"
 #include "../DispatcherClient.h"
 
+#define TIMER_PERIOD_MS 50
+
 class ActionsConnectionDaemon : public DispatcherClient {
+protected:
+	Timer *m_conCheckTimer;
+	Timer *m_waitTimeoutTimer;
 public:
+	virtual ActionsConnectionDaemon();
 	virtual ~ActionsConnectionDaemon();
-	virtual void setConCheckWaitTimeoutTimer();
-	virtual void stopConCheckWaitTimeoutTimer();
-	virtual void setConCheckTimer();
+
 	virtual void sendConnectionLost();
 	virtual void sendConnectionEst();
 	virtual void sendExtCheckCon();
+
+	virtual void setConCheckTimer();
+	virtual void setConCheckWaitTimeoutTimer();
+	virtual void stopConCheckWaitTimeoutTimer();
 
 };
 

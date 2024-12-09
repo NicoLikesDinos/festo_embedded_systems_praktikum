@@ -8,20 +8,13 @@
 #include "ContextConnectionDaemon.h"
 #include "ConnectionDaemonPseudoStartState.h"
 #include "ContextConnectionDaemonData.h"
-#include "../Timer.h"
-#include  "../Events.h"
 
 ContextConnectionDaemon::ContextConnectionDaemon(Actions *shared_action) : action(shared_action) {
 	state = new ConnectionDaemonPseudoStartState();
 	state->setData(&data);
 	state->setAction(shared_action);
 
-	Timer conCheckTimer = new Timer();
-	Timer waitTimeoutTimer = new Timer();
-	state->setConCheckTimer(conCheckTimer);
-	state->setWaitTimeoutTimer(waitTimeoutTimer);
-
-	state->enterViaPseudoStart();
+	state->enterByDeafultEntryPoint();
 }
 
 ContextConnectionDaemon::~ContextConnectionDaemon() {

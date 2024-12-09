@@ -12,6 +12,10 @@ class ConnectionDaemonPseudoStartState : public BaseStateConnectionDaemon {
 public:
 	ConnectionDaemonPseudoStartState();
 	virtual ~ConnectionDaemonPseudoStartState();
+
+	bool isPseudoStartState() override;
+	void entry() override;
+	void exit() override;
 };
 
 #endif /* CONNECTIONDAEMON_CONNECTIONDAEMONPSEUDOSTARTSTATE_H_ */

@@ -7,17 +7,22 @@
 
 #include "ConnectionDaemonPseudoStartState.h"
 #include "ConnectionDaemonRunning.h"
+#include "ActionsConnectionDaemon.h"
+#include "BaseStateConnectionDaemon.h"
 
-ConnectionDaemonPseudoStartState::ConnectionDaemonPseudoStartState() {
-	// TODO Auto-generated constructor stub
-
-}
-
+ConnectionDaemonPseudoStartState::ConnectionDaemonPseudoStartState() {}
 ConnectionDaemonPseudoStartState::~ConnectionDaemonPseudoStartState() {}
 
+bool isPseudoStartState(){
+	return true;
+}
+
 void entry(){
-	//TODO: set First timer!
+	leavingState();
 	new(this) ConnectionDaemonRunning;
 	enterByDeafultEntryPoint();
 }
 
+void exit(){
+	setConCheckTimer();
+}
