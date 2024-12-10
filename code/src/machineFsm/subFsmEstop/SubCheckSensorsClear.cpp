@@ -6,6 +6,9 @@
  */
 
 #include "SubCheckSensorsClear.h"
+#include "SubWaitingForReset.h"
+#include "SubIntEstopInit.h"
+#include "SubExtEstopInit.h"
 
 void SubCheckSensorsClear::entry(){
 	action->setLampsCheckSensorsClr();

@@ -11,7 +11,6 @@
 #include "../Events.h"
 #include "../SensorContext.h"
 #include "../DispatcherClient.h"
-#include "MachineFsmHandler.h"
 
 
 class ActionsMachine {

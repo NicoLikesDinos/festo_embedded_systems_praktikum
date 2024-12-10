@@ -6,6 +6,9 @@
  */
 
 #include "SubWaitingOtherMachineReset.h"
+#include "SubPseudoEndStateEstop.h"
+#include "SubIntEstopInit.h"
+#include "SubExtEstopInit.h"
 
 TriggerProcessingState SubWaitingOtherMachineReset::extEstopReset(uint32_t val){
 	leavingState();

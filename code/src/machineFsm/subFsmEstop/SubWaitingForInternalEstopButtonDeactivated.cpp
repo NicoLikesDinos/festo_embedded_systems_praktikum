@@ -6,6 +6,8 @@
  */
 
 #include "SubWaitingForInternalEstopButtonDeactivated.h"
+#include "SubCheckSensorsClear.h"
+#include "SubEstopInBoth.h"
 
 TriggerProcessingState SubWaitingForInternalEstopButtonDeactivated::intEstop(uint32_t val){
 	if(val == 0){

@@ -52,14 +52,14 @@ void Calibrator::CalibrationRoutine() {
 		if(event.type == CALIBRATION && event.value == 1){
 			m_waitingForAnswer = true;
 			m_syncCalibrationThread = std::thread(&Calibrator::syncCalibration, this);
-			sendEvent(SET_LIGHT,LIGHT_CALIBRATION_SYNCING);
+			//sendEvent(SET_LIGHT,LIGHT_CALIBRATION_SYNCING);
 		}
 		if(event.type == EXT_CALIBRATION){
 			m_waitingForAnswer = false;
 			m_syncCalibrationThread.join();
 			switch(m_cycle){
 			case 0:
-				sendEvent(SET_LIGHT,LIGHT_CALIBRATION_RUNNING);
+				//sendEvent(SET_LIGHT,LIGHT_CALIBRATION_RUNNING);
 				if(isFesto1){
 					m_getDataThread = std::thread(&Calibrator::calibrationFesto1Straight, this, &festo1Fast, MotorContext::FAST);
 				}else{
@@ -71,7 +71,7 @@ void Calibrator::CalibrationRoutine() {
 				sendEvent(CALIBRATION, 1);
 				break;
 			case 1:
-				sendEvent(SET_LIGHT,LIGHT_CALIBRATION_RUNNING);
+				//sendEvent(SET_LIGHT,LIGHT_CALIBRATION_RUNNING);
 				if(isFesto1){
 					m_getDataThread = std::thread(&Calibrator::calibrationFesto1Straight, this, &festo1Slow, MotorContext::SLOW);
 				}else{
@@ -82,7 +82,7 @@ void Calibrator::CalibrationRoutine() {
 				sendEvent(CALIBRATION, 1);
 				break;
 			case 2:
-				sendEvent(SET_LIGHT,LIGHT_CALIBRATION_RUNNING);
+				//sendEvent(SET_LIGHT,LIGHT_CALIBRATION_RUNNING);
 				if(isFesto1){
 					m_getDataThread = std::thread(&Calibrator::calibrationFestoSorting, this, &festo1FastSlide, MotorContext::FAST);
 				}else{
@@ -93,7 +93,7 @@ void Calibrator::CalibrationRoutine() {
 				sendEvent(CALIBRATION, 1);
 				break;
 			case 3:
-				sendEvent(SET_LIGHT,LIGHT_CALIBRATION_RUNNING);
+				//sendEvent(SET_LIGHT,LIGHT_CALIBRATION_RUNNING);
 				if(isFesto1){
 					m_getDataThread = std::thread(&Calibrator::calibrationFestoSorting, this, &festo1SlowSlide, MotorContext::SLOW);
 				}else{

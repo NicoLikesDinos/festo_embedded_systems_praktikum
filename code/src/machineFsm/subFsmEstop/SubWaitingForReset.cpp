@@ -6,6 +6,10 @@
  */
 
 #include "SubWaitingForReset.h"
+#include "SubWaitingOtherMachineReset.h"
+#include "SubWaitingOwnMachineReset.h"
+#include "SubIntEstopInit.h"
+#include "SubExtEstopInit.h"
 
 void SubWaitingForReset::entry(){
 	action->deleteAllItems();

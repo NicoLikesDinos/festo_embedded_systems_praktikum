@@ -6,6 +6,8 @@
  */
 
 #include "SubEstopInBoth.h"
+#include "SubWaitingForExternalEstopButtonDeactivated.h"
+#include "SubWaitingForInternalEstopButtonDeactivated.h"
 
 void SubEstopInBoth::entry(){
 	action->lampsShowEstop();

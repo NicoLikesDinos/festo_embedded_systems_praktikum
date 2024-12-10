@@ -6,6 +6,8 @@
  */
 
 #include "SubIntEstopInit.h"
+#include "SubCheckSensorsClear.h"
+#include "SubEstopInBoth.h"
 
 void SubIntEstopInit::entry(){
 	action->send(EXT_ESTOP, 1);
