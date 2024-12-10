@@ -23,7 +23,6 @@ private:
 	std::thread m_machineThread;
 
 	std::map<int,fmptr> m_eventsMap = {
-			//std::pair<int, fmptr> (START_SHORT, &ContextMachine::startShort)
 			{START_SHORT, &ContextMachine::startShort},
 			{START_LONG,  &ContextMachine::startLong},
 			{RESET_LONG,  &ContextMachine::resetLong},

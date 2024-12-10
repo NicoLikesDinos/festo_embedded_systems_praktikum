@@ -15,7 +15,7 @@ ActionsMachine::~ActionsMachine(){
 }
 
 void ActionsMachine::send(Event event, int value = 0){
-	sendEvent(event, value);
+	m_handler->sendEvent(event, value);
 }
 
 
