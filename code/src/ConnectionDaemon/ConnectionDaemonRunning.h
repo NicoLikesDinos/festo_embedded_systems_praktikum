@@ -13,7 +13,10 @@ public:
 	ConnectionDaemonRunning();
 	virtual ~ConnectionDaemonRunning();
 
-
+	void timerEventConCheck(uint32_t val) override;
+	void timerEventConCheckWaitTimeout(uint32_t val) override;
+	void intEstop(uint32_t val) override;
+	void extCheckCon(uint32_t val) override;
 };
 
 #endif /* CONNECTIONDAEMON_CONNECTIONDAEMONRUNNING_H_ */

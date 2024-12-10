@@ -119,10 +119,10 @@ void Calibrator::syncCalibration(){
 void Calibrator::calibrationFesto1Straight(CalibrationFesto1 *calibrationData, MotorContext::BeltSpeed speed){
 	uint32_t flags = 0;
 	bool estop = false;
-	MotorContext::BeltSpeedMessage beltSpeed{ID_FOR_MOTOR, speed};
-	sendEvent(REQUEST_BELT_SPEED, *(uint32_t *)&beltSpeed);
+	MotorContext::BeltSpeedMessage beltSpeed = {ID_FOR_MOTOR, speed};
+	sendEvent(REQUEST_BELT_SPEED, beltSpeed);
 
-	while((flags != EXPECTED_STRAIGHT_EVENTS)&& !estop){
+	while((flags != EXPECTED_STRAIGHT_EVENTS) && !estop){
 		DispatcherClient::Event event = listen();
 		if(event.type == KILL_THREAD){
 			m_running = false;
@@ -201,10 +201,10 @@ void Calibrator::calibrationFesto1Straight(CalibrationFesto1 *calibrationData, M
 void Calibrator::calibrationFesto2Straight(CalibrationFesto2 *calibrationData, MotorContext::BeltSpeed speed){
 	uint32_t flags = 0;
 	bool estop = false;
-	MotorContext::BeltSpeedMessage beltSpeed{ID_FOR_MOTOR, speed};
-	sendEvent(REQUEST_BELT_SPEED, *(uint32_t *)&beltSpeed);
+	MotorContext::BeltSpeedMessage beltSpeed = {ID_FOR_MOTOR, speed};
+	sendEvent(REQUEST_BELT_SPEED, beltSpeed);
 
-	while((flags != EXPECTED_STRAIGHT_EVENTS)&& !estop){
+	while((flags != EXPECTED_STRAIGHT_EVENTS) && !estop){
 		DispatcherClient::Event event = listen();
 		if(event.type == KILL_THREAD){
 			m_running = false;
@@ -283,10 +283,10 @@ void Calibrator::calibrationFesto2Straight(CalibrationFesto2 *calibrationData, M
 void Calibrator::calibrationFestoSorting(CalibrationFesto1 *calibrationData, MotorContext::BeltSpeed speed){
 	uint32_t flags = EXPECTED_SORTING_EVENTS;
 	bool estop = false;
-	MotorContext::BeltSpeedMessage beltSpeed{ID_FOR_MOTOR, speed};
-	sendEvent(REQUEST_BELT_SPEED, *(uint32_t *)&beltSpeed);
+	MotorContext::BeltSpeedMessage beltSpeed = {ID_FOR_MOTOR, speed};
+	sendEvent(REQUEST_BELT_SPEED, beltSpeed);
 
-	while((flags != 0)&& !estop){
+	while((flags != 0) && !estop){
 		DispatcherClient::Event event = listen();
 		if(event.type == KILL_THREAD){
 			m_running = false;

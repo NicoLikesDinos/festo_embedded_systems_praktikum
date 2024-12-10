@@ -7,12 +7,15 @@
 
 #include "ConnectionDaemonReconnectingEstop.h"
 
-ConnectionDaemonReconnectingEstop::ConnectionDaemonReconnectingEstop() {
-	// TODO Auto-generated constructor stub
+ConnectionDaemonReconnectingEstop::~ConnectionDaemonReconnectingEstop() {}
 
+
+void ConnectionDaemonReconnectingEstop::intEstop(uint32_t val){
+	if(val == 0){
+		leavingState();
+		new(this) ConnectionDaemonReconnecting;
+		enterByDefaultEntryPoint();
+	}else{
+		//ignored
+	}
 }
-
-ConnectionDaemonReconnectingEstop::~ConnectionDaemonReconnectingEstop() {
-	// TODO Auto-generated destructor stub
-}
-

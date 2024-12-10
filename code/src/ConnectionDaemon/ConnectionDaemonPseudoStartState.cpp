@@ -13,16 +13,16 @@
 ConnectionDaemonPseudoStartState::ConnectionDaemonPseudoStartState() {}
 ConnectionDaemonPseudoStartState::~ConnectionDaemonPseudoStartState() {}
 
-bool isPseudoStartState(){
+bool ConnectionDaemonPseudoStartState::isPseudoStartState(){
 	return true;
 }
 
-void entry(){
+void ConnectionDaemonPseudoStartState::entry(){
 	leavingState();
 	new(this) ConnectionDaemonRunning;
 	enterByDeafultEntryPoint();
 }
 
-void exit(){
+void ConnectionDaemonPseudoStartState::exit(){
 	setConCheckTimer();
 }

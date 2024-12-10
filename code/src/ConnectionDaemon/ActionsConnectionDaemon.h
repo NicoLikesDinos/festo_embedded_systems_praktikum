@@ -17,8 +17,9 @@ class ActionsConnectionDaemon : public DispatcherClient {
 protected:
 	Timer *m_conCheckTimer;
 	Timer *m_waitTimeoutTimer;
+	int m_ConectionDaemonCoid;
 public:
-	virtual ActionsConnectionDaemon();
+	virtual ActionsConnectionDaemon(int coidForTimerEvents);
 	virtual ~ActionsConnectionDaemon();
 
 	virtual void sendConnectionLost();

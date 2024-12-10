@@ -20,7 +20,7 @@ protected:
 
 public:
     virtual ~BaseStateItemHandoverFestoOne();
-
+    MotorContext::BeltSpeed::UNREGISER;
     void setData(ContextItemHandoverDataFestoOne *data);
     void setAction(ActionsItemHandoverFestoOne *action);
 
@@ -44,6 +44,7 @@ public:
     void endBeltMsg(uint32_t val);
     void estopClear(uint32_t val);
     void resetMachine(uint32_t val);
+    void motorSpeedChange(uint32_t val);
 
     void extItemAck(uint32_t val);
     void extItemRc(uint32_t val);

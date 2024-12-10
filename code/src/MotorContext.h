@@ -25,13 +25,15 @@ public:
 	virtual ~MotorContext();
 
 	enum BeltSpeed : uint16_t {
-		UNREGISER = 0xFFFF,
+		UNREGISTER = 0xFFFF,
 		STOP = 0,
 		SLOW = 1,
 		FAST = 2
 	};
 
-	struct BeltSpeedMessage {
+	struct BeltSpeedMessage : public MessagePrototypePayload {
+		BeltSpeedMessage(uint16_t itemId, BeltSpeed speed) : itemId(itemId), speed(speed) {};
+
 		uint16_t itemId;
 		BeltSpeed speed;
 	};
