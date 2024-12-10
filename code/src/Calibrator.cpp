@@ -45,6 +45,10 @@ void Calibrator::CalibrationRoutine() {
 			return;
 		}
 
+		if ((event.type == E_STOP)||(event.type == EXT_ESTOP)||(event.type == CONNECTION_LOST)){
+			m_running = false;
+		}
+
 		if(event.type == CALIBRATION && event.value == 1){
 			m_waitingForAnswer = true;
 			m_syncCalibrationThread = std::thread(&Calibrator::syncCalibration, this);
@@ -114,13 +118,20 @@ void Calibrator::syncCalibration(){
 
 void Calibrator::calibrationFesto1Straight(CalibrationFesto1 *calibrationData, MotorContext::BeltSpeed speed){
 	uint32_t flags = 0;
-	MotorContext::BeltSpeedMessage beltSpeed = MotorContext::BeltSpeedMessage((uint16_t)ID_FOR_MOTOR, speed);
-	sendEvent(REQUEST_BELT_SPEED, beltSpeed);
-	while(flags != EXPECTED_STRAIGHT_EVENTS){
+	bool estop = false;
+	MotorContext::BeltSpeedMessage beltSpeed{ID_FOR_MOTOR, speed};
+	sendEvent(REQUEST_BELT_SPEED, *(uint32_t *)&beltSpeed);
+
+	while((flags != EXPECTED_STRAIGHT_EVENTS)&& !estop){
 		DispatcherClient::Event event = listen();
 		if(event.type == KILL_THREAD){
 			m_running = false;
 			return;
+		}
+
+		if ((event.type == E_STOP)||(event.type == EXT_ESTOP)||(event.type == CONNECTION_LOST)){
+			estop = true;
+			m_running = false;
 		}
 
 		if(event.type == EXT_CALIBRATION){
@@ -189,13 +200,20 @@ void Calibrator::calibrationFesto1Straight(CalibrationFesto1 *calibrationData, M
 
 void Calibrator::calibrationFesto2Straight(CalibrationFesto2 *calibrationData, MotorContext::BeltSpeed speed){
 	uint32_t flags = 0;
-	MotorContext::BeltSpeedMessage beltSpeed = MotorContext::BeltSpeedMessage((uint16_t) ID_FOR_MOTOR, speed);
-	sendEvent(REQUEST_BELT_SPEED, beltSpeed);
-	while(flags != EXPECTED_STRAIGHT_EVENTS){
+	bool estop = false;
+	MotorContext::BeltSpeedMessage beltSpeed{ID_FOR_MOTOR, speed};
+	sendEvent(REQUEST_BELT_SPEED, *(uint32_t *)&beltSpeed);
+
+	while((flags != EXPECTED_STRAIGHT_EVENTS)&& !estop){
 		DispatcherClient::Event event = listen();
 		if(event.type == KILL_THREAD){
 			m_running = false;
 			return;
+		}
+
+		if ((event.type == E_STOP)||(event.type == EXT_ESTOP)||(event.type == CONNECTION_LOST)){
+			estop = true;
+			m_running = false;
 		}
 
 		if(event.type == EXT_CALIBRATION){
@@ -264,13 +282,20 @@ void Calibrator::calibrationFesto2Straight(CalibrationFesto2 *calibrationData, M
 
 void Calibrator::calibrationFestoSorting(CalibrationFesto1 *calibrationData, MotorContext::BeltSpeed speed){
 	uint32_t flags = EXPECTED_SORTING_EVENTS;
-	MotorContext::BeltSpeedMessage beltSpeed = MotorContext::BeltSpeedMessage((uint16_t) ID_FOR_MOTOR, speed);
-	sendEvent(REQUEST_BELT_SPEED, beltSpeed);
-	while(flags != 0){
+	bool estop = false;
+	MotorContext::BeltSpeedMessage beltSpeed{ID_FOR_MOTOR, speed};
+	sendEvent(REQUEST_BELT_SPEED, *(uint32_t *)&beltSpeed);
+
+	while((flags != 0)&& !estop){
 		DispatcherClient::Event event = listen();
 		if(event.type == KILL_THREAD){
 			m_running = false;
 			return;
+		}
+
+		if ((event.type == E_STOP)||(event.type == EXT_ESTOP)||(event.type == CONNECTION_LOST)){
+			estop = true;
+			m_running = false;
 		}
 
 		if(event.type == EXT_CALIBRATION){
