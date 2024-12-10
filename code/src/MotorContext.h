@@ -25,7 +25,7 @@ public:
 	virtual ~MotorContext();
 
 	enum BeltSpeed : uint16_t {
-		UNREGISER = 0xFFFF,
+		UNREGISTER = 0xFFFF,
 		STOP = 0,
 		SLOW = 1,
 		FAST = 2
