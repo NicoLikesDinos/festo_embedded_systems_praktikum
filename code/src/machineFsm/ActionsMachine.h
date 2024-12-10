@@ -10,20 +10,25 @@
 
 #include "../Events.h"
 #include "../SensorContext.h"
+#include "../DispatcherClient.h"
+#include "MachineFsmHandler.h"
+
 
 class ActionsMachine {
 public:
 	SensorContextReferences m_references;
-	MachineFsmHandler *m_handler;
-	virtual ActionsMachine(SensorContextReferences references, MachineFsmHandler *handler);
+	DispatcherClient *m_handler;
+
+	ActionsMachine(SensorContextReferences references, DispatcherClient *handler);
     virtual ~ActionsMachine();
+
     virtual void lampsShowWaitingForFirstReset();
     virtual void setRepeatingTimer();
     virtual void stopRepeatingTimer();
     virtual void lampsShowWaitingErrorSolved();
     virtual void lampsShowWaitingResetConinue();
     virtual void lampsShowErrorClr();
-    virtual void send(Event event, int value = 0);
+    virtual void send(int event, int value = 0);
     virtual void deleteItem(ErrorPayload payload);
     virtual void deleteAllItems();
     virtual void lampsShowCalibrationError();

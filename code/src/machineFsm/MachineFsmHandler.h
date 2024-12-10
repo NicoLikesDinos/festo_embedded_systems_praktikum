@@ -12,13 +12,14 @@
 #include "ContextMachine.h"
 #include "ActionsMachine.h"
 #include "../Events.h"
+#include <thread>
 #include <map>
 
 
 
 class MachineFsmHandler: public DispatcherClient {
 private:
-	typedef void (ContextMachine::* fmptr) (uint32_t val);
+	typedef void (ContextMachine::* fmptr)(uint32_t val);
 
 	std::thread m_machineThread;
 

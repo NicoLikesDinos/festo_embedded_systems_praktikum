@@ -7,7 +7,9 @@
 
 #include "ContextMachine.h"
 
-ContextMachine::ContextMachine(Actions *shared_action) : action(shared_action) {
+ContextMachine::ContextMachine(ActionsMachine *shared_action) {
+	action = shared_action;
+
     state = new PseudoStartStateRootMachine();
 
     state->initSubStateMachines();
@@ -84,11 +86,11 @@ void ContextMachine::calibration(uint32_t val) {
 
 
 void ContextMachine::intEstop(uint32_t val) {
-	state->intEstopDeactivated(val);
+	state->intEstop(val);
 }
 
 void ContextMachine::extEstop(uint32_t val) {
-	state->extEstopDeactivated(val);
+	state->extEstop(val);
 }
 
 void ContextMachine::extEstopReset(uint32_t val) {
