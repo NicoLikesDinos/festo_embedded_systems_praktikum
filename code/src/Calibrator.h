@@ -127,6 +127,7 @@ private:
 	void calibrationFestoSorting(CalibrationFesto1 *calibrationData, MotorContext::BeltSpeed);
 	void evalCalibrationData();
 	void heightCalibration();
+	void pusherFlipper();
 };
 
 #endif /* SRC_CALIBRATOR_H_ */

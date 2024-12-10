@@ -29,6 +29,11 @@ void MachineFsmHandler::machineRoutine(SensorContextReferences sensorContexts){
 	while(true){
 		DispatcherClient::Event event = listen();
 		
+		if(event.type == KILL_THREAD){
+			return;
+		}
+
+		//call events of map according to event types
 		(fsmMachine.*(m_eventsMap[event.type]))(event.value);
 
 	}
