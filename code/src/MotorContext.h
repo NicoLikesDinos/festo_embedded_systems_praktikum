@@ -31,7 +31,7 @@ public:
 		FAST = 2
 	};
 
-	struct BeltSpeedMessage {
+	struct BeltSpeedMessage : public MessagePrototypePayload {
 		uint16_t itemId;
 		BeltSpeed speed;
 	};
