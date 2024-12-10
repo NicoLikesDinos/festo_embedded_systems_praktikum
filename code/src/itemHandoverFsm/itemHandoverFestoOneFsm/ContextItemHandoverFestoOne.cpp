@@ -6,6 +6,7 @@
  */
 
 #include "ContextItemHandoverFestoOne.h"
+#include "./itemHandoverFestoOneFsmStates/PseudoStartStateItemHandoverFestoOne.h"
 
 ContextItemHandoverFestoOne::ContextItemHandoverFestoOne(ActionsItemHandoverFestoOne *shared_action) : action(shared_action) {
     state = new PseudoStartStateItemHandoverFestoOne();
@@ -52,10 +53,6 @@ void ContextItemHandoverFestoOne::extSyncBeltCont(uint32_t val){
 
 void ContextItemHandoverFestoOne::extSyncBeltStop(uint32_t val){
     state->extSyncBeltStop(val);
-}
-
-void ContextItemHandoverFestoOne::extTransferLost(uint32_t val){
-    state->extTransferLost(val);
 }
 
 void ContextItemHandoverFestoOne::extTransferLost(uint32_t val){

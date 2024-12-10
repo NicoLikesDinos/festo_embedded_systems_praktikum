@@ -32,7 +32,6 @@ public:
     void extSyncBeltCont(uint32_t val);
     void extSyncBeltStop(uint32_t val);
     void extTransferLost(uint32_t val);
-    void extTransferLost(uint32_t val);
 };
 
 #endif /* SRC_ITEMHANDOVERFSM_CONTEXTITEMHANDOVERFESTOONE_H_ */
