@@ -8,6 +8,8 @@
 #ifndef CONNECTIONDAEMON_CONNECTIONDAEMONRUNNING_H_
 #define CONNECTIONDAEMON_CONNECTIONDAEMONRUNNING_H_
 
+#include "BaseStateConnectionDaemon.h"
+
 class ConnectionDaemonRunning : public BaseStateConnectionDaemon{
 public:
 	ConnectionDaemonRunning();

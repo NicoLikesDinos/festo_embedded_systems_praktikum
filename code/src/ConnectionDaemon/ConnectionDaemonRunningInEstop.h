@@ -8,6 +8,8 @@
 #ifndef CONNECTIONDAEMON_CONNECTIONDAEMONRUNNINGINESTOP_H_
 #define CONNECTIONDAEMON_CONNECTIONDAEMONRUNNINGINESTOP_H_
 
+#include "BaseStateConnectionDaemon.h"
+
 class ConnectionDaemonRunningInEstop : public BaseStateConnectionDaemon{
 public:
 	ConnectionDaemonRunningInEstop();
