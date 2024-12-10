@@ -65,7 +65,7 @@ enum ErrorEvents {
 
 	ERROR_CLR,						// val: ERROR_CODE
 	ERROR_VALIDATE_DISTANCE,
-	ERROR_PIECE_LOST,				// val: position + WS_ID
+	ERROR_ITEM_LOST,				// val: position + WS_ID
 	ERROR_UNEXPECTED_EVENT,			// val: pos
 	ERROR_SWITCHED_ITEM,			// val: pos
 	ERROR_SORTING,
