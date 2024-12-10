@@ -12,6 +12,11 @@ class ConnectionDaemonRunningInEstop : public BaseStateConnectionDaemon{
 public:
 	ConnectionDaemonRunningInEstop();
 	virtual ~ConnectionDaemonRunningInEstop();
+
+	void timerEventConCheck(uint32_t val) override;
+	void timerEventConCheckWaitTimeout(uint32_t val) override;
+	void intEstop(uint32_t val) override;
+	void extCheckCon(uint32_t val) override;
 };
 
 #endif /* CONNECTIONDAEMON_CONNECTIONDAEMONRUNNINGINESTOP_H_ */
