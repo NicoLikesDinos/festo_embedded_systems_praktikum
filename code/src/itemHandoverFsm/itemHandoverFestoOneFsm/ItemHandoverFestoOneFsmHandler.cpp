@@ -8,17 +8,33 @@
 #include "ItemHandoverFestoOneFsmHandler.h"
 
 ItemHandoverFestoOneFsmHandler::ItemHandoverFestoOneFsmHandler() {
-	m_action = new ActionsItemHandoverFestoOne(this);
-	m_context = ContextItemHandoverFestoOne(m_action);
-
-
-}
-
-void ItemHandoverFestoOneFsmHandler::initAction(){
-
+	m_fsmHandlingThread = std::thread(&ItemHandoverFestoOneFsmHandler::fsmRoutine, this);
 }
 
 ItemHandoverFestoOneFsmHandler::~ItemHandoverFestoOneFsmHandler() {
-	delete m_action;
+	kill();
+	m_fsmHandlingThread.join();
 }
+
+void ItemHandoverFestoOneFsmHandler::fsmRoutine(){
+	for(auto pair : m_eventsMap){
+		DispatcherClient::subscribe(pair.first);
+	}
+
+
+	ActionsItemHandoverFestoOne *actions = new ActionsItemHandoverFestoOne(this);
+	ContextItemHandoverFestoOne fsmItemHandoverFestoOne(actions);
+	while(true){
+		DispatcherClient::Event event = listen();
+
+		if(event.type == KILL_THREAD){
+			return;
+		}
+
+		//call events of map according to event types
+		(fsmItemHandoverFestoOne.*(m_eventsMap[event.type]))(event.value);
+	}
+}
+
+
 
