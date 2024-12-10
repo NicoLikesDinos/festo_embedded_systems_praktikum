@@ -6,13 +6,31 @@
  */
 
 #include "ConnectionDaemonReconnecting.h"
+#include "ActionsConnectionDaemon.h"
 
-ConnectionDaemonReconnecting::ConnectionDaemonReconnecting() {
-	// TODO Auto-generated constructor stub
+ConnectionDaemonReconnecting::~ConnectionDaemonReconnecting() {}
 
+void ConnectionDaemonReconnecting::timerEventConCheck(uint32_t val){
+	leavingState();
+	action->sendExtCheckCon();
+	new(this) ConnectionDaemonReconnecting;
+	enterByDefaultEntryPoint();
 }
 
-ConnectionDaemonReconnecting::~ConnectionDaemonReconnecting() {
-	// TODO Auto-generated destructor stub
+void ConnectionDaemonReconnecting::intEstop(uint32_t val){
+	if(val == 1){
+		leavingState();
+		new(this) ConnectionDaemonReconnectingEstop;
+		enterByDefaultEntryPoint();
+	}else{
+		//ignored
+	}
 }
 
+void ConnectionDaemonReconnecting::extCheckCon(uint32_t val){
+	leavingState();
+	action->setConCheckTimer();
+	action->sendConnectionEst();
+	new(this) ConnectionDaemonRunning;
+	enterByDefaultEntryPoint();
+}

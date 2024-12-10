@@ -9,9 +9,10 @@
 #include "../DispatcherClient.h"
 
 
-ActionsConnectionDaemon::ActionsConnectionDaemon(){
-	m_conCheckTimer = new Timer();
-	m_waitTimeoutTimer = new Timer();
+ActionsConnectionDaemon::ActionsConnectionDaemon(int coidForTimerEvents){
+	this->m_conCheckTimer = new Timer();
+	this->m_waitTimeoutTimer = new Timer();
+	this->m_ConectionDaemonCoid = coidForTimerEvents;
 }
 
 ActionsConnectionDaemon::~ActionsConnectionDaemon() {
@@ -31,11 +32,11 @@ void ActionsConnectionDaemon::sendExtCheckCon(){
 }
 
 void ActionsConnectionDaemon::setConCheckTimer(){
-	m_conCheckTimer->set(m_coid, TIMER_PERIOD_MS, -1, TIMER_EVENT_CONCHECK, 0);
+	m_conCheckTimer->set(m_ConectionDaemonCoid, TIMER_PERIOD_MS, -1, TIMER_EVENT_CONCHECK, 0);
 }
 
 void ActionsConnectionDaemon::setConCheckWaitTimeoutTimer(){
-	m_waitTimeoutTimer->set(m_coid, TIMER_PERIOD_MS, -1, TIMER_EVENT_CONCHECK_WAIT_TIMEOUT, 0);
+	m_waitTimeoutTimer->set(m_ConectionDaemonCoid, TIMER_PERIOD_MS, -1, TIMER_EVENT_CONCHECK_WAIT_TIMEOUT, 0);
 }
 
 void ActionsConnectionDaemon::stopConCheckWaitTimeoutTimer(){

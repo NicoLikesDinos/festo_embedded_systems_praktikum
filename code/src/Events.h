@@ -38,6 +38,7 @@ enum InternalEvent {
 	E_STOP_CLR,
 	LEAVING_MSG,
 	SET_LIGHT,						// val: light setting (enum - LightContext.h)
+	MOTOR_SPEED_CHANGE,				// val: enum BeltSpeed 
 
 	INTERNAL_EVENT_END
 };

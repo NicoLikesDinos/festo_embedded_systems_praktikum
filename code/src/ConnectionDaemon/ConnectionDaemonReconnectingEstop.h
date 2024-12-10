@@ -12,6 +12,8 @@ class ConnectionDaemonReconnectingEstop : public BaseStateConnectionDaemon{
 public:
 	ConnectionDaemonReconnectingEstop();
 	virtual ~ConnectionDaemonReconnectingEstop();
+
+	void intEstop(uint32_t val) override;
 };
 
 #endif /* CONNECTIONDAEMON_CONNECTIONDAEMONRECONNECTINGESTOP_H_ */
