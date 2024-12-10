@@ -23,10 +23,13 @@ private:
 	void createTimer(int timerExpiredEventType, int timerExpiredEventValue);
 	void deleteTimer();
 
-	timespec makeTimespec(int millisec);
+	timespec makeTimespec(long millisec);
 
 	int m_connectionId;
 	bool m_timerSetup;
+
+	int m_prevTimerExpiredEventType;
+	int m_prevTimerExpiredEventValue;
 
 	timer_t m_timerId;
 	sigevent m_sigEvent;

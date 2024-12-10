@@ -17,14 +17,14 @@
 #define MILLI_TO_MICROSECONDS(x) (x*1000)
 
 LightContext::LightContext(Actors *actors)
-    :   m_runningEventHandlingRoutine(true), 
+    :   m_runningEventHandlingRoutine(true),
         m_runningLightHandlingRoutine(false),
         m_actors(actors),
         m_setLight{
             &LightContext::lampsShowEstop,
             &LightContext::setLampsCheckSensorsClr,
             &LightContext::setLampsWaitingEstopReset,
-            &LightContext::setLampsEstopCleared, 
+            &LightContext::setLampsEstopCleared,
             &LightContext::lampsShowWaitingFirstReset,
             &LightContext::lampsShowSolvedNoReset,
             &LightContext::lampsShowWaitingErrorSolved,
@@ -35,7 +35,7 @@ LightContext::LightContext(Actors *actors)
             &LightContext::lampsShowSlideFull,
             &LightContext::lampsShowCalibrationRunning,
             &LightContext::lampsShowCalibrationSyncing
-        } 
+        }
 {
 	m_eventHandlingThread = std::thread(&LightContext::eventHandlingRoutine, this);
 }
@@ -91,7 +91,7 @@ void LightContext::turnOffAllLights(){
 void LightContext::toggleLamp(LightColor color, Action action) {
 	auto toggle = (action == Action::TURN_ON);
     switch (color) {
-        case LightColor::GREEN: 
+        case LightColor::GREEN:
 			toggle ? m_actors->lightGreenOn() : m_actors->lightGreenOff();
 			break;
         case LightColor::YELLOW:
@@ -166,9 +166,9 @@ void LightContext::runFlashSequence(LightColor color, FlashSequence seq) {
         auto elapsed_time = std::chrono::duration_cast<std::chrono::milliseconds>(now - start).count();
 
         if (elapsed_time < seq.SHORT_ON) {
-            toggleLamp(color, Action::TURN_ON); 
+            toggleLamp(color, Action::TURN_ON);
         } else if (elapsed_time < seq.SHORT_ON + seq.SHORT_OFF) {
-            toggleLamp(color, Action::TURN_OFF); 
+            toggleLamp(color, Action::TURN_OFF);
         } else if (elapsed_time < seq.SHORT_ON + seq.SHORT_OFF + seq.SHORT_ON) {
             toggleLamp(color, Action::TURN_ON);
         } else if (elapsed_time < seq.SHORT_ON + seq.SHORT_OFF + seq.SHORT_ON + seq.LONG_OFF) {
@@ -260,13 +260,13 @@ void LightContext::lampsShowSlideFull() {
 	blinkLamp(LightColor::YELLOW, MILLISECONDS_1000);
 }
 
-void lampsShowCalibrationRunning(){
+void LightContext::lampsShowCalibrationRunning(){
 	turnOffAllLights();
 
 	blinkLamp(LightColor::GREEN, MILLISECONDS_1000);
 }
 
-void lampsShowCalibrationSyncing() {
+void LightContext::lampsShowCalibrationSyncing() {
 	turnOffAllLights();
 
     blinkTwoLamps(LightColor::RED, LightColor::YELLOW, MILLISECONDS_500);

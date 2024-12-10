@@ -125,9 +125,9 @@ public:
 	}
 
 	void testTimer() {
+		std::cout << "[TestClient] setting timer" << std::endl;
 		auto startTime = std::chrono::system_clock::now();
 		m_timer.set(m_coid, 5000, 1000);
-		std::cout << "[TestClient] timer set" << std::endl;
 
 		Event event = listen();
 		if (event.type == STD_TIMER_EXPIRED) {
@@ -141,7 +141,8 @@ public:
 		event = listen();
 		if (event.type == STD_TIMER_EXPIRED) {
 			auto stopTime = std::chrono::system_clock::now();
-			auto periode = std::chrono::duration_cast<std::chrono::milliseconds>(stopTime - startTime).count();
+			auto
+			periode = std::chrono::duration_cast<std::chrono::milliseconds>(stopTime - startTime).count();
 			std::cout << "[TestClient] timer expired for the second time after " << periode << "ms" << std::endl;
 		}
 
@@ -235,9 +236,7 @@ void TimerTest() {
 }
 
 int main(int argc, char** argv) {
-	printf("jetzt\n");
-	sleep(10);
-	printf("jetzt\n");
+
 
     if (argc < 2) {
         printf("Usage %s -festo1 | -festo2\nEdit launch configuration -> Arguments: \"-festo1 | -festo2\"", argv[0]);

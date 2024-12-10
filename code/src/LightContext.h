@@ -93,6 +93,8 @@ private:
     void lampsShowSlideFull();
     void lampsShowCalibrationRunning(); 
     void lampsShowCalibrationSyncing();
+
+    void runFlashSequence(LightColor color, FlashSequence seq);
 };
 
 #endif
