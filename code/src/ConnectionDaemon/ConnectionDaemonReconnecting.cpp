@@ -6,6 +6,8 @@
  */
 
 #include "ConnectionDaemonReconnecting.h"
+#include "ConnectionDaemonReconnectingEstop.h"
+#include "ConnectionDaemonRunning.h"
 #include "ActionsConnectionDaemon.h"
 
 ConnectionDaemonReconnecting::~ConnectionDaemonReconnecting() {}

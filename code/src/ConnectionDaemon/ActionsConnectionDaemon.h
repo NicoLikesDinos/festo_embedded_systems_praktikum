@@ -10,6 +10,7 @@
 
 #include "../Events.h"
 #include "../DispatcherClient.h"
+#include "../Timer.h"
 
 #define TIMER_PERIOD_MS 50
 
@@ -19,7 +20,7 @@ protected:
 	Timer *m_waitTimeoutTimer;
 	int m_ConectionDaemonCoid;
 public:
-	virtual ActionsConnectionDaemon(int coidForTimerEvents);
+	ActionsConnectionDaemon(int coidForTimerEvents);
 	virtual ~ActionsConnectionDaemon();
 
 	virtual void sendConnectionLost();

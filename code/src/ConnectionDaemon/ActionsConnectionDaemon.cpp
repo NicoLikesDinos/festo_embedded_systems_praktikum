@@ -9,6 +9,7 @@
 #include "../DispatcherClient.h"
 
 
+
 ActionsConnectionDaemon::ActionsConnectionDaemon(int coidForTimerEvents){
 	this->m_conCheckTimer = new Timer();
 	this->m_waitTimeoutTimer = new Timer();
@@ -16,7 +17,8 @@ ActionsConnectionDaemon::ActionsConnectionDaemon(int coidForTimerEvents){
 }
 
 ActionsConnectionDaemon::~ActionsConnectionDaemon() {
-	delete m_conCheckTimer, m_waitTimeoutTimer;
+	delete m_conCheckTimer;
+	delete m_waitTimeoutTimer;
 }
 
 void ActionsConnectionDaemon::sendConnectionLost(){

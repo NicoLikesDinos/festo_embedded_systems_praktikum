@@ -21,8 +21,8 @@ public:
 	BaseStateConnectionDaemon();
 	virtual ~BaseStateConnectionDaemon();
 
-	void setData(ContextMachineData *data);
-	void setAction(ActionsMachine *action);
+	void setData(ContextConnectionDaemonData *data);
+	void setAction(ActionsConnectionDaemon *action);
 
 	virtual bool isPseudoStartState() {return false;};
 

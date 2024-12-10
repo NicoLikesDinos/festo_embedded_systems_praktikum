@@ -20,9 +20,9 @@ bool ConnectionDaemonPseudoStartState::isPseudoStartState(){
 void ConnectionDaemonPseudoStartState::entry(){
 	leavingState();
 	new(this) ConnectionDaemonRunning;
-	enterByDeafultEntryPoint();
+	enterByDefaultEntryPoint();
 }
 
 void ConnectionDaemonPseudoStartState::exit(){
-	setConCheckTimer();
+	action->setConCheckTimer();
 }
