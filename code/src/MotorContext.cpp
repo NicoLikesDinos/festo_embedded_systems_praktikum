@@ -57,18 +57,22 @@ void MotorContext::setMotorSpeed() {
 	if (!m_requests[STOP].empty()) {
 		m_speed = STOP;
 		g_actors->driveStop();
+		sendEvent(MOTOR_SPEED_CHANGE, BeltSpeed::STOP);
 	}
 	else if (!m_requests[SLOW].empty()) {
 		m_speed = SLOW;
 		g_actors->driveForwardSlow();
+		sendEvent(MOTOR_SPEED_CHANGE, BeltSpeed::SLOW);
 	}
 	else if (!m_requests[FAST].empty()) {
 		m_speed = FAST;
 		g_actors->driveForward();
+		sendEvent(MOTOR_SPEED_CHANGE, BeltSpeed::FAST);
 	}
 	else {
 		m_speed = BeltSpeed::STOP;
 		g_actors->driveStop();
+		sendEvent(MOTOR_SPEED_CHANGE, BeltSpeed::STOP);
 	}
 }
 
@@ -83,7 +87,7 @@ void MotorContext::motorHandlingRoutine() {
 
 		if (event.type == REQUEST_BELT_SPEED) {
 			BeltSpeedMessage* message = (BeltSpeedMessage*)&event.value;
-			if (message->speed == UNREGISER) {
+			if (message->speed == UNREGISTER) {
 				unregisterItem(message->itemId);
 			}
 			else {
