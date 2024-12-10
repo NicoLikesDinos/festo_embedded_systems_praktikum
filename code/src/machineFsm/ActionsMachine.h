@@ -15,7 +15,8 @@
 class ActionsMachine : public DispatcherClient {
 public:
 	SensorContextReferences m_references;
-	virtual ActionsMachine(SensorContextReferences references);
+	int m_coid;
+	virtual ActionsMachine(SensorContextReferences references, MachineFsmHandler *handler);
     virtual ~ActionsMachine();
     virtual void lampsShowWaitingForFirstReset();
     virtual void setRepeatingTimer();

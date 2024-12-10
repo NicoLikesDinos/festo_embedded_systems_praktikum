@@ -7,7 +7,8 @@
 
 #include "ActionsMachine.h"
 
-ActionsMachine::ActionsMachine(SensorContextReferences references) : m_references(references){
+ActionsMachine::ActionsMachine(SensorContextReferences references, MachineFsmHandler* handler) :
+m_references(references), m_handler(handler){
 }
 
 ActionsMachine::~ActionsMachine(){
