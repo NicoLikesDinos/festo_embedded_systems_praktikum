@@ -6,6 +6,8 @@
  */
 
 #include "PublishSpeedItemHandoverFestoOne.h"
+#include "IdleItemHandoverFestoOne.h"
+#include "WaitingForAnswerItemHandoverFestoOne.h"
 
 // TODO:
 // do / send(EXT_MTR_SPD_CHANGE)
@@ -24,7 +26,7 @@ void PublishSpeedItemHandoverFestoOne::resetMachine(uint32_t val){
 
 void PublishSpeedItemHandoverFestoOne::extItemRc(uint32_t val){
 	leavingState();
-    action->send(REQUEST_BELT_SPEED, BeltSpeed::UNREGISTER);
+    action->send(REQUEST_BELT_SPEED, MotorContext::BeltSpeed::UNREGISTER);
 	new(this) IdleItemHandoverFestoOne;
 	enterByDefaultEntryPoint();
 }
@@ -44,7 +46,7 @@ void PublishSpeedItemHandoverFestoOne::extSyncBeltStop(uint32_t val){
 void PublishSpeedItemHandoverFestoOne::extTransferLost(uint32_t val){
 	leavingState();
     action->send(ERROR_ITEM_LOST);
-    action->send(REQUEST_BELT_SPEED, BeltSpeed::UNREGISTER);
+    action->send(REQUEST_BELT_SPEED, MotorContext::BeltSpeed::UNREGISTER);
 	new(this) IdleItemHandoverFestoOne;
 	enterByDefaultEntryPoint();
 }

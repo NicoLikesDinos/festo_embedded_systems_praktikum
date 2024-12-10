@@ -6,13 +6,15 @@
  */
 
 #include "ActionsItemHandoverFestoOne.h"
+#include "ItemHandoverFestoOneFsmHandler.h"
 
-ActionsItemHandoverFestoOne::ActionsItemHandoverFestoOne() {
+ActionsItemHandoverFestoOne::ActionsItemHandoverFestoOne(ItemHandoverFestoOneFsmHandler *handler) {
+	m_fsmHandler = handler;
 }
 
 ActionsItemHandoverFestoOne::~ActionsItemHandoverFestoOne() {
 }
 
-void ActionsItemHandoverFestoOne::send(Event event, int value = 0) {
-	sendEvent(event.type, value);
+void ActionsItemHandoverFestoOne::send(int type, int value) {
+	m_fsmHandler->sendEvent(type, value);
 }

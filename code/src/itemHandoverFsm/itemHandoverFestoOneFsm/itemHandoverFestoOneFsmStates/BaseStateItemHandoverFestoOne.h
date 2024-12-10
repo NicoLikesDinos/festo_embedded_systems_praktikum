@@ -20,7 +20,6 @@ protected:
 
 public:
     virtual ~BaseStateItemHandoverFestoOne();
-    MotorContext::BeltSpeed::UNREGISER;
     void setData(ContextItemHandoverDataFestoOne *data);
     void setAction(ActionsItemHandoverFestoOne *action);
 

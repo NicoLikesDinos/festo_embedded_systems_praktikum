@@ -415,27 +415,7 @@ void Calibrator::heightCalibration(){
 }
 
 void Calibrator::pusherFlipper(){
-	int cnt = 0;
-	bool estop = false;
-	DispatcherClient::Event event;
-
-	//Todo: Request Unfiltered Height Values
-
-	//take 100 belt samples and take average
-	while((cnt < 100)&& !estop){
-		event = listen();
-		if(event.type == HS_SAMPLE){
-			if (cnt != 0){
-				m_beltHeight = event.value;
-			}else{
-				m_beltHeight = m_beltHeight + (int) ( (1.0/ (double)cnt) * (event.value - (int) m_beltHeight) );
-			}
-			cnt++;
-		}else if ((event.type == E_STOP)||(event.type == EXT_ESTOP)||(event.type == CONNECTION_LOST)){
-			estop = true;
-			m_running = false;
-		}
-	}
+	//sendEvent(calibrateFlipper);
 }
 
 void Calibrator::evalCalibrationData(){

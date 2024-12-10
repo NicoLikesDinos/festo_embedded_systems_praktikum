@@ -17,7 +17,6 @@ public:
     	int value;
     };
 
-protected:
 
     int m_coid;
     int m_chanid;

@@ -10,12 +10,11 @@
 
 #include "../Events.h"
 #include "../SensorContext.h"
-#include "../DispatcherClient.h"
 
-class ActionsMachine : public DispatcherClient {
+class ActionsMachine {
 public:
 	SensorContextReferences m_references;
-	int m_coid;
+	MachineFsmHandler *m_handler;
 	virtual ActionsMachine(SensorContextReferences references, MachineFsmHandler *handler);
     virtual ~ActionsMachine();
     virtual void lampsShowWaitingForFirstReset();
