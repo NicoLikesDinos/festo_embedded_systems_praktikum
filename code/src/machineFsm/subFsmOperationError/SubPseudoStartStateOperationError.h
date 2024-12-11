@@ -8,6 +8,8 @@
 #ifndef SRC_MACHINEFSM_SUBFSMOPERATIONERROR_SUBPSEUDOSTARTSTATEOPERATIONERROR_H_
 #define SRC_MACHINEFSM_SUBFSMOPERATIONERROR_SUBPSEUDOSTARTSTATEOPERATIONERROR_H_
 
+#include "SubBaseStateOperationError.h"
+
 class SubPseudoStartStateOperationError : public SubBaseStateOperationError {
 public:
 	bool isPseudoStartState() override {return true;};

@@ -10,7 +10,11 @@
 #include "ConnectionDaemonRunning.h"
 #include "ActionsConnectionDaemon.h"
 
+ConnectionDaemonReconnecting::ConnectionDaemonReconnecting() {}
+
 ConnectionDaemonReconnecting::~ConnectionDaemonReconnecting() {}
+
+void ConnectionDaemonReconnecting::entry() {}
 
 void ConnectionDaemonReconnecting::timerEventConCheck(uint32_t val){
 	leavingState();

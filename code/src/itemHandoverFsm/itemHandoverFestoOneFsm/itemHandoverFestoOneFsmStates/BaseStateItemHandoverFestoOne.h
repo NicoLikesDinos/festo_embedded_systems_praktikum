@@ -40,16 +40,16 @@ public:
     virtual void exit(){};
 
     // Trigger
-    void endBeltMsg(uint32_t val);
-    void estopClear(uint32_t val);
-    void resetMachine(uint32_t val);
-    void motorSpeedChange(uint32_t val);
+    virtual void endBeltMsg(uint32_t val){};
+    virtual void estopClear(uint32_t val){};
+    virtual void resetMachine(uint32_t val){};
+    virtual void motorSpeedChange(uint32_t val){};
 
-    void extItemAck(uint32_t val);
-    void extItemRc(uint32_t val);
-    void extSyncBeltCont(uint32_t val);
-    void extSyncBeltStop(uint32_t val);
-    void extTransferLost(uint32_t val);
+    virtual void extItemAck(uint32_t val){};
+    virtual void extItemRc(uint32_t val){};
+    virtual void extSyncBeltCont(uint32_t val){};
+    virtual void extSyncBeltStop(uint32_t val){};
+    virtual void extTransferLost(uint32_t val){};
 };
 
 #endif /* SRC_ITEMHANDOVERFSM_ITEMHANDOVERFESTOONEFSM_ITEMHANDOVERFESTOONEFSMSTATES_BASESTATEITEMHANDOVERFESTOONE_H_ */

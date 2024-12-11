@@ -50,10 +50,9 @@ void handleMainArguments(int argc, char** argv) {
 }
 
 int main(int argc, char** argv) {
-	/*
 	handleMainArguments(argc, argv);
 
-	LOG("[Main] Hello World from FESTO_" << festoNumber << "!");
+	LOG("[Main] Hello World from FESTO_" << g_festoNumber << "!");
 
 	Dispatcher dispatcher;
 	InterruptDecoder decoder;
@@ -68,5 +67,4 @@ int main(int argc, char** argv) {
 
 	MachineFsmHandler machineFsmHandler(sensorContextReferences);
 	ConnectionDaemonHandler connectionDeamonHandler;
-	*/
 }

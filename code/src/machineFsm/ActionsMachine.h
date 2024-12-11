@@ -11,9 +11,12 @@
 #include "../Events.h"
 #include "../context/SensorContext.h"
 #include "../DispatcherClient.h"
+#include "../Timer.h"
 
 
 class ActionsMachine {
+private:
+	Timer *m_repeatingTimer;
 public:
 	SensorContextReferences m_references;
 	DispatcherClient *m_handler;

@@ -9,6 +9,8 @@
 #include "SubWaitingForFirstResetDetectable.h"
 #include "SubWaitingForFirstResetNonDetect.h"
 
+SubBaseStateOperationError::SubBaseStateOperationError() {
+}
 
 SubBaseStateOperationError::~SubBaseStateOperationError() {
 }

@@ -6,13 +6,19 @@
  */
 
 #include "ActionsMachine.h"
+#include "../context/LightContext.h"
+#define REPEATING_TIMER_TIME_MS 100
 
 ActionsMachine::ActionsMachine(SensorContextReferences references, DispatcherClient* handler) :
 m_references(references), m_handler(handler){
+	m_repeatingTimer = new Timer();
 }
 
+
 ActionsMachine::~ActionsMachine(){
+	delete(m_repeatingTimer);
 }
+
 
 void ActionsMachine::send(int event, int value){
 	m_handler->sendEvent(event, value);
@@ -20,9 +26,12 @@ void ActionsMachine::send(int event, int value){
 
 
 void ActionsMachine::deleteItem(ErrorPayload payload){
-	//sendEvent(event);//send to delete Item
+	m_handler->sendEvent(DELETE_ITEM, payload.itemID);//send to delete Item
 }
 
+void ActionsMachine::deleteAllItems(){
+	m_handler->sendEvent(DELETE_ALL_ITEMS, 0);
+}
 
 bool ActionsMachine::checkErrorSolved(ErrorPayload payload){
 	switch(payload.position){
@@ -45,4 +54,34 @@ bool ActionsMachine::checkErrorSolved(ErrorPayload payload){
 		std::cout << "checkErrorSolved no sensor to check!!!" << std::endl;
 		return true;
 	}
+}
+
+
+void ActionsMachine::setRepeatingTimer(){
+	m_repeatingTimer->set(m_handler->m_coid, REPEATING_TIMER_TIME_MS, REPEATING_TIMER_TIME_MS, STD_TIMER_EXPIRED, 0);
+}
+
+
+void ActionsMachine::stopRepeatingTimer(){
+	m_repeatingTimer->stop();
+}
+
+
+void ActionsMachine::lampsShowWaitingErrorSolved(){
+	m_handler->sendEvent(SET_LIGHT, LIGHT_WAITING_ERROR_SOLVED);
+}
+
+
+void ActionsMachine::lampsShowWaitingResetConinue(){
+	m_handler->sendEvent(SET_LIGHT, LIGHT_WAITING_RESET_CONTINUE);
+}
+
+
+void ActionsMachine::lampsShowErrorClr(){
+	m_handler->sendEvent(SET_LIGHT, LIGHT_ERROR_CLR);
+}
+
+
+void ActionsMachine::lampsShowCalibrationError(){
+	m_handler->sendEvent(SET_LIGHT);//Light missing
 }

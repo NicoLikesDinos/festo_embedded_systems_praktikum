@@ -14,22 +14,18 @@
 
 #define MILLISECONDS_500 500
 #define MILLISECONDS_1000 1000
-#define RED 0
-#define YELLOW 1
-#define GREEN 2
-#define TURN_OFF 0
-#define TURN_ON 1
+#define MILLISECONDS_2000 2000
 #define MILLI_TO_MICROSECONDS(x) (x*1000)
 
 LightContext::LightContext(Actors *actors)
-    :   m_runningEventHandlingRoutine(true), 
+    :   m_runningEventHandlingRoutine(true),
         m_runningLightHandlingRoutine(false),
         m_actors(actors),
         m_setLight{
             &LightContext::lampsShowEstop,
             &LightContext::setLampsCheckSensorsClr,
             &LightContext::setLampsWaitingEstopReset,
-            &LightContext::setLampsEstopCleared, 
+            &LightContext::setLampsEstopCleared,
             &LightContext::lampsShowWaitingFirstReset,
             &LightContext::lampsShowSolvedNoReset,
             &LightContext::lampsShowWaitingErrorSolved,
@@ -37,17 +33,25 @@ LightContext::LightContext(Actors *actors)
             &LightContext::lampsShowErrorClr,
             &LightContext::lampsShowConnectionLost,
             &LightContext::lampsShowCalibrationError,
-            &LightContext::lampsShowSlideFull
-        } 
+            &LightContext::lampsShowSlideFull,
+            &LightContext::lampsShowCalibrationRunning,
+            &LightContext::lampsShowCalibrationSyncing
+        }
 {
 	m_eventHandlingThread = std::thread(&LightContext::eventHandlingRoutine, this);
 }
 
 LightContext::~LightContext() {
-	unsubscribe(SET_LIGHT);
-	m_runningEventHandlingRoutine = false;
 	kill();
-	m_eventHandlingThread.join();
+	unsubscribe(SET_LIGHT);
+	m_runningLightHandlingRoutine = false;
+	if (m_lightHandlingThread.joinable()) {
+        m_lightHandlingThread.join();
+    }
+	m_runningEventHandlingRoutine = false;
+	if (m_eventHandlingThread.joinable()) {
+        m_eventHandlingThread.join();
+    }
 }
 
 void LightContext::eventHandlingRoutine() {
@@ -63,6 +67,9 @@ void LightContext::eventHandlingRoutine() {
 			return;
 		}
 		if (LightSetting::START < event.type && event.type < LightSetting::END) {
+			if (m_lightHandlingThread.joinable()) {
+				m_lightHandlingThread.join();
+			}
 			m_lightHandlingThread = std::thread(m_setLight[event.type], this);
             m_runningLightHandlingRoutine = true;
 		}else {
@@ -82,99 +89,106 @@ void LightContext::turnOffAllLights(){
     //m_actors->lampStartOff;       NOT USED
 }
 
-void LightContext::blinkSingleLamp(int light_color, int frequency){
-	int next_action = TURN_OFF;
-	auto start = std::chrono::steady_clock::now();
-	while (m_runningLightHandlingRoutine){
-		auto now = std::chrono::steady_clock::now();
-		auto diff = std::chrono::duration_cast<std::chrono::milliseconds>(now - start).count();
-		if (diff > MILLISECONDS_1000){
-			if (next_action == TURN_OFF){
-				switch (light_color) {
-				case GREEN:
-					m_actors->lightGreenOff();
-					break;
-				case YELLOW:
-					m_actors->lightYellowOff();
-					break;
-				case RED:
-					m_actors->lightRedOff();
-					break;
-				default:
-					break;
-				}
-				next_action = TURN_ON;
-			}else if (next_action == TURN_ON){
-				switch (light_color) {
-				case GREEN:
-					m_actors->lightGreenOn();
-					break;
-				case YELLOW:
-					m_actors->lightYellowOn();
-					break;
-				case RED:
-					m_actors->lightRedOn();
-					break;
-				default:
-					break;
-				}
-				next_action = TURN_OFF;
-			}
-			start = now;
-		}
-		usleep(MILLI_TO_MICROSECONDS(100));
-	}
+void LightContext::toggleLamp(LightColor color, Action action) {
+	auto toggle = (action == Action::TURN_ON);
+    switch (color) {
+        case LightColor::GREEN:
+			toggle ? m_actors->lightGreenOn() : m_actors->lightGreenOff();
+			break;
+        case LightColor::YELLOW:
+			toggle ? m_actors->lightYellowOn() : m_actors->lightYellowOff();
+			break;
+        case LightColor::RED:
+			toggle ? m_actors->lightRedOn() : m_actors->lightRedOff();
+			break;
+        default:
+			break;
+    }
 }
 
-void LightContext::blinkTwoLampsAlternating(int light_color_1, int light_color_2, int frequency){
-	int next_action = TURN_OFF;
-	auto start = std::chrono::steady_clock::now();
-	while (m_runningLightHandlingRoutine){
-		auto now = std::chrono::steady_clock::now();
-		auto diff = std::chrono::duration_cast<std::chrono::milliseconds>(now - start).count();
-		if (diff > MILLISECONDS_1000){
-			if (next_action == TURN_OFF){
-				switch (1) {
-				case GREEN:
-					m_actors->lightGreenOff();
-					break;
-				case YELLOW:
-					m_actors->lightYellowOff();
-					break;
-				case RED:
-					m_actors->lightRedOff();
-					break;
-				default:
-					break;
-				}
-				next_action = TURN_ON;
-			}else if (next_action == TURN_ON){
-				switch (1) {
-				case GREEN:
-					m_actors->lightGreenOn();
-					break;
-				case YELLOW:
-					m_actors->lightYellowOn();
-					break;
-				case RED:
-					m_actors->lightRedOn();
-					break;
-				default:
-					break;
-				}
-				next_action = TURN_OFF;
-			}
-			start = now;
-		}
-		usleep(MILLI_TO_MICROSECONDS(100));
-	}
+void LightContext::blinkLamp(LightColor color, int frequency) {
+    Action next_action = Action::TURN_OFF;
+    auto start = std::chrono::steady_clock::now();
+
+    while (m_runningLightHandlingRoutine) {
+        auto now = std::chrono::steady_clock::now();
+        auto diff = std::chrono::duration_cast<std::chrono::milliseconds>(now - start).count();
+
+        if (diff > frequency) {
+            toggleLamp(color, next_action);
+            next_action = (next_action == Action::TURN_OFF) ? Action::TURN_ON : Action::TURN_OFF;
+            start = now;
+        }
+        usleep(MILLI_TO_MICROSECONDS(100));
+    }
 }
+
+void LightContext::blinkTwoLamps(LightColor color_1, LightColor color_2, int frequency) {
+    Action next_action = Action::TURN_OFF;
+    auto start = std::chrono::steady_clock::now();
+
+    while (m_runningLightHandlingRoutine) {
+        auto now = std::chrono::steady_clock::now();
+        auto diff = std::chrono::duration_cast<std::chrono::milliseconds>(now - start).count();
+
+        if (diff > frequency) {
+            toggleLamp(color_1, next_action);
+            toggleLamp(color_2, next_action);
+            next_action = (next_action == Action::TURN_OFF) ? Action::TURN_ON : Action::TURN_OFF;
+            start = now;
+        }
+        usleep(MILLI_TO_MICROSECONDS(100));
+    }
+}
+
+void LightContext::blinkTwoLampsAlternating(LightColor color_1, LightColor color_2, int frequency){
+    bool toggle = false;
+    auto start = std::chrono::steady_clock::now();
+
+    while (m_runningLightHandlingRoutine) {
+        auto now = std::chrono::steady_clock::now();
+        auto diff = std::chrono::duration_cast<std::chrono::milliseconds>(now - start).count();
+
+        if (diff > frequency) {
+            toggleLamp(color_1, toggle ? Action::TURN_OFF : Action::TURN_ON);
+            toggleLamp(color_2, toggle ? Action::TURN_ON : Action::TURN_OFF);
+            toggle = !toggle;
+            start = now;
+        }
+        usleep(MILLI_TO_MICROSECONDS(100));
+    }
+}
+
+void LightContext::runFlashSequence(LightColor color, FlashSequence seq) {
+    auto start = std::chrono::steady_clock::now();
+
+    while (m_runningLightHandlingRoutine) {
+        auto now = std::chrono::steady_clock::now();
+        auto elapsed_time = std::chrono::duration_cast<std::chrono::milliseconds>(now - start).count();
+
+        if (elapsed_time < seq.SHORT_ON) {
+            toggleLamp(color, Action::TURN_ON);
+        } else if (elapsed_time < seq.SHORT_ON + seq.SHORT_OFF) {
+            toggleLamp(color, Action::TURN_OFF);
+        } else if (elapsed_time < seq.SHORT_ON + seq.SHORT_OFF + seq.SHORT_ON) {
+            toggleLamp(color, Action::TURN_ON);
+        } else if (elapsed_time < seq.SHORT_ON + seq.SHORT_OFF + seq.SHORT_ON + seq.LONG_OFF) {
+            toggleLamp(color, Action::TURN_OFF);
+        }  else if (elapsed_time < seq.SHORT_ON + seq.SHORT_OFF + seq.SHORT_ON + seq.LONG_OFF + seq.LONG_ON) {
+            toggleLamp(color, Action::TURN_ON);
+        } else {
+            start = now;
+        }
+        usleep(MILLI_TO_MICROSECONDS(50));
+    }
+}
+
 
 void LightContext::lampsShowEstop() {
     turnOffAllLights();
 
-    auto start = std::chrono::steady_clock::now();
-    m_actors->lightRedOn();
+	FlashSequence seq = {200, 100, 500, 0};
+	runFlashSequence(LightColor::RED, seq);
 }
 
 void LightContext::setLampsCheckSensorsClr() {
@@ -200,13 +214,13 @@ void LightContext::lampsShowWaitingFirstReset() {
     turnOffAllLights();
 
     m_actors->lampQ2On();
-    blinkSingleLamp(RED, MILLISECONDS_1000);
+    blinkLamp(LightColor::RED, MILLISECONDS_1000);
 }
 
 void LightContext::lampsShowSolvedNoReset() {
     turnOffAllLights();
 
-    blinkSingleLamp(RED, MILLISECONDS_500);
+    blinkLamp(LightColor::RED, MILLISECONDS_2000);
 }
 
 void LightContext::lampsShowWaitingErrorSolved() {
@@ -231,19 +245,30 @@ void LightContext::lampsShowErrorClr() {
 void LightContext::lampsShowConnectionLost() {
     turnOffAllLights();
 
-    //alternateRedYellow2hz
+    blinkTwoLampsAlternating(LightColor::RED, LightColor::YELLOW, MILLISECONDS_500);
 }
 
 void LightContext::lampsShowCalibrationError() {
     turnOffAllLights();
 
-    //not yet decided
+    blinkTwoLampsAlternating(LightColor::RED, LightColor::GREEN, MILLISECONDS_500);
 }
 
 void LightContext::lampsShowSlideFull() {
 	turnOffAllLights();
 
 	m_actors->lightGreenOn();
-	blinkSingleLamp(YELLOW, MILLISECONDS_1000);
+	blinkLamp(LightColor::YELLOW, MILLISECONDS_1000);
 }
 
+void LightContext::lampsShowCalibrationRunning(){
+	turnOffAllLights();
+
+	blinkLamp(LightColor::GREEN, MILLISECONDS_1000);
+}
+
+void LightContext::lampsShowCalibrationSyncing() {
+	turnOffAllLights();
+
+    blinkTwoLamps(LightColor::RED, LightColor::YELLOW, MILLISECONDS_500);
+}

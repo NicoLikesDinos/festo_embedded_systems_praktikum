@@ -8,6 +8,8 @@
 #include "ConnectionDaemonReconnectingEstop.h"
 #include "ConnectionDaemonReconnecting.h"
 
+ConnectionDaemonReconnectingEstop::ConnectionDaemonReconnectingEstop() {}
+
 ConnectionDaemonReconnectingEstop::~ConnectionDaemonReconnectingEstop() {}
 
 
