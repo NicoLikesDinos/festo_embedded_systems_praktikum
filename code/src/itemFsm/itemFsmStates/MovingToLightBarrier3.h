@@ -7,6 +7,7 @@
 
 #ifndef SRC_ITEMFSM_ITEMFSMSTATES_MOVINGTOLIGHTBARRIER3_H_
 #define SRC_ITEMFSM_ITEMFSMSTATES_MOVINGTOLIGHTBARRIER3_H_
+#include "baseStateItem.h"
 
 class MovingToLightBarrier3 : public BaseStateItem {
 public:
@@ -15,3 +16,5 @@ public:
     void lightBarrier3(uint32_t val) override;
     void timerEvent(uint32_t val) override;
 };
+
+#endif

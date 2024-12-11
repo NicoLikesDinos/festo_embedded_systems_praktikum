@@ -8,6 +8,8 @@
 #ifndef SRC_ITEMFSM_ITEMFSMSTATES_BASESTATEITEM_H_
 #define SRC_ITEMFSM_ITEMFSMSTATES_BASESTATEITEM_H_
 
+#include "baseStateItem.h"
+
 class MovingToHS : public BaseStateItem {
 public:
     void entry() override;
@@ -15,3 +17,5 @@ public:
     void heightSensorSample(uint32_t val) override;
     void timerEvent(uint32_t val) override;
 };
+
+#endif
