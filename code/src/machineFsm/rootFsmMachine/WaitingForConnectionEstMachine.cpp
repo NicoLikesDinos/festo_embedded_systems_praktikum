@@ -6,6 +6,7 @@
  */
 
 #include "WaitingForConnectionEstMachine.h"
+#include "SubEstopMachine.h"
 
 void WaitingForConnectionEstMachine::entry(){
 	action->lampsShowConnectionLost();

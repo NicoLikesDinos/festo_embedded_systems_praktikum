@@ -9,6 +9,7 @@
 #define SRC_MACHINEFSM_ROOTFSMMACHINE_SUBESTOPMACHINE_H_
 
 #include "BaseStateRootMachine.h"
+#include "../../subFsmCommon/TriggerProcessingState.h"
 
 class SubEstopMachine: public BaseStateRootMachine {
 public:

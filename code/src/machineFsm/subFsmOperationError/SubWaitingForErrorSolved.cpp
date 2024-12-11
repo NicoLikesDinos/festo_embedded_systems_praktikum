@@ -6,6 +6,7 @@
  */
 
 #include "SubWaitingForErrorSolved.h"
+#include "SubWaitingForResetToContinueDetectable.h"
 
 void SubWaitingForErrorSolved::entry() {
 	action->lampsShowWaitingErrorSolved();

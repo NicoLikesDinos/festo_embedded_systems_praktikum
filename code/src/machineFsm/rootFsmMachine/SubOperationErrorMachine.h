@@ -13,6 +13,7 @@
 class SubOperationErrorMachine: public BaseStateRootMachine {
 public:
     void enterByDefaultEntryPoint(uint32_t val) override;
+    void enterByDefaultEntryPoint() override;
 
     void leavingState() override;
 

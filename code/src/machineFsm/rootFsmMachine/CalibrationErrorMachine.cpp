@@ -6,6 +6,9 @@
  */
 
 #include "CalibrationErrorMachine.h"
+#include "IdleMachine.h"
+#include "WaitingForConnectionEstMachine.h"
+#include "SubEstopMachine.h"
 
 void CalibrationErrorMachine::entry(){
 	action->lampsShowCalibrationError();

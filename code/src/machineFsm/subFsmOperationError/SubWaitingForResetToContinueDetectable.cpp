@@ -6,6 +6,7 @@
  */
 
 #include "SubWaitingForResetToContinueDetectable.h"
+#include "SubPseudoEndStateOperationError.h"
 
 void SubWaitingForResetToContinueDetectable::entry() {
 	action->deleteItem(data->errorPayload);
@@ -14,7 +15,7 @@ void SubWaitingForResetToContinueDetectable::entry() {
 TriggerProcessingState SubWaitingForResetToContinueDetectable::resetShort(uint32_t val) {
     leavingState();
     action->lampsShowErrorClr();
-    action->send(Event::ERROR_CLR);
+    action->send(ERROR_CLR);
     new(this) SubPseudoEndStateOperationError;
     enterByDefaultEntryPoint();
     return TriggerProcessingState::endstatereached;

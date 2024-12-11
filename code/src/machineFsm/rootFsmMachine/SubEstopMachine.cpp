@@ -6,6 +6,8 @@
  */
 
 #include "SubEstopMachine.h"
+#include "WaitingForConnectionEstMachine.h"
+#include "IdleMachine.h"
 
 void SubEstopMachine::enterByDefaultEntryPoint(){
 	entry();
@@ -56,17 +58,17 @@ void SubEstopMachine::extEstop(uint32_t val){
 	handleDefaultExit(processingstate);
 }
 
-void SubOperationErrorMachine::intEstop(uint32_t val){
+void SubEstopMachine::intEstop(uint32_t val){
 	TriggerProcessingState processingstate = subStateMachineEstop->resetShort(val);
 	handleDefaultExit(processingstate);
 }
 
-void SubOperationErrorMachine::resetShort(uint32_t val) {
+void SubEstopMachine::resetShort(uint32_t val) {
     TriggerProcessingState processingstate = subStateMachineEstop->resetShort(val);
     handleDefaultExit(processingstate);
 }
 
-void SubOperationErrorMachine::timerEvent(uint32_t val) {
+void SubEstopMachine::timerEvent(uint32_t val) {
 
     TriggerProcessingState processingstate = subStateMachineEstop->timerEvent(val);
     handleDefaultExit(processingstate);

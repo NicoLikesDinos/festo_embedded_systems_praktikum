@@ -6,9 +6,13 @@
  */
 
 #include "RunningMachine.h"
+#include "WaitingForConnectionEstMachine.h"
+#include "SubEstopMachine.h"
+#include "SubOperationErrorMachine.h"
+#include "PauseMachine.h"
 
 void RunningMachine::entry(){
-	action->send(Event::RUNNING);
+	action->send(RUNNING);
 }
 
 void RunningMachine::stopShort(uint32_t val) {
