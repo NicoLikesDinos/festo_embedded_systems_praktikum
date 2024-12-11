@@ -9,6 +9,7 @@
 #include "util.h"
 #include "Events.h"
 #include "FestoDefines.h"
+#include "global.h"
 
 #include <iostream>
 #include <chrono>
@@ -24,7 +25,6 @@
 #include "adc/ADC.h"
 #include "adc/TSCADC.h"
 
-#define PULSE_STOP_THREAD _PULSE_CODE_MINAVAIL + 1
 #define PULSE_ADC_SAMLING_DONE _PULSE_CODE_MINAVAIL + 2
 
 #define LOG_FOLDER_NAME "ESEP-Team-1-1"
@@ -99,43 +99,26 @@ void HeightSensor::createLogFile() {
 void HeightSensor::receivingRoutine(int channelID, ADC* adc)
 {
 	ThreadCtl(_NTO_TCTL_IO, 0); // Request IO privileges for this thread.
-
-	_pulse msg;
 	bool receivingRunning = true;
 
 	printf("[HeightSensor] Message thread started.\n");
 
 	while (receivingRunning)
 	{
-		int recvid = MsgReceivePulse(channelID, &msg, sizeof(_pulse), nullptr);
-
-		if (recvid < 0)
-		{
-			perror("[HeightSensor] MsgReceivePulse failed!");
-			return;
+		_pulse msg;
+		if (!receiveAppPulse(channelID, &msg, sizeof(_pulse), nullptr)) {
+			continue;
 		}
 
-		if (recvid == 0)
-		{ // pulse received.
+		if (msg.code == KILL_THREAD) {
+			receivingRunning = false;
+			continue;
+		}
 
-			// Stop thread while it blocks.
-			if (msg.code == PULSE_STOP_THREAD)
-			{
-				printf("[HeightSensor] Thread kill code received!\n");
-				receivingRunning = false;
-				continue;
-			}
-
-			// ADC interrupt value.
-			if (msg.code == PULSE_ADC_SAMLING_DONE)
-			{
-				printf("[HeightSensor] Value from adc with value %d!\n", msg.value);
-				setHeight(msg.value.sival_int);
-				//if (messuring)
-				adc->sample();
-			}
-
-			// Do not ignore OS pulses!
+		if (msg.code == PULSE_ADC_SAMLING_DONE) {
+			printf("[HeightSensor] Value from adc with value %d!\n", msg.value);
+			setHeight(msg.value.sival_int);
+			adc->sample();
 		}
 	}
 
@@ -153,7 +136,7 @@ void HeightSensor::stopMeasurement() {
 	m_adc->adcDisable();
 	m_adc->unregisterAdcISR();
 
-	MsgSendPulse(m_conID, -1, PULSE_STOP_THREAD, 0);
+	MsgSendPulse(m_conID, -1, KILL_THREAD, 0);
 	m_receivingThread.join();
 }
 
@@ -169,7 +152,7 @@ void HeightSensor::setHeight(int digitalValue) {
 	}
 
 	// wenn der gemessende wert nicht der bandhöhe entspricht
-	if (!isInToleranceRel<int>(m_height, 3650, 0.1f, 0.1f)) {
+	if (!isInToleranceRel<int>(m_height, g_calibrationValues.beltHeight, 0.1f, 0.1f)) {
 		// dann setze shouldSent auf true
 		m_shouldSend = true;
 	}
