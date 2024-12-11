@@ -12,6 +12,15 @@
 // hier können mehr nützliche funktionen geschrieben werden, die in mehreren klassen benutzt werden.
 //
 
+#define LOG_LEVEL 0
+
+// example: LOG("Hallo das ist mein test log. i = " << i)
+#define LOG(msg) \
+	std::cout << msg << std::endl;
+
+// example: LOG("Hallo das ist mein test log. i = " << i, 3)
+#define LOG_L(msg, level) \
+	if (level >= LOG_LEVEL) std::cout << msg << std::endl;
 
 /**
  * @brief This function checks if value is within tolerance of the expected value
