@@ -30,6 +30,7 @@ DispatcherClient::DispatcherClient() {
 }
 
 DispatcherClient::~DispatcherClient() {
+	unsubscribeAll();
     ConnectDetach(m_coid);
     ConnectDetach(m_chanid);
 }
@@ -82,11 +83,19 @@ void DispatcherClient::sendSubscriptionMessage(bool subscribe, int code, int val
 }
 
 void DispatcherClient::subscribe(int eventType) {
+	m_subscribedEvents.push_back(eventType);
 	sendSubscriptionMessage(true, eventType, m_coid);
 }
 
 void DispatcherClient::unsubscribe(int eventType) {
 	sendSubscriptionMessage(false, eventType, m_coid);
+	m_subscribedEvents.remove(eventType);
+}
+
+void DispatcherClient::unsubscribeAll() {
+	for (auto &event : m_subscribedEvents) {
+		unsubscribe(event);
+	}
 }
 
 void DispatcherClient::kill() {

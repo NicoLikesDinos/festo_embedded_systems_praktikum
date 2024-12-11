@@ -7,6 +7,8 @@
 #ifndef SRC_CLIENT_H_
 #define SRC_CLIENT_H_
 
+#include <list>
+
 class DispatcherClient {
 public:
     DispatcherClient();
@@ -28,10 +30,13 @@ public:
     void sendEvent(int code, int value);
     void subscribe(int eventType);
     void unsubscribe(int eventType);
+    void unsubscribeAll();
 
     void kill();
 
 private:
+    std::list<uint32_t> m_subscribedEvents;
+
     void sendSubscriptionMessage(bool subscribe, int code, int value);
 };
 

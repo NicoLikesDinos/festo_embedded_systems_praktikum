@@ -9,6 +9,10 @@
 #include "WaitingForConnectionEstMachine.h"
 #include "IdleMachine.h"
 
+void SubEstopMachine::entry() {
+	// todo
+}
+
 void SubEstopMachine::enterByDefaultEntryPoint(){
 	entry();
 	subStateMachineEstop->enterViaPseudoStart();

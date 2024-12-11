@@ -6,7 +6,6 @@
  */
 
 #include "HeightSensor.h"
-#include "util.h"
 #include "Events.h"
 #include "FestoDefines.h"
 #include "global.h"
@@ -24,6 +23,7 @@
 
 #include "adc/ADC.h"
 #include "adc/TSCADC.h"
+#include "util.h"
 
 #define PULSE_ADC_SAMLING_DONE _PULSE_CODE_MINAVAIL + 2
 
