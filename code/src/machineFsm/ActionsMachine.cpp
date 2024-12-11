@@ -56,6 +56,19 @@ bool ActionsMachine::checkErrorSolved(ErrorPayload payload){
 	}
 }
 
+bool ActionsMachine::allSensorsClear(){
+	bool result = true;
+	result |= m_references.lb1->checkIfClear();
+	result |= m_references.lb2->checkIfClear();
+	result |= m_references.lb3->checkIfClear();
+	result |= m_references.lb4->checkIfClear();
+	result |= m_references.heightSensor->checkIfClear();
+	return result;
+}
+
+bool ActionsMachine::checkCalibrationData(){
+	return true;//todo: sinnvoller check auf Calibration file
+}
 
 void ActionsMachine::setRepeatingTimer(){
 	m_repeatingTimer->set(m_handler->m_coid, REPEATING_TIMER_TIME_MS, REPEATING_TIMER_TIME_MS, STD_TIMER_EXPIRED, 0);
@@ -83,5 +96,35 @@ void ActionsMachine::lampsShowErrorClr(){
 
 
 void ActionsMachine::lampsShowCalibrationError(){
-	m_handler->sendEvent(SET_LIGHT);//Light missing
+	m_handler->sendEvent(SET_LIGHT, LIGHT_CALIBRATION_ERROR);
 }
+
+void ActionsMachine::lampsShowCalibrationErrClr(){
+	m_handler->sendEvent(SET_LIGHT, LIGHT_ERROR_CLR);
+}
+
+void ActionsMachine::lampsShowConnectionLost(){
+	m_handler->sendEvent(SET_LIGHT, LIGHT_CONNECTION_LOST);
+}
+
+void ActionsMachine::lampsShowSolvedNoReset(){
+	m_handler->sendEvent(SET_LIGHT, LIGHT_SOLVED_NO_RESET);
+}
+
+void ActionsMachine::lampsShowEstop(){
+	m_handler->sendEvent(SET_LIGHT, LIGHT_ESTOP);
+}
+
+void ActionsMachine::setLampsEstopCleared(){
+	m_handler->sendEvent(SET_LIGHT, LIGHT_ESTOP_CLEARED);
+}
+
+void ActionsMachine::setLampsCheckSensorsClr(){
+	m_handler->sendEvent(SET_LIGHT, LIGHT_CHECK_SENSORS_CLR);
+}
+
+void ActionsMachine::setLampsWaitingEstopReset(){
+	m_handler->sendEvent(SET_LIGHT, LIGHT_WAITING_ESTOP_RESET);
+}
+
+
