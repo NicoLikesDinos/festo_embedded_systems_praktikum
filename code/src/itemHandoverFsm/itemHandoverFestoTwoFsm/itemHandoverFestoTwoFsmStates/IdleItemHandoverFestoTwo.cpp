@@ -16,11 +16,6 @@ void IdleItemHandoverFestoTwo::extItemData(uint32_t val){
 	enterByDefaultEntryPoint();
 }
 
-
-void IdleItemHandoverFestoTwo::errorClr(uint32_t val){
-	transitionToErrorState(val);
-}
-
 void IdleItemHandoverFestoTwo::errorValidateDistance(uint32_t val){
 	transitionToErrorState(val);
 }
