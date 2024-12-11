@@ -18,6 +18,7 @@
 #define SLEEPTIME 250000 //250 ms
 #define EXPECTED_STRAIGHT_EVENTS 0x3FF
 #define EXPECTED_SORTING_EVENTS 0x3FF
+#define TOLLERANCE_TRANSITION_PERCENT 20
 
 Calibrator::Calibrator(MotorContext *motorContext) :
 m_running(true), m_waitingForAnswer(false), m_cycle(0), m_beltHeight(0), m_itemHeight(0), m_digitPerMillimeter(0), m_motorContext(motorContext)/*,
@@ -511,13 +512,32 @@ void Calibrator::evalCalibrationData(){
 		g_calibrationValues.minDistAtLb3 = festo1Slow.lb3Detected - festo1Slow.lb1Free;
 		g_calibrationValues.maxDistAtLb3 = g_calibrationValues.minDistAtLb3 + g_calibrationValues.differenceRail;
 		g_calibrationValues.itemLengt = festo1Slow.lb2Free - festo1Slow.lb2Detected;
+		g_calibrationValues.maxDistAtLb1 = 0;
 
 		uint32_t beltCountFast = festo1Fast.lb3Free - festo1Fast.lb1Free;
 		uint32_t beltCountSlow = festo1Slow.lb3Free - festo1Slow.lb1Free;
 		g_calibrationValues.factor = (FACTOR_BELTCOUNT * beltCountSlow) / beltCountFast;
-		m_motorContext->setSpeedFast(g_calibrationValues.factor);
 
-		writeCalibrationData();
+	}else{//festo2
+
+		g_calibrationValues.minDistAtHs = festo2Slow.hsDetected - festo2Slow.lb1Free;
+		g_calibrationValues.maxDistAtHs = festo2SlowSlide.hsDetected - festo2SlowSlide.lb1Free;
+		g_calibrationValues.minDistAtLb2 = festo2Slow.lb1F2Detected - festo2Slow.lb1Free;
+		g_calibrationValues.maxDistAtLb2 = festo2SlowSlide.lb1Detected - festo2SlowSlide.lb1Free;
+		g_calibrationValues.differenceRail = g_calibrationValues.maxDistAtHs - g_calibrationValues.minDistAtHs;
+		g_calibrationValues.minDistMetal = festo2SlowSlide.MetalDetected - g_calibrationValues.differenceRail;
+		g_calibrationValues.minDistAtLb3 = festo2Slow.lb3Detected - festo2Slow.lb1Free;
+		g_calibrationValues.maxDistAtLb3 = g_calibrationValues.minDistAtLb3 + g_calibrationValues.differenceRail;
+		g_calibrationValues.itemLengt = festo2Slow.lb2Free - festo2Slow.lb2Detected;
+		g_calibrationValues.maxDistAtLb1 = ((festo2Slow.lb1Detected - festo2Slow.lb3F1Detected) * TOLLERANCE_TRANSITION_PERCENT)/100 + (festo2Slow.lb1Detected - festo2Slow.lb3F1Detected);
+
+		uint32_t beltCountFast = festo2Fast.lb3Free - festo2Fast.lb1Free;
+		uint32_t beltCountSlow = festo2Slow.lb3Free - festo2Slow.lb1Free;
+		g_calibrationValues.factor = (FACTOR_BELTCOUNT * beltCountSlow) / beltCountFast;
 	}
+
+
+	m_motorContext->setSpeedFast(g_calibrationValues.factor);
+	writeCalibrationData();
 }
 

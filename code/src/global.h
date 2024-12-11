@@ -19,6 +19,8 @@ struct CalibrationValues {
 	uint32_t itemHeight;
 	uint32_t digitPerMillimeter;
 
+	uint32_t minDistAtLb1;
+	uint32_t maxDistAtLb1; //for festo2 only
 	uint32_t minDistAtHs;
 	uint32_t maxDistAtHs;
 	uint32_t minDistAtLb2;
