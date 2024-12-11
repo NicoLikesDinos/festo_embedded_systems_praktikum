@@ -17,10 +17,8 @@ ConnectionDaemonHandler::~ConnectionDaemonHandler() {
 }
 
 void ConnectionDaemonHandler::connectionDaemonRoutine(){
-	for(auto pair : m_eventsMap){
-		DispatcherClient::subscribe(pair.first);
-	}
-
+	DispatcherClient::subscribe(E_STOP);
+	DispatcherClient::subscribe(EXT_CHECK_CON);
 
 	ActionsConnectionDaemon *actions = new ActionsConnectionDaemon(this);
 	ContextConnectionDaemon fsmConnectionDaemon(actions);
