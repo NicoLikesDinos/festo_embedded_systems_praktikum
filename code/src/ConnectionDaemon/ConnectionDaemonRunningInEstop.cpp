@@ -11,6 +11,8 @@
 #include "ConnectionDaemonRunning.h"
 #include "ConnectionDaemonReconnectingEstop.h"
 
+ConnectionDaemonRunningInEstop::ConnectionDaemonRunningInEstop() {}
+
 ConnectionDaemonRunningInEstop::~ConnectionDaemonRunningInEstop() {}
 
 void ConnectionDaemonRunningInEstop::timerEventConCheck(uint32_t val){

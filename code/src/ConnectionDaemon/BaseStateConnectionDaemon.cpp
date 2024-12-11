@@ -8,6 +8,8 @@
 #include "BaseStateConnectionDaemon.h"
 #include "ConnectionDaemonPseudoStartState.h"
 
+BaseStateConnectionDaemon::BaseStateConnectionDaemon() {}
+
 BaseStateConnectionDaemon::~BaseStateConnectionDaemon() {}
 
 void BaseStateConnectionDaemon::setData(ContextConnectionDaemonData *data){
