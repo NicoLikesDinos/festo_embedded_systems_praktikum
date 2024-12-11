@@ -12,7 +12,7 @@
 #define PULSE_INTR_ON_PORT0 _PULSE_CODE_MINAVAIL + 2
 
 InterruptDecoder::InterruptDecoder()
-: DispatcherClient(), m_chanID(0), m_conID(0), m_recvID(-1)
+: DispatcherClient(), m_chanID(0), m_conID(0), m_interruptID(0), m_recvID(-1), m_port0BaseAddr(0), m_oldRegister(0), m_newRegister(0), m_receivingRunning(false)
 {
 	printf("[InterruptDecoder] Decoder created\n");
 }

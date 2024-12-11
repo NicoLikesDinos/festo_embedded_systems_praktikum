@@ -7,7 +7,7 @@
 
 #include "Item.h"
 
-Item::Item() {
+Item::Item() : m_pieceID(0), m_pieceType(0) {
 	// TODO Auto-generated constructor stub
 
 }

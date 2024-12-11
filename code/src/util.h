@@ -20,7 +20,7 @@
 
 // example: LOG("Hallo das ist mein test log. i = " << i, 3)
 #define LOG_L(msg, level) \
-	if (level >= LOG_LEVEL) std::cout << msg << std::endl;
+	if (level >= LOG_LEVEL) LOG(msg);
 
 /**
  * @brief This function checks if value is within tolerance of the expected value

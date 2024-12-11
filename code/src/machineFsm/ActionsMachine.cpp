@@ -83,5 +83,5 @@ void ActionsMachine::lampsShowErrorClr(){
 
 
 void ActionsMachine::lampsShowCalibrationError(){
-	m_handler->sendEvent(SET_LIGHT);//Light missing
+	m_handler->sendEvent(SET_LIGHT, 0);//Light missing
 }
