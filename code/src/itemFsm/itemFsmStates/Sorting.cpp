@@ -27,3 +27,7 @@ void Sorting::sortingAnswer(uint32_t val) {
         enterByDefaultEntryPoint();
     }
 }
+
+void Sorting::timerEvent(uint32_t val) {
+
+}

@@ -88,14 +88,15 @@ void DispatcherClient::subscribe(int eventType) {
 }
 
 void DispatcherClient::unsubscribe(int eventType) {
-	sendSubscriptionMessage(false, eventType, m_coid);
 	m_subscribedEvents.remove(eventType);
+	sendSubscriptionMessage(false, eventType, m_coid);
 }
 
 void DispatcherClient::unsubscribeAll() {
-	for (auto &event : m_subscribedEvents) {
-		unsubscribe(event);
-	}
+    std::list<uint32_t>::reverse_iterator it;
+    for (it = m_subscribedEvents.rbegin(); it != m_subscribedEvents.rend(); it++) {
+    	unsubscribe(*it);
+    }
 }
 
 void DispatcherClient::kill() {

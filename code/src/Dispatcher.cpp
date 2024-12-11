@@ -158,7 +158,7 @@ void Dispatcher::subscriptionRoutine() {
         	return;
         }
 
-        std::cout << "sub" << std::endl;
+        std::cout << "[Dispatcher] sub" << std::endl;
 
         registerClient(msg.value.sival_int, msg.value.sival_int, msg.code);
 	 }
@@ -175,7 +175,7 @@ void Dispatcher::unsubscriptionRoutine() {
         	return;
         }
 
-        std::cout << "unsub" << std::endl;
+        std::cout << "[Dispatcher] unsub" << std::endl;
 
 		unregisterClient(msg.value.sival_int, msg.code);
 	 }

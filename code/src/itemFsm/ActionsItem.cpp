@@ -76,3 +76,12 @@ void ActionsItem::timerEvent() {
 }
 void ActionsItem::addSample() {
 }
+bool ActionsItem::validateDistance() {
+	return true;
+}
+void ActionsItem::initItem() {
+
+}
+void ActionsItem::unregisterFromAll() {
+
+}

@@ -29,7 +29,7 @@ public:
 private:
 	void receivingRoutine(int channelID, ADC *adc);
 	void createLogFile();
-	void setHeight(int digitalValue);
+	void sendHeight(int digitalValue);
 
 	int m_height;
 	int m_shouldSend;

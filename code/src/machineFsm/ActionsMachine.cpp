@@ -129,4 +129,7 @@ void ActionsMachine::setLampsWaitingEstopReset(){
 	m_handler->sendEvent(SET_LIGHT, LIGHT_WAITING_ESTOP_RESET);
 }
 
+void ActionsMachine::lampsShowWaitingForFirstReset() {
+	// todo
+}
 

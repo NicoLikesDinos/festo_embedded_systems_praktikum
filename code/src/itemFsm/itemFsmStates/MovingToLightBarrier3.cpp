@@ -26,3 +26,7 @@ void MovingToLightBarrier3::lightBarrier3(uint32_t val) {
         }
     }
 }
+
+void MovingToLightBarrier3::timerEvent(uint32_t val) {
+
+}

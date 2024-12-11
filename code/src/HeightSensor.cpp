@@ -117,7 +117,7 @@ void HeightSensor::receivingRoutine(int channelID, ADC* adc)
 
 		if (msg.code == PULSE_ADC_SAMLING_DONE) {
 			printf("[HeightSensor] Value from adc with value %d!\n", msg.value);
-			setHeight(msg.value.sival_int);
+			sendHeight(msg.value.sival_int);
 			adc->sample();
 		}
 	}
@@ -144,7 +144,7 @@ int HeightSensor::getHeight() {
 	return m_height;
 }
 
-void HeightSensor::setHeight(int digitalValue) {
+void HeightSensor::sendHeight(int digitalValue) {
 	m_height = digitalValue;
 
 	if (m_logFile.is_open()) {

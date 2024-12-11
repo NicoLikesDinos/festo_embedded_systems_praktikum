@@ -22,3 +22,6 @@ void InLightBarrier3::lightBarrier3(uint32_t val) {
         enterByDefaultEntryPoint();
     }
 }
+void InLightBarrier3::timerEvent(uint32_t val) {
+
+}

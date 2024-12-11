@@ -25,3 +25,7 @@ void ExitingToSlide::lightBarrier4(uint32_t val) {
         enterByDefaultEntryPoint();
     }
 }
+
+void ExitingToSlide::timerEvent(uint32_t val) {
+
+}
