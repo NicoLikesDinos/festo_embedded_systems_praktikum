@@ -6,6 +6,7 @@
  */
 
 #include "BaseStateItem.h"
+#include "InitItem.h"
 
 BaseStateItem::~BaseStateItem() {
 }
@@ -15,7 +16,7 @@ void BaseStateItem::setData(ContextItemData *data){
     this->data = data;
 }
 
-void BaseStateItem::setAction(Actions *action){
+void BaseStateItem::setAction(ActionsItem *action){
     this->action = action;
 }
 

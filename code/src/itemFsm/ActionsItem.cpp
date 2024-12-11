@@ -8,15 +8,15 @@
 #include "ActionsItem.h"
 
 
-ActionsItem::ActionsItem(ContextClient *handler, int itemID) {
+ActionsItem::ActionsItem(ContextClient *handler) {
     m_handler = handler;
-    m_itemID = itemID;
+//    m_itemID = itemID;
 }
 
 ActionsItem::~ActionsItem() {
 }
 
-void ActionsItem::send(Event event, int value) {
+void ActionsItem::send(int event, int value) {
     m_handler->sendEvent(event, value);
 }
 
@@ -50,16 +50,16 @@ void ActionsItem::registerAtHS() {
 void ActionsItem::unregisterAtHS() {
     m_handler->unsubscribeContext("HS");
 }
-void AtionsItem::moveFast() {
-    BeltSpeedMessage payload = {m_itemID, FAST};
+void ActionsItem::moveFast(uint16_t itemID) {
+    BeltSpeedMessage payload = {itemID, FAST};
     m_handler->sendEvent(REQUEST_BELT_SPEED, payload);
 }
-void ActionsItem::moveSlow() {
-    BeltSpeedMessage payload = {m_itemID, SLOW};
+void ActionsItem::moveSlow(uint16_t itemID) {
+    BeltSpeedMessage payload = {itemID, SLOW};
     m_handler->sendEvent(REQUEST_BELT_SPEED, payload);
 }
-void ActionsItem::unregisterAtMotor() {
-    BeltSpeedMessage payload = {m_itemID, UNREGISTER};
+void ActionsItem::unregisterAtMotor(uint16_t itemID) {
+    BeltSpeedMessage payload = {itemID, UNREGISTER};
     m_handler->sendEvent(REQUEST_BELT_SPEED, payload);
 }
 void ActionsItem::setPotentialDistanceTimer() {

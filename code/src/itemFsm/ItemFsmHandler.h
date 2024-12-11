@@ -15,7 +15,7 @@
 #include <thread>
 #include <map>
 
-class itemFsmHandler: public ContextClient {
+class ItemFsmHandler: public ContextClient {
 private:
     typedef void (ContextItem::* fmptr)(uint32_t val);
 
@@ -29,13 +29,13 @@ private:
     {SORTING_ANSWER, &ContextItem::sortingAnswer},
     {LB3, &ContextItem::lightBarrier3},
     {LB4, &ContextItem::lightBarrier4},
-    {TIMER, &ContextItem::timerEvent}
+    {STD_TIMER_EXPIRED, &ContextItem::timerEvent}
     };
 
     void itemRoutine();
 public:
-    itemFsmHandler();
-    virtual ~itemFsmHandler();
+    ItemFsmHandler();
+    virtual ~ItemFsmHandler();
 };
 
 #endif /* SRC_ITEMFSM_ITEMFSMHANDLER_H_ */

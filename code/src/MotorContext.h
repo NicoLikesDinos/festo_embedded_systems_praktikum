@@ -24,6 +24,7 @@ public:
 	MotorContext();
 	virtual ~MotorContext();
 
+/*
 	enum BeltSpeed : uint16_t {
 		UNREGISTER = 0xFFFF,
 		STOP = 0,
@@ -37,6 +38,7 @@ public:
 		uint16_t itemId;
 		BeltSpeed speed;
 	};
+	*/
 
 	void setSpeedFast(uint32_t speedFast);
 	void setSpeedSlow(uint32_t speedSlow);

@@ -6,8 +6,10 @@
  */
 
 #include "ContextItem.h"
+#include "itemFsmStates/PseudoStartStateItem.h"
 
-ContextItem::ContextItem(Actions *shared_action) : action(shared_action) {
+ContextItem::ContextItem(ActionsItem *shared_action) :
+action(shared_action) {
 	state = new PseudoStartStateItem();
 
 	//no sub state machines

@@ -132,9 +132,9 @@ private:
 	void CalibrationRoutine();
 	void routineSubs(bool fast, bool slide, bool last);
 	void syncCalibration();
-	void calibrationFesto1Straight(CalibrationFesto1Straight *calibrationData, MotorContext::BeltSpeed);
-	void calibrationFesto2Straight(CalibrationFesto2Straight *calibrationData, MotorContext::BeltSpeed);
-	void calibrationFestoSorting(CalibrationFestoSorting *calibrationData, MotorContext::BeltSpeed);
+	void calibrationFesto1Straight(CalibrationFesto1Straight *calibrationData, BeltSpeed speed);
+	void calibrationFesto2Straight(CalibrationFesto2Straight *calibrationData, BeltSpeed speed);
+	void calibrationFestoSorting(CalibrationFestoSorting *calibrationData, BeltSpeed speed);
 	void evalCalibrationData();
 	void heightCalibration();
 	void pusherFlipper();

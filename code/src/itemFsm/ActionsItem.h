@@ -6,24 +6,21 @@
  */
 
 #ifndef SRC_ITEMFSM_ACTIONSITEM_H_
-
 #define SRC_ITEMFSM_ACTIONSITEM_H_
 
 #include "../Events.h"
-#include "../SensorContext.h"
 #include "../ContextClient.h"
-#include "itemFsmHandler.h"
 
 class ActionsItem {
 public:
     
     ContextClient *m_handler;
+//    int m_itemID;
 
-    virtual ActionsItem();
+    ActionsItem(ContextClient *handler);
     virtual ~ActionsItem();
 
-    virtual void send(Event event, int value = 0);
-    virtual void deleteItem(Event event);
+    virtual void send(int event, int value = 0);
     virtual void registerAtLB1();	
     virtual void unregisterAtLB1();
     virtual void registerAtLB3();
@@ -36,9 +33,9 @@ public:
     virtual void unregisterAtHS();
     virtual void validateDistance();
     virtual void initItem();
-    virtual void moveFast();
-    virtual void moveSlow();
-    virtual void unregisterAtMotor();
+    virtual void moveFast(uint16_t itemID);
+    virtual void moveSlow(uint16_t itemID);
+    virtual void unregisterAtMotor(uint16_t itemID);
     virtual void setPotentialDistanceTimer();
     virtual void deletePotentialDistanceTimer();
     virtual void checkPotentialDistance();
@@ -49,5 +46,4 @@ public:
 
 };    
 
-
-
+#endif

@@ -8,16 +8,19 @@
 #ifndef SRC_ITEMFSM_ITEMFSMSTATES_BASESTATEITEM_H_
 #define SRC_ITEMFSM_ITEMFSMSTATES_BASESTATEITEM_H_
 
+#include "../ContextItemData.h"
+#include "../ActionsItem.h"
+
 class BaseStateItem {
 protected:
     ContextItemData *data;
-    Actions *action;
+    ActionsItem *action;
 
 public:
     virtual ~BaseStateItem();
 
     void setData(ContextItemData *data);
-    void setAction(Actions *action);
+    void setAction(ActionsItem *action);
 
     virtual bool isPseudoStartState() {return false;};
 
@@ -45,3 +48,5 @@ public:
     virtual void lightBarrier4(uint32_t val){};
     virtual void timerEvent(uint32_t val){};
 };
+
+#endif

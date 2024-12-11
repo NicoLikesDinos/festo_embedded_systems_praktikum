@@ -6,6 +6,7 @@
  */
 
 #include "ExitingToSlide.h"
+#include "PseudoEndStateItem.h"
 
 void ExitingToSlide::entry() {
     action->setPotentialDistanceTimer();
@@ -17,8 +18,8 @@ void ExitingToSlide::exit() {
 void ExitingToSlide::lightBarrier4(uint32_t val) {
     if(val == 1) {
         action->unregisterAtLB4();
-        action->send(Event::LEAVING_MSG);
-        action->send(Event::END_SLIDE_MSG); 
+        action->send(LEAVING_MSG);
+        action->send(END_SLIDE_MSG);
         leavingState();
         new(this) PseudoEndStateItem;
         enterByDefaultEntryPoint();

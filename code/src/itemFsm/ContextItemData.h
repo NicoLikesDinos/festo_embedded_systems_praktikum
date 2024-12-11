@@ -10,10 +10,13 @@
 #include "../Events.h"
 #include <iostream>
 #include <list>
+#include "../MotorContext.h"
+
 class ContextItemData {
 	public:
 		ContextItemData();
 		virtual ~ContextItemData();
+
 		MotorContext *m_motorContext;
 		std::list<int> m_heightSensorSamples;
 		uint32_t m_minDistAtLB1;
@@ -24,9 +27,9 @@ class ContextItemData {
 		uint32_t m_itemLength;
 		uint32_t m_minDistAtHS;
 		uint32_t m_maxDistAtHS;
-		DispatcherClient *m_dispatcherClient;
 
 
 		
 
 };
+#endif
