@@ -6,10 +6,12 @@
  */
 
 #include "ItemSequenceHandler.h"
+#include "ItemSequenceFesto1.h"
+#include "ItemSequenceFesto2.h"
 #include "../global.h"
 
 ItemSequenceHandler::ItemSequenceHandler(int festoNumber) {
-	if(isFesto1){
+	if(g_isFesto1){
 
 	}
 

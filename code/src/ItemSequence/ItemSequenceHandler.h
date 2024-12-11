@@ -9,6 +9,7 @@
 #define SRC_ITEMSEQUENCE_ITEMSEQUENCEHANDLER_H_
 
 #include "ItemSequenceInterface.h"
+#include "../DispatcherClient.h"
 
 class ItemSequenceHandler: public DispatcherClient {
 private:
