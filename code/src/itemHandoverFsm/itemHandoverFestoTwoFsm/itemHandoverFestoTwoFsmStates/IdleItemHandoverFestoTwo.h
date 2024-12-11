@@ -15,19 +15,17 @@ private:
 	void transitionToErrorState(uint32_t val);
 
 public:
-	virtual ~IdleItemHandoverFestoTwo();
-
     // External Triggers
-    void extItemData(uint32_t val);
+    void extItemData(uint32_t val) override;
 
     // Error Triggers
-    void errorValidateDistance(uint32_t val);
-    void errorItemLost(uint32_t val);
-    void errorUnexpectedEvent(uint32_t val);
-    void errorSwitchedItem(uint32_t val);
-    void errorSorting(uint32_t val);
-    void errorStuckItem(uint32_t val);
-    void errorTooHigh(uint32_t val);
+    void errorValidateDistance(uint32_t val) override;
+    void errorItemLost(uint32_t val) override;
+    void errorUnexpectedEvent(uint32_t val) override;
+    void errorSwitchedItem(uint32_t val) override;
+    void errorSorting(uint32_t val) override;
+    void errorStuckItem(uint32_t val) override;
+    void errorTooHigh(uint32_t val) override;
 };
 
 #endif /* SRC_ITEMHANDOVERFSM_ITEMHANDOVERFESTOTWOFSM_ITEMHANDOVERFESTOTWOFSMSTATES_IDLEITEMHANDOVERFESTOTWO_H_ */

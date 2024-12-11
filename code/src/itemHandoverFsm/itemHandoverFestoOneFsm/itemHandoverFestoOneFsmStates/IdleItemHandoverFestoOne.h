@@ -12,10 +12,8 @@
 
 class IdleItemHandoverFestoOne : public BaseStateItemHandoverFestoOne {
 public:
-    virtual ~IdleItemHandoverFestoOne();
-
     // Trigger
-    void endBeltMsg(uint32_t val);
+    void endBeltMsg(uint32_t val) override;
 };
 
 #endif /* SRC_ITEMHANDOVERFSM_ITEMHANDOVERFESTOONEFSM_ITEMHANDOVERFESTOONEFSMSTATES_IDLEITEMHANDOVERFESTOONE_H_ */
