@@ -1,0 +1,33 @@
+/*
+ *  WaitingForFesto2ItemHandoverFestoOne.cpp
+ *
+ *  Created on: 09.12.2024
+ *  Author: Paul
+ */
+
+#include "WaitingForAnswerItemHandoverFestoOne.h"
+#include "IdleItemHandoverFestoOne.h"
+#include "PublishSpeedItemHandoverFestoOne.h"
+
+void WaitingForFesto2ItemHandoverFestoOne::entry(){
+	action->send(REQUEST_BELT_SPEED, BeltSpeed::STOP);
+}
+
+void WaitingForFesto2ItemHandoverFestoOne::estopClear(uint32_t val){
+	leavingState();
+	new(this) IdleItemHandoverFestoOne;
+	enterByDefaultEntryPoint();
+}
+
+void WaitingForFesto2ItemHandoverFestoOne::resetMachine(uint32_t val){
+	leavingState();
+	new(this) IdleItemHandoverFestoOne;
+	enterByDefaultEntryPoint();
+}
+
+void WaitingForFesto2ItemHandoverFestoOne::extSyncBeltCont(uint32_t val){
+	leavingState();
+	action->send(REQUEST_BELT_SPEED, BeltSpeed::FAST);
+	new(this) PublishSpeedItemHandoverFestoOne;
+	enterByDefaultEntryPoint();
+}

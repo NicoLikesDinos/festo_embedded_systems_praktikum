@@ -24,8 +24,6 @@ public:
     virtual void setPotentialDistanceTimer();
     virtual void deletePotentialDistanceTimer();
     virtual void checkPotentialDistance();
-    //virtual void timerEvent();
-
 
 private:
     DispatcherClient *m_fsmHandler;

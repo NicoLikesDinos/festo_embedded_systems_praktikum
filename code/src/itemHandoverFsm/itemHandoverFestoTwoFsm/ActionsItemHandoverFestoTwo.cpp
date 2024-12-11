@@ -39,8 +39,3 @@ void deletePotentialDistanceTimer() {
 void checkPotentialDistance() {
 	m_fsmHandler->sendEvent(type, value);
 }
-
-//void timerEvent() {
-//	m_fsmHandler->sendEvent(type, value);
-//}
-

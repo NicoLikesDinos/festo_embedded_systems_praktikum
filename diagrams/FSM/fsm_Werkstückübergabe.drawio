@@ -1,6 +1,6 @@
 <mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 Edg/131.0.0.0" version="25.0.3">
   <diagram name="Seite-1" id="WiZP0lj6tp84KoDmZ-5B">
-    <mxGraphModel dx="2204" dy="3105" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="0" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+    <mxGraphModel dx="2549" dy="3297" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="0" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -51,7 +51,7 @@
         <mxCell id="7v41HjSGFl1d6QMBo_8m-26" value="" style="line;strokeWidth=0.25;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;fontSize=11;" parent="7v41HjSGFl1d6QMBo_8m-24" vertex="1">
           <mxGeometry y="20" width="240" height="8" as="geometry" />
         </mxCell>
-        <mxCell id="7v41HjSGFl1d6QMBo_8m-27" value="entry&amp;nbsp;/&amp;nbsp;&lt;span style=&quot;text-align: center; text-wrap: nowrap; background-color: rgb(255, 255, 255);&quot;&gt;send(REQUEST_BELT_SPEED(stop))&lt;/span&gt;&lt;div style=&quot;font-size: 11px;&quot;&gt;do / ..&lt;/div&gt;&lt;div style=&quot;font-size: 11px;&quot;&gt;exit /&amp;nbsp;&lt;span style=&quot;background-color: rgb(255, 255, 255); text-align: center; text-wrap: nowrap;&quot;&gt;send(REQUEST_BELT_SPEED(fast))&lt;/span&gt;&lt;/div&gt;" style="html=1;align=left;spacing=0;spacingLeft=10;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;fontSize=11;" parent="7v41HjSGFl1d6QMBo_8m-24" vertex="1">
+        <mxCell id="7v41HjSGFl1d6QMBo_8m-27" value="entry&amp;nbsp;/&amp;nbsp;&lt;span style=&quot;text-align: center; text-wrap: nowrap; background-color: rgb(255, 255, 255);&quot;&gt;send(REQUEST_BELT_SPEED(stop))&lt;/span&gt;&lt;div style=&quot;font-size: 11px;&quot;&gt;do / ..&lt;/div&gt;&lt;div style=&quot;font-size: 11px;&quot;&gt;&lt;span style=&quot;text-align: center; background-color: initial;&quot;&gt;exit / &lt;/span&gt;&lt;span style=&quot;text-align: center; text-wrap-mode: nowrap; background-color: rgb(255, 255, 255);&quot;&gt;..&lt;/span&gt;&lt;/div&gt;" style="html=1;align=left;spacing=0;spacingLeft=10;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;fontSize=11;" parent="7v41HjSGFl1d6QMBo_8m-24" vertex="1">
           <mxGeometry y="28" width="240" height="62" as="geometry" />
         </mxCell>
         <mxCell id="7v41HjSGFl1d6QMBo_8m-29" style="edgeStyle=orthogonalEdgeStyle;shape=connector;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=default;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=11;fontColor=default;labelBackgroundColor=default;endArrow=open;endFill=0;" parent="1" source="7v41HjSGFl1d6QMBo_8m-14" target="7v41HjSGFl1d6QMBo_8m-21" edge="1">
@@ -101,9 +101,9 @@
         <mxCell id="7v41HjSGFl1d6QMBo_8m-43" style="edgeStyle=orthogonalEdgeStyle;shape=connector;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.75;exitDx=0;exitDy=0;entryX=1;entryY=0.75;entryDx=0;entryDy=0;strokeColor=default;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=11;fontColor=default;labelBackgroundColor=default;endArrow=open;endFill=0;" parent="1" source="7v41HjSGFl1d6QMBo_8m-25" target="7v41HjSGFl1d6QMBo_8m-32" edge="1">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="7v41HjSGFl1d6QMBo_8m-44" value="EXT_SYNC_BELT_CONT" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Helvetica;fontSize=11;fontColor=default;labelBackgroundColor=default;" parent="7v41HjSGFl1d6QMBo_8m-43" vertex="1" connectable="0">
+        <mxCell id="7v41HjSGFl1d6QMBo_8m-44" value="EXT_SYNC_BELT_CONT&lt;div&gt;/ send(REQUEST_BELT_SPEED(fast))&lt;/div&gt;" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Helvetica;fontSize=11;fontColor=default;labelBackgroundColor=default;" parent="7v41HjSGFl1d6QMBo_8m-43" vertex="1" connectable="0">
           <mxGeometry x="0.241" y="-1" relative="1" as="geometry">
-            <mxPoint x="19" y="-8" as="offset" />
+            <mxPoint x="29" y="-19" as="offset" />
           </mxGeometry>
         </mxCell>
         <mxCell id="7v41HjSGFl1d6QMBo_8m-48" style="edgeStyle=orthogonalEdgeStyle;shape=connector;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;strokeColor=default;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=11;fontColor=default;labelBackgroundColor=default;endArrow=open;endFill=0;" parent="1" source="7v41HjSGFl1d6QMBo_8m-34" target="7v41HjSGFl1d6QMBo_8m-14" edge="1">
@@ -130,7 +130,7 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="bnFcRfPJd7BWDbQG2fv5-2" value="EXT_TRANSFER_LOST&amp;nbsp;&lt;div&gt;/ send(ERROR_ITEM_LOST),&amp;nbsp;&lt;/div&gt;&lt;div&gt;send(REQUEST_BELT_SPEED(not fast)&lt;/div&gt;" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" parent="bnFcRfPJd7BWDbQG2fv5-1" vertex="1" connectable="0">
+        <mxCell id="bnFcRfPJd7BWDbQG2fv5-2" value="EXT_TRANSFER_LOST&amp;nbsp;&lt;div&gt;/ send(ERROR_ITEM_LOST),&amp;nbsp;&lt;/div&gt;&lt;div&gt;send(REQUEST_BELT_SPEED(UNREGISTER)&lt;/div&gt;" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" parent="bnFcRfPJd7BWDbQG2fv5-1" vertex="1" connectable="0">
           <mxGeometry x="-0.0061" y="-2" relative="1" as="geometry">
             <mxPoint x="238" y="169" as="offset" />
           </mxGeometry>
