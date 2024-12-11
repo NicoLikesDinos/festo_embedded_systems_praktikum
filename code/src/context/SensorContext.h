@@ -2,12 +2,11 @@
 #define SRC_SENSOR_CONTEXT_
 
 #include <queue>  
-#include "Events.h"
 #include <list>
 #include <sys/neutrino.h>
 #include <sys/dispatch.h>
 #include <thread>
-#include "DispatcherClient.h"
+#include "../DispatcherClient.h"
 
 class SensorContext : public DispatcherClient
 {

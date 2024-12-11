@@ -10,8 +10,8 @@
 
 #include <thread>
 #include <vector>
-#include "DispatcherClient.h"
-#include "Actors.h"
+#include "../DispatcherClient.h"
+#include "../Actors.h"
 
 enum LightSetting {
     START = -1,
