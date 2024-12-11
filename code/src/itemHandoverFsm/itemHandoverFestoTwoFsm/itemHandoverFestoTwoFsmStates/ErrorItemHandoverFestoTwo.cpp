@@ -1,0 +1,21 @@
+/*
+ * ErrorItemHandoverFestoTwo.cpp
+ *
+ *  Created on: 11.12.2024
+ *      Author: Paul
+ */
+
+#include "ErrorItemHandoverFestoTwo.h"
+#include "IdleItemHandoverFestoTwo.h"
+
+void ErrorItemHandoverFestoTwo::errorClear(uint32_t val){
+	leavingState();
+	new(this) IdleItemHandoverFestoTwo;
+	enterByDefaultEntryPoint();
+}
+
+void ErrorItemHandoverFestoTwo::extItemData(uint32_t val){
+	leavingState();
+	new(this) WaitingForErrorClrToAnswerItemHandoverFestoTwo;
+	enterByDefaultEntryPoint();
+}

@@ -1,38 +1,46 @@
 /*
- *  ContextItemHandoverFestoOne.h
+ *  ContextItemHandoverFestoTwo.h
  *
  *  Created on: 08.12.2024
  *  Author: Paul
  */
 
-#ifndef SRC_ITEMHANDOVERFSM_CONTEXTITEMHANDOVERFESTOONE_H_
-#define SRC_ITEMHANDOVERFSM_CONTEXTITEMHANDOVERFESTOONE_H_
+#ifndef SRC_ITEMHANDOVERFSM_ITEMHANDOVERFESTOTWOFSM_CONTEXTITEMHANDOVERFESTOTWO_H_
+#define SRC_ITEMHANDOVERFSM_ITEMHANDOVERFESTOTWOFSM_CONTEXTITEMHANDOVERFESTOTWO_H_
 
 #include <iostream>
-//#include "../itemHandoverFestoOneFsmStates/BaseStateItemHandoverFestoOne.h"
-#include "../itemHandoverFestoOneFsm/itemHandoverFestoOneFsmStates/BaseStateItemHandoverFestoOne.h"
+#include "itemHandoverFestoTwoFsmStates/BaseStateItemHandoverFestoTwo.h"
 #include "ActionsItemHandoverFestoTwo.h"
 #include "ContextItemHandoverDataFestoTwo.h"
 
-class ContextItemHandoverFestoOne {
+class ContextItemHandoverFestoTwo {
 private:
-    BaseStateItemHandoverFestoOne *state; // current state of state machine
-    ActionsItemHandoverFestoOne *action;
-    ContextItemHandoverDataFestoOne data;
+    BaseStateItemHandoverFestoTwo *state; // current state of state machine
+    ActionsItemHandoverFestoTwo *action;
+    ContextItemHandoverDataFestoTwo data;
 public:
-    ContextItemHandoverFestoOne(ActionsItemHandoverFestoOne *shared_action);
-    virtual ~ContextItemHandoverFestoOne();
+    ContextItemHandoverFestoTwo(ActionsItemHandoverFestoTwo *shared_action);
+    virtual ~ContextItemHandoverFestoTwo();
 
-    void endBeltMsg(uint32_t val);
+    // Internal Triggers
     void estopClear(uint32_t val);
     void resetMachine(uint32_t val);
-    void motorSpeedChange(uint32_t val);
+    void leavingMsg(uint32_t val);
+    void lb1(uint32_t val);
 
-    void extItemAck(uint32_t val);
-    void extItemRc(uint32_t val);
-    void extSyncBeltCont(uint32_t val);
-    void extSyncBeltStop(uint32_t val);
-    void extTransferLost(uint32_t val);
+    // External Triggers
+    void extMtrSpdChange(uint32_t val);
+    void extItemData(uint32_t val);
+
+    // Error Triggers
+    void errorClr(uint32_t val);
+    void errorValidateDistance(uint32_t val);
+    void errorItemLost(uint32_t val);
+    void errorUnexpectedEvent(uint32_t val);
+    void errorSwitchedItem(uint32_t val);
+    void errorSorting(uint32_t val);
+    void errorStuckItem(uint32_t val);
+    void errorTooHigh(uint32_t val);
 };
 
-#endif /* SRC_ITEMHANDOVERFSM_CONTEXTITEMHANDOVERFESTOONE_H_ */
+#endif /* SRC_ITEMHANDOVERFSM_ITEMHANDOVERFESTOTWOFSM_CONTEXTITEMHANDOVERFESTOTWO_H_ */
