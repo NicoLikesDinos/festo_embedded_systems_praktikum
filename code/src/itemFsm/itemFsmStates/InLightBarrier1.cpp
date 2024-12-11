@@ -6,10 +6,12 @@
  */
 
 #include "InLightBarrier1.h"
+#include "MovingToHS.h"
+
 
 void InLightBarrier1::entry() {
     action->initItem();
-    action->moveFast();
+    action->moveFast(data->m_itemId);
 }
 
 void InLightBarrier1::lightBarrier1(uint32_t val) {
@@ -17,7 +19,7 @@ void InLightBarrier1::lightBarrier1(uint32_t val) {
         leavingState();
         action->unregisterAtLB1();
         action->registerAtHS();
-        action->send(Event::NEW_ITEM);
+        action->send(NEW_ITEM);
     
         new(this) MovingToHS;
         enterByDefaultEntryPoint();

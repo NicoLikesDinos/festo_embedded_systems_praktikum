@@ -8,6 +8,9 @@
 #include "BaseStateItem.h"
 #include "InitItem.h"
 
+#include "../ContextItemData.h"
+#include "../ActionsItem.h"
+
 BaseStateItem::~BaseStateItem() {
 }
 

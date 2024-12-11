@@ -7,6 +7,7 @@
 
 #ifndef SRC_ITEMFSM_ITEMFSMSTATES_MOVINGTOJUNCTION_H_
 #define SRC_ITEMFSM_ITEMFSMSTATES_MOVINGTOJUNCTION_H_
+#include "baseStateItem.h"
 
 class MovingToJunction : public BaseStateItem {
 public:
@@ -16,3 +17,5 @@ public:
     void metal(uint32_t val) override;
     void timerEvent(uint32_t val) override;
 };
+
+#endif

@@ -32,14 +32,14 @@ public:
     virtual void unregisterAtMD();
     virtual void registerAtHS();
     virtual void unregisterAtHS();
-    virtual void validateDistance();
+    virtual bool validateDistance();
     virtual void initItem();
     virtual void moveFast(uint16_t itemID);
     virtual void moveSlow(uint16_t itemID);
     virtual void unregisterAtMotor(uint16_t itemID);
     virtual void setPotentialDistanceTimer();
     virtual void deletePotentialDistanceTimer();
-    virtual void checkPotentialDistance();
+    virtual bool checkPotentialDistance();
     virtual void enterMetalValue();
     virtual void timerEvent();
     virtual void unregisterFromAll();

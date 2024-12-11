@@ -66,7 +66,9 @@ void ActionsItem::setPotentialDistanceTimer() {
 }
 void ActionsItem::deletePotentialDistanceTimer() {
 }
-void ActionsItem::checkPotentialDistance() {
+bool ActionsItem::checkPotentialDistance() {
+	//todo: was sinnvolles schreiben
+	return true;
 }
 void ActionsItem::enterMetalValue() {
 }

@@ -6,6 +6,9 @@
  */
 
 #include "MetalDetected.h"
+#include "Sorting.h"
+#include "PseudoEndStateItem.h"
+#include "MovingToJunction.h"
 
 void MetalDetected::entry() {
     action->setPotentialDistanceTimer();
@@ -16,25 +19,25 @@ void MetalDetected::exit() {
 
 void MetalDetected::lightBarrier2(uint32_t val) {
     if(val == 1) {
-        if(action->validateDistance() == "OK") {
+        if(action->validateDistance()) {
             leavingState();
             new(this) Sorting;
             enterByDefaultEntryPoint();
         } else {
-            action->send(Event::ERROR_UNEXPECTED_EVENT);
+            action->send(ERROR_UNEXPECTED_EVENT);
         }
     }
 }
 
 void MetalDetected::timerEvent(uint32_t val) {
-    if (action->checkPotentialDistance() == "OK") {
+    if (action->checkPotentialDistance()) {
         leavingState();
         new(this) MovingToJunction;
         enterByDefaultEntryPoint();
     } else {
         action->unregisterFromAll();
-        action->send(Event::ERROR_ITEM_LOST);
-        action->send(Event::LEAVING_MSG);
+        action->send(ERROR_ITEM_LOST);
+        action->send(LEAVING_MSG);
         leavingState();
         new(this) PseudoEndStateItem;
     }

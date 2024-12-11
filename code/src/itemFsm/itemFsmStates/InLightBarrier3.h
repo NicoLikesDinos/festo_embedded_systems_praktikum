@@ -7,11 +7,13 @@
 
 #ifndef SRC_ITEMFSM_ITEMFSMSTATES_INLIGHTBARRIER3_H_
 #define SRC_ITEMFSM_ITEMFSMSTATES_INLIGHTBARRIER3_H_
+#include "baseStateItem.h"
 
-class MovingToLightBarrier3 : public BaseStateItem {
+class InLightBarrier3 : public BaseStateItem {
 public:
     void entry() override;
     void exit() override;
     void lightBarrier3(uint32_t val) override;
     void timerEvent(uint32_t val) override;
 };
+#endif

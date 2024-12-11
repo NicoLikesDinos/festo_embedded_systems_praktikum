@@ -10,8 +10,10 @@
 
 #include "../ContextItemData.h"
 #include "../ActionsItem.h"
+#include <iostream>
 
 class BaseStateItem {
+
 protected:
     ContextItemData *data;
     ActionsItem *action;
@@ -29,6 +31,8 @@ public:
     virtual void leavingState(){exit();};
 
     virtual void enterViaPseudoStart();
+
+    virtual bool isPseudoEndState() {return false;};
     // no enterViaDeepHistory possible here
 
     //no DefaultExit needed here
