@@ -108,6 +108,7 @@ enum ControlEvent {
 	UNSUBSCRIBE,					// val: channel_id
 	NEW_ITEM,
 	DELETE_ITEM,
+	DELETE_ALL_ITEMS,
 	RUNNING,
 	PAUSE,
 	CALIBRATION,					// val: 0 calibration done - val: 1 start calibration

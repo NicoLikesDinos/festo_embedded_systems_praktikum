@@ -41,6 +41,7 @@ void Calibrator::CalibrationRoutine() {
 	bool fast = false;
 	bool slide = false;
 	bool last = false;
+	subscribeEvents();
 	while (m_running) {
 		DispatcherClient::Event event = listen();
 
@@ -183,6 +184,12 @@ void Calibrator::syncCalibration(){
 		usleep(SLEEPTIME);
 		sendEvent(EXT_CALIBRATION, 0);
 	}while(m_waitingForAnswer);
+}
+
+void Calibrator::subscribeEvents(){
+	for(int ev: eventsToSubscribe){
+		subscribe(ev);
+	}
 }
 
 void Calibrator::calibrationFesto1Straight(CalibrationFesto1Straight *calibrationData, BeltSpeed speed){
