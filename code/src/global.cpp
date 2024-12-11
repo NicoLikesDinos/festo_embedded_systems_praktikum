@@ -7,6 +7,8 @@
 
 #include "global.h"
 
-bool isFesto1;
-bool isFesto2;
-int festoNumber;
+bool g_isFesto1;
+bool g_isFesto2;
+int g_festoNumber;
+
+CalibrationValues g_calibrationValues;
