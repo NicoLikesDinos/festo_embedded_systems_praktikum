@@ -12,13 +12,11 @@
 
 class WaitingForAnswerItemHandoverFestoOne : public BaseStateItemHandoverFestoOne {
 public:
-    virtual ~WaitingForAnswerItemHandoverFestoOne();
-
     // Trigger
-    void estopClear(uint32_t val);
-    void resetMachine(uint32_t val);
+    void estopClear(uint32_t val) override;
+    void resetMachine(uint32_t val) override;
 
-    void extItemAck(uint32_t val);
+    void extItemAck(uint32_t val) override;
 };
 
 #endif /* SRC_ITEMHANDOVERFSM_ITEMHANDOVERFESTOONEFSM_ITEMHANDOVERFESTOONEFSMSTATES_WAITINGFORANSWERITEMHANDOVERFESTOONE_H_ */

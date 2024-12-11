@@ -12,16 +12,14 @@
 
 class PublishSpeedItemHandoverFestoOne : public BaseStateItemHandoverFestoOne {
 public:
-    virtual ~PublishSpeedItemHandoverFestoOne();
-
     // Trigger
-    void estopClear(uint32_t val);
-    void resetMachine(uint32_t val);
+    void estopClear(uint32_t val) override;
+    void resetMachine(uint32_t val) override;
 
-    void extItemRc(uint32_t val);
-    void extSyncBeltCont(uint32_t val);
-    void extSyncBeltStop(uint32_t val);
-    void extTransferLost(uint32_t val);
+    void extItemRc(uint32_t val) override;
+    void extSyncBeltCont(uint32_t val) override;
+    void extSyncBeltStop(uint32_t val) override;
+    void extTransferLost(uint32_t val) override;
 };
 
 #endif /* SRC_ITEMHANDOVERFSM_ITEMHANDOVERFESTOONEFSM_ITEMHANDOVERFESTOONEFSMSTATES_PUBLISHSPEEDITEMHANDOVERFESTOONE_H_ */

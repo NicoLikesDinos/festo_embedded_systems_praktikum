@@ -12,9 +12,8 @@
 
 class ErrorItemHandoverFestoTwo : public BaseStateItemHandoverFestoTwo {
 public:
-	virtual ~ErrorItemHandoverFestoTwo();
-
-	void errorClear(uint32_t val);
+	void errorClr(uint32_t val) override;
+	void extItemData(uint32_t val) override;
 };
 
 #endif /* SRC_ITEMHANDOVERFSM_ITEMHANDOVERFESTOTWOFSM_ITEMHANDOVERFESTOTWOFSMSTATES_ERRORITEMHANDOVERFESTOTWO_H_ */

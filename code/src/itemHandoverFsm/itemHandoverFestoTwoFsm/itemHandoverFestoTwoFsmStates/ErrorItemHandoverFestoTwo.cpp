@@ -7,8 +7,9 @@
 
 #include "ErrorItemHandoverFestoTwo.h"
 #include "IdleItemHandoverFestoTwo.h"
+#include "WaitingForErrorClrToAnswerItemHandoverFestoTwo.h"
 
-void ErrorItemHandoverFestoTwo::errorClear(uint32_t val){
+void ErrorItemHandoverFestoTwo::errorClr(uint32_t val){
 	leavingState();
 	new(this) IdleItemHandoverFestoTwo;
 	enterByDefaultEntryPoint();

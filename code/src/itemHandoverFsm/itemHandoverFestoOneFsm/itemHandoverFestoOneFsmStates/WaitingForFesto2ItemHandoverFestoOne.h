@@ -12,15 +12,13 @@
 
 class WaitingForFesto2ItemHandoverFestoOne : public BaseStateItemHandoverFestoOne {
 public:
-    virtual ~WaitingForFesto2ItemHandoverFestoOne();
-
     void entry() override;
 
     // Trigger
-    void estopClear(uint32_t val);
-    void resetMachine(uint32_t val);
+    void estopClear(uint32_t val) override;
+    void resetMachine(uint32_t val) override;
 
-    void extSyncBeltCont(uint32_t val);
+    void extSyncBeltCont(uint32_t val) override;
 };
 
 #endif /* SRC_ITEMHANDOVERFSM_ITEMHANDOVERFESTOONEFSM_ITEMHANDOVERFESTOONEFSMSTATES_WAITINGFORFESTO2ITEMHANDOVERFESTOONE_H_ */
