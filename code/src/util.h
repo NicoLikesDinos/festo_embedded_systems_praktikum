@@ -46,4 +46,8 @@ bool receiveAppPulse(int chid, void* pulse, int pulseSize, struct _msg_info* msg
 
 const char* sysPulseCodeToString(int code);
 
+bool readCalibrationData();
+
+bool writeCalibrationData();
+
 #endif /* SRC_UTIL_H_ */

@@ -7,6 +7,7 @@
 
 #include "Calibrator.h"
 #include "global.h"
+#include "util.h"
 #include "context/LightContext.h"
 
 #include <unistd.h>
@@ -515,6 +516,8 @@ void Calibrator::evalCalibrationData(){
 		uint32_t beltCountSlow = festo1Slow.lb3Free - festo1Slow.lb1Free;
 		g_calibrationValues.factor = (FACTOR_BELTCOUNT * beltCountSlow) / beltCountFast;
 		m_motorContext->setSpeedFast(g_calibrationValues.factor);
+
+		writeCalibrationData();
 	}
 }
 

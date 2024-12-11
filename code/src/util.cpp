@@ -12,6 +12,19 @@
 #include <iostream>
 #include <map>
 
+// für dateien
+#include <sys/stat.h>
+#include <fstream>
+
+#include "global.h"
+
+#define CALIBRATION_DATA_FOLDER_NAME "TEAM_GANG_G_FRFR"
+#define CALIBRATION_DATA_FILE_NAME CALIBRATION_DATA_FOLDER_NAME "/" "calibration_data.nsa"
+
+struct ConfigFileData {
+	bool calibrationValid;
+	CalibrationValues values;
+};
 
 std::map<int, const char*> sysPulseCode = {
 	{ -32, "_PULSE_CODE_UNBLOCK" },
@@ -87,4 +100,49 @@ const char* sysPulseCodeToString(int code) {
 	}
 
 	return "UNKNOWN_PULSE";
+}
+
+bool readCalibrationData() {
+	std::ifstream calibrationFile(CALIBRATION_DATA_FILE_NAME);
+	if (!calibrationFile.is_open()) {
+		return false;
+	}
+
+	ConfigFileData data;
+	calibrationFile.read((char*)&data, sizeof(ConfigFileData));
+	if (!calibrationFile) {
+		return false;
+	}
+
+	calibrationFile.close();
+
+	if (!data.calibrationValid) {
+		return false;
+	}
+
+	g_calibrationValues = data.values;
+
+	return true;
+}
+
+bool writeCalibrationData() {
+	mkdir(CALIBRATION_DATA_FOLDER_NAME, 0777);
+
+	std::ofstream calibrationFile(CALIBRATION_DATA_FILE_NAME);
+	if (!calibrationFile.is_open()) {
+		return false;
+	}
+
+	ConfigFileData data;
+	data.calibrationValid = true;
+	data.values = g_calibrationValues;
+
+	calibrationFile.write((char*)&data, sizeof(ConfigFileData));
+	if (!calibrationFile) {
+		return false;
+	}
+
+	calibrationFile.close();
+
+	return true;
 }

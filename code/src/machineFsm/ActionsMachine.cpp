@@ -7,6 +7,8 @@
 
 #include "ActionsMachine.h"
 #include "../context/LightContext.h"
+#include "../util.h"
+
 #define REPEATING_TIMER_TIME_MS 100
 
 ActionsMachine::ActionsMachine(SensorContextReferences references, DispatcherClient* handler) :
@@ -67,7 +69,7 @@ bool ActionsMachine::allSensorsClear(){
 }
 
 bool ActionsMachine::checkCalibrationData(){
-	return true;//todo: sinnvoller check auf Calibration file
+	return readCalibrationData();
 }
 
 void ActionsMachine::setRepeatingTimer(){
