@@ -22,6 +22,7 @@
 #include "global.h"
 #include "util.h"
 
+#include "machineFsm/MachineFsmHandler.h"
 #include "ConnectionDaemon/ConnectionDaemonHandler.h"
 #include "context/LightContext.h"
 
@@ -62,6 +63,8 @@ int main(int argc, char** argv) {
 
 	LightContext lightContext(g_actors);
 
-	MachineFsmHandler machineFsmHandler;
+	SensorContextReferences sensorContextReferences;
+
+	MachineFsmHandler machineFsmHandler(sensorContextReferences);
 	ConnectionDaemonHandler connectionDeamonHandler;
 }
