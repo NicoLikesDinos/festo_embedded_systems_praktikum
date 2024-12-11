@@ -13,7 +13,7 @@
 
 ItemSequenceHandler::ItemSequenceHandler(int festoNumber) {
 	if(g_isFesto1){
-		m_itemSequence = new ItemSequenceFesto1();
+		m_itemSequence = new ItemSequenceFesto1(); //todo this übergeben damit send in aktionen
 	} else if(g_isFesto2){
 		m_itemSequence = new ItemSequenceFesto2();
 	} //else error

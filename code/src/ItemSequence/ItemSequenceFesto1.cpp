@@ -16,3 +16,6 @@ ItemSequenceFesto1::~ItemSequenceFesto1() {
 	// TODO Auto-generated destructor stub
 }
 
+void ItemSequenceFesto1::processEvent(DispatcherClient::Event event){
+
+}
