@@ -10,10 +10,16 @@
 
 #include "ItemSequenceInterface.h"
 #include "../DispatcherClient.h"
+#include "../Events.h"
+#include <iostream>
+#include <thread>
+
 
 class ItemSequenceHandler: public DispatcherClient {
 private:
-	ItemSequenceInterface m_itemSequence;
+	std::thread m_itemSequenceHandlerThread;
+	ItemSequenceInterface *m_itemSequence;
+	void itemSequenceRoutine();
 public:
 	ItemSequenceHandler(int festoNumber);
 	virtual ~ItemSequenceHandler();

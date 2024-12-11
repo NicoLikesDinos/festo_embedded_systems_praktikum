@@ -8,10 +8,14 @@
 #ifndef SRC_ITEMSEQUENCE_ITEMSEQUENCEFESTO1_H_
 #define SRC_ITEMSEQUENCE_ITEMSEQUENCEFESTO1_H_
 
-class ItemSequenceFesto1 {
+#include "ItemSequenceInterface.h"
+
+class ItemSequenceFesto1 : public ItemSequenceInterface{
 public:
 	ItemSequenceFesto1();
 	virtual ~ItemSequenceFesto1();
+
+	void processEvent(DispatcherClient::Event event) override;
 };
 
 #endif /* SRC_ITEMSEQUENCE_ITEMSEQUENCEFESTO1_H_ */
