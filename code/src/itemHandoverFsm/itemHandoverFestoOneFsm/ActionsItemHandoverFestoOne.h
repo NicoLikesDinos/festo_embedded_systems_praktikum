@@ -11,11 +11,16 @@
 #include "../../Events.h"
 #include "../../DispatcherClient.h"
 
-class ActionsItemHandoverFestoOne : public DispatcherClient {
+class ItemHandoverFestoOneFsmHandler;
+
+class ActionsItemHandoverFestoOne {
 public:
-	ActionsItemHandoverFestoOne();
+	ActionsItemHandoverFestoOne(ItemHandoverFestoOneFsmHandler *handler);
     virtual ~ActionsItemHandoverFestoOne();
-    virtual void send(Event event, int value = 0);
+    virtual void send(int type, int value = 0);
+
+private:
+    DispatcherClient *m_fsmHandler;
 };
 
 #endif /* SRC_ITEMHANDOVERFSM_ITEMHANDOVERFESTOONEFSM_ACTIONSITEMHANDOVERFESTOONE_H_ */

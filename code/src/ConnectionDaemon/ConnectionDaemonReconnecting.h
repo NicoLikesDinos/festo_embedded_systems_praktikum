@@ -8,6 +8,8 @@
 #ifndef CONNECTIONDAEMON_CONNECTIONDAEMONRECONNECTING_H_
 #define CONNECTIONDAEMON_CONNECTIONDAEMONRECONNECTING_H_
 
+#include "BaseStateConnectionDaemon.h"
+
 class ConnectionDaemonReconnecting : public BaseStateConnectionDaemon {
 public:
 	ConnectionDaemonReconnecting();

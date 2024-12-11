@@ -6,6 +6,7 @@
  */
 
 #include "SubWaitingForFirstResetNonDetect.h"
+#include "SubWaitingForResetToContinueNonDetect.h"
 
 
 void SubWaitingForFirstResetNonDetect::entry() {

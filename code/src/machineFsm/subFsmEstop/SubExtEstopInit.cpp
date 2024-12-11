@@ -6,6 +6,8 @@
  */
 
 #include "SubExtEstopInit.h"
+#include "SubEstopInBoth.h"
+#include "SubCheckSensorsClear.h"
 
 void SubExtEstopInit::entry(){
 	action->lampsShowEstop();
@@ -24,7 +26,7 @@ TriggerProcessingState SubExtEstopInit::intEstop(uint32_t val){
 TriggerProcessingState SubExtEstopInit::extEstop(uint32_t val){
 	if(val == 0){
 		leavingState();
-		new(this) SubEstopInBoth;
+		new(this) SubCheckSensorsClear;
 		enterByDefaultEntryPoint();
 		return TriggerProcessingState::consumed;
 	}

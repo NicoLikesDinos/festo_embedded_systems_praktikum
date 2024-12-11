@@ -6,6 +6,8 @@
  */
 
 #include "WaitingForAnswerItemHandoverFestoOne.h"
+#include "IdleItemHandoverFestoOne.h"
+#include "PublishSpeedItemHandoverFestoOne.h"
 
 void WaitingForAnswerItemHandoverFestoOne::estopClear(uint32_t val){
 	leavingState();

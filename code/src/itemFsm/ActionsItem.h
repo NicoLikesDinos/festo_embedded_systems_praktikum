@@ -11,13 +11,17 @@
 
 #include "../Events.h"
 #include "../SensorContext.h"
-#include "../DispatcherClient.h"
+#include "../ContextClient.h"
+#include "itemFsmHandler.h"
 
-class ActionsItem : public DispatcherClient {
+class ActionsItem {
 public:
     
+    ContextClient *m_handler;
+
     virtual ActionsItem();
     virtual ~ActionsItem();
+
     virtual void send(Event event, int value = 0);
     virtual void deleteItem(Event event);
     virtual void registerAtLB1();	
@@ -30,8 +34,6 @@ public:
     virtual void unregisterAtMD();
     virtual void registerAtHS();
     virtual void unregisterAtHS();
-    virtual void registerAtSorting();
-    virtual void unregisterAtSorting();
     virtual void validateDistance();
     virtual void initItem();
     virtual void moveFast();
@@ -44,7 +46,8 @@ public:
     virtual void timerEvent();
     virtual void unregisterFromAll();
     virtual void addSample();
-    
+
+};    
 
 
 

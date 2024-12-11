@@ -6,6 +6,8 @@
  */
 
 #include "SubWaitingForExternalEstopButtonDeactivated.h"
+#include "SubEstopInBoth.h"
+#include "SubCheckSensorsClear.h"
 
 TriggerProcessingState SubWaitingForExternalEstopButtonDeactivated::intEstop(uint32_t val){
 	if(val == 1){

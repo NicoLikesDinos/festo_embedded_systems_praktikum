@@ -12,18 +12,22 @@
 #include "../SensorContext.h"
 #include "../DispatcherClient.h"
 
-class ActionsMachine : public DispatcherClient {
+
+class ActionsMachine {
 public:
 	SensorContextReferences m_references;
-	virtual ActionsMachine(SensorContextReferences references);
+	DispatcherClient *m_handler;
+
+	ActionsMachine(SensorContextReferences references, DispatcherClient *handler);
     virtual ~ActionsMachine();
+
     virtual void lampsShowWaitingForFirstReset();
     virtual void setRepeatingTimer();
     virtual void stopRepeatingTimer();
     virtual void lampsShowWaitingErrorSolved();
     virtual void lampsShowWaitingResetConinue();
     virtual void lampsShowErrorClr();
-    virtual void send(Event event, int value = 0);
+    virtual void send(int event, int value = 0);
     virtual void deleteItem(ErrorPayload payload);
     virtual void deleteAllItems();
     virtual void lampsShowCalibrationError();

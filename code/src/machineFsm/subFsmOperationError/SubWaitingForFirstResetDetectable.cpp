@@ -6,6 +6,8 @@
  */
 
 #include "SubWaitingForFirstResetDetectable.h"
+#include "SubWaitingForErrorSolved.h"
+#include "SubWaitingForResetToContinueDetectable.h"
 
 
 void SubWaitingForFirstResetDetectable::entry() {

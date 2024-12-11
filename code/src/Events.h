@@ -67,7 +67,7 @@ enum ErrorEvents {
 
 	ERROR_CLR,						// val: ERROR_CODE
 	ERROR_VALIDATE_DISTANCE,
-	ERROR_PIECE_LOST,				// val: position + WS_ID
+	ERROR_ITEM_LOST,				// val: position + WS_ID
 	ERROR_UNEXPECTED_EVENT,			// val: pos
 	ERROR_SWITCHED_ITEM,			// val: pos
 	ERROR_SORTING,
@@ -140,5 +140,15 @@ struct ErrorPayload : public MessagePrototypePayload {
 	uint16_t itemID;
 	Positions position;
 };
-
+/*
+struct BeltSpeedPayload : public MessagePrototypePayload {
+	uint16_t itemId;
+	enum BeltSpeed : uint16_t {
+		UNREGISTER = 0xFFFF,
+		STOP = 0,
+		SLOW = 1,
+		FAST = 2
+	};
+	
+};*/
 #endif

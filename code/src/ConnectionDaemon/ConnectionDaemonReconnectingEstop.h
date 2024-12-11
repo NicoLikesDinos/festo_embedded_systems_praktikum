@@ -8,6 +8,9 @@
 #ifndef CONNECTIONDAEMON_CONNECTIONDAEMONRECONNECTINGESTOP_H_
 #define CONNECTIONDAEMON_CONNECTIONDAEMONRECONNECTINGESTOP_H_
 
+#include <iostream>
+#include "BaseStateConnectionDaemon.h"
+
 class ConnectionDaemonReconnectingEstop : public BaseStateConnectionDaemon{
 public:
 	ConnectionDaemonReconnectingEstop();

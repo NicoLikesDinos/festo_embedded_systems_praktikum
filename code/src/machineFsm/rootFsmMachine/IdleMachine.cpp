@@ -6,9 +6,14 @@
  */
 
 #include "IdleMachine.h"
+#include "WaitingForConnectionEstMachine.h"
+#include "SubEstopMachine.h"
+#include "CalibrationMachine.h"
+#include "RunningMachine.h"
+#include "CalibrationErrorMachine.h"
 
 void IdleMachine::entry(){
-	action->send(Event::PAUSE);
+	action->send(PAUSE);
 }
 
 void IdleMachine::startLong(uint32_t val){

@@ -6,6 +6,9 @@
  */
 
 #include "BaseStateRootMachine.h"
+#include "../subFsmOperationError/SubPseudoStartStateOperationError.h"
+#include "../subFsmEstop/SubPseudoStartStateEstop.h"
+#include "IdleMachine.h"
 
 
 BaseStateRootMachine::~BaseStateRootMachine() {

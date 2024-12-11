@@ -8,6 +8,8 @@
 #ifndef CONNECTIONDAEMON_CONNECTIONDAEMONPSEUDOSTARTSTATE_H_
 #define CONNECTIONDAEMON_CONNECTIONDAEMONPSEUDOSTARTSTATE_H_
 
+#include "BaseStateConnectionDaemon.h"
+
 class ConnectionDaemonPseudoStartState : public BaseStateConnectionDaemon {
 public:
 	ConnectionDaemonPseudoStartState();

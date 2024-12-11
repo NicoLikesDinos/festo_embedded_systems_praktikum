@@ -9,6 +9,10 @@
 #define SRC_MACHINEFSM_CONTEXTMACHINE_H_
 
 #include <iostream>
+#include "ActionsMachine.h"
+#include "ContextMachineData.h"
+#include "rootFsmMachine/BaseStateRootMachine.h"
+#include "rootFsmMachine/PseudoStartStateRootMachine.h"
 
 class ContextMachine {
 private:
@@ -16,7 +20,7 @@ private:
     ActionsMachine *action;
     ContextMachineData data;
 public:
-    ContextMachine(Actions *shared_action);
+    ContextMachine(ActionsMachine *shared_action);
     virtual ~ContextMachine();
 
     void startLong(uint32_t val);

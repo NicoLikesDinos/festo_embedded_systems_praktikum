@@ -6,6 +6,7 @@
  */
 
 #include "SubWaitingForResetToContinueNonDetect.h"
+#include "SubPseudoEndStateOperationError.h"
 
 
 void SubWaitingForResetToContinueNonDetect::entry() {

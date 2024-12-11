@@ -6,6 +6,9 @@
  */
 
 #include "SubBaseStateEstop.h"
+#include "SubIntEstopInit.h"
+#include "SubExtEstopInit.h"
+#include "SubCheckSensorsClear.h"
 
 SubBaseStateEstop::~SubBaseStateEstop() {
 }

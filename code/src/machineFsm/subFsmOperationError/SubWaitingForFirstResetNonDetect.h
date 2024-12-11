@@ -8,6 +8,9 @@
 #ifndef SRC_MACHINEFSM_SUBFSMOPERATIONERROR_SUBWAITINGFORFIRSTRESETNONDETECT_H_
 #define SRC_MACHINEFSM_SUBFSMOPERATIONERROR_SUBWAITINGFORFIRSTRESETNONDETECT_H_
 
+#include "SubBaseStateOperationError.h"
+#include "../../subFsmCommon/TriggerProcessingState.h"
+
 class SubWaitingForFirstResetNonDetect: public SubBaseStateOperationError {
 public:
 	void entry() override;

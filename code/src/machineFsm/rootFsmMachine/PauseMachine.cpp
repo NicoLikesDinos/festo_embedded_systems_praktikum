@@ -6,10 +6,13 @@
  */
 
 #include "PauseMachine.h"
-
+#include "WaitingForConnectionEstMachine.h"
+#include "SubEstopMachine.h"
+#include "IdleMachine.h"
+#include "RunningMachine.h"
 
 void PauseMachine::entry(){
-	action->send(Event::PAUSE);
+	action->send(PAUSE);
 }
 
 void PauseMachine::resetLong(uint32_t val){

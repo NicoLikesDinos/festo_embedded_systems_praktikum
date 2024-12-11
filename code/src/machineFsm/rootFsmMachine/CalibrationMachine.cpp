@@ -6,9 +6,12 @@
  */
 
 #include "CalibrationMachine.h"
+#include "IdleMachine.h"
+#include "WaitingForConnectionEstMachine.h"
+#include "SubEstopMachine.h"
 
 void CalibrationMachine::entry(){
-	action->send(Event::CALIBRATION,1);
+	action->send(CALIBRATION,1);
 }
 
 void CalibrationMachine::calibration(uint32_t val){

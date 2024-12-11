@@ -6,12 +6,18 @@
  */
 
 #include "SubOperationErrorMachine.h"
+#include "RunningMachine.h"
+#include "WaitingForConnectionEstMachine.h"
+#include "SubEstopMachine.h"
 
 void SubOperationErrorMachine::enterByDefaultEntryPoint(uint32_t val){
 	entry();
 	subStateMachineOperationError->enterViaPseudoStart(val);
 }
 
+void SubOperationErrorMachine::enterByDefaultEntryPoint(){
+	entry();
+}
 
 void SubOperationErrorMachine::handleDefaultExit(const TriggerProcessingState &processingstate) {
     // Alternative: Check sub state machine is in endstate, maybe saver.

@@ -16,7 +16,7 @@
 #include <vector>
 #include <thread>
 
-struct CalibrationFesto1{
+struct CalibrationFesto1Straight{
 	uint32_t lb1Detected;
 	uint32_t lb1Free;
 	uint32_t hsDetected;
@@ -27,13 +27,11 @@ struct CalibrationFesto1{
 	uint32_t lb2Free;
 	uint32_t lb3Detected;
 	uint32_t lb3Free;
-	uint32_t lb4Detected;
-	uint32_t lb4Free;
 	uint32_t lb1F2Detected;
 	uint32_t lb1F2Free;
 };
 
-struct CalibrationFesto2{
+struct CalibrationFesto2Straight{
 	uint32_t lb3F1Detected;
 	uint32_t lb3F1Free;
 	uint32_t lb1Detected;
@@ -46,6 +44,17 @@ struct CalibrationFesto2{
 	uint32_t lb2Free;
 	uint32_t lb3Detected;
 	uint32_t lb3Free;
+};
+
+struct CalibrationFestoSorting{
+	uint32_t lb1Detected;
+	uint32_t lb1Free;
+	uint32_t hsDetected;
+	uint32_t hsFree;
+	uint32_t MetalDetected;
+	uint32_t MetalFree;
+	uint32_t lb2Detected;
+	uint32_t lb2Free;
 	uint32_t lb4Detected;
 	uint32_t lb4Free;
 };
@@ -106,27 +115,29 @@ private:
 
 	MotorContext *m_motorContext;
 
-	CalibrationFesto1 festo1Fast;
-	CalibrationFesto1 festo1Slow;
-	CalibrationFesto1 festo1FastSlide;
-	CalibrationFesto1 festo1SlowSlide;
+	CalibrationFesto1Straight festo1Fast;
+	CalibrationFesto1Straight festo1Slow;
+	CalibrationFestoSorting festo1FastSlide;
+	CalibrationFestoSorting festo1SlowSlide;
 
-	CalibrationFesto2 festo2Fast;
-	CalibrationFesto2 festo2Slow;
-	CalibrationFesto2 festo2FastSlide;
-	CalibrationFesto2 festo2SlowSlide;
+	CalibrationFesto2Straight festo2Fast;
+	CalibrationFesto2Straight festo2Slow;
+	CalibrationFestoSorting festo2FastSlide;
+	CalibrationFestoSorting festo2SlowSlide;
 
 	std::thread m_calibrationThread;
 	std::thread m_syncCalibrationThread;
 	std::thread m_getDataThread;
 
 	void CalibrationRoutine();
+	void routineSubs(bool fast, bool slide, bool last);
 	void syncCalibration();
-	void calibrationFesto1Straight(CalibrationFesto1 *calibrationData, MotorContext::BeltSpeed);
-	void calibrationFesto2Straight(CalibrationFesto2 *calibrationData, MotorContext::BeltSpeed);
-	void calibrationFestoSorting(CalibrationFesto1 *calibrationData, MotorContext::BeltSpeed);
+	void calibrationFesto1Straight(CalibrationFesto1Straight *calibrationData, MotorContext::BeltSpeed);
+	void calibrationFesto2Straight(CalibrationFesto2Straight *calibrationData, MotorContext::BeltSpeed);
+	void calibrationFestoSorting(CalibrationFestoSorting *calibrationData, MotorContext::BeltSpeed);
 	void evalCalibrationData();
 	void heightCalibration();
+	void pusherFlipper();
 };
 
 #endif /* SRC_CALIBRATOR_H_ */

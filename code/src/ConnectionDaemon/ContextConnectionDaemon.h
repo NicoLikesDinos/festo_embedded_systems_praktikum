@@ -17,13 +17,13 @@ private:
 	ActionsConnectionDaemon *action;
 	ContextConnectionDaemonData data;
 public:
-	ContextConnectionDaemon(Actions *shared_action);
+	ContextConnectionDaemon(ActionsConnectionDaemon *shared_action);
 	virtual ~ContextConnectionDaemon();
 
-	void timerEventConCheck(uint32_t val){};
-	void timerEventConCheckWaitTimeout(uint32_t val){};
-	void intEstop(uint32_t val){};
-	void extCheckCon(uint32_t val){};
+	virtual void forwardTimerEventConCheck(uint32_t val);
+	virtual void forwardTimerEventConCheckWaitTimeout(uint32_t val);
+	virtual void forwardIntEstop(uint32_t val);
+	virtual void forwardExtCheckCon(uint32_t val);
 };
 
 #endif /* CONNECTIONDAEMON_CONTEXTCONNECTIONDAEMON_H_ */

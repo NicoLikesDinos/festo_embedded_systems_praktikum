@@ -7,19 +7,20 @@
 
 #include "ActionsMachine.h"
 
-ActionsMachine::ActionsMachine(SensorContextReferences references) : m_references(references){
+ActionsMachine::ActionsMachine(SensorContextReferences references, DispatcherClient* handler) :
+m_references(references), m_handler(handler){
 }
 
 ActionsMachine::~ActionsMachine(){
 }
 
-void ActionsMachine::send(Event event, int value = 0){
-	sendEvent(event, value);
+void ActionsMachine::send(int event, int value){
+	m_handler->sendEvent(event, value);
 }
 
 
-void ActionsMachine::deleteItem(Event event){
-	sendEvent(event);//send to delete Item
+void ActionsMachine::deleteItem(ErrorPayload payload){
+	//sendEvent(event);//send to delete Item
 }
 
 
