@@ -27,8 +27,32 @@ enum LightSetting {
 	LIGHT_ERROR_CLR,
 	LIGHT_CONNECTION_LOST,
 	LIGHT_CONNECTION_ERROR,
+    LIGHT_CALIBRATION_RUNNING,
+    LIGHT_CALIBRATION_SYNCING,
 
     END
+};
+
+enum LightColor { 
+    RED,
+    YELLOW,
+    GREEN 
+};
+
+enum Action {
+    TURN_OFF,
+    TURN_ON
+};
+
+struct FlashSequence {
+    int SHORT_ON = 0;
+    int SHORT_OFF = 0;
+    int LONG_ON = 0;
+    int LONG_OFF = 0;
+
+    FlashSequence() {};
+    FlashSequence(int shortOn, int shortOff, int longOn, int longOff)
+        : SHORT_ON(shortOn), SHORT_OFF(shortOff), LONG_ON(longOn), LONG_OFF(longOff) {}
 };
 
 class LightContext : public DispatcherClient
@@ -49,8 +73,11 @@ private:
     std::thread m_lightHandlingThread;
 
     void turnOffAllLights();
-    void blinkSingleLamp(int light_color, int frequency);
-    void blinkTwoLampsAlternating(int light_color_1, int light_color_2, int frequency);
+    void toggleLamp(LightColor color, Action action);
+
+    void blinkLamp(LightColor color, int frequency);
+    void blinkTwoLamps(LightColor color_1, LightColor color_2, int frequency);
+    void blinkTwoLampsAlternating(LightColor color_1, LightColor color_2, int frequency);
     void lampsShowEstop();
     void setLampsCheckSensorsClr();
     void setLampsWaitingEstopReset(); 
@@ -63,6 +90,11 @@ private:
     void lampsShowConnectionLost(); 
     void lampsShowCalibrationError(); 
     void lampsShowSlideFull();
+
+    void lampsShowCalibrationRunning(); 
+    void lampsShowCalibrationSyncing();
+
+    void runFlashSequence(LightColor color, FlashSequence seq);
 
     void eventHandlingRoutine();
 	void lightHandlingRoutine();
