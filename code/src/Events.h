@@ -139,5 +139,15 @@ struct ErrorPayload : public MessagePrototypePayload {
 	uint16_t itemID;
 	Positions position;
 };
-
+/*
+struct BeltSpeedPayload : public MessagePrototypePayload {
+	uint16_t itemId;
+	enum BeltSpeed : uint16_t {
+		UNREGISTER = 0xFFFF,
+		STOP = 0,
+		SLOW = 1,
+		FAST = 2
+	};
+	
+};*/
 #endif
