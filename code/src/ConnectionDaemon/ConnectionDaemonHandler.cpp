@@ -22,7 +22,7 @@ void ConnectionDaemonHandler::connectionDaemonRoutine(){
 	}
 
 
-	ActionsConnectionDaemon *actions = new ActionsConnectionDaemon(this->m_coid);
+	ActionsConnectionDaemon *actions = new ActionsConnectionDaemon(this);
 	ContextConnectionDaemon fsmConnectionDaemon(actions);
 	while(true){
 		DispatcherClient::Event event = listen();
