@@ -7,6 +7,7 @@
 
 #ifndef SRC_ITEMFSM_ITEMFSMSTATES_INITITEM_H_
 #define SRC_ITEMFSM_ITEMFSMSTATES_INITITEM_H_
+#include "baseStateItem.h"
 
 class InitItem : public BaseStateItem {
 public:
@@ -14,3 +15,5 @@ public:
     void lightBarrier1(uint32_t val) override;
     void timerEvent(uint32_t val) override;
 };
+
+#endif
