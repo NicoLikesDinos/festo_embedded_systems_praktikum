@@ -19,10 +19,40 @@
 #include "Item.h"
 #include "Timer.h"
 
+#include "global.h"
+#include "util.h"
+
 #include "ConnectionDaemon/ConnectionDaemonHandler.h"
 #include "context/LightContext.h"
 
+void handleMainArguments(int argc, char** argv) {
+	if (argc < 2) {
+		printf("Usage %s -festo1 | -festo2\nEdit launch configuration -> Arguments: \"-festo1 | -festo2\"", argv[0]);
+		 exit(EXIT_FAILURE);
+	}
+	else if (strcmp(argv[1], "-festo1") == 0) {
+		isFesto1 = true;
+		isFesto2 = false;
+		festoNumber = 1;
+		system("gns -s -Q");
+	}
+	else if (strcmp(argv[1], "-festo2") == 0) {
+		isFesto1 = false;
+		isFesto2 = true;
+		festoNumber = 2;
+		system("gns -Q");
+	}
+	else {
+		printf("Usage %s -festo1 | -festo2 \nEdit launch configuration -> Arguments: \"-festo1 | -festo2\"", argv[0]);
+		exit(EXIT_FAILURE);
+	}
+}
+
 int main(int argc, char** argv) {
+	handleMainArguments(argc, argv);
+
+	LOG("[Main] Hello World from FESTO_" << festoNumber << "!");
+
 	Dispatcher dispatcher;
 	InterruptDecoder decoder;
 	decoder.initInerruptDecoder();
@@ -32,5 +62,6 @@ int main(int argc, char** argv) {
 
 	LightContext lightContext(g_actors);
 
+	MachineFsmHandler machineFsmHandler;
 	ConnectionDaemonHandler connectionDeamonHandler;
 }
