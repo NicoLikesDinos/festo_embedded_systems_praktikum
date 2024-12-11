@@ -10,6 +10,10 @@
 #include "WaitingForConnectionEstMachine.h"
 #include "SubEstopMachine.h"
 
+void SubOperationErrorMachine::entry(){
+
+}
+
 void SubOperationErrorMachine::enterByDefaultEntryPoint(uint32_t val){
 	entry();
 	subStateMachineOperationError->enterViaPseudoStart(val);
