@@ -11,6 +11,7 @@
 #include "SubBaseStateEstop.h"
 
 class SubCheckSensorsClear: public SubBaseStateEstop {
+public:
 	void entry() override;
 
 	TriggerProcessingState timerEvent(uint32_t val) override;

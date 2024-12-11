@@ -17,8 +17,8 @@
 #define DISPATCHER_NAME_EXT_FESTO_1 "dispatcher_1"
 #define DISPATCHER_NAME_EXT_FESTO_2 "dispatcher_2"
 
-#define DISPATCHER_NAME_EXT_OWN (isFesto1 ? DISPATCHER_NAME_EXT_FESTO_1 : DISPATCHER_NAME_EXT_FESTO_2)
-#define DISPATCHER_NAME_EXT_OTHER (isFesto1 ? DISPATCHER_NAME_EXT_FESTO_2 : DISPATCHER_NAME_EXT_FESTO_1)
+#define DISPATCHER_NAME_EXT_OWN (g_isFesto1 ? DISPATCHER_NAME_EXT_FESTO_1 : DISPATCHER_NAME_EXT_FESTO_2)
+#define DISPATCHER_NAME_EXT_OTHER (g_isFesto1 ? DISPATCHER_NAME_EXT_FESTO_2 : DISPATCHER_NAME_EXT_FESTO_1)
 
 #define MAX_CLIENTS 50
 #define DISPATCHER_TEST_EVENT _PULSE_CODE_MINAVAIL + 3
@@ -200,9 +200,12 @@ void Dispatcher::unregisterClient(int coid, int eventType) {
 }
 
 void Dispatcher::dispatchEvent(int eventType, int value) {
-    for (const auto& client : m_clients) {
-        if (client.event_type == eventType) {
-            MsgSendPulse(client.client_coid, -1, eventType, value);
+	for (int i = m_clients.size(); --i >= 0; ) {
+        if (m_clients[i].event_type == eventType) {
+        	// unsubscribe if send failed
+            if (MsgSendPulse(m_clients[i].client_coid, -1, eventType, value) != 0) {
+            	m_clients.erase(m_clients.begin()+i);
+            }
         }
     }
 }

@@ -1,5 +1,5 @@
 /*
- *  ContextItemHandoverData.cpp
+ *  ContextItemHandoverDataFestoTwo.cpp
  *
  *  Created on: 08.12.2024
  *      Author: Paul
@@ -7,12 +7,12 @@
 
 #include "ContextItemHandoverDataFestoTwo.h"
 
-ContextItemHandoverDataFestoOne::ContextItemHandoverDataFestoOne() {
+ContextItemHandoverDataFestoTwo::ContextItemHandoverDataFestoTwo() {
 	// TODO Auto-generated constructor stub
 
 }
 
-ContextItemHandoverDataFestoOne::~ContextItemHandoverDataFestoOne() {
+ContextItemHandoverDataFestoTwo::~ContextItemHandoverDataFestoTwo() {
 	// TODO Auto-generated destructor stub
 }
 

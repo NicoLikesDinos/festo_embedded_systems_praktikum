@@ -12,7 +12,6 @@
 
 class ConnectionDaemonRunning : public BaseStateConnectionDaemon{
 public:
-	ConnectionDaemonRunning();
 	virtual ~ConnectionDaemonRunning();
 
 	void timerEventConCheck(uint32_t val) override;
