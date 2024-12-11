@@ -10,6 +10,7 @@
 
 #include "../Events.h"
 #include "../Timer.h"
+#include "../DispatcherClient.h"
 
 #define TIMER_PERIOD_MS 50
 
