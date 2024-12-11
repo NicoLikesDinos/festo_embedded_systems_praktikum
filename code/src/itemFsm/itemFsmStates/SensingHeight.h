@@ -8,6 +8,8 @@
 #ifndef SRC_ITEMFSM_ITEMFSMSTATES_SENSINGHEIGHT_H_
 #define SRC_ITEMFSM_ITEMFSMSTATES_SENSINGHEIGHT_H_
 
+#include "baseStateItem.h"
+
 class SensingHeight : public BaseStateItem {
 
     public:
