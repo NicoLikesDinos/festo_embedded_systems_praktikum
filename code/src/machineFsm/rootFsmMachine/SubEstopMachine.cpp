@@ -58,12 +58,17 @@ void SubEstopMachine::connectionLost(uint32_t val){
 }
 
 void SubEstopMachine::extEstop(uint32_t val){
-	TriggerProcessingState processingstate = subStateMachineEstop->resetShort(val);
+	TriggerProcessingState processingstate = subStateMachineEstop->extEstop(val);
 	handleDefaultExit(processingstate);
 }
 
 void SubEstopMachine::intEstop(uint32_t val){
-	TriggerProcessingState processingstate = subStateMachineEstop->resetShort(val);
+	TriggerProcessingState processingstate = subStateMachineEstop->intEstop(val);
+	handleDefaultExit(processingstate);
+}
+
+void SubEstopMachine::extEstopReset(uint32_t val){
+	TriggerProcessingState processingstate = subStateMachineEstop->extEstopReset(val);
 	handleDefaultExit(processingstate);
 }
 
