@@ -38,6 +38,9 @@ void Calibrator::CalibrationRoutine() {
 	m_motorContext->setSpeedFast(FACTOR_BELTCOUNT);
 	m_motorContext->setSpeedSlow(FACTOR_BELTCOUNT);
 	heightCalibration();
+	bool fast = false;
+	bool slide = false;
+	bool last = false;
 	while (m_running) {
 		DispatcherClient::Event event = listen();
 
@@ -59,6 +62,11 @@ void Calibrator::CalibrationRoutine() {
 			m_syncCalibrationThread.join();
 			switch(m_cycle){
 			case 0:
+				fast = true;
+				slide = false;
+				last = false;
+				routineSubs(fast, slide, last);
+				/*
 				//sendEvent(SET_LIGHT,LIGHT_CALIBRATION_RUNNING);
 				if(isFesto1){
 					m_getDataThread = std::thread(&Calibrator::calibrationFesto1Straight, this, &festo1Fast, MotorContext::FAST);
@@ -69,8 +77,14 @@ void Calibrator::CalibrationRoutine() {
 				m_getDataThread.join();
 				m_cycle++;
 				sendEvent(CALIBRATION, 1);
+				*/
 				break;
 			case 1:
+				fast = false;
+				slide = false;
+				last = false;
+				routineSubs(fast, slide, last);
+				/*
 				//sendEvent(SET_LIGHT,LIGHT_CALIBRATION_RUNNING);
 				if(isFesto1){
 					m_getDataThread = std::thread(&Calibrator::calibrationFesto1Straight, this, &festo1Slow, MotorContext::SLOW);
@@ -80,8 +94,14 @@ void Calibrator::CalibrationRoutine() {
 				m_getDataThread.join();
 				m_cycle++;
 				sendEvent(CALIBRATION, 1);
+				*/
 				break;
 			case 2:
+				fast = true;
+				slide = true;
+				last = false;
+				routineSubs(fast, slide, last);
+				/*
 				//sendEvent(SET_LIGHT,LIGHT_CALIBRATION_RUNNING);
 				if(isFesto1){
 					m_getDataThread = std::thread(&Calibrator::calibrationFestoSorting, this, &festo1FastSlide, MotorContext::FAST);
@@ -91,8 +111,14 @@ void Calibrator::CalibrationRoutine() {
 				m_getDataThread.join();
 				m_cycle++;
 				sendEvent(CALIBRATION, 1);
+				*/
 				break;
 			case 3:
+				fast = false;
+				slide = true;
+				last = true;
+				routineSubs(fast, slide, last);
+				/*
 				//sendEvent(SET_LIGHT,LIGHT_CALIBRATION_RUNNING);
 				if(isFesto1){
 					m_getDataThread = std::thread(&Calibrator::calibrationFestoSorting, this, &festo1SlowSlide, MotorContext::SLOW);
@@ -103,10 +129,53 @@ void Calibrator::CalibrationRoutine() {
 				evalCalibrationData();
 				m_cycle = 0;
 				sendEvent(CALIBRATION, 0);
+				*/
 				break;
 			}
 		}
 	}
+}
+
+void Calibrator::routineSubs(bool fast, bool slide, bool last){
+	//sendEvent(SET_LIGHT,LIGHT_CALIBRATION_RUNNING);
+	if(isFesto1){
+		if(fast){
+			if(slide){
+				calibrationFestoSorting(&festo1FastSlide, MotorContext::FAST); // slide && fast
+			}else{
+				calibrationFesto1Straight(&festo1Fast, MotorContext::FAST); // not slide && fast
+			}
+		}else{
+			if(slide){
+				calibrationFestoSorting(&festo1SlowSlide, MotorContext::SLOW); // slide && slow
+			}else{
+				calibrationFesto1Straight(&festo1Slow, MotorContext::SLOW); // not slide && slow
+			}
+		}
+	}else{ //festo2
+		if(fast){
+			if(slide){
+				calibrationFestoSorting(&festo2FastSlide, MotorContext::FAST); // slide && fast
+			}else{
+				calibrationFesto2Straight(&festo2Fast, MotorContext::FAST); // not slide && fast
+			}
+		}else{
+			if(slide){
+				calibrationFestoSorting(&festo2SlowSlide, MotorContext::SLOW); // slide && slow
+			}else{
+				calibrationFesto2Straight(&festo2Slow, MotorContext::SLOW); // not slide && slow
+			}
+		}
+	}
+	if(last){
+		m_cycle = 0;
+		evalCalibrationData();
+		sendEvent(CALIBRATION, 0);
+	}else{
+		m_cycle++;
+		sendEvent(CALIBRATION, 1);
+	}
+
 }
 
 void Calibrator::syncCalibration(){
@@ -116,7 +185,7 @@ void Calibrator::syncCalibration(){
 	}while(m_waitingForAnswer);
 }
 
-void Calibrator::calibrationFesto1Straight(CalibrationFesto1 *calibrationData, MotorContext::BeltSpeed speed){
+void Calibrator::calibrationFesto1Straight(CalibrationFesto1Straight *calibrationData, MotorContext::BeltSpeed speed){
 	uint32_t flags = 0;
 	bool estop = false;
 	MotorContext::BeltSpeedMessage beltSpeed = {ID_FOR_MOTOR, speed};
@@ -199,7 +268,7 @@ void Calibrator::calibrationFesto1Straight(CalibrationFesto1 *calibrationData, M
 }
 
 
-void Calibrator::calibrationFesto2Straight(CalibrationFesto2 *calibrationData, MotorContext::BeltSpeed speed){
+void Calibrator::calibrationFesto2Straight(CalibrationFesto2Straight *calibrationData, MotorContext::BeltSpeed speed){
 	uint32_t flags = 0;
 	bool estop = false;
 	MotorContext::BeltSpeedMessage beltSpeed = {ID_FOR_MOTOR, speed};
@@ -282,7 +351,7 @@ void Calibrator::calibrationFesto2Straight(CalibrationFesto2 *calibrationData, M
 }
 
 
-void Calibrator::calibrationFestoSorting(CalibrationFesto1 *calibrationData, MotorContext::BeltSpeed speed){
+void Calibrator::calibrationFestoSorting(CalibrationFestoSorting *calibrationData, MotorContext::BeltSpeed speed){
 	uint32_t flags = EXPECTED_SORTING_EVENTS;
 	bool estop = false;
 	MotorContext::BeltSpeedMessage beltSpeed = {ID_FOR_MOTOR, speed};
@@ -428,7 +497,7 @@ void Calibrator::evalCalibrationData(){
 		uint32_t minDistAtHs = festo1Slow.hsDetected - festo1Slow.lb1Free;
 		uint32_t maxDistAtHs = festo1SlowSlide.hsDetected - festo1SlowSlide.lb1Free;
 		uint32_t minDistAtLb2 = festo1Slow.lb1F2Detected - festo1Slow.lb1Free;
-		uint32_t maxDistAtLb2 = festo1SlowSlide.lb1F2Detected - festo1SlowSlide.lb1Free;
+		uint32_t maxDistAtLb2 = festo1SlowSlide.lb1Detected - festo1SlowSlide.lb1Free;
 		uint32_t differenceRail = maxDistAtHs - minDistAtHs;
 		uint32_t minDistMetal = festo1SlowSlide.MetalDetected - differenceRail;
 		uint32_t minDistAtLb3 = festo1Slow.lb3Detected - festo1Slow.lb1Free;
