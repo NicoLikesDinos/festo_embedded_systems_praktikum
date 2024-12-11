@@ -1,5 +1,5 @@
 /*
- * 	ItemHandoverFestoOneFsmHandler.cpp
+ * 	ItemHandoverFestoTwoFsmHandler.cpp
  *
  *  Created on: 10.12.2024
  *  Author: Paul
@@ -7,23 +7,23 @@
 
 #include "ItemHandoverFestoTwoFsmHandler.h"
 
-ItemHandoverFestoOneFsmHandler::ItemHandoverFestoOneFsmHandler() {
-	m_fsmHandlingThread = std::thread(&ItemHandoverFestoOneFsmHandler::fsmRoutine, this);
+ItemHandoverFestoTwoFsmHandler::ItemHandoverFestoTwoFsmHandler() {
+	m_fsmHandlingThread = std::thread(&ItemHandoverFestoTwoFsmHandler::fsmRoutine, this);
 }
 
-ItemHandoverFestoOneFsmHandler::~ItemHandoverFestoOneFsmHandler() {
+ItemHandoverFestoTwoFsmHandler::~ItemHandoverFestoTwoFsmHandler() {
 	kill();
 	m_fsmHandlingThread.join();
 }
 
-void ItemHandoverFestoOneFsmHandler::fsmRoutine(){
+void ItemHandoverFestoTwoFsmHandler::fsmRoutine(){
 	for(auto pair : m_eventsMap){
 		DispatcherClient::subscribe(pair.first);
 	}
 
 
-	ActionsItemHandoverFestoOne *actions = new ActionsItemHandoverFestoOne(this);
-	ContextItemHandoverFestoOne fsmItemHandoverFestoOne(actions);
+	ActionsItemHandoverFestoTwo *actions = new ActionsItemHandoverFestoTwo(this);
+	ContextItemHandoverFestoTwo fsmItemHandoverFestoTwo(actions);
 	while(true){
 		DispatcherClient::Event event = listen();
 
@@ -32,7 +32,7 @@ void ItemHandoverFestoOneFsmHandler::fsmRoutine(){
 		}
 
 		//call events of map according to event types
-		(fsmItemHandoverFestoOne.*(m_eventsMap[event.type]))(event.value);
+		(fsmItemHandoverFestoTwo.*(m_eventsMap[event.type]))(event.value);
 	}
 }
 

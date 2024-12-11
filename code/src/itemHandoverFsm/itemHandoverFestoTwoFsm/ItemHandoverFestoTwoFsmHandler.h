@@ -1,12 +1,12 @@
 /*
- * ItemHandoverFestoOneFsmHandler.h
+ * ItemHandoverFestoTwoFsmHandler.h
  *
  *  Created on: 10.12.2024
  *      Author: infwfn966
  */
 
-#ifndef SRC_ITEMHANDOVERFSM_ITEMHANDOVERFESTOONEFSM_ITEMHANDOVERFESTOONEFSMHANDLER_H_
-#define SRC_ITEMHANDOVERFSM_ITEMHANDOVERFESTOONEFSM_ITEMHANDOVERFESTOONEFSMHANDLER_H_
+#ifndef SRC_ITEMHANDOVERFSM_ITEMHANDOVERFESTOTWOFSM_ITEMHANDOVERFESTOTWOFSMHANDLER_H_
+#define SRC_ITEMHANDOVERFSM_ITEMHANDOVERFESTOTWOFSM_ITEMHANDOVERFESTOTWOFSMHANDLER_H_
 
 #include <thread>
 #include "../../DispatcherClient.h"
@@ -14,13 +14,13 @@
 #include "ActionsItemHandoverFestoTwo.h"
 #include "ContextItemHandoverFestoTwo.h"
 
-class ItemHandoverFestoOneFsmHandler : public DispatcherClient {
+class ItemHandoverFestoTwoFsmHandler : public DispatcherClient {
 public:
-	ItemHandoverFestoOneFsmHandler();
-	virtual ~ItemHandoverFestoOneFsmHandler();
+	ItemHandoverFestoTwoFsmHandler();
+	virtual ~ItemHandoverFestoTwoFsmHandler();
 private:
-	typedef void (ContextItemHandoverFestoOne::* fmptr) (uint32_t val);
-	std::map<int,fmptr> m_eventsMap;
+	typedef void (ContextItemHandoverFestoTwo::* fmptr) (uint32_t val);
+	std::map<int,fmptr> m_eventsMap; // TODO initialisieren
 	/*
 	std::map<int,fmptr> m_eventsMap = {
 				{START_SHORT, &ContextMachine::startShort},
@@ -48,4 +48,4 @@ private:
 	void fsmRoutine();
 };
 
-#endif /* SRC_ITEMHANDOVERFSM_ITEMHANDOVERFESTOONEFSM_ITEMHANDOVERFESTOONEFSMHANDLER_H_ */
+#endif /* SRC_ITEMHANDOVERFSM_ITEMHANDOVERFESTOTWOFSM_ITEMHANDOVERFESTOTWOFSMHANDLER_H_ */

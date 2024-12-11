@@ -20,7 +20,7 @@ public:
 	virtual ~ItemHandoverFestoOneFsmHandler();
 private:
 	typedef void (ContextItemHandoverFestoOne::* fmptr) (uint32_t val);
-	std::map<int,fmptr> m_eventsMap;
+	std::map<int,fmptr> m_eventsMap; // TODO initialisieren
 	/*
 	std::map<int,fmptr> m_eventsMap = {
 				{START_SHORT, &ContextMachine::startShort},
