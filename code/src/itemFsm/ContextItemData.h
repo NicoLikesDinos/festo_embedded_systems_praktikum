@@ -17,6 +17,7 @@ class ContextItemData {
 		ContextItemData();
 		virtual ~ContextItemData();
 
+		int m_itemId;
 		MotorContext *m_motorContext;
 		std::list<int> m_heightSensorSamples;
 		uint32_t m_minDistAtLB1;

@@ -6,20 +6,22 @@
  */
 
 #include "Sorting.h"
+#include "MovingToLightBarrier3.h"
+#include "ExitingToSlide.h"
 
 void Sorting::entry() {
-    action->send(Event::SORTING_REQUEST);
+    action->send(SORTING_REQUEST);
 }
 
 void Sorting::sortingAnswer(uint32_t val) {
-    action->unregisterFromMD();
+    action->unregisterAtMD();
     if(val == 1) {
         action->registerAtLB3();
         leavingState();
         new(this) MovingToLightBarrier3;
         enterByDefaultEntryPoint();
     } else {
-        resgisterAtLB4();
+        action->registerAtLB4();
         leavingState();
         new(this) ExitingToSlide;
         enterByDefaultEntryPoint();

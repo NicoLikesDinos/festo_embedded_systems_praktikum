@@ -16,3 +16,5 @@ public:
     void metal(uint32_t val) override;
     void timerEvent(uint32_t val) override;
 };
+
+#endif

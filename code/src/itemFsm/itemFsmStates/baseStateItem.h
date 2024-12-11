@@ -47,6 +47,7 @@ public:
     virtual void lightBarrier3(uint32_t val){};
     virtual void lightBarrier4(uint32_t val){};
     virtual void timerEvent(uint32_t val){};
+
 };
 
 #endif

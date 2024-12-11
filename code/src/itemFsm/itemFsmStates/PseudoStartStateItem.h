@@ -7,9 +7,12 @@
 
 #ifndef SRC_ITEMFSM_ITEMFSMSTATES_PSEUDOSTARTSTATEITEM_H_
 #define SRC_ITEMFSM_ITEMFSMSTATES_PSEUDOSTARTSTATEITEM_H_
+#include "baseStateItem.h"
 
 class PseudoStartStateItem : public BaseStateItem {
 public:
-    bool isPseudoStartState() override;
+    bool isPseudoStartState() override {return true;};
 
 };
+
+#endif
