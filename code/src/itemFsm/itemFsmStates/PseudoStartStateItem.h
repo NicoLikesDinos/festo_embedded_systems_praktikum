@@ -11,7 +11,7 @@
 
 class PseudoStartStateItem : public BaseStateItem {
 public:
-    bool isPseudoStartState() override;
+    bool isPseudoStartState() override {return true;};
 
 };
 
