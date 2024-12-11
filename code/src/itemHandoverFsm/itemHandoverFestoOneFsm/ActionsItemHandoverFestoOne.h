@@ -13,10 +13,10 @@
 
 class ItemHandoverFestoOneFsmHandler;
 
-class ActionsItemHandoverFestoTwo {
+class ActionsItemHandoverFestoOne {
 public:
-	ActionsItemHandoverFestoTwo(ItemHandoverFestoOneFsmHandler *handler);
-    virtual ~ActionsItemHandoverFestoTwo();
+	ActionsItemHandoverFestoOne(ItemHandoverFestoOneFsmHandler *handler);
+    virtual ~ActionsItemHandoverFestoOne();
     virtual void send(int type, int value = 0);
 
 private:

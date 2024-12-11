@@ -8,6 +8,7 @@
 #include "WaitingForAnswerItemHandoverFestoOne.h"
 #include "IdleItemHandoverFestoOne.h"
 #include "PublishSpeedItemHandoverFestoOne.h"
+#include "WaitingForFesto2ItemHandoverFestoOne.h"
 
 void WaitingForFesto2ItemHandoverFestoOne::entry(){
 	action->send(REQUEST_BELT_SPEED, BeltSpeed::STOP);
