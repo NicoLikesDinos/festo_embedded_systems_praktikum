@@ -7,9 +7,10 @@
 
 #include <sys/neutrino.h>
 #include <sys/dispatch.h>
-#include "Events.h"
-#include "LightContext.h"
 #include <iostream>
+
+#include "../Events.h"
+#include "LightContext.h"
 
 #define MILLISECONDS_500 500
 #define MILLISECONDS_1000 1000
