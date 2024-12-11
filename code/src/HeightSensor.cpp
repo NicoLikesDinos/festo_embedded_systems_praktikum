@@ -152,7 +152,7 @@ void HeightSensor::setHeight(int digitalValue) {
 	}
 
 	// wenn der gemessende wert nicht der bandhöhe entspricht
-	if (!isInToleranceRel<int>(m_height, g_calibrationValues, 0.1f, 0.1f)) {
+	if (!isInToleranceRel<int>(m_height, g_calibrationValues.beltHeight, 0.1f, 0.1f)) {
 		// dann setze shouldSent auf true
 		m_shouldSend = true;
 	}
