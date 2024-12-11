@@ -8,13 +8,18 @@
 #ifndef SRC_ITEMFSM_CONTEXTITEM_H_
 #define SRC_ITEMFSM_CONTEXTITEM_H_
 
+#include "itemFsmStates/baseStateItem.h"
+#include "ActionsItem.h"
+#include "ContextItemData.h"
+
 class ContextItem {
 private:
     BaseStateItem *state; // current state of state machine
     ActionsItem *action;
     ContextItemData data;
+
 public:
-    ContextItem(Actions *shared_action);
+    ContextItem(ActionsItem *shared_action);
     virtual ~ContextItem();
 
     void lightBarrier1(uint32_t val);

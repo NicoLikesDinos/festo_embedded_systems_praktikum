@@ -23,7 +23,6 @@ public:
 	ContextClient();
 	virtual ~ContextClient();
 
-protected:
     void subscribeContext(const char* sensorContextGNSName);
     void unsubscribeContext(const char* sensorContextGNSName);
     void unsubscribeAllContexts();
