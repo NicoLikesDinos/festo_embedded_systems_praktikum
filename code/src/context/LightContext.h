@@ -48,8 +48,6 @@ private:
     std::thread m_eventHandlingThread;
     std::thread m_lightHandlingThread;
 
-    void eventHandlingRoutine();
-	void lightHandlingRoutine();
     void turnOffAllLights();
     void blinkSingleLamp(int light_color, int frequency);
     void blinkTwoLampsAlternating(int light_color_1, int light_color_2, int frequency);
@@ -65,6 +63,9 @@ private:
     void lampsShowConnectionLost(); 
     void lampsShowCalibrationError(); 
     void lampsShowSlideFull();
+
+    void eventHandlingRoutine();
+	void lightHandlingRoutine();
 };
 
 #endif

@@ -1,10 +1,10 @@
 #include "SensorContext.h"
-#include "util.h"
+#include "../util.h"
 
 #include <iostream>
 
 SensorContext::SensorContext(std::vector<int> sensorEventIDs, const char* sensorContextGNSName, ErrorPayload::Positions sensorPosition)
-: m_sensorEventIDs(sensorEventIDs), m_sensorContextGNSName(sensorContextGNSName), m_sensorPosition(sensorPosition), m_sensorBlocked(false)
+: m_sensorEventIDs(sensorEventIDs), m_sensorContextGNSName(sensorContextGNSName), m_sensorPosition(sensorPosition), m_sensorBlocked(false), m_errorState(false)
 {
     m_contextCHID = name_attach(NULL, m_sensorContextGNSName , 0);
     if (m_contextCHID == NULL) {

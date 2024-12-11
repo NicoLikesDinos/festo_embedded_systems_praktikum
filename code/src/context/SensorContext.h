@@ -7,6 +7,7 @@
 #include <sys/dispatch.h>
 #include <thread>
 #include "../DispatcherClient.h"
+#include "../Events.h"
 
 class SensorContext : public DispatcherClient
 {

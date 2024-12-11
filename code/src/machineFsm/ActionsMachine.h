@@ -9,7 +9,7 @@
 #define SRC_MACHINEFSM_ACTIONSMACHINE_H_
 
 #include "../Events.h"
-#include "../SensorContext.h"
+#include "../context/SensorContext.h"
 #include "../DispatcherClient.h"
 
 

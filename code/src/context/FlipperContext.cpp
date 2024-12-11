@@ -8,7 +8,9 @@
 #include "FlipperContext.h"
 #include "../Actors.h"
 
-FlipperContext::FlipperContext() {
+#include <iostream>
+
+FlipperContext::FlipperContext() : m_isPusher(false) {
 	m_flipperHandlingThread = std::thread(&FlipperContext::flipperHandlingRoutine, this);
 }
 
@@ -21,14 +23,14 @@ void FlipperContext::removeItemPusher() {
 	g_actors->activateJunction();
 	g_actors->update();
 
-	m_timer.set(m_coid, ITEM_LENGTH * TICKS_PER_SEC /*kalibrierung muss hierfür fertig sein*/, -1);
+	//m_timer.set(m_coid, ITEM_LENGTH * TICKS_PER_SEC /*kalibrierung muss hierfür fertig sein*/, -1);
 }
 
 void FlipperContext::passItemFlipper() {
 	g_actors->activateJunction();
 	g_actors->update();
 
-	m_timer.set(m_coid, ITEM_LENGTH * 2 * TICKS_PER_SEC /*kalibrierung muss hierfür fertig sein*/, -1);
+	//m_timer.set(m_coid, ITEM_LENGTH * 2 * TICKS_PER_SEC /*kalibrierung muss hierfür fertig sein*/, -1);
 }
 
 void FlipperContext::deactivate() {
@@ -75,7 +77,7 @@ void FlipperContext::calibrateFlipper() {
 
 }
 
-void FlipperContext::flippterHandlingRoutine() {
+void FlipperContext::flipperHandlingRoutine() {
 	subscribe(CALIBRATE_FLIPPER);
 	subscribe(SORTING_ANSWER);
 
@@ -96,7 +98,7 @@ void FlipperContext::flippterHandlingRoutine() {
 			deactivate();
 		}
 		else {
-			perror("[FlipperContext] Got disallowed message: %d", event.type);
+			std::cout << "[FlipperContext] Got disallowed message: " << event.type << std::endl;
 			exit(EXIT_FAILURE);
 		}
 	}

@@ -14,3 +14,5 @@ class SensingHeight : public BaseStateItem {
         void heightSensorSample(uint32_t val) override;
         //void timerEvent(uint32_t val) override;
 };  
+
+#endif

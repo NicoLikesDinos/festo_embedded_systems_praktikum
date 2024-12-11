@@ -85,71 +85,88 @@ void Actors::clearBitGPIO2(char bit) {
 }
 
 void Actors::lightRedOn() {
+	std::lock_guard<std::mutex> lock(m_mutex);
 	setBitGPIO1(GPIO1_LIGHT_RED);
 }
 
 void Actors::lightYellowOn() {
+	std::lock_guard<std::mutex> lock(m_mutex);
 	setBitGPIO1(GPIO1_LIGHT_YELLOW);
 }
 
 void Actors::lightGreenOn() {
+	std::lock_guard<std::mutex> lock(m_mutex);
 	setBitGPIO1(GPIO1_LIGHT_GREEN);
 }
 
 void Actors::lightRedOff() {
+	std::lock_guard<std::mutex> lock(m_mutex);
 	clearBitGPIO1(GPIO1_LIGHT_RED);
 }
 
 void Actors::lightYellowOff() {
+	std::lock_guard<std::mutex> lock(m_mutex);
 	clearBitGPIO1(GPIO1_LIGHT_YELLOW);
 }
 
 void Actors::lightGreenOff() {
+	std::lock_guard<std::mutex> lock(m_mutex);
 	clearBitGPIO1(GPIO1_LIGHT_GREEN);
 }
 
 void Actors::lampStartOn() {
+	std::lock_guard<std::mutex> lock(m_mutex);
 	setBitGPIO2(GPIO2_LAMP_START);
 }
 
 void Actors::lampResetOn() {
+	std::lock_guard<std::mutex> lock(m_mutex);
 	setBitGPIO2(GPIO2_LAMP_RESET);
 }
 
 void Actors::lampQ1On() {
+	std::lock_guard<std::mutex> lock(m_mutex);
 	setBitGPIO2(GPIO2_LAMP_Q1);
 }
 
 void Actors::lampQ2On() {
+	std::lock_guard<std::mutex> lock(m_mutex);
 	setBitGPIO2(GPIO2_LAMP_Q2);
 }
 
 void Actors::lampStartOff() {
+	std::lock_guard<std::mutex> lock(m_mutex);
 	clearBitGPIO2(GPIO2_LAMP_START);
 }
 
 void Actors::lampResetOff() {
+	std::lock_guard<std::mutex> lock(m_mutex);
 	clearBitGPIO2(GPIO2_LAMP_RESET);
 }
 
 void Actors::lampQ1Off() {
+	std::lock_guard<std::mutex> lock(m_mutex);
 	clearBitGPIO2(GPIO2_LAMP_Q1);
 }
 
 void Actors::lampQ2Off() {
+	std::lock_guard<std::mutex> lock(m_mutex);
 	clearBitGPIO2(GPIO2_LAMP_Q2);
 }
 
 
 void Actors::activateJunction() {
+	std::lock_guard<std::mutex> lock(m_mutex);
 	setBitGPIO1(GPIO1_JUNCTION);
 }
 
 void Actors::deactivateJunction() {
+	std::lock_guard<std::mutex> lock(m_mutex);
 	clearBitGPIO1(GPIO1_JUNCTION);
 }
 
 void Actors::driveForward() {
+	std::lock_guard<std::mutex> lock(m_mutex);
 	clearBitGPIO1(GPIO1_DRIVE_SLOW);
 	clearBitGPIO1(GPIO1_DRIVE_STOP);
 	clearBitGPIO1(GPIO1_DRIVE_BACKWARD);
@@ -158,6 +175,7 @@ void Actors::driveForward() {
 }
 
 void Actors::driveBackward() {
+	std::lock_guard<std::mutex> lock(m_mutex);
 	clearBitGPIO1(GPIO1_DRIVE_SLOW);
 	clearBitGPIO1(GPIO1_DRIVE_STOP);
 	clearBitGPIO1(GPIO1_DRIVE_FORWARD);
@@ -166,16 +184,19 @@ void Actors::driveBackward() {
 }
 
 void Actors::driveForwardSlow() {
+	std::lock_guard<std::mutex> lock(m_mutex);
 	driveForward();
 	setBitGPIO1(GPIO1_DRIVE_SLOW);
 }
 
 void Actors::driveBackwardSlow() {
+	std::lock_guard<std::mutex> lock(m_mutex);
 	driveBackward();
 	setBitGPIO1(GPIO1_DRIVE_SLOW);
 }
 
 void Actors::driveStop() {
+	std::lock_guard<std::mutex> lock(m_mutex);
 	clearBitGPIO1(GPIO1_DRIVE_SLOW);
 	clearBitGPIO1(GPIO1_DRIVE_BACKWARD);
 	clearBitGPIO1(GPIO1_DRIVE_FORWARD);

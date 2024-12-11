@@ -31,7 +31,7 @@ private:
 	void passItem();
 	void calibrateFlipper();
 
-	void flippterHandlingRoutine();
+	void flipperHandlingRoutine();
 };
 
 

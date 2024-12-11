@@ -9,6 +9,7 @@
 #define SRC_ACTORS_H_
 
 #include <stdint.h>
+#include <mutex>
 
 class Actors {
 public:
@@ -44,6 +45,8 @@ public:
 	void driveStop();
 
 private:
+	std::mutex m_mutex;
+
 	uintptr_t m_mappedGPIO1;
 	uintptr_t m_mappedGPIO2;
 

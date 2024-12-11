@@ -9,6 +9,7 @@
 #define SRC_BUTTONCONTEXT_H_
 
 #include "../DispatcherClient.h"
+#include "../Events.h"
 
 #include <vector>
 #include <thread>
