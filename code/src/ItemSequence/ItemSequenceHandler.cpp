@@ -9,16 +9,33 @@
 #include "ItemSequenceFesto1.h"
 #include "ItemSequenceFesto2.h"
 #include "../global.h"
+#include "../Events.h"
 
 ItemSequenceHandler::ItemSequenceHandler(int festoNumber) {
 	if(g_isFesto1){
-
-	}
+		m_itemSequence = new ItemSequenceFesto1();
+	} else if(g_isFesto2){
+		m_itemSequence = new ItemSequenceFesto2();
+	} //else error
 
 }
 
 ItemSequenceHandler::~ItemSequenceHandler() {
-	// TODO Auto-generated destructor stub
+	kill();
+	delete m_itemSequence;
 }
 
 
+void ItemSequenceHandler::itemSequenceRoutine(){
+	//subscribe to necessary events
+
+	while(true){
+		DispatcherClient::Event event = listen();
+		if(event.type == KILL_THREAD){
+			return;
+		}
+
+		m_itemSequence->processEvent(event);
+	}
+
+}
