@@ -6,6 +6,10 @@
  */
 
 #include "MovingToHS.h"
+#include "SensingHeight.h"
+#include "PseudoEndStateItem.h"
+
+#define BELT_HEIGHT 6500
 
 void MovingToHS::entry() {
     action->setPotentialDistanceTimer();
@@ -14,26 +18,26 @@ void MovingToHS::exit() {
     action->deletePotentialDistanceTimer();
 }
 void MovingToHS::heightSensorSample(uint32_t val) {
-    if(val =! "BeltHeight") { // TODO: BeltHeight not implemented yet
-        if(validateDistance() == "ok") { //TODO: validateDistance not implemented yet
-            action->moveSlow();
+    if(val != BELT_HEIGHT) { // TODO: BeltHeight not implemented yet
+        if(action->validateDistance()) { //TODO: validateDistance not implemented yet
+            action->moveSlow(data->m_itemId);
             leavingState();
-            data->heightSensorSamples.push_back(val);//first height sensor sample
+            data->m_heightSensorSamples.push_back(val);//first height sensor sample
             new(this) SensingHeight;
             enterByDefaultEntryPoint();
         } else {
-            action->send(Event::ERROR_UNEXPECTED_EVENT);
+            action->send(ERROR_UNEXPECTED_EVENT);
         }
     }
 }
 void MovingToHS::timerEvent(uint32_t val) {
-    if(checkPotentialDistance() != true) { //TODO: PotentialDistance not implemented yet
+    if(action->checkPotentialDistance() == false) { //TODO: PotentialDistance not implemented yet
         action->unregisterFromAll();
-        action->send(Event::ERRPR_ITEM_LOST);
-        action->send(Event::LEAVING_MSG);
+        action->send(ERROR_ITEM_LOST);
+        action->send(LEAVING_MSG);
         leavingState();
         new(this) PseudoEndStateItem;//TODO: Question: is this needed?
-    } else if (checkPotentialDistance() == true) {
+    } else if (action->checkPotentialDistance()) {
             leavingState();
             new(this) SensingHeight;
             enterByDefaultEntryPoint();

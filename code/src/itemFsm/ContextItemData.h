@@ -8,9 +8,10 @@
 #define SRC_ITEMFSM_CONTEXTITEMDATA_H_
 
 #include "../Events.h"
+#include "../context/MotorContext.h"
 #include <iostream>
 #include <list>
-#include "../context/MotorContext.h"
+#include <vector>
 
 class ContextItemData {
 	public:
@@ -19,7 +20,7 @@ class ContextItemData {
 
 		int m_itemId;
 		MotorContext *m_motorContext;
-		std::list<int> m_heightSensorSamples;
+		std::vector<int> m_heightSensorSamples;
 		uint32_t m_minDistAtLB1;
 		uint32_t m_minDistAtLB2;
 		uint32_t m_maxDistAtLB2;

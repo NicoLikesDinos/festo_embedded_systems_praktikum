@@ -6,6 +6,7 @@
  */
 
 #include "InitItem.h"
+#include "InLightBarrier1.h"
 
 void InitItem::entry(){
     action->registerAtLB1();
@@ -13,12 +14,12 @@ void InitItem::entry(){
 
 void InitItem::lightBarrier1(uint32_t val){
     if(val == 1){
-        if(action->validateDistance()==true){//TODO: not implemented yet
+        if(action->validateDistance()){//TODO: not implemented yet
             leavingState();
             new(this) InLightBarrier1;
             enterByDefaultEntryPoint();
         }else{
-            action->send(Event::ERROR_UNEXPECTED_EVENT);
+            action->send(ERROR_UNEXPECTED_EVENT);
         }
     }
 }

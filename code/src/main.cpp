@@ -49,6 +49,7 @@ void handleMainArguments(int argc, char** argv) {
 }
 
 int main(int argc, char** argv) {
+	/*
 	handleMainArguments(argc, argv);
 
 	LOG("[Main] Hello World from FESTO_" << festoNumber << "!");
@@ -64,4 +65,5 @@ int main(int argc, char** argv) {
 
 	MachineFsmHandler machineFsmHandler;
 	ConnectionDaemonHandler connectionDeamonHandler;
+	*/
 }

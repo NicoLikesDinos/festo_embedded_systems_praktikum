@@ -6,16 +6,17 @@
  */
 
 #include "InLightBarrier3.h"
+#include "PseudoEndStateItem.h"
 
 void InLightBarrier3::entry() {
-    action->send(Event::END_BELT_MSG);
+    action->send(END_BELT_MSG);
 }
 void InLightBarrier3::exit() {
-    action->unregisterAtMotor();
+    action->unregisterAtMotor(data->m_itemId);
 }
 void InLightBarrier3::lightBarrier3(uint32_t val) {
     if(val == 0) {
-        action->send(Event::LEAVING_MSG);
+        action->send(LEAVING_MSG);
         leavingState();
         new(this) PseudoEndStateItem;
         enterByDefaultEntryPoint();

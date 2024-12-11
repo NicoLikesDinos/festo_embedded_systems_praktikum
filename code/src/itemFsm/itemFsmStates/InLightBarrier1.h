@@ -5,8 +5,9 @@
  *      Author: LH
  */
 
-#ifndef SRC_ITEMFSM_ITEMFSMSTATES_BASESTATEITEM_H_
-#define SRC_ITEMFSM_ITEMFSMSTATES_BASESTATEITEM_H_
+#ifndef SRC_ITEMFSM_ITEMFSMSTATES_INLIGHTBARRIER1_H_
+#define SRC_ITEMFSM_ITEMFSMSTATES_INLIGHTBARRIER1_H_
+#include "baseStateItem.h"
 
 class InLightBarrier1 : public BaseStateItem {
 public:
@@ -14,3 +15,5 @@ public:
     void lightBarrier1(uint32_t val) override;
     void timerEvent(uint32_t val) override;
 };
+
+#endif
