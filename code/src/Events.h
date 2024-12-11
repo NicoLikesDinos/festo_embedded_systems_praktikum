@@ -32,13 +32,14 @@ enum InternalEvent {
 	END_BELT_MSG,					// val: item values
 	REQUEST_BELT_SPEED,				// val: WS_ID, requested speed / unregiste
 	SORTING_REQUEST,				// val: on F1: 0-7 WS-type - on F2: both 0-7 WS-types and WS-IDrF
-	SORTING_ANSWER,					// val: 0 false - val: 1 true
+	SORTING_ANSWER,					// val: 0 muss raus - val: 1 darf durch
 	CONNECTION_LOST,
 	CONNECTION_EST,
 	E_STOP_CLR,
 	LEAVING_MSG,
 	SET_LIGHT,						// val: light setting (enum - LightContext.h)
 	MOTOR_SPEED_CHANGE,				// val: enum BeltSpeed 
+	CALIBRATE_FLIPPER,
 
 	INTERNAL_EVENT_END
 };

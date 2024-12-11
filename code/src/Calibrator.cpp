@@ -7,7 +7,7 @@
 
 #include "Calibrator.h"
 #include "global.h"
-#include "LightContext.h"
+#include "context/LightContext.h"
 
 #include <unistd.h>
 #include <stdint.h>

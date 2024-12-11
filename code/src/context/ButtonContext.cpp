@@ -51,6 +51,10 @@ void ButtonContext::handleButton(int button, int shortPressedEvent, int longPres
 }
 
 void ButtonContext::buttonHandlingRoutine() {
+	subscribe(START_BUTTON);
+	subscribe(STOP_BUTTON);
+	subscribe(RESET_BUTTON);
+
 	while (true) {
 		DispatcherClient::Event event = listen();
 

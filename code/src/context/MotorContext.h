@@ -8,8 +8,7 @@
 #ifndef SRC_MOTORCONTEXT_H_
 #define SRC_MOTORCONTEXT_H_
 
-#include "DispatcherClient.h"
-#include "Events.h"
+#include "../DispatcherClient.h"
 
 #include <vector>
 #include <thread>

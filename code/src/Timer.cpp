@@ -11,18 +11,20 @@
 #include <sys/neutrino.h>
 
 Timer::Timer() :
- m_connectionId(-1), m_timerSetup(false), m_timerId(0) {
+ m_connectionId(-1), m_timerSetup(false), m_prevTimerExpiredEventType(0), m_prevTimerExpiredEventValue(0), m_timerId(0) {
 
 }
 
 Timer::~Timer() {
-
+	if (m_timerSetup) {
+		deleteTimer();
+	}
 }
 
-timespec Timer::makeTimespec(int millisec) {
+timespec Timer::makeTimespec(long millisec) {
 	timespec spec;
 	spec.tv_sec = millisec / 1000;
-	spec.tv_nsec = millisec * 1000000 - millisec / 1000;
+	spec.tv_nsec = (millisec - (long)spec.tv_sec * 1000) * 1000000;
 	return spec;
 }
 
@@ -40,6 +42,8 @@ void Timer::createTimer(int timerExpiredEventType, int timerExpiredEventValue) {
 		exit(EXIT_FAILURE);
 	}
 
+	m_prevTimerExpiredEventType = timerExpiredEventType;
+	m_prevTimerExpiredEventValue = timerExpiredEventValue;
 	m_timerSetup = true;
 }
 
@@ -55,11 +59,14 @@ void Timer::deleteTimer() {
 void Timer::set(int connectionId, int firstTimePeriodMS, int repeatingTimePeriodMS, int timerExpiredEventType, int timerExpiredEventValue) {
 	m_connectionId = connectionId;
 
-	if (m_timerSetup) {
+	bool eventChanged = m_prevTimerExpiredEventType != timerExpiredEventType || m_prevTimerExpiredEventValue != timerExpiredEventValue;
+	if (m_timerSetup && eventChanged) {
 		deleteTimer();
 	}
 
-	createTimer(timerExpiredEventType, timerExpiredEventValue);
+	if (!m_timerSetup) {
+		createTimer(timerExpiredEventType, timerExpiredEventValue);
+	}
 
 	if (repeatingTimePeriodMS < 0) {
 		repeatingTimePeriodMS = 0;

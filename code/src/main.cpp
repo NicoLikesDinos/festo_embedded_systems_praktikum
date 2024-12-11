@@ -13,9 +13,9 @@
 #include "HeightSensor.h"
 #include "Dispatcher.h"
 #include "DispatcherClient.h"
-#include "SensorContext.h"
-#include "MotorContext.h"
-#include "SensorContext.h"
+#include "context/SensorContext.h"
+#include "context/MotorContext.h"
+#include "context/SensorContext.h"
 #include "Item.h"
 #include "Timer.h"
 
