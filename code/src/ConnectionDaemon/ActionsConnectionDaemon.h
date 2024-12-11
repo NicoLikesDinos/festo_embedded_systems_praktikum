@@ -9,18 +9,17 @@
 #define CONNECTIONDAEMON_ACTIONSCONNECTIONDAEMON_H_
 
 #include "../Events.h"
-#include "../DispatcherClient.h"
 #include "../Timer.h"
 
 #define TIMER_PERIOD_MS 50
 
-class ActionsConnectionDaemon : public DispatcherClient {
+class ActionsConnectionDaemon {
 protected:
 	Timer *m_conCheckTimer;
 	Timer *m_waitTimeoutTimer;
-	int m_ConectionDaemonCoid;
+	int m_connectionDaemonCoid;
 public:
-	ActionsConnectionDaemon(int coidForTimerEvents);
+	ActionsConnectionDaemon(DispatcherClient *connectionDaemonHandler);
 	virtual ~ActionsConnectionDaemon();
 
 	virtual void sendConnectionLost();
@@ -30,6 +29,8 @@ public:
 	virtual void setConCheckTimer();
 	virtual void setConCheckWaitTimeoutTimer();
 	virtual void stopConCheckWaitTimeoutTimer();
+
+	DispatcherClient *m_connectionDaemonHandler;
 
 };
 
