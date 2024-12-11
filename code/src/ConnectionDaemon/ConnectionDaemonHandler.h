@@ -16,7 +16,7 @@
 #include <thread>
 #include <map>
 
-class ConnectionDaemonHandler {
+class ConnectionDaemonHandler : public DispatcherClient {
 private:
 	typedef void (ContextConnectionDaemon::* fmptr) (uint32_t val);
 
@@ -28,7 +28,7 @@ private:
 			{E_STOP, &ContextConnectionDaemon::forwardIntEstop},
 			{EXT_CHECK_CON,  &ContextConnectionDaemon::forwardExtCheckCon}
 	};
-	void machineRoutine();
+	void connectionDaemonRoutine();
 public:
 	ConnectionDaemonHandler();
 	virtual ~ConnectionDaemonHandler();

@@ -8,10 +8,25 @@
 #define SRC_ITEMFSM_CONTEXTITEMDATA_H_
 
 #include "../Events.h"
+#include <iostream>
 #include <list>
 class ContextItemData {
 	public:
 		ContextItemData();
 		virtual ~ContextItemData();
-		std::list<int> heightSensorSamples;
+		MotorContext *m_motorContext;
+		std::list<int> m_heightSensorSamples;
+		uint32_t m_minDistAtLB1;
+		uint32_t m_minDistAtLB2;
+		uint32_t m_maxDistAtLB2;
+		uint32_t m_minDistAtLB3;
+		uint32_t m_maxDistAtLB3;
+		uint32_t m_itemLength;
+		uint32_t m_minDistAtHS;
+		uint32_t m_maxDistAtHS;
+		DispatcherClient *m_dispatcherClient;
+
+
+		
+
 };
