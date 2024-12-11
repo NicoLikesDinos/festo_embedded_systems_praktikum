@@ -10,7 +10,7 @@
 #define SRC_ITEMFSM_ACTIONSITEM_H_
 
 #include "../Events.h"
-#include "../SensorContext.h"
+#include "../context/SensorContext.h"
 #include "../ContextClient.h"
 #include "itemFsmHandler.h"
 
