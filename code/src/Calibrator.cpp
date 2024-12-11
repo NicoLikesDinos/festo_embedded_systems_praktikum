@@ -154,6 +154,7 @@ void Calibrator::calibrationFesto1Straight(CalibrationFesto1 *calibrationData, M
 				calibrationData->lb2Free = m_motorContext->getBeltCount();
 				flags |= (0x1 << ST1_LB2_FREE);
 			}else if ((event.value == 1) && ((flags & (0x1 << ST1_LB2_DETECTED)) == 0 )){
+				//Todo: send(letItemPass)
 				calibrationData->lb2Detected = m_motorContext->getBeltCount();
 				flags |= (0x1 << ST1_LB2_DETECTED);
 			}
@@ -237,6 +238,7 @@ void Calibrator::calibrationFesto2Straight(CalibrationFesto2 *calibrationData, M
 				calibrationData->lb2Free = m_motorContext->getBeltCount();
 				flags |= (0x1 << ST2_LB2_FREE);
 			}else if ((event.value == 1) && ((flags & (0x1 << ST2_LB2_DETECTED)) == 0 )){
+				//Todo: send(letItemPass)
 				calibrationData->lb2Detected = m_motorContext->getBeltCount();
 				flags |= (0x1 << ST2_LB2_DETECTED);
 			}
@@ -318,6 +320,7 @@ void Calibrator::calibrationFestoSorting(CalibrationFesto1 *calibrationData, Mot
 				calibrationData->lb2Free = m_motorContext->getBeltCount();
 				flags |= (0x1 << SRT_LB2_FREE);
 			}else if ((event.value == 1) && ((flags & (0x1 << SRT_LB2_DETECTED)) == 0 )){
+				//Todo: send(sortOutItem)
 				calibrationData->lb2Detected = m_motorContext->getBeltCount();
 				flags |= (0x1 << SRT_LB2_DETECTED);
 			}
@@ -406,7 +409,8 @@ void Calibrator::heightCalibration(){
 		}
 	}
 	m_digitPerMillimeter = (m_beltHeight - m_itemHeight) / 21;
-	//set height Values for public to use
+	//Todo: set height Values for public to use
+	//Todo: send HeightSensor calibration Value for belt
 
 	//Todo: Request Filtered Height Values again
 
@@ -420,9 +424,20 @@ void Calibrator::pusherFlipper(){
 
 void Calibrator::evalCalibrationData(){
 	if(isFesto1){
+
+		uint32_t minDistAtHs = festo1Slow.hsDetected - festo1Slow.lb1Free;
+		uint32_t maxDistAtHs = festo1SlowSlide.hsDetected - festo1SlowSlide.lb1Free;
+		uint32_t minDistAtLb2 = festo1Slow.lb1F2Detected - festo1Slow.lb1Free;
+		uint32_t maxDistAtLb2 = festo1SlowSlide.lb1F2Detected - festo1SlowSlide.lb1Free;
+		uint32_t differenceRail = maxDistAtHs - minDistAtHs;
+		uint32_t minDistMetal = festo1SlowSlide.MetalDetected - differenceRail;
+		uint32_t minDistAtLb3 = festo1Slow.lb3Detected - festo1Slow.lb1Free;
+		uint32_t maxDistAtLb3 = minDistAtLb3 + differenceRail;
+		uint32_t itemLengt = festo1Slow.lb2Free - festo1Slow.lb2Detected;
+
 		uint32_t beltCountFast = festo1Fast.lb3Free - festo1Fast.lb1Free;
 		uint32_t beltCountSlow = festo1Slow.lb3Free - festo1Slow.lb1Free;
-		uint32_t factor = beltCountSlow/beltCountFast;
+		uint32_t factor = (FACTOR_BELTCOUNT * beltCountSlow) / beltCountFast;
 		m_motorContext->setSpeedFast(factor);
 	}
 }
