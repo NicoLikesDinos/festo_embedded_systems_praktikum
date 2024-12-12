@@ -152,7 +152,7 @@ void Dispatcher::extDispatchRoutine() {
 			return;
 		}
 
-		LOG("[Dispatcher] got external event to send " << (int)msg.code)
+		//LOG("[Dispatcher] got external event to send " << (int)msg.code)
 
 		// this already expects external events but is making sure again
         if (EXTERNAL_EVENT_START < msg.code && msg.code < EXTERNAL_EVENT_END) {
@@ -239,7 +239,7 @@ void Dispatcher::dispatchEvent(int eventType, int value) {
 }
 
 void Dispatcher::dispatchExtEvent(int eventType, int value) {
-	LOG("[Dispatcher] sending external event")
+	LOG("[Dispatcher] sending external event " << eventType)
 	if (m_externalCoId == -1) {
 		std::cout << "[Dispatcher] Warning! " << DISPATCHER_NAME_EXT_OTHER << " could not be reached" << std::endl;
 		

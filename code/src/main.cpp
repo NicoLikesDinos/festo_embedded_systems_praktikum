@@ -74,6 +74,7 @@ int main(int argc, char** argv) {
 		LightContext lightContext(g_actors);
 		LOG("[Main] lightContext");
 
+		// todo initialize the sensor cotexts
 		SensorContextReferences sensorContextReferences;
 		LOG("[Main] sensorContextReferences");
 
