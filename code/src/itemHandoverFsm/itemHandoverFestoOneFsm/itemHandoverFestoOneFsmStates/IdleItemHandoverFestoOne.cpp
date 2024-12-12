@@ -10,6 +10,8 @@
 
 void IdleItemHandoverFestoOne::endBeltMsg(uint32_t val){
 	leavingState();
+	// TODO forward item data to festo 2 via event:
+	action->send(EXT_ITEM_DATA);
 	new(this) WaitingForAnswerItemHandoverFestoOne;
 	enterByDefaultEntryPoint();
 }

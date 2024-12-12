@@ -13,3 +13,5 @@ void WaitingForItemItemHandoverFestoTwo::entry() {
 void WaitingForItemItemHandoverFestoTwo::exit() {
     action->deletePotentialDistanceTimer();
 }
+
+// TODO MESSAGE_INIT_ITEM(Festo1 item data)
