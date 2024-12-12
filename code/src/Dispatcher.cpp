@@ -148,7 +148,7 @@ void Dispatcher::extDispatchRoutine() {
         	return;
         }
 
-        LOG("[Dispatcher] EXT_" << (int)msg.code)
+        LOG("[Dispatcher] external even " << (int)msg.code << " received")
 
         dispatchEvent(msg.code, msg.value.sival_int);
     }
