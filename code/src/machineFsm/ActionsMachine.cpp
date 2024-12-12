@@ -107,6 +107,7 @@ void ActionsMachine::lampsShowCalibrationErrClr(){
 
 void ActionsMachine::lampsShowConnectionLost(){
 	m_handler->sendEvent(SET_LIGHT, LIGHT_CONNECTION_LOST);
+	LOG("[ActionsMachine] connection lost")
 }
 
 void ActionsMachine::lampsShowSolvedNoReset(){

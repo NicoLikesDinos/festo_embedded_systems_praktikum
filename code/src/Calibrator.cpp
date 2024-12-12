@@ -65,6 +65,7 @@ void Calibrator::CalibrationRoutine() {
 			m_syncCalibrationThread.join();
 			switch(m_cycle){
 			case 0:
+				writeInvalidCalibrationData();
 				fast = true;
 				slide = false;
 				last = false;
