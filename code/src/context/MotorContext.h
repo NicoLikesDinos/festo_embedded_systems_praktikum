@@ -41,6 +41,7 @@ public:
 
 	void setSpeedFast(uint32_t speedFast);
 	void setSpeedSlow(uint32_t speedSlow);
+	uint32_t getSpeedFast();
 	uint32_t getBeltCount();
 
 private:

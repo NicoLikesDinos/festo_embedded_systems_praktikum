@@ -63,6 +63,7 @@ void ActionsItem::unregisterAtMotor(uint16_t itemID) {
     m_handler->sendEvent(REQUEST_BELT_SPEED, payload);
 }
 void ActionsItem::setPotentialDistanceTimer() {
+
 }
 void ActionsItem::deletePotentialDistanceTimer() {
 }

@@ -123,3 +123,7 @@ void MotorContext::motorTickRoutine() {
 uint32_t MotorContext::getBeltCount(){
 	return m_distance;
 }
+
+uint32_t MotorContext::getSpeedFast() {
+	return m_speedFast;
+}
