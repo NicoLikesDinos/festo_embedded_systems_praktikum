@@ -50,4 +50,6 @@ bool readCalibrationData();
 
 bool writeCalibrationData();
 
+bool writeInvalidCalibrationData();
+
 #endif /* SRC_UTIL_H_ */
