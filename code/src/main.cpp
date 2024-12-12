@@ -78,8 +78,7 @@ int main(int argc, char** argv) {
 		ConnectionDaemonHandler connectionDeamonHandler;
 		LOG("[Main] connectionDeamonHandler");
 
-		sleep(1);
+		while (true) sleep(1);
 	}
-	sleep(2);
 	LOG("[Main] ende");
 }

@@ -14,7 +14,9 @@ ConnectionDaemonReconnecting::ConnectionDaemonReconnecting() {}
 
 ConnectionDaemonReconnecting::~ConnectionDaemonReconnecting() {}
 
-void ConnectionDaemonReconnecting::entry() {}
+void ConnectionDaemonReconnecting::entry() {
+	action->setConCheckTimer();
+}
 
 void ConnectionDaemonReconnecting::timerEventConCheck(uint32_t val){
 	leavingState();
