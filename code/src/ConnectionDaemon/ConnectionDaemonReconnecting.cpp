@@ -14,9 +14,6 @@ ConnectionDaemonReconnecting::ConnectionDaemonReconnecting() {}
 
 ConnectionDaemonReconnecting::~ConnectionDaemonReconnecting() {}
 
-void ConnectionDaemonReconnecting::entry() {
-	action->setConCheckTimer();
-}
 
 void ConnectionDaemonReconnecting::timerEventConCheck(uint32_t val){
 	leavingState();
@@ -37,8 +34,8 @@ void ConnectionDaemonReconnecting::intEstop(uint32_t val){
 
 void ConnectionDaemonReconnecting::extCheckCon(uint32_t val){
 	leavingState();
-	action->setConCheckTimer();
 	action->sendConnectionEst();
+	action->setConCheckWaitTimeoutTimer();
 	new(this) ConnectionDaemonRunning;
 	enterByDefaultEntryPoint();
 }

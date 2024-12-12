@@ -18,7 +18,6 @@ public:
 	void timerEventConCheck(uint32_t val) override;
 	void intEstop(uint32_t val) override;
 	void extCheckCon(uint32_t val) override;
-	void entry() override;
 };
 
 #endif /* CONNECTIONDAEMON_CONNECTIONDAEMONRECONNECTING_H_ */

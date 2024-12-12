@@ -30,9 +30,9 @@ public:
 	virtual void sendConnectionEst();
 	virtual void sendExtCheckCon();
 
-	virtual void setConCheckTimer();
 	virtual void setConCheckWaitTimeoutTimer();
 	virtual void stopConCheckWaitTimeoutTimer();
+	virtual void setRepeatingConCheckTimer()
 
 	DispatcherClient *m_connectionDaemonHandler;
 
