@@ -24,7 +24,7 @@ ActionsConnectionDaemon::~ActionsConnectionDaemon() {
 
 void ActionsConnectionDaemon::sendConnectionLost(){
 	m_connectionDaemonHandler->sendEvent(CONNECTION_LOST,0);
-	LOG("ActionsConnectionDaemon SENDS: CONNECTION LOST")
+	//LOG("ActionsConnectionDaemon SENDS: CONNECTION LOST")
 }
 
 void ActionsConnectionDaemon::sendConnectionEst(){

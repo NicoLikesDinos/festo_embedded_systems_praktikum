@@ -38,7 +38,7 @@ void ConnectionDaemonRunning::intEstop(uint32_t val){
 }
 
 void ConnectionDaemonRunning::extCheckCon(uint32_t val){
-	LOG("ConnectionDaemonRunning::extCheckCon")
+	//LOG("ConnectionDaemonRunning::extCheckCon")
 
 	leavingState();
 	action->setConCheckWaitTimeoutTimer();

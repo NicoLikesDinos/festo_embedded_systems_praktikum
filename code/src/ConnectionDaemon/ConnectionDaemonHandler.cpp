@@ -29,7 +29,7 @@ void ConnectionDaemonHandler::connectionDaemonRoutine(){
 			return;
 		}
 
-		LOG("[ConnectionDaemonHandler] Event: " << event.type)
+		//LOG("[ConnectionDaemonHandler] Event: " << event.type)
 
 		//call events of map according to event types
 		(fsmConnectionDaemon.*(m_eventsMap[event.type]))(event.value);
