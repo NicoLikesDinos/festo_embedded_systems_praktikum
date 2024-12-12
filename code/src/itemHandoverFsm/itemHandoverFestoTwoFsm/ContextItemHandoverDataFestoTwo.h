@@ -16,6 +16,7 @@ public:
 	virtual ~ContextItemHandoverDataFestoTwo();
 	ErrorPayload errorPayload;
 	BeltSpeed presentFestoOneBeltSpeed = STOP;
+	// TODO Save data of item from Festo 1
 
 };
 
