@@ -31,7 +31,7 @@ void ConnectionDaemonRunning::timerEventConCheckWaitTimeout(uint32_t val){
 void ConnectionDaemonRunning::intEstop(uint32_t val){
 	if(val == 1){
 		leavingState();
-		new(this) ConnectionDaemonRunning;
+		new(this) ConnectionDaemonRunningInEstop;
 		enterByDefaultEntryPoint();
 	}else{
 		//ignored

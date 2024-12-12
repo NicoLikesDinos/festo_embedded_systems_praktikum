@@ -12,6 +12,8 @@
 
 class WaitingForItemItemHandoverFestoTwo: public BaseStateItemHandoverFestoTwo {
 public:
+	void entry() override;
+	void exit() override;
 };
 
 #endif /* SRC_ITEMHANDOVERFSM_ITEMHANDOVERFESTOTWOFSM_ITEMHANDOVERFESTOTWOFSMSTATES_WAITINGFORITEMITEMHANDOVERFESTOTWO_H_ */
