@@ -6,6 +6,7 @@
  */
 
 #include "Timer.h"
+#include "util.h"
 
 #include <sys/dispatch.h>
 #include <sys/neutrino.h>
@@ -84,6 +85,7 @@ void Timer::set(int connectionId, int firstTimePeriodMS, int repeatingTimePeriod
 }
 
 void Timer::stop() {
+	LOG("TIMER DELETE !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!")
 	if (m_timerSetup) {
 		deleteTimer();
 	}

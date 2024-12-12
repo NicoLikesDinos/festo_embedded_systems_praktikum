@@ -120,6 +120,14 @@ void Dispatcher::dispatchRoutine() {
         	LOG("[Dispatcher] E_STOP")
         }
 
+        if (msg.code == CONNECTION_EST) {
+        	LOG("[Dispatcher] CONNECTION_EST")
+        }
+
+        if (msg.code == CONNECTION_LOST) {
+        	LOG("[Dispatcher] CONNECTION_LOST")
+        }
+
         if (EXTERNAL_EVENT_START < msg.code && msg.code < EXTERNAL_EVENT_END) {
         	std::cout << "[Dispatcher] gonna send " << (int)msg.code << std::endl;
         	dispatchExtEvent(msg.code, msg.value.sival_int);
