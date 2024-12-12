@@ -55,7 +55,15 @@ void DispatcherClient::sendEvent(Event event) {
 }
 
 void DispatcherClient::sendEvent(int code, int value) {
-    int dispatcherCoid = name_open(DISPATCHER_NAME, 0);
+	int dispatcherCoid = -1;
+
+    if (EXTERNAL_EVENT_START < code && code < EXTERNAL_EVENT_END) {
+    	dispatcherCoid = name_open(DISPATCHER_EXTERNAL_EVENTS_NAME, 0);
+    }
+    else {
+    	dispatcherCoid = name_open(DISPATCHER_NAME, 0);
+    }
+
     if (dispatcherCoid < 0) {
         perror("[DispatcherClient] name_open");
         exit(EXIT_FAILURE);

@@ -20,7 +20,7 @@ extern std::mutex g_logMutex;
 
 // example: LOG("Hallo das ist mein test log. i = " << i)
 #define LOG(msg) \
-	g_logMutex.lock(); std::cout << msg << std::endl; g_logMutex.unlock();
+	std::cout << msg << std::endl;
 
 // example: LOG("Hallo das ist mein test log. i = " << i, 3)
 #define LOG_L(msg, level) \
