@@ -32,7 +32,7 @@ public:
 
 	virtual void setConCheckWaitTimeoutTimer();
 	virtual void stopConCheckWaitTimeoutTimer();
-	virtual void setRepeatingConCheckTimer()
+	virtual void setRepeatingConCheckTimer();
 
 	DispatcherClient *m_connectionDaemonHandler;
 
