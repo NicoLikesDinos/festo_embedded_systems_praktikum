@@ -51,20 +51,35 @@ void handleMainArguments(int argc, char** argv) {
 
 int main(int argc, char** argv) {
 	handleMainArguments(argc, argv);
+	{
+		LOG("[Main] Hello World from FESTO_" << g_festoNumber << "!");
 
-	LOG("[Main] Hello World from FESTO_" << g_festoNumber << "!");
+		Dispatcher dispatcher;
+		LOG("[Main] dispatcher");
+		InterruptDecoder decoder;
+		LOG("[Main] decoder");
+		decoder.initInerruptDecoder();
+		LOG("[Main] initInerruptDecoder");
+		decoder.runInterruptDecoder();
+		LOG("[Main] runInterruptDecoder");
 
-	Dispatcher dispatcher;
-	InterruptDecoder decoder;
-	decoder.initInerruptDecoder();
-	decoder.runInterruptDecoder();
+		g_actors = new Actors();
+		LOG("[Main] Actors");
 
-	g_actors = new Actors();
+		LightContext lightContext(g_actors);
+		LOG("[Main] lightContext");
 
-	LightContext lightContext(g_actors);
+		SensorContextReferences sensorContextReferences;
+		LOG("[Main] sensorContextReferences");
 
-	SensorContextReferences sensorContextReferences;
+		MachineFsmHandler machineFsmHandler(sensorContextReferences);
+		LOG("[Main] machineFsmHandler");
 
-	MachineFsmHandler machineFsmHandler(sensorContextReferences);
-	ConnectionDaemonHandler connectionDeamonHandler;
+		ConnectionDaemonHandler connectionDeamonHandler;
+		LOG("[Main] connectionDeamonHandler");
+
+		sleep(1);
+	}
+	sleep(2);
+	LOG("[Main] ende");
 }

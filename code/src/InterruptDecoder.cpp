@@ -19,10 +19,11 @@ InterruptDecoder::InterruptDecoder()
 
 InterruptDecoder::~InterruptDecoder() {
 	// Detach interrupts.
-	int intr_detach_status = InterruptDetach(m_interruptID);
-	if(intr_detach_status != EOK){
-		perror("[InterruptDecoder] Detaching interrupt failed!");
-		exit(EXIT_FAILURE);
+	if (m_interruptID >= 0) {
+		if(InterruptDetach(m_interruptID) != EOK){
+			perror("[InterruptDecoder] Detaching interrupt failed!");
+			exit(EXIT_FAILURE);
+		}
 	}
 
 	// Stop receiving thread.
