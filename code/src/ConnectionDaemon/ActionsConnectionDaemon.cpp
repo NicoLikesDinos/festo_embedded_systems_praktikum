@@ -24,7 +24,7 @@ ActionsConnectionDaemon::~ActionsConnectionDaemon() {
 
 void ActionsConnectionDaemon::sendConnectionLost(){
 	m_connectionDaemonHandler->sendEvent(CONNECTION_LOST,0);
-	LOG("ActionsConnectionDaemon CALLS: CONNECTION LOST")
+	LOG("ActionsConnectionDaemon SENDS: CONNECTION LOST")
 }
 
 void ActionsConnectionDaemon::sendConnectionEst(){
@@ -33,11 +33,6 @@ void ActionsConnectionDaemon::sendConnectionEst(){
 
 void ActionsConnectionDaemon::sendExtCheckCon(){
 	m_connectionDaemonHandler->sendEvent(EXT_CHECK_CON,0);
-}
-
-void ActionsConnectionDaemon::setConCheckTimer(){
-	m_conCheckTimer->stop();
-	m_conCheckTimer->set(m_connectionDaemonCoid, TIMER_PERIOD_CON_CHECK_MS, -1, TIMER_EVENT_CONCHECK, 0);
 }
 
 void ActionsConnectionDaemon::setConCheckWaitTimeoutTimer(){
@@ -49,3 +44,7 @@ void ActionsConnectionDaemon::stopConCheckWaitTimeoutTimer(){
 	m_waitTimeoutTimer->stop();
 }
 
+void ActionsConnectionDaemon::setRepeatingConCheckTimer(){
+	m_conCheckTimer->stop();
+	m_conCheckTimer->set(m_connectionDaemonCoid, TIMER_PERIOD_CON_CHECK_MS, TIMER_PERIOD_CON_CHECK_MS, TIMER_EVENT_CONCHECK, 0);
+}

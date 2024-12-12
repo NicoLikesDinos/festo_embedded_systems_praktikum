@@ -24,5 +24,5 @@ void ConnectionDaemonPseudoStartState::entry(){
 }
 
 void ConnectionDaemonPseudoStartState::exit(){
-	action->setConCheckTimer();
+	action->setRepeatingConCheckTimer();
 }

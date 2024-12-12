@@ -41,7 +41,7 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="vO8HV1Yo2BXjWq659nwH-8" value="CON_CHECK_TIMEOUT&amp;nbsp;&lt;div&gt;/&amp;nbsp;&lt;span style=&quot;text-wrap: wrap; background-color: rgb(251, 251, 251);&quot;&gt;send(&lt;/span&gt;EXT_CHECK_CON&lt;span style=&quot;text-wrap: wrap; background-color: rgb(251, 251, 251);&quot;&gt;),&amp;nbsp;&lt;/span&gt;&lt;span style=&quot;text-wrap: wrap; background-color: rgb(251, 251, 251);&quot;&gt;setConCheckWaitTimeoutTimer()&lt;/span&gt;&lt;/div&gt;" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];fontFamily=Helvetica;fontSize=11;fontColor=default;labelBackgroundColor=default;" parent="vO8HV1Yo2BXjWq659nwH-7" vertex="1" connectable="0">
+        <mxCell id="vO8HV1Yo2BXjWq659nwH-8" value="CON_CHECK_TIMEOUT /&amp;nbsp;&lt;span style=&quot;text-wrap: wrap; background-color: rgb(251, 251, 251);&quot;&gt;send(&lt;/span&gt;EXT_CHECK_CON&lt;span style=&quot;text-wrap: wrap; background-color: rgb(251, 251, 251);&quot;&gt;)&lt;/span&gt;" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];fontFamily=Helvetica;fontSize=11;fontColor=default;labelBackgroundColor=default;" parent="vO8HV1Yo2BXjWq659nwH-7" vertex="1" connectable="0">
           <mxGeometry x="-0.3151" y="2" relative="1" as="geometry">
             <mxPoint x="53" y="32" as="offset" />
           </mxGeometry>
@@ -59,7 +59,7 @@
             <mxPoint x="460" y="740" as="sourcePoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="vO8HV1Yo2BXjWq659nwH-12" value="EXT_CHECK_CON&amp;nbsp;&lt;div&gt;/ send(CONNECTION_EST)&lt;/div&gt;" style="edgeLabel;html=1;align=center;verticalAlign=bottom;resizable=0;points=[];fontFamily=Helvetica;fontSize=11;fontColor=default;labelBackgroundColor=default;" parent="vO8HV1Yo2BXjWq659nwH-11" vertex="1" connectable="0">
+        <mxCell id="vO8HV1Yo2BXjWq659nwH-12" value="EXT_CHECK_CON / send(CONNECTION_EST),&lt;div&gt;&amp;nbsp;&lt;span style=&quot;text-align: left;&quot;&gt;reset&lt;/span&gt;&lt;span style=&quot;text-wrap: wrap; text-align: left; background-color: rgb(251, 251, 251);&quot;&gt;ConCheckWaitTimeoutTimer()&lt;/span&gt;&lt;/div&gt;" style="edgeLabel;html=1;align=center;verticalAlign=bottom;resizable=0;points=[];fontFamily=Helvetica;fontSize=11;fontColor=default;labelBackgroundColor=default;" parent="vO8HV1Yo2BXjWq659nwH-11" vertex="1" connectable="0">
           <mxGeometry x="-0.1986" y="1" relative="1" as="geometry">
             <mxPoint x="42" as="offset" />
           </mxGeometry>
@@ -174,7 +174,7 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="B9S9c8eNAkx9tbyeMWc7-8" value="CON_CHECK_TIMEOUT&amp;nbsp;&lt;div&gt;/&amp;nbsp;&lt;span style=&quot;text-wrap: wrap; background-color: rgb(251, 251, 251);&quot;&gt;send(&lt;/span&gt;EXT_CHECK_CON&lt;span style=&quot;text-wrap: wrap; background-color: rgb(251, 251, 251);&quot;&gt;),&amp;nbsp;&lt;/span&gt;&lt;span style=&quot;text-wrap: wrap; background-color: rgb(251, 251, 251);&quot;&gt;setConCheckWaitTimeoutTimer()&lt;/span&gt;&lt;/div&gt;" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];fontFamily=Helvetica;fontSize=11;fontColor=default;labelBackgroundColor=default;" parent="B9S9c8eNAkx9tbyeMWc7-7" vertex="1" connectable="0">
+        <mxCell id="B9S9c8eNAkx9tbyeMWc7-8" value="CON_CHECK_TIMEOUT /&amp;nbsp;&lt;span style=&quot;text-wrap: wrap; background-color: rgb(251, 251, 251);&quot;&gt;send(&lt;/span&gt;EXT_CHECK_CON&lt;span style=&quot;text-wrap: wrap; background-color: rgb(251, 251, 251);&quot;&gt;)&lt;/span&gt;" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];fontFamily=Helvetica;fontSize=11;fontColor=default;labelBackgroundColor=default;" parent="B9S9c8eNAkx9tbyeMWc7-7" vertex="1" connectable="0">
           <mxGeometry x="-0.3151" y="2" relative="1" as="geometry">
             <mxPoint x="53" y="32" as="offset" />
           </mxGeometry>
