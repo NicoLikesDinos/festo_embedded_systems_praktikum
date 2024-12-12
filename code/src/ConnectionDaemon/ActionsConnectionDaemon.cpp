@@ -7,7 +7,7 @@
 
 #include "ActionsConnectionDaemon.h"
 #include "../DispatcherClient.h"
-
+#include "../util.h"
 
 
 ActionsConnectionDaemon::ActionsConnectionDaemon(DispatcherClient *connectionDaemonHandler){
@@ -24,6 +24,7 @@ ActionsConnectionDaemon::~ActionsConnectionDaemon() {
 
 void ActionsConnectionDaemon::sendConnectionLost(){
 	m_connectionDaemonHandler->sendEvent(CONNECTION_LOST,0);
+	LOG("ActionsConnectionDaemon CALLS: CONNECTION LOST")
 }
 
 void ActionsConnectionDaemon::sendConnectionEst(){

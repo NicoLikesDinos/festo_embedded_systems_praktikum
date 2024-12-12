@@ -120,12 +120,15 @@ void Dispatcher::dispatchRoutine() {
         	LOG("[Dispatcher] E_STOP")
         }
 
-        if (msg.code == CONNECTION_EST) {
+        else if (msg.code == CONNECTION_EST) {
         	LOG("[Dispatcher] CONNECTION_EST")
         }
 
-        if (msg.code == CONNECTION_LOST) {
+        else if (msg.code == CONNECTION_LOST) {
         	LOG("[Dispatcher] CONNECTION_LOST")
+        }
+        else {
+        	LOG("[Dispatcher] got event " << (int)msg.code)
         }
 
         if (EXTERNAL_EVENT_START < msg.code && msg.code < EXTERNAL_EVENT_END) {
