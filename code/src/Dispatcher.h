@@ -35,7 +35,6 @@ private:
     name_attach_t *m_extDispatchChannelIn;
     name_attach_t *m_subscribeChannel;
     name_attach_t *m_unsubscribeChannel;
-    int m_externalCoId;
     std::vector<ClientData> m_clients;
     std::thread m_dispatchThread;
     std::thread m_extDispatchThread;

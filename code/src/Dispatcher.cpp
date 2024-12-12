@@ -46,8 +46,6 @@ Dispatcher::Dispatcher() {
     }
 	LOG("[Dispatcher] " << DISPATCHER_NAME_EXT_OWN << " created")
 
-	m_externalCoId = name_open(DISPATCHER_NAME_EXT_OTHER, NAME_FLAG_ATTACH_GLOBAL);
-
     m_subscribeChannel = name_attach(NULL, DISPATCHER_SUBSCRIBE, 0);
     if (m_subscribeChannel == NULL) {
         perror("m_subscribeChannel");
@@ -102,6 +100,7 @@ Dispatcher::~Dispatcher() {
 
 	// auf beide threads warten
     m_dispatchThread.join();
+    m_extDispatchThread.join();
     m_extReceivingThread.join();
     m_subscriptionThread.join();
     m_unsubscriptionThread.join();
@@ -152,8 +151,6 @@ void Dispatcher::extDispatchRoutine() {
 			return;
 		}
 
-		//LOG("[Dispatcher] got external event to send " << (int)msg.code)
-
 		// this already expects external events but is making sure again
         if (EXTERNAL_EVENT_START < msg.code && msg.code < EXTERNAL_EVENT_END) {
         	dispatchExtEvent(msg.code, msg.value.sival_int);
@@ -169,7 +166,7 @@ void Dispatcher::extReceivingRoutine() {
         }
 
         if (msg.code == KILL_THREAD) {
-            std::cout << "[Dispatcher] extDispatchRoutine thread killed" << std::endl;
+            std::cout << "[Dispatcher] extReceivingRoutine thread killed" << std::endl;
         	return;
         }
 
@@ -239,12 +236,12 @@ void Dispatcher::dispatchEvent(int eventType, int value) {
 }
 
 void Dispatcher::dispatchExtEvent(int eventType, int value) {
-	LOG("[Dispatcher] sending external event " << eventType)
-	if (m_externalCoId == -1) {
+    int externalCoId = name_open(DISPATCHER_NAME_EXT_OTHER, NAME_FLAG_ATTACH_GLOBAL);
+
+	if (externalCoId < 0) {
 		std::cout << "[Dispatcher] Warning! " << DISPATCHER_NAME_EXT_OTHER << " could not be reached" << std::endl;
 		
-		name_close(m_externalCoId);
-		m_externalCoId = name_open(DISPATCHER_NAME_EXT_OTHER, NAME_FLAG_ATTACH_GLOBAL);
+		//m_externalCoId = name_open(DISPATCHER_NAME_EXT_OTHER, NAME_FLAG_ATTACH_GLOBAL);
 		
 		name_detach(m_extDispatchChannelIn, 0);
 	    m_extDispatchChannelIn = name_attach(NULL, DISPATCHER_NAME_EXT_OWN, NAME_FLAG_ATTACH_GLOBAL);	    
@@ -255,6 +252,9 @@ void Dispatcher::dispatchExtEvent(int eventType, int value) {
 		return;
 	}
 
-	MsgSendPulse(m_externalCoId, -1, eventType, value);
+	LOG("[Dispatcher] sending external event " << eventType)
+
+	MsgSendPulse(externalCoId, -1, eventType, value);
+	name_close(externalCoId);
 	LOG("[Dispatcher] sent external event")
 }
