@@ -15,6 +15,7 @@
 #include "DispatcherClient.h"
 #include "context/SensorContext.h"
 #include "context/MotorContext.h"
+#include "context/ButtonContext.h"
 #include "context/SensorContext.h"
 #include "Item.h"
 #include "Timer.h"
@@ -56,6 +57,7 @@ int main(int argc, char** argv) {
 
 		Dispatcher dispatcher;
 		LOG("[Main] dispatcher");
+
 		InterruptDecoder decoder;
 		LOG("[Main] decoder");
 		decoder.initInerruptDecoder();
@@ -65,6 +67,9 @@ int main(int argc, char** argv) {
 
 		g_actors = new Actors();
 		LOG("[Main] Actors");
+
+		ButtonContext buttonContext;
+		LOG("[Main] buttonContext");
 
 		LightContext lightContext(g_actors);
 		LOG("[Main] lightContext");

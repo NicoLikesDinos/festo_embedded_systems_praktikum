@@ -258,5 +258,6 @@ void Dispatcher::dispatchExtEvent(int eventType, int value) {
 	}
 
 	MsgSendPulse(m_externalCoId, -1, eventType, value);
-	LOG("[Dispatcher] send external event")
+	LOG("[Dispatcher] sent"
+			" external event")
 }
