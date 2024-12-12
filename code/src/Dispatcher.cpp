@@ -173,7 +173,7 @@ void Dispatcher::extReceivingRoutine() {
         	return;
         }
 
-        //LOG("[Dispatcher] external event " << (int)msg.code << " received")
+        LOG("[Dispatcher] received external event " << (int)msg.code)
 
         dispatchEvent(msg.code, msg.value.sival_int);
     }
@@ -250,14 +250,11 @@ void Dispatcher::dispatchExtEvent(int eventType, int value) {
 	    m_extDispatchChannelIn = name_attach(NULL, DISPATCHER_NAME_EXT_OWN, NAME_FLAG_ATTACH_GLOBAL);	    
 	    if (m_extDispatchChannelIn == NULL) {
 	    	printf("[Dispatcher] Warning! External dispatcher not found!\n");
-	        //perror("m_extDispatchChannel");
-	        //exit(EXIT_FAILURE);
 	    }
 	    
 		return;
 	}
 
 	MsgSendPulse(m_externalCoId, -1, eventType, value);
-	LOG("[Dispatcher] sent"
-			" external event")
+	LOG("[Dispatcher] sent external event")
 }
