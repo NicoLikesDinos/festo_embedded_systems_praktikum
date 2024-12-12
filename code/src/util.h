@@ -8,15 +8,19 @@
 #ifndef SRC_UTIL_H_
 #define SRC_UTIL_H_
 
+#include <mutex>
+
 //
 // hier können mehr nützliche funktionen geschrieben werden, die in mehreren klassen benutzt werden.
 //
+
+extern std::mutex g_logMutex;
 
 #define LOG_LEVEL 0
 
 // example: LOG("Hallo das ist mein test log. i = " << i)
 #define LOG(msg) \
-	std::cout << msg << std::endl;
+	g_logMutex.lock(); std::cout << msg << std::endl; g_logMutex.unlock();
 
 // example: LOG("Hallo das ist mein test log. i = " << i, 3)
 #define LOG_L(msg, level) \
