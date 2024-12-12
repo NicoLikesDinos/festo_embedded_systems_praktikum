@@ -39,6 +39,7 @@ LightContext::LightContext(Actors *actors)
             &LightContext::lampsShowCalibrationSyncing
         }
 {
+	turnOffAllLights();
 	m_eventHandlingThread = std::thread(&LightContext::eventHandlingRoutine, this);
 }
 

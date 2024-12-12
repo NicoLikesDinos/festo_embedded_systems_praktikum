@@ -25,7 +25,7 @@
 #define DISPATCHER_UNREGISTER_MESSAGE -1
 
 Dispatcher::Dispatcher() {
-    std::cout << "[Dispatcher] Starting..." << std::endl;
+    LOG("[Dispatcher] Starting...")
 
     m_dispatchChannel = name_attach(NULL, DISPATCHER_NAME, 0);
     if (m_dispatchChannel == NULL) {
@@ -35,11 +35,10 @@ Dispatcher::Dispatcher() {
 
     m_extDispatchChannelIn = name_attach(NULL, DISPATCHER_NAME_EXT_OWN, NAME_FLAG_ATTACH_GLOBAL);
     if (m_extDispatchChannelIn == NULL) {
-    	printf("[Dispatcher] Warning! External dispatcher not found!\n");
-        //perror("m_extDispatchChannel");
+        perror("[Dispatcher] Warning! External dispatcher not found!");
         //exit(EXIT_FAILURE);
     }
-	std::cout << "[Dispatcher] " << DISPATCHER_NAME_EXT_OWN << " created" << std::endl;
+	LOG("[Dispatcher] " << DISPATCHER_NAME_EXT_OWN << " created")
 
     m_subscribeChannel = name_attach(NULL, DISPATCHER_SUBSCRIBE, 0);
     if (m_subscribeChannel == NULL) {
@@ -103,13 +102,10 @@ Dispatcher::~Dispatcher() {
 
 void Dispatcher::dispatchRoutine() {
     while (true) {
-        //std::cout << "[Dispatcher] starting brv" << std::endl;
     	_pulse msg;
         if (!receiveAppPulse(m_dispatchChannel->chid, &msg, sizeof(_pulse), nullptr)) {
-            //std::cout << "[Dispatcher] got sys message" << std::endl;
         	continue;
         }
-        //std::cout << "[Dispatcher] got app message" << std::endl;
 
         if (msg.code == KILL_THREAD) {
             std::cout << "[Dispatcher] dispatchRoutine thread killed" << std::endl;
@@ -120,19 +116,23 @@ void Dispatcher::dispatchRoutine() {
         	LOG("[Dispatcher] E_STOP")
         }
 
+        else if (msg.code == CONNECTION_EST) {
+        	LOG("[Dispatcher] CONNECTION_EST")
+        }
+
+        else if (msg.code == CONNECTION_LOST) {
+        	LOG("[Dispatcher] CONNECTION_LOST")
+        }
+        else {
+        	LOG("[Dispatcher] got event " << (int)msg.code)
+        }
+
         if (EXTERNAL_EVENT_START < msg.code && msg.code < EXTERNAL_EVENT_END) {
-        	std::cout << "[Dispatcher] gonna send " << (int)msg.code << std::endl;
         	dispatchExtEvent(msg.code, msg.value.sival_int);
         	continue;
         }
 
-        //else if (msg.code == DISPATCHER_TEST_EVENT) {
-		//std::cout << "[Dispatcher] dispatching event type: " << GET_EVENT_TYPE(msg.code) << std::endl;
         dispatchEvent(msg.code, msg.value.sival_int);
-        //}
-        //else {
-        //    std::cout << "[Dispatcher] Unknown event received - no handler implemented" << std::endl;
-        //}
     }
 }
 
@@ -148,7 +148,7 @@ void Dispatcher::extDispatchRoutine() {
         	return;
         }
 
-        LOG("[Dispatcher] external even " << (int)msg.code << " received")
+        //LOG("[Dispatcher] external event " << (int)msg.code << " received")
 
         dispatchEvent(msg.code, msg.value.sival_int);
     }
@@ -165,8 +165,6 @@ void Dispatcher::subscriptionRoutine() {
         	return;
         }
 
-        std::cout << "[Dispatcher] sub " << (int)msg.code << std::endl;
-
         registerClient(msg.value.sival_int, msg.value.sival_int, msg.code);
 	 }
 }
@@ -181,8 +179,6 @@ void Dispatcher::unsubscriptionRoutine() {
         if (msg.code == KILL_THREAD) {
         	return;
         }
-
-        std::cout << "[Dispatcher] unsub " << (int)msg.code << std::endl;
 
 		unregisterClient(msg.value.sival_int, msg.code);
 	 }

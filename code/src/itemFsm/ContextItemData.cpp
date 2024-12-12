@@ -8,7 +8,7 @@
 #include "ContextItemData.h"
 
 
-ContextItemData::ContextItemData(MotorContext *motorContext) : m_motorContext(motorContext) {
+ContextItemData::ContextItemData() {
 	// TODO Auto-generated constructor stub
 
 }

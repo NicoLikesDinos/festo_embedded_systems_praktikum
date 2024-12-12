@@ -7,7 +7,7 @@
 
 #include "ActionsConnectionDaemon.h"
 #include "../DispatcherClient.h"
-
+#include "../util.h"
 
 
 ActionsConnectionDaemon::ActionsConnectionDaemon(DispatcherClient *connectionDaemonHandler){
@@ -24,6 +24,7 @@ ActionsConnectionDaemon::~ActionsConnectionDaemon() {
 
 void ActionsConnectionDaemon::sendConnectionLost(){
 	m_connectionDaemonHandler->sendEvent(CONNECTION_LOST,0);
+	LOG("ActionsConnectionDaemon CALLS: CONNECTION LOST")
 }
 
 void ActionsConnectionDaemon::sendConnectionEst(){
@@ -35,11 +36,13 @@ void ActionsConnectionDaemon::sendExtCheckCon(){
 }
 
 void ActionsConnectionDaemon::setConCheckTimer(){
-	m_conCheckTimer->set(m_connectionDaemonCoid, TIMER_PERIOD_MS, -1, TIMER_EVENT_CONCHECK, 0);
+	m_conCheckTimer->stop();
+	m_conCheckTimer->set(m_connectionDaemonCoid, TIMER_PERIOD_CON_CHECK_MS, -1, TIMER_EVENT_CONCHECK, 0);
 }
 
 void ActionsConnectionDaemon::setConCheckWaitTimeoutTimer(){
-	m_waitTimeoutTimer->set(m_connectionDaemonCoid, TIMER_PERIOD_MS, -1, TIMER_EVENT_CONCHECK_WAIT_TIMEOUT, 0);
+	m_waitTimeoutTimer->stop();
+	m_waitTimeoutTimer->set(m_connectionDaemonCoid, TIMER_PERIOD_TIMEOUT_MS, -1, TIMER_EVENT_CONCHECK_WAIT_TIMEOUT, 0);
 }
 
 void ActionsConnectionDaemon::stopConCheckWaitTimeoutTimer(){

@@ -24,12 +24,12 @@ void SubBaseStateEstop::enterViaPseudoStart(){
 }
 
 void SubBaseStateEstop::enterByConEstEntryPoint(){
-	new(this) SubExtEstopInit;
+	new(this) SubCheckSensorsClear;
 	enterByDefaultEntryPoint();
 }
 
 void SubBaseStateEstop::enterByExternalEstopEntryPoint(){
-	new(this) SubCheckSensorsClear;
+	new(this) SubExtEstopInit;
 	enterByDefaultEntryPoint();
 }
 

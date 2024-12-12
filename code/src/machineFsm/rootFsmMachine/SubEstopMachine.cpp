@@ -51,7 +51,7 @@ void SubEstopMachine::connectionLost(uint32_t val){
 	if (processingstate == TriggerProcessingState::pending) {
 		leavingState();
 		new(this) WaitingForConnectionEstMachine;
-		enterByExternalEstopEntryPoint();
+		enterByDefaultEntryPoint();
 	}else{
 		perror("Error in SubEstopMachine: got connectionLost but used internally");
 	}

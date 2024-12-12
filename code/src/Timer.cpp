@@ -6,6 +6,7 @@
  */
 
 #include "Timer.h"
+#include "util.h"
 
 #include <sys/dispatch.h>
 #include <sys/neutrino.h>
