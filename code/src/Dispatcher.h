@@ -14,6 +14,7 @@
 #include <thread>
 
 #define DISPATCHER_NAME "dispatcher"
+#define DISPATCHER_EXTERNAL_EVENTS_NAME "dispatcher_ext"
 #define DISPATCHER_SUBSCRIBE "dispatcher_subscribe"
 #define DISPATCHER_UNSUBSCRIBE "dispatcher_unsubscribe"
 
@@ -30,12 +31,15 @@ private:
     };
 
     name_attach_t *m_dispatchChannel;
+    name_attach_t *m_extDispatchChannel;
     name_attach_t *m_extDispatchChannelIn;
     name_attach_t *m_subscribeChannel;
     name_attach_t *m_unsubscribeChannel;
+    int m_externalCoId;
     std::vector<ClientData> m_clients;
     std::thread m_dispatchThread;
     std::thread m_extDispatchThread;
+    std::thread m_extReceivingThread;
     std::thread m_subscriptionThread;
     std::thread m_unsubscriptionThread;
 
@@ -49,6 +53,7 @@ private:
     // the dispatch thread will run here
     void dispatchRoutine();
     void extDispatchRoutine();
+    void extReceivingRoutine();
     // the subscription thread will run here
     void subscriptionRoutine();
     void unsubscriptionRoutine();
