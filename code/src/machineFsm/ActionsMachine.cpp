@@ -124,6 +124,7 @@ void ActionsMachine::setLampsEstopCleared(){
 
 void ActionsMachine::setLampsCheckSensorsClr(){
 	m_handler->sendEvent(SET_LIGHT, LIGHT_CHECK_SENSORS_CLR);
+	LOG("[ActionsMachine] setLampsCheckSensorsClr")
 }
 
 void ActionsMachine::setLampsWaitingEstopReset(){

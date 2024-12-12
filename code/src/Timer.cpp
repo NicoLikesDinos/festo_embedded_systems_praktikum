@@ -80,7 +80,7 @@ void Timer::set(int connectionId, int firstTimePeriodMS, int repeatingTimePeriod
 		exit(EXIT_FAILURE);
 	}
 
-	std::cout <<"[Timer] Timer started" << std::endl;
+	//std::cout <<"[Timer] Timer started" << std::endl;
 }
 
 void Timer::stop() {
