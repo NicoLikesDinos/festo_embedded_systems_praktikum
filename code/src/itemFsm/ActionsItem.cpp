@@ -8,8 +8,9 @@
 #include "ActionsItem.h"
 
 
-ActionsItem::ActionsItem(ContextClient *handler) {
+ActionsItem::ActionsItem(ContextClient *handler, MotorContext *motorContext) {
     m_handler = handler;
+    m_motorContext = motorContext;
 //    m_itemID = itemID;
 }
 

@@ -11,14 +11,16 @@
 #include "../Events.h"
 #include "../context/SensorContext.h"
 #include "../ContextClient.h"
+#include "../context/MotorContext.h"
 
 class ActionsItem {
 public:
     
     ContextClient *m_handler;
+    MotorContext *m_motorContext;
 //    int m_itemID;
 
-    ActionsItem(ContextClient *handler);
+    ActionsItem(ContextClient *handler, MotorContext *motorContext);
     virtual ~ActionsItem();
 
     virtual void send(int event, int value = 0);
