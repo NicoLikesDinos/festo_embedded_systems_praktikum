@@ -9,6 +9,7 @@
 #include "BaseStateConnectionDaemon.h"
 #include "ActionsConnectionDaemon.h"
 #include "ConnectionDaemonReconnecting.h"
+#include "ConnectionDaemonRunningInEstop.h"
 
 ConnectionDaemonRunning::~ConnectionDaemonRunning() {}
 
