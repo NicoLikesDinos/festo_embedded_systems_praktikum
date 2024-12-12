@@ -13,8 +13,8 @@
 #include "../DispatcherClient.h"
 
 
-#define TIMER_PERIOD_CON_CHECK_MS 75
-#define TIMER_PERIOD_TIMEOUT_MS 100
+#define TIMER_PERIOD_CON_CHECK_MS 750
+#define TIMER_PERIOD_TIMEOUT_MS 1000
 
 
 class ActionsConnectionDaemon {
