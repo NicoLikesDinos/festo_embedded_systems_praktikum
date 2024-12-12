@@ -21,8 +21,8 @@ MachineFsmHandler::~MachineFsmHandler() {
 void MachineFsmHandler::machineRoutine(SensorContextReferences sensorContexts){
 	for(auto pair : m_eventsMap){
 		DispatcherClient::subscribe(pair.first);
-		DispatcherClient::unsubscribe(STD_TIMER_EXPIRED);
 	}
+	DispatcherClient::unsubscribe(STD_TIMER_EXPIRED);
 
 
 	ActionsMachine *actions = new ActionsMachine(sensorContexts, this);

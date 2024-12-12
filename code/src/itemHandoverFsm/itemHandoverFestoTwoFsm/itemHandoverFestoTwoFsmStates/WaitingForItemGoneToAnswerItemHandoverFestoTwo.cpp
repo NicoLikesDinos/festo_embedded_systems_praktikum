@@ -6,4 +6,46 @@
  */
 
 #include "WaitingForItemGoneToAnswerItemHandoverFestoTwo.h"
+#include "WaitingErrorAndItemToAnswerItemHandoverFestoTwo.h"
+#include "WaitingForItemItemHandoverFestoTwo.h"
 
+void WaitingForItemGoneToAnswerItemHandoverFestoTwo::leavingMsg(uint32_t val){
+	leavingState();
+	action->send(EXT_ITEM_ACK);
+	new(this) WaitingForItemItemHandoverFestoTwo;
+	enterByDefaultEntryPoint();
+}
+
+void WaitingForItemGoneToAnswerItemHandoverFestoTwo::errorValidateDistance(uint32_t val){
+	transitionToErrorState(val);
+}
+
+void WaitingForItemGoneToAnswerItemHandoverFestoTwo::errorItemLost(uint32_t val){
+	transitionToErrorState(val);
+}
+
+void WaitingForItemGoneToAnswerItemHandoverFestoTwo::errorUnexpectedEvent(uint32_t val){
+	transitionToErrorState(val);
+}
+
+void WaitingForItemGoneToAnswerItemHandoverFestoTwo::errorSwitchedItem(uint32_t val){
+	transitionToErrorState(val);
+}
+
+void WaitingForItemGoneToAnswerItemHandoverFestoTwo::errorSorting(uint32_t val){
+	transitionToErrorState(val);
+}
+
+void WaitingForItemGoneToAnswerItemHandoverFestoTwo::errorStuckItem(uint32_t val){
+	transitionToErrorState(val);
+}
+
+void WaitingForItemGoneToAnswerItemHandoverFestoTwo::errorTooHigh(uint32_t val){
+	transitionToErrorState(val);
+}
+
+void WaitingForItemGoneToAnswerItemHandoverFestoTwo::transitionToErrorState(uint32_t val){
+	leavingState();
+	new(this) WaitingErrorAndItemToAnswerItemHandoverFestoTwo;
+	enterByDefaultEntryPoint();
+}

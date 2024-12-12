@@ -6,3 +6,11 @@
  */
 
 #include "WaitingForErrorClrWhileTransferItemHandoverFestoTwo.h"
+#include "WaitingForItemItemHandoverFestoTwo.h"
+
+void WaitingForErrorClrWhileTransferItemHandoverFestoTwo::errorClr(uint32_t val) {
+	leavingState();
+	action->send(EXT_SYNC_BELT_CONT);
+	new(this) WaitingForItemItemHandoverFestoTwo;
+	enterByDefaultEntryPoint();
+}

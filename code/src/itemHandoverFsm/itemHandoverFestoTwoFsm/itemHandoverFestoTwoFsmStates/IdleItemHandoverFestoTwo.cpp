@@ -21,9 +21,7 @@ void IdleItemHandoverFestoTwo::errorValidateDistance(uint32_t val){
 }
 
 void IdleItemHandoverFestoTwo::errorItemLost(uint32_t val){
-	leavingState();
-	new(this) ErrorItemHandoverFestoTwo;
-	enterByDefaultEntryPoint();
+	transitionToErrorState(val);
 }
 
 void IdleItemHandoverFestoTwo::errorUnexpectedEvent(uint32_t val){

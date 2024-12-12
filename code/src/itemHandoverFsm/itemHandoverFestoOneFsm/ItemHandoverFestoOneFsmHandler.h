@@ -20,29 +20,19 @@ public:
 	virtual ~ItemHandoverFestoOneFsmHandler();
 private:
 	typedef void (ContextItemHandoverFestoOne::* fmptr) (uint32_t val);
-	std::map<int,fmptr> m_eventsMap; // TODO initialisieren
-	/*
+
 	std::map<int,fmptr> m_eventsMap = {
-				{START_SHORT, &ContextMachine::startShort},
-				{START_LONG,  &ContextMachine::startLong},
-				{RESET_LONG,  &ContextMachine::resetLong},
-				{RESET_SHORT,  &ContextMachine::resetShort},
-				{STOP_SHORT,  &ContextMachine::stopShort},
-				{CALIBRATION,  &ContextMachine::calibration},
-				{ERROR_ITEM_LOST,  &ContextMachine::errorItemLost},
-				{ERROR_UNEXPECTED_EVENT,  &ContextMachine::errorUnexpectedEvent},
-				{ERROR_SWITCHED_ITEM,  &ContextMachine::errorSwitchedItem},
-				{ERROR_SORTING,  &ContextMachine::errorSorting},
-				{ERROR_STUCK_ITEM,  &ContextMachine::errorStuckItem},
-				{ERROR_TOO_HIGH,  &ContextMachine::errorTooHigh},
-				{CONNECTION_LOST,  &ContextMachine::connectionLost},
-				{CONNECTION_EST,  &ContextMachine::connectionEst},
-				{E_STOP,  &ContextMachine::intEstop},
-				{EXT_ESTOP,  &ContextMachine::extEstop},
-				{EXT_ESTOP_RESET,  &ContextMachine::extEstopReset},
-				{STD_TIMER_EXPIRED, &ContextMachine::timerEvent}
+				{END_BELT_MSG, &ContextItemHandoverFestoOne::endBeltMsg},
+				{E_STOP_CLR, &ContextItemHandoverFestoOne::estopClear},
+				{RESET_MACHINE, &ContextItemHandoverFestoOne::resetMachine},
+				{MOTOR_SPEED_CHANGE, &ContextItemHandoverFestoOne::motorSpeedChange},
+				{EXT_ITEM_ACK, &ContextItemHandoverFestoOne::extItemAck},
+				{EXT_ITEM_RC, &ContextItemHandoverFestoOne::extItemRc},
+				{EXT_SYNC_BELT_CONT,  &ContextItemHandoverFestoOne::extSyncBeltCont},
+				{EXT_SYNC_BELT_STOP,  &ContextItemHandoverFestoOne::extSyncBeltStop},
+				{EXT_TRANSFER_LOST,  &ContextItemHandoverFestoOne::extTransferLost}
 		};
-*/
+
 	std::thread m_fsmHandlingThread;
 
 	void fsmRoutine();

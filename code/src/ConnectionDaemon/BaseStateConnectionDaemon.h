@@ -11,6 +11,7 @@
 #include "ActionsConnectionDaemon.h"
 #include "ContextConnectionDaemonData.h"
 #include "../Timer.h"
+#include "../util.h"
 
 class BaseStateConnectionDaemon {
 protected:

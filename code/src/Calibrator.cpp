@@ -65,6 +65,7 @@ void Calibrator::CalibrationRoutine() {
 			m_syncCalibrationThread.join();
 			switch(m_cycle){
 			case 0:
+				writeInvalidCalibrationData();
 				fast = true;
 				slide = false;
 				last = false;
@@ -522,7 +523,7 @@ void Calibrator::evalCalibrationData(){
 
 		g_calibrationValues.minDistAtHs = festo2Slow.hsDetected - festo2Slow.lb1Free;
 		g_calibrationValues.maxDistAtHs = festo2SlowSlide.hsDetected - festo2SlowSlide.lb1Free;
-		g_calibrationValues.minDistAtLb2 = festo2Slow.lb1F2Detected - festo2Slow.lb1Free;
+		g_calibrationValues.minDistAtLb2 = festo2Slow.lb2Detected - festo2Slow.lb1Free;
 		g_calibrationValues.maxDistAtLb2 = festo2SlowSlide.lb1Detected - festo2SlowSlide.lb1Free;
 		g_calibrationValues.differenceRail = g_calibrationValues.maxDistAtHs - g_calibrationValues.minDistAtHs;
 		g_calibrationValues.minDistMetal = festo2SlowSlide.MetalDetected - g_calibrationValues.differenceRail;

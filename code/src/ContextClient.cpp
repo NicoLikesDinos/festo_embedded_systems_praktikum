@@ -41,8 +41,7 @@ void ContextClient::unsubscribeContext(const char* contextName) {
 }
 
 void ContextClient::unsubscribeAllContexts() {
-	std::list<const char*>::reverse_iterator it;
-    for (it = m_subscribedContexts.rbegin(); it != m_subscribedContexts.rend(); it++) {
-    	unsubscribeContext(*it);
+    while(!m_subscribedContexts.empty()) {
+    	unsubscribeContext(*m_subscribedContexts.begin());
     }
 }
