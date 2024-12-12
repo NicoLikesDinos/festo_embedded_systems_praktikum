@@ -21,6 +21,8 @@
 #define CALIBRATION_DATA_FOLDER_NAME "TEAM_GANG_G_FRFR"
 #define CALIBRATION_DATA_FILE_NAME CALIBRATION_DATA_FOLDER_NAME "/" "calibration_data.nsa"
 
+std::mutex g_logMutex;
+
 struct ConfigFileData {
 	bool calibrationValid;
 	CalibrationValues values;
