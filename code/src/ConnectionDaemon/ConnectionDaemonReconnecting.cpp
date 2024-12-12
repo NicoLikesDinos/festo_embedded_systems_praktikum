@@ -15,6 +15,7 @@ ConnectionDaemonReconnecting::ConnectionDaemonReconnecting() {}
 ConnectionDaemonReconnecting::~ConnectionDaemonReconnecting() {}
 
 void ConnectionDaemonReconnecting::entry() {
+	LOG("[ConnectionDaemonReconnecting] entry")
 	action->setConCheckTimer();
 }
 
@@ -36,6 +37,7 @@ void ConnectionDaemonReconnecting::intEstop(uint32_t val){
 }
 
 void ConnectionDaemonReconnecting::extCheckCon(uint32_t val){
+	LOG("XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX[ConnectionDaemonReconnecting] entry")
 	leavingState();
 	action->setConCheckTimer();
 	action->sendConnectionEst();
