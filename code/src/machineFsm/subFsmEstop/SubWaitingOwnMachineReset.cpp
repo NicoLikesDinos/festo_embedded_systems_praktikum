@@ -23,6 +23,7 @@ TriggerProcessingState SubWaitingOwnMachineReset::resetShort(uint32_t val){
 TriggerProcessingState SubWaitingOwnMachineReset::intEstop(uint32_t val){
 	if(val == 1){
 		leavingState();
+		action->send(EXT_ESTOP, 1);
 		new(this) SubIntEstopInit;
 		enterByDefaultEntryPoint();
 		return TriggerProcessingState::consumed;

@@ -33,6 +33,7 @@ TriggerProcessingState SubWaitingForReset::extEstopReset(uint32_t val){
 TriggerProcessingState SubWaitingForReset::intEstop(uint32_t val){
 	if(val == 1){
 		leavingState();
+		action->send(EXT_ESTOP, 1);
 		new(this) SubIntEstopInit;
 		enterByDefaultEntryPoint();
 		return TriggerProcessingState::consumed;

@@ -30,6 +30,7 @@ TriggerProcessingState SubCheckSensorsClear::intEstop(uint32_t val){
 	if(val == 1){
 		leavingState();
 		action->stopRepeatingTimer();
+		action->send(EXT_ESTOP, 1);
 		new(this) SubIntEstopInit;
 		enterByDefaultEntryPoint();
 		return TriggerProcessingState::consumed;
