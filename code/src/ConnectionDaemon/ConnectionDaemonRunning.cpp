@@ -17,7 +17,7 @@ void ConnectionDaemonRunning::timerEventConCheck(uint32_t val){
 	leavingState();
 	action->sendExtCheckCon();
 	action->setConCheckTimer();
-	action->setConCheckWaitTimeoutTimer();
+
 	new(this) ConnectionDaemonRunning;
 	enterByDefaultEntryPoint();
 }
@@ -42,8 +42,8 @@ void ConnectionDaemonRunning::intEstop(uint32_t val){
 void ConnectionDaemonRunning::extCheckCon(uint32_t val){
 	leavingState();
 	LOG("ConnectionDaemonRunning::extCheckCon")
-	action->stopConCheckWaitTimeoutTimer();
-
+	//action->stopConCheckWaitTimeoutTimer();
+	action->setConCheckWaitTimeoutTimer();
 	new(this) ConnectionDaemonRunning;
 	enterByDefaultEntryPoint();
 }
