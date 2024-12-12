@@ -12,7 +12,7 @@
 #include "../Timer.h"
 #include "../DispatcherClient.h"
 
-#define TIMER_PERIOD_MS 50
+#define TIMER_PERIOD_MS 5000
 
 class ActionsConnectionDaemon {
 protected:
