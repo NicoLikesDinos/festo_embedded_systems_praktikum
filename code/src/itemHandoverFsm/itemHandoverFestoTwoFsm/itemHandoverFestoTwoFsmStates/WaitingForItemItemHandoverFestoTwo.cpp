@@ -7,4 +7,9 @@
 
 #include "WaitingForItemItemHandoverFestoTwo.h"
 
-
+void WaitingForItemItemHandoverFestoTwo::entry() {
+    action->setPotentialDistanceTimer();
+}
+void WaitingForItemItemHandoverFestoTwo::exit() {
+    action->deletePotentialDistanceTimer();
+}

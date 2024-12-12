@@ -116,8 +116,20 @@ void Dispatcher::dispatchRoutine() {
         	return;
         }
 
+        if (msg.code == E_STOP) {
+        	LOG("[Dispatcher] E_STOP")
+        }
+
+        if (msg.code == CONNECTION_EST) {
+        	LOG("[Dispatcher] CONNECTION_EST")
+        }
+
+        if (msg.code == CONNECTION_LOST) {
+        	LOG("[Dispatcher] CONNECTION_LOST")
+        }
+
         if (EXTERNAL_EVENT_START < msg.code && msg.code < EXTERNAL_EVENT_END) {
-        	//std::cout << "[Dispatcher] external event received" << std::endl;
+        	std::cout << "[Dispatcher] gonna send " << (int)msg.code << std::endl;
         	dispatchExtEvent(msg.code, msg.value.sival_int);
         	continue;
         }
@@ -143,6 +155,8 @@ void Dispatcher::extDispatchRoutine() {
             std::cout << "[Dispatcher] extDispatchRoutine thread killed" << std::endl;
         	return;
         }
+
+        LOG("[Dispatcher] external even " << (int)msg.code << " received")
 
         dispatchEvent(msg.code, msg.value.sival_int);
     }

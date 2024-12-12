@@ -15,7 +15,7 @@
 
 class ContextItemData {
 	public:
-		ContextItemData();
+		ContextItemData(MotorContext *motorContext);
 		virtual ~ContextItemData();
 
 		int m_itemId;
