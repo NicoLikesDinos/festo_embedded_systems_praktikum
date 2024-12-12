@@ -60,11 +60,12 @@ bool ActionsMachine::checkErrorSolved(ErrorPayload payload){
 
 bool ActionsMachine::allSensorsClear(){
 	bool result = true;
-	result |= m_references.lb1->checkIfClear();
-	result |= m_references.lb2->checkIfClear();
-	result |= m_references.lb3->checkIfClear();
-	result |= m_references.lb4->checkIfClear();
-	result |= m_references.heightSensor->checkIfClear();
+	/*result &= m_references.lb1->checkIfClear();
+	result &= m_references.lb2->checkIfClear();
+	result &= m_references.lb3->checkIfClear();
+	result &= m_references.lb4->checkIfClear();
+	result &= m_references.heightSensor->checkIfClear();*/
+	//TODO wieder reinnehmen
 	return result;
 }
 
