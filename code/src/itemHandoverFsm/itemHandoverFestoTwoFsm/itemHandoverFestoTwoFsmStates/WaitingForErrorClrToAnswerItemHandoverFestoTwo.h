@@ -12,6 +12,7 @@
 
 class WaitingForErrorClrToAnswerItemHandoverFestoTwo: public BaseStateItemHandoverFestoTwo {
 public:
+	void errorClr(uint32_t val) override;
 };
 
 #endif /* SRC_ITEMHANDOVERFSM_ITEMHANDOVERFESTOTWOFSM_ITEMHANDOVERFESTOTWOFSMSTATES_WAITINGFORERRORCLRTOANSWERITEMHANDOVERFESTOTWO_H_ */

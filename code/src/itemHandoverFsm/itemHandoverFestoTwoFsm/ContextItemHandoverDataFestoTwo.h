@@ -15,6 +15,7 @@ public:
 	ContextItemHandoverDataFestoTwo();
 	virtual ~ContextItemHandoverDataFestoTwo();
 	ErrorPayload errorPayload;
+	BeltSpeed presentFestoOneBeltSpeed = STOP;
 
 };
 

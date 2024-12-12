@@ -20,29 +20,24 @@ public:
 	virtual ~ItemHandoverFestoTwoFsmHandler();
 private:
 	typedef void (ContextItemHandoverFestoTwo::* fmptr) (uint32_t val);
-	std::map<int,fmptr> m_eventsMap; // TODO initialisieren
-	/*
+
 	std::map<int,fmptr> m_eventsMap = {
-				{START_SHORT, &ContextMachine::startShort},
-				{START_LONG,  &ContextMachine::startLong},
-				{RESET_LONG,  &ContextMachine::resetLong},
-				{RESET_SHORT,  &ContextMachine::resetShort},
-				{STOP_SHORT,  &ContextMachine::stopShort},
-				{CALIBRATION,  &ContextMachine::calibration},
-				{ERROR_ITEM_LOST,  &ContextMachine::errorItemLost},
-				{ERROR_UNEXPECTED_EVENT,  &ContextMachine::errorUnexpectedEvent},
-				{ERROR_SWITCHED_ITEM,  &ContextMachine::errorSwitchedItem},
-				{ERROR_SORTING,  &ContextMachine::errorSorting},
-				{ERROR_STUCK_ITEM,  &ContextMachine::errorStuckItem},
-				{ERROR_TOO_HIGH,  &ContextMachine::errorTooHigh},
-				{CONNECTION_LOST,  &ContextMachine::connectionLost},
-				{CONNECTION_EST,  &ContextMachine::connectionEst},
-				{E_STOP,  &ContextMachine::intEstop},
-				{EXT_ESTOP,  &ContextMachine::extEstop},
-				{EXT_ESTOP_RESET,  &ContextMachine::extEstopReset},
-				{STD_TIMER_EXPIRED, &ContextMachine::timerEvent}
+				{E_STOP_CLR, &ContextItemHandoverFestoTwo::estopClear},
+				{RESET_MACHINE,  &ContextItemHandoverFestoTwo::resetMachine},
+				{LEAVING_MSG,  &ContextItemHandoverFestoTwo::leavingMsg},
+				{LB1,  &ContextItemHandoverFestoTwo::lb1},
+				{EXT_MTR_SPD_CHANGE,  &ContextItemHandoverFestoTwo::extMtrSpdChange},
+				{EXT_ITEM_DATA,  &ContextItemHandoverFestoTwo::extItemData},
+				{ERROR_CLR,  &ContextItemHandoverFestoTwo::errorClr},
+				{ERROR_VALIDATE_DISTANCE,  &ContextItemHandoverFestoTwo::errorValidateDistance},
+				{ERROR_ITEM_LOST,  &ContextItemHandoverFestoTwo::errorItemLost},
+				{ERROR_UNEXPECTED_EVENT,  &ContextItemHandoverFestoTwo::errorUnexpectedEvent},
+				{ERROR_SWITCHED_ITEM,  &ContextItemHandoverFestoTwo::errorSwitchedItem},
+				{ERROR_SORTING,  &ContextItemHandoverFestoTwo::errorSorting},
+				{ERROR_STUCK_ITEM,  &ContextItemHandoverFestoTwo::errorStuckItem},
+				{ERROR_TOO_HIGH,  &ContextItemHandoverFestoTwo::errorTooHigh}
 		};
-*/
+
 	std::thread m_fsmHandlingThread;
 
 	void fsmRoutine();

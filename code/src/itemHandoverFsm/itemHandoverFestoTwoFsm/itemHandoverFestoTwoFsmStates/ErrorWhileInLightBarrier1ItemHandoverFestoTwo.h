@@ -12,6 +12,7 @@
 
 class ErrorWhileInLightBarrier1ItemHandoverFestoTwo: public BaseStateItemHandoverFestoTwo {
 public:
+	void errorClr(uint32_t val) override;
 };
 
 #endif /* SRC_ITEMHANDOVERFSM_ITEMHANDOVERFESTOTWOFSM_ITEMHANDOVERFESTOTWOFSMSTATES_ERRORWHILEINLIGHTBARRIER1ITEMHANDOVERFESTOTWO_H_ */
