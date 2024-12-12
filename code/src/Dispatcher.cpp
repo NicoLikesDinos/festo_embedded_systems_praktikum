@@ -135,7 +135,7 @@ void Dispatcher::dispatchRoutine() {
 
         dispatchEvent(msg.code, msg.value.sival_int);
 
-		LOG("[Dispatcher] sent internal event " << (int)msg.code)
+		//LOG("[Dispatcher] sent internal event " << (int)msg.code)
     }
 }
 
@@ -237,7 +237,6 @@ void Dispatcher::dispatchEvent(int eventType, int value) {
 
 void Dispatcher::dispatchExtEvent(int eventType, int value) {
     int externalCoId = name_open(DISPATCHER_NAME_EXT_OTHER, NAME_FLAG_ATTACH_GLOBAL);
-
 	if (externalCoId < 0) {
 		std::cout << "[Dispatcher] Warning! " << DISPATCHER_NAME_EXT_OTHER << " could not be reached" << std::endl;
 		
@@ -256,5 +255,5 @@ void Dispatcher::dispatchExtEvent(int eventType, int value) {
 
 	MsgSendPulse(externalCoId, -1, eventType, value);
 	name_close(externalCoId);
-	LOG("[Dispatcher] sent external event")
+	//LOG("[Dispatcher] sent external event")
 }

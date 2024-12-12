@@ -73,7 +73,8 @@ bool receiveAppPulse(int chid, void* pulse, int pulseSize, struct _msg_info* msg
 					ConnectDetach(msg->scoid);
 				}
 				else {
-					printf("[util:recieveAppPulse] unexpected system pulse. Name \"%s\" Code %d Value %d\n", sysPulseCodeToString(msg->code), msg->code, msg->value.sival_int);
+					// connection vom client geschlossen
+					//printf("[util:recieveAppPulse] unexpected system pulse. Name \"%s\" Code %d Value %d\n", sysPulseCodeToString(msg->code), msg->code, msg->value.sival_int);
 				}
 				continue;
 			}
