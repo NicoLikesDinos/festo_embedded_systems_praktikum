@@ -15,7 +15,7 @@
 
 
 class ActionsMachine {
-private:
+protected:
 	Timer *m_repeatingTimer;
 public:
 	SensorContextReferences m_references;

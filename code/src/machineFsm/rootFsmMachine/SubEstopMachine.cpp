@@ -78,7 +78,6 @@ void SubEstopMachine::resetShort(uint32_t val) {
 }
 
 void SubEstopMachine::timerEvent(uint32_t val) {
-
     TriggerProcessingState processingstate = subStateMachineEstop->timerEvent(val);
     handleDefaultExit(processingstate);
 }

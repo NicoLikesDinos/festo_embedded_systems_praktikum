@@ -74,7 +74,8 @@ bool ActionsMachine::checkCalibrationData(){
 }
 
 void ActionsMachine::setRepeatingTimer(){
-	m_repeatingTimer->set(m_handler->m_coid, REPEATING_TIMER_TIME_MS, REPEATING_TIMER_TIME_MS, STD_TIMER_EXPIRED, 0);
+	int coidHandler = m_handler->m_coid;
+	m_repeatingTimer->set(coidHandler, REPEATING_TIMER_TIME_MS, REPEATING_TIMER_TIME_MS, STD_TIMER_EXPIRED, 0);
 }
 
 

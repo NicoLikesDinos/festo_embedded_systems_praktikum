@@ -17,7 +17,7 @@ void SubCheckSensorsClear::entry(){
 }
 
 TriggerProcessingState SubCheckSensorsClear::timerEvent(uint32_t val){
-	if(val == action->allSensorsClear()){
+	if(action->allSensorsClear()){
 		leavingState();
 		action->stopRepeatingTimer();
 		action->setLampsWaitingEstopReset();
