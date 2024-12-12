@@ -146,3 +146,25 @@ bool writeCalibrationData() {
 
 	return true;
 }
+
+bool writeInvalidCalibrationData() {
+	mkdir(CALIBRATION_DATA_FOLDER_NAME, 0777);
+
+	std::ofstream calibrationFile(CALIBRATION_DATA_FILE_NAME);
+	if (!calibrationFile.is_open()) {
+		return false;
+	}
+
+	ConfigFileData data;
+	data.calibrationValid = false;
+	data.values = g_calibrationValues;
+
+	calibrationFile.write((char*)&data, sizeof(ConfigFileData));
+	if (!calibrationFile) {
+		return false;
+	}
+
+	calibrationFile.close();
+
+	return true;
+}

@@ -32,9 +32,9 @@ private:
     {STD_TIMER_EXPIRED, &ContextItem::timerEvent}
     };
 
-    void itemRoutine();
+    void itemRoutine(MotorContext *motorContext);
 public:
-    ItemFsmHandler();
+    ItemFsmHandler(MotorContext *motorContext);
     virtual ~ItemFsmHandler();
 };
 
