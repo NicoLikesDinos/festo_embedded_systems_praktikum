@@ -12,6 +12,8 @@
 
 class WaitingErrorAndItemToAnswerItemHandoverFestoTwo: public BaseStateItemHandoverFestoTwo {
 public:
+	void leavingMsg(uint32_t val) override;
+	void errorClr(uint32_t val) override;
 };
 
 #endif /* SRC_ITEMHANDOVERFSM_ITEMHANDOVERFESTOTWOFSM_ITEMHANDOVERFESTOTWOFSMSTATES_WAITINGERRORANDITEMTOANSWERITEMHANDOVERFESTOTWO_H_ */

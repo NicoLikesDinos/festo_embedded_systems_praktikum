@@ -6,8 +6,8 @@
  */
 
 #include "ActionsItemHandoverFestoTwo.h"
-
 #include "ItemHandoverFestoTwoFsmHandler.h"
+#include "ContextItemHandoverDataFestoTwo.h"
 
 ActionsItemHandoverFestoTwo::ActionsItemHandoverFestoTwo(ItemHandoverFestoTwoFsmHandler *handler) {
 	m_fsmHandler = handler;
@@ -21,11 +21,11 @@ void ActionsItemHandoverFestoTwo::send(int type, int value) {
 }
 
 void ActionsItemHandoverFestoTwo::syncBelt() {
-	// TODO
+	// TODO send(REQUEST_BELT_SPEED, presentFestoOneBeltSpeed);
 }
 
 void ActionsItemHandoverFestoTwo::stopSyncBelt() {
-	// TODO
+	send(REQUEST_BELT_SPEED, BeltSpeed::UNREGISTER);
 }
 
 void ActionsItemHandoverFestoTwo::setPotentialDistanceTimer() {

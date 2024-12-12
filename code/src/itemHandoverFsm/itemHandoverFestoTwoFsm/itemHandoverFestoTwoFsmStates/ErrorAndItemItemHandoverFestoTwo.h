@@ -12,6 +12,8 @@
 
 class ErrorAndItemItemHandoverFestoTwo: public BaseStateItemHandoverFestoTwo {
 public:
+	// External Triggers
+	void extItemData(uint32_t val) override;
 };
 
 #endif /* SRC_ITEMHANDOVERFSM_ITEMHANDOVERFESTOTWOFSM_ITEMHANDOVERFESTOTWOFSMSTATES_ERRORANDITEMITEMHANDOVERFESTOTWO_H_ */

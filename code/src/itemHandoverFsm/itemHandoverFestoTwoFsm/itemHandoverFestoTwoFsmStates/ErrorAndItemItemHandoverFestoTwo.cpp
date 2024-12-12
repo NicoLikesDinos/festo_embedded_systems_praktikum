@@ -6,3 +6,10 @@
  */
 
 #include "ErrorAndItemItemHandoverFestoTwo.h"
+#include "WaitingErrorAndItemToAnswerItemHandoverFestoTwo.h"
+
+void ErrorAndItemItemHandoverFestoTwo::extItemData(uint32_t val) {
+	leavingState();
+	new(this) WaitingErrorAndItemToAnswerItemHandoverFestoTwo;
+	enterByDefaultEntryPoint();
+}

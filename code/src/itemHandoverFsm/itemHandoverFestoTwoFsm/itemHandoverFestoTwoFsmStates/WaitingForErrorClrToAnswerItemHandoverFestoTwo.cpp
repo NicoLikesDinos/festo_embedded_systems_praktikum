@@ -6,4 +6,11 @@
  */
 
 #include "WaitingForErrorClrToAnswerItemHandoverFestoTwo.h"
+#include "WaitingForItemItemHandoverFestoTwo.h"
 
+void WaitingForErrorClrToAnswerItemHandoverFestoTwo::errorClr(uint32_t val){
+	leavingState();
+	action->send(EXT_ITEM_ACK);
+	new(this) WaitingForItemItemHandoverFestoTwo;
+	enterByDefaultEntryPoint();
+}
