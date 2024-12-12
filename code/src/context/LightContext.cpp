@@ -11,6 +11,7 @@
 
 #include "../Events.h"
 #include "LightContext.h"
+#include "../util.h"
 
 #define MILLISECONDS_500 500
 #define MILLISECONDS_1000 1000
@@ -185,6 +186,7 @@ void LightContext::runFlashSequence(LightColor color, FlashSequence seq) {
 
 
 void LightContext::lampsShowEstop() {
+	LOG("[LightContext] lampsShowEstop")
     turnOffAllLights();
 
 	FlashSequence seq = {200, 100, 500, 0};
@@ -192,12 +194,14 @@ void LightContext::lampsShowEstop() {
 }
 
 void LightContext::setLampsCheckSensorsClr() {
+	LOG("[LightContext] setLampsCheckSensorsClr")
     turnOffAllLights();
 
     m_actors->lightRedOn();
 }
 
 void LightContext::setLampsWaitingEstopReset() {
+	LOG("[LightContext] setLampsWaitingEstopReset")
     turnOffAllLights();
 
     m_actors->lightRedOn();
@@ -205,12 +209,14 @@ void LightContext::setLampsWaitingEstopReset() {
 }
 
 void LightContext::setLampsEstopCleared() {
+	LOG("[LightContext] setLampsEstopCleared")
     turnOffAllLights();
 
     m_actors->lightGreenOn();
 }
 
 void LightContext::lampsShowWaitingFirstReset() {
+	LOG("[LightContext] lampsShowWaitingFirstReset")
     turnOffAllLights();
 
     m_actors->lampQ2On();
@@ -218,18 +224,21 @@ void LightContext::lampsShowWaitingFirstReset() {
 }
 
 void LightContext::lampsShowSolvedNoReset() {
+	LOG("[LightContext] lampsShowSolvedNoReset")
     turnOffAllLights();
 
     blinkLamp(LightColor::RED, MILLISECONDS_2000);
 }
 
 void LightContext::lampsShowWaitingErrorSolved() {
+	LOG("[LightContext] lampsShowWaitingErrorSolved")
     turnOffAllLights();
 
     m_actors->lightRedOn();
 }
 
 void LightContext::lampsShowWaitingResetContinue() {
+	LOG("[LightContext] lampsShowWaitingResetContinue")
     turnOffAllLights();
 
     m_actors->lightRedOn();
@@ -237,24 +246,28 @@ void LightContext::lampsShowWaitingResetContinue() {
 }
 
 void LightContext::lampsShowErrorClr() {
+	LOG("[LightContext] lampsShowErrorClr")
     turnOffAllLights();
 
     m_actors->lightGreenOn();
 }
 
 void LightContext::lampsShowConnectionLost() {
+	LOG("[LightContext] lampsShowConnectionLost")
     turnOffAllLights();
 
     blinkTwoLampsAlternating(LightColor::RED, LightColor::YELLOW, MILLISECONDS_500);
 }
 
 void LightContext::lampsShowCalibrationError() {
+	LOG("[LightContext] lampsShowCalibrationError")
     turnOffAllLights();
 
     blinkTwoLampsAlternating(LightColor::RED, LightColor::GREEN, MILLISECONDS_500);
 }
 
 void LightContext::lampsShowSlideFull() {
+	LOG("[LightContext] lampsShowSlideFull")
 	turnOffAllLights();
 
 	m_actors->lightGreenOn();
@@ -262,12 +275,14 @@ void LightContext::lampsShowSlideFull() {
 }
 
 void LightContext::lampsShowCalibrationRunning(){
+	LOG("[LightContext] lampsShowCalibrationRunning")
 	turnOffAllLights();
 
 	blinkLamp(LightColor::GREEN, MILLISECONDS_1000);
 }
 
 void LightContext::lampsShowCalibrationSyncing() {
+	LOG("[LightContext] lampsShowCalibrationSyncing")
 	turnOffAllLights();
 
     blinkTwoLamps(LightColor::RED, LightColor::YELLOW, MILLISECONDS_500);
