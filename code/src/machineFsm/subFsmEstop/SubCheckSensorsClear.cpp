@@ -13,6 +13,7 @@
 void SubCheckSensorsClear::entry(){
 	action->setLampsCheckSensorsClr();
 	action->setRepeatingTimer();
+	LOG("[SubCheckSensorsClear]::entry")
 }
 
 TriggerProcessingState SubCheckSensorsClear::timerEvent(uint32_t val){

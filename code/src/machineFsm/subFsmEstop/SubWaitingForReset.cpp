@@ -17,7 +17,7 @@ void SubWaitingForReset::entry(){
 
 TriggerProcessingState SubWaitingForReset::resetShort(uint32_t val){
 	leavingState();
-	action->send(EXT_ESTOP_RESET);
+	action->send(EXT_ESTOP_RESET, 0);
 	new(this) SubWaitingOtherMachineReset;
 	enterByDefaultEntryPoint();
 	return TriggerProcessingState::consumed;
