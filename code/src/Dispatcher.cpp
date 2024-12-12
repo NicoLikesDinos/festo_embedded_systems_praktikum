@@ -216,6 +216,14 @@ void Dispatcher::dispatchExtEvent(int eventType, int value) {
 	int externalCoId = name_open(DISPATCHER_NAME_EXT_OTHER, NAME_FLAG_ATTACH_GLOBAL);
 	if (externalCoId == -1) {
 		std::cout << "[Dispatcher] Warning! " << DISPATCHER_NAME_EXT_OTHER << " could not be reached" << std::endl;
+		name_close(externalCoId);
+		name_detach(m_extDispatchChannelIn, 0);
+	    m_extDispatchChannelIn = name_attach(NULL, DISPATCHER_NAME_EXT_OWN, NAME_FLAG_ATTACH_GLOBAL);
+	    if (m_extDispatchChannelIn == NULL) {
+	    	printf("[Dispatcher] Warning! External dispatcher not found!\n");
+	        //perror("m_extDispatchChannel");
+	        //exit(EXIT_FAILURE);
+	    }
 		return;
 	}
 
