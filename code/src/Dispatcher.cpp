@@ -25,7 +25,7 @@
 #define DISPATCHER_UNREGISTER_MESSAGE -1
 
 Dispatcher::Dispatcher() {
-    std::cout << "[Dispatcher] Starting..." << std::endl;
+    LOG("[Dispatcher] Starting...")
 
     m_dispatchChannel = name_attach(NULL, DISPATCHER_NAME, 0);
     if (m_dispatchChannel == NULL) {
@@ -38,7 +38,7 @@ Dispatcher::Dispatcher() {
         perror("[Dispatcher] Warning! External dispatcher not found!");
         //exit(EXIT_FAILURE);
     }
-	std::cout << "[Dispatcher] " << DISPATCHER_NAME_EXT_OWN << " created" << std::endl;
+	LOG("[Dispatcher] " << DISPATCHER_NAME_EXT_OWN << " created")
 
     m_subscribeChannel = name_attach(NULL, DISPATCHER_SUBSCRIBE, 0);
     if (m_subscribeChannel == NULL) {
