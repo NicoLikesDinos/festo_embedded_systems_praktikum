@@ -85,7 +85,6 @@ void Timer::set(int connectionId, int firstTimePeriodMS, int repeatingTimePeriod
 }
 
 void Timer::stop() {
-	LOG("TIMER DELETE !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!")
 	if (m_timerSetup) {
 		deleteTimer();
 	}
