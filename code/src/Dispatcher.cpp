@@ -60,6 +60,7 @@ Dispatcher::Dispatcher() {
 }
 
 Dispatcher::~Dispatcher() {
+	LOG("[Dispatcher] destructor")
 	// allen threads wird KILL_THREAD gesendet
 	int coid = name_open(DISPATCHER_NAME, 0);
 	if (coid != -1)
@@ -67,7 +68,7 @@ Dispatcher::~Dispatcher() {
 		MsgSendPulse(coid, -1, KILL_THREAD, 0);
 	}
 
-	coid = name_open(DISPATCHER_NAME_EXT_OWN, 0);
+	coid = name_open(DISPATCHER_NAME_EXT_OWN, NAME_FLAG_ATTACH_GLOBAL);
 	if (coid != -1)
 	{
 		MsgSendPulse(coid, -1, KILL_THREAD, 0);
@@ -158,7 +159,7 @@ void Dispatcher::subscriptionRoutine() {
         	return;
         }
 
-        std::cout << "[Dispatcher] sub" << std::endl;
+        std::cout << "[Dispatcher] sub " << (int)msg.code << std::endl;
 
         registerClient(msg.value.sival_int, msg.value.sival_int, msg.code);
 	 }
@@ -175,7 +176,7 @@ void Dispatcher::unsubscriptionRoutine() {
         	return;
         }
 
-        std::cout << "[Dispatcher] unsub" << std::endl;
+        std::cout << "[Dispatcher] unsub " << (int)msg.code << std::endl;
 
 		unregisterClient(msg.value.sival_int, msg.code);
 	 }
@@ -215,6 +216,14 @@ void Dispatcher::dispatchExtEvent(int eventType, int value) {
 	int externalCoId = name_open(DISPATCHER_NAME_EXT_OTHER, NAME_FLAG_ATTACH_GLOBAL);
 	if (externalCoId == -1) {
 		std::cout << "[Dispatcher] Warning! " << DISPATCHER_NAME_EXT_OTHER << " could not be reached" << std::endl;
+		name_close(externalCoId);
+		name_detach(m_extDispatchChannelIn, 0);
+	    m_extDispatchChannelIn = name_attach(NULL, DISPATCHER_NAME_EXT_OWN, NAME_FLAG_ATTACH_GLOBAL);
+	    if (m_extDispatchChannelIn == NULL) {
+	    	printf("[Dispatcher] Warning! External dispatcher not found!\n");
+	        //perror("m_extDispatchChannel");
+	        //exit(EXIT_FAILURE);
+	    }
 		return;
 	}
 

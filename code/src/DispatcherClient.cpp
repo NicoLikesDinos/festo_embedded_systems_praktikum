@@ -14,6 +14,7 @@
 #include <sys/dispatch.h>
 #include "Dispatcher.h"
 #include "Events.h"
+#include "util.h"
 
 DispatcherClient::DispatcherClient() {
     m_chanid = ChannelCreate(0);
@@ -30,6 +31,7 @@ DispatcherClient::DispatcherClient() {
 }
 
 DispatcherClient::~DispatcherClient() {
+	LOG("[DispatcherClient] destructior")
 	unsubscribeAll();
     ConnectDetach(m_coid);
     ConnectDetach(m_chanid);
@@ -93,9 +95,8 @@ void DispatcherClient::unsubscribe(int eventType) {
 }
 
 void DispatcherClient::unsubscribeAll() {
-    std::list<uint32_t>::reverse_iterator it;
-    for (it = m_subscribedEvents.rbegin(); it != m_subscribedEvents.rend(); it++) {
-    	unsubscribe(*it);
+    while(!m_subscribedEvents.empty()) {
+    	unsubscribe(*m_subscribedEvents.begin());
     }
 }
 

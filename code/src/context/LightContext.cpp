@@ -66,11 +66,11 @@ void LightContext::eventHandlingRoutine() {
 		if (event.type == KILL_THREAD) {
 			return;
 		}
-		if (LightSetting::START < event.type && event.type < LightSetting::END) {
+		if (LightSetting::START < event.value && event.value < LightSetting::END) {
 			if (m_lightHandlingThread.joinable()) {
 				m_lightHandlingThread.join();
 			}
-			m_lightHandlingThread = std::thread(m_setLight[event.type], this);
+			m_lightHandlingThread = std::thread(m_setLight[event.value], this);
             m_runningLightHandlingRoutine = true;
 		}else {
             perror("LightContext: Invalid light setting");
