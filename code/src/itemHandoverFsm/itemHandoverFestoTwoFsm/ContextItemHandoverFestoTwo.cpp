@@ -23,6 +23,10 @@ ContextItemHandoverFestoTwo::~ContextItemHandoverFestoTwo(){
     delete state;
 }
 
+void ContextItemHandoverFestoTwo::timerEvent(uint32_t val){
+    state->timerEvent(val);
+}
+
 void ContextItemHandoverFestoTwo::estopClear(uint32_t val){
     state->estopClear(val);
 }

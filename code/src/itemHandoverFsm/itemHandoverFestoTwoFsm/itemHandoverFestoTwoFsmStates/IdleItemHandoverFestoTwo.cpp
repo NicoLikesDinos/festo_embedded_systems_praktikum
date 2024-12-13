@@ -12,6 +12,7 @@
 void IdleItemHandoverFestoTwo::extItemData(uint32_t val){
 	leavingState();
 	// TODO save val data of item from Festo 1 in data class
+	data->startBeltCount = action->m_motorContext->getBeltCount();
 	action->send(EXT_ITEM_ACK);
 	new(this) WaitingForItemItemHandoverFestoTwo;
 	enterByDefaultEntryPoint();

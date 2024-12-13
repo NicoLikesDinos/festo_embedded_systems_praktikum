@@ -8,27 +8,30 @@
 #ifndef SRC_ITEMHANDOVERFSM_ITEMHANDOVERFESTOTWOFSM_ACTIONSITEMHANDOVERFESTOTWO_H_
 #define SRC_ITEMHANDOVERFSM_ITEMHANDOVERFESTOTWOFSM_ACTIONSITEMHANDOVERFESTOTWO_H_
 
+#include "../../DispatcherClient.h"
+#include "../../Timer.h"
+#include <iostream>
 #include "../../Events.h"
 #include "../../context/MotorContext.h"
-#include "../../DispatcherClient.h"
-#include <iostream>
+
 
 class ItemHandoverFestoTwoFsmHandler;
 
 class ActionsItemHandoverFestoTwo {
 public:
-	ActionsItemHandoverFestoTwo(ItemHandoverFestoTwoFsmHandler *handler);
+	ActionsItemHandoverFestoTwo(ItemHandoverFestoTwoFsmHandler *handler, MotorContext *motorContext);
     virtual ~ActionsItemHandoverFestoTwo();
+
+    DispatcherClient *m_fsmHandler;
+	Timer *m_timer;
+	MotorContext *m_motorContext;
 
     virtual void send(int type, int value = 0);
     virtual void syncBelt(BeltSpeed presentFestoOneBeltSpeed);
     virtual void stopSyncBelt();
-    virtual void setPotentialDistanceTimer();
+    virtual void setPotentialDistanceTimer(uint32_t ticksToGo, uint32_t ticksPerMS);
     virtual void deletePotentialDistanceTimer();
-    virtual void checkPotentialDistance();
-
-private:
-    DispatcherClient *m_fsmHandler;
+    virtual bool checkPotentialDistance();
 };
 
 #endif /* SRC_ITEMHANDOVERFSM_ITEMHANDOVERFESTOTWOFSM_ACTIONSITEMHANDOVERFESTOTWO_H_ */

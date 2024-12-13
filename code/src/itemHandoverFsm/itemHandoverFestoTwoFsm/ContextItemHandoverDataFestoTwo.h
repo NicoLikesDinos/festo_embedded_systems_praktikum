@@ -11,13 +11,16 @@
 #include "../../Events.h"
 
 class ContextItemHandoverDataFestoTwo {
+private:
+
 public:
 	ContextItemHandoverDataFestoTwo();
 	virtual ~ContextItemHandoverDataFestoTwo();
+
 	ErrorPayload errorPayload;
 	BeltSpeed presentFestoOneBeltSpeed = STOP;
-	// TODO Save data of item from Festo 1
-
+	uint32_t startBeltCount = 0;
+	// TODO Save data of item from Festo 1 received with EXT_ITEM_DATA during transition from IDLE to WaitingForItem
 };
 
 #endif /* SRC_ITEMHANDOVERFSM_ITEMHANDOVERFESTOTWOFSM_CONTEXTITEMHANDOVERDATAFESTOTWO_H_ */
