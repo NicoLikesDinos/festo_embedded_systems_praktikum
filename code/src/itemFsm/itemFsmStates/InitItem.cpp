@@ -14,7 +14,7 @@ void InitItem::entry(){
 
 void InitItem::lightBarrier1(uint32_t val){
     if(val == 1){
-        if(action->validateDistance()){//TODO: not implemented yet
+        if(action->validateDistance(data, g_calibrationValues.minDistAtLb1)){//TODO: not implemented yet
             leavingState();
             new(this) InLightBarrier1;
             enterByDefaultEntryPoint();
@@ -24,6 +24,3 @@ void InitItem::lightBarrier1(uint32_t val){
     }
 }
 
-void InitItem::timerEvent(uint32_t val) {
-
-}
