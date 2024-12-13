@@ -37,35 +37,43 @@ Calibrator::~Calibrator() {
 
 
 void Calibrator::CalibrationRoutine() {
+	LOG("[Calibrator] calibrator created")
+	subscribeEvents();
 	m_motorContext->setSpeedFast(FACTOR_BELTCOUNT);
 	m_motorContext->setSpeedSlow(FACTOR_BELTCOUNT);
-	heightCalibration();
 	bool fast = false;
 	bool slide = false;
 	bool last = false;
-	subscribeEvents();
+
 	while (m_running) {
 		DispatcherClient::Event event = listen();
-
+		LOG("[Calibrator] received event: "<< (int)event.type << " with val: " << (int)event.value)
 		if (event.type == KILL_THREAD) {
 			return;
 		}
 
 		if ((event.type == E_STOP)||(event.type == EXT_ESTOP)||(event.type == CONNECTION_LOST)){
-			m_running = false;
+			continue;
 		}
 
 		if(event.type == CALIBRATION && event.value == 1){
 			m_waitingForAnswer = true;
 			m_syncCalibrationThread = std::thread(&Calibrator::syncCalibration, this);
+			LOG("[CALIBRATOR] --- sync started")
 			//sendEvent(SET_LIGHT,LIGHT_CALIBRATION_SYNCING);
 		}
-		if(event.type == EXT_CALIBRATION){
+		if((event.type == EXT_CALIBRATION) && m_waitingForAnswer){
 			m_waitingForAnswer = false;
-			m_syncCalibrationThread.join();
+			if(m_syncCalibrationThread.joinable()){
+				m_syncCalibrationThread.join();
+			}
 			switch(m_cycle){
 			case 0:
 				writeInvalidCalibrationData();
+
+				//heightCalibration();
+				//TODO: muss wieder rein ^^
+
 				fast = true;
 				slide = false;
 				last = false;
@@ -190,8 +198,9 @@ void Calibrator::syncCalibration(){
 }
 
 void Calibrator::subscribeEvents(){
-	for(int ev: eventsToSubscribe){
+	for(int ev: eventsToSubscribeCalibrator){
 		subscribe(ev);
+		LOG("[Calibrator] sub on " << (int)ev)
 	}
 }
 
@@ -210,7 +219,6 @@ void Calibrator::calibrationFesto1Straight(CalibrationFesto1Straight *calibratio
 
 		if ((event.type == E_STOP)||(event.type == EXT_ESTOP)||(event.type == CONNECTION_LOST)){
 			estop = true;
-			m_running = false;
 		}
 
 		if(event.type == EXT_CALIBRATION){
@@ -293,7 +301,6 @@ void Calibrator::calibrationFesto2Straight(CalibrationFesto2Straight *calibratio
 
 		if ((event.type == E_STOP)||(event.type == EXT_ESTOP)||(event.type == CONNECTION_LOST)){
 			estop = true;
-			m_running = false;
 		}
 
 		if(event.type == EXT_CALIBRATION){
@@ -376,68 +383,69 @@ void Calibrator::calibrationFestoSorting(CalibrationFestoSorting *calibrationDat
 
 		if ((event.type == E_STOP)||(event.type == EXT_ESTOP)||(event.type == CONNECTION_LOST)){
 			estop = true;
-			m_running = false;
 		}
 
 		if(event.type == EXT_CALIBRATION){
 			continue;
 		}
+		else{
+			switch(event.type){
+			case LB1:
+				if((event.value == 0) && ((flags & (0x1 << SRT_LB1_FREE)) == 0 )){
+					calibrationData->lb1Free = m_motorContext->getBeltCount();
+					flags |= (0x1 << SRT_LB1_FREE);
+				}else if ((event.value == 1) && ((flags & (0x1 << SRT_LB1_DETECTED)) == 0 )){
+					calibrationData->lb1Detected = m_motorContext->getBeltCount();
+					flags |= (0x1 << SRT_LB1_DETECTED);
+				}
+				break;
 
-		switch(event.type){
-		case LB1:
-			if((event.value == 0) && ((flags & (0x1 << SRT_LB1_FREE)) == 0 )){
-				calibrationData->lb1Free = m_motorContext->getBeltCount();
-				flags |= (0x1 << SRT_LB1_FREE);
-			}else if ((event.value == 1) && ((flags & (0x1 << SRT_LB1_DETECTED)) == 0 )){
-				calibrationData->lb1Detected = m_motorContext->getBeltCount();
-				flags |= (0x1 << SRT_LB1_DETECTED);
+			case LB2:
+				if((event.value == 0) && ((flags & (0x1 << SRT_LB2_FREE)) == 0 )){
+					calibrationData->lb2Free = m_motorContext->getBeltCount();
+					flags |= (0x1 << SRT_LB2_FREE);
+				}else if ((event.value == 1) && ((flags & (0x1 << SRT_LB2_DETECTED)) == 0 )){
+					//Todo: send(sortOutItem)
+					calibrationData->lb2Detected = m_motorContext->getBeltCount();
+					flags |= (0x1 << SRT_LB2_DETECTED);
+				}
+				break;
+
+			case METAL:
+				if((event.value == 0) && ((flags & (0x1 << SRT_METAL_FREE)) == 0 )){
+					calibrationData->MetalFree = m_motorContext->getBeltCount();
+					flags |= (0x1 << SRT_METAL_FREE);
+				}else if ((event.value == 1) && ((flags & (0x1 << SRT_METAL_DETECTED)) == 0 )){
+					calibrationData->MetalDetected = m_motorContext->getBeltCount();
+					flags |= (0x1 << SRT_METAL_DETECTED);
+				}
+				break;
+
+			case HS_SAMPLE:
+				if((event.value == 0) && ((flags & (0x1 << SRT_HS_FREE)) == 0 )){
+					calibrationData->hsFree = m_motorContext->getBeltCount();
+					flags |= (0x1 << SRT_HS_FREE);
+				}else if ((event.value == 1) && ((flags & (0x1 << SRT_HS_DETECTED)) == 0 )){
+					calibrationData->hsDetected = m_motorContext->getBeltCount();
+					flags |= (0x1 << SRT_METAL_DETECTED);
+				}
+				break;
+
+			case LB4:
+				if((event.value == 0) && ((flags & (0x1 << SRT_LB4_FREE)) == 0 )){
+					calibrationData->lb4Free = m_motorContext->getBeltCount();
+					flags |= (0x1 << SRT_LB4_FREE);
+				}else if ((event.value == 1) && ((flags & (0x1 << SRT_LB4_DETECTED)) == 0 )){
+					calibrationData->lb4Detected = m_motorContext->getBeltCount();
+					flags |= (0x1 << SRT_LB4_DETECTED);
+				}
+				break;
+
+			default:
+				printf("got unexpected event while Calibration!! %d", event.type);
 			}
-			break;
-
-		case LB2:
-			if((event.value == 0) && ((flags & (0x1 << SRT_LB2_FREE)) == 0 )){
-				calibrationData->lb2Free = m_motorContext->getBeltCount();
-				flags |= (0x1 << SRT_LB2_FREE);
-			}else if ((event.value == 1) && ((flags & (0x1 << SRT_LB2_DETECTED)) == 0 )){
-				//Todo: send(sortOutItem)
-				calibrationData->lb2Detected = m_motorContext->getBeltCount();
-				flags |= (0x1 << SRT_LB2_DETECTED);
-			}
-			break;
-
-		case METAL:
-			if((event.value == 0) && ((flags & (0x1 << SRT_METAL_FREE)) == 0 )){
-				calibrationData->MetalFree = m_motorContext->getBeltCount();
-				flags |= (0x1 << SRT_METAL_FREE);
-			}else if ((event.value == 1) && ((flags & (0x1 << SRT_METAL_DETECTED)) == 0 )){
-				calibrationData->MetalDetected = m_motorContext->getBeltCount();
-				flags |= (0x1 << SRT_METAL_DETECTED);
-			}
-			break;
-
-		case HS_SAMPLE:
-			if((event.value == 0) && ((flags & (0x1 << SRT_HS_FREE)) == 0 )){
-				calibrationData->hsFree = m_motorContext->getBeltCount();
-				flags |= (0x1 << SRT_HS_FREE);
-			}else if ((event.value == 1) && ((flags & (0x1 << SRT_HS_DETECTED)) == 0 )){
-				calibrationData->hsDetected = m_motorContext->getBeltCount();
-				flags |= (0x1 << SRT_METAL_DETECTED);
-			}
-			break;
-
-		case LB4:
-			if((event.value == 0) && ((flags & (0x1 << SRT_LB4_FREE)) == 0 )){
-				calibrationData->lb4Free = m_motorContext->getBeltCount();
-				flags |= (0x1 << SRT_LB4_FREE);
-			}else if ((event.value == 1) && ((flags & (0x1 << SRT_LB4_DETECTED)) == 0 )){
-				calibrationData->lb4Detected = m_motorContext->getBeltCount();
-				flags |= (0x1 << SRT_LB4_DETECTED);
-			}
-			break;
-
-		default:
-			printf("got unexpected event while Calibration!!");
 		}
+
 	}
 }
 
@@ -460,7 +468,6 @@ void Calibrator::heightCalibration(){
 			cnt++;
 		}else if ((event.type == E_STOP)||(event.type == EXT_ESTOP)||(event.type == CONNECTION_LOST)){
 			estop = true;
-			m_running = false;
 		}
 	}
 	//wait for start button
@@ -469,14 +476,13 @@ void Calibrator::heightCalibration(){
 
 		if ((event.type == E_STOP)||(event.type == EXT_ESTOP)||(event.type == CONNECTION_LOST)){
 			estop = true;
-			m_running = false;
 		}
 	}
 	//take 100 samples with item
 	while((cnt < 100)&& !estop){
 		event = listen();
 		if(event.type == HS_SAMPLE){
-			if (cnt != 0){
+			if (cnt == 0){
 				m_itemHeight = event.value;
 			}else{
 				m_itemHeight = m_itemHeight + (int) ( (1.0/ (double)cnt) * (event.value - (int) m_itemHeight) );
@@ -484,10 +490,19 @@ void Calibrator::heightCalibration(){
 			cnt++;
 		}else if ((event.type == E_STOP)||(event.type == EXT_ESTOP)||(event.type == CONNECTION_LOST)){
 			estop = true;
-			m_running = false;
 		}
 	}
 	m_digitPerMillimeter = (m_beltHeight - m_itemHeight) / 21;
+
+	while((event.type != START_BUTTON)&& !estop){
+			event = listen();
+
+			if ((event.type == E_STOP)||(event.type == EXT_ESTOP)||(event.type == CONNECTION_LOST)){
+				estop = true;
+			}
+		}
+
+	printf("heightCalibration done");
 	//Todo: set height Values for public to use
 	//Todo: send HeightSensor calibration Value for belt
 

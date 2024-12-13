@@ -23,6 +23,7 @@
 #include "global.h"
 #include "util.h"
 
+#include "Calibrator.h"
 #include "machineFsm/MachineFsmHandler.h"
 #include "ConnectionDaemon/ConnectionDaemonHandler.h"
 #include "context/LightContext.h"
@@ -80,6 +81,12 @@ int main(int argc, char** argv) {
 
 		MachineFsmHandler machineFsmHandler(sensorContextReferences);
 		LOG("[Main] machineFsmHandler");
+
+		MotorContext motorContext;
+		LOG("[Main] motorContext");
+
+		Calibrator calibrator(& motorContext);
+		LOG("[Main] calibrator");
 
 		ConnectionDaemonHandler connectionDeamonHandler;
 		LOG("[Main] connectionDeamonHandler");
