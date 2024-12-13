@@ -24,3 +24,5 @@ void InitItem::lightBarrier1(uint32_t val){
     }
 }
 
+void InitItem::timerEvent(uint32_t val) {} // todo
+
