@@ -17,6 +17,7 @@
 #include "context/MotorContext.h"
 #include "context/ButtonContext.h"
 #include "context/SensorContext.h"
+#include "context/FlipperContext.h"
 #include "Item.h"
 #include "Timer.h"
 
@@ -68,6 +69,14 @@ int main(int argc, char** argv) {
 
 		g_actors = new Actors();
 		LOG("[Main] Actors");
+
+		FlipperContext flipperContext;
+		LOG("[Main] flipperContext");
+
+		// testing flipper. this will be in calibration //
+		DispatcherClient client;
+		client.sendEvent(CALIBRATE_FLIPPER, 0);
+		// flipper test done //
 
 		ButtonContext buttonContext;
 		LOG("[Main] buttonContext");

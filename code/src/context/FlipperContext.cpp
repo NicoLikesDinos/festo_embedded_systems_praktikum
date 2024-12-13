@@ -7,6 +7,7 @@
 
 #include "FlipperContext.h"
 #include "../Actors.h"
+#include "../util.h"
 
 #include <iostream>
 
@@ -69,6 +70,8 @@ void FlipperContext::calibrateFlipper() {
 	}
 
 	m_isPusher = event.value;
+
+	LOG("[FlipperContext] Machine has a " << (m_isPusher ? "pusher" : "flipper"))
 
 	unsubscribe(JUNCTION_SENSOR);
 
