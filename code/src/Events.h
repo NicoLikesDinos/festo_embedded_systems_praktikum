@@ -159,4 +159,13 @@ struct BeltSpeedMessage : public MessagePrototypePayload {
 	BeltSpeed speed;
 	
 };
+
+struct ItemPayload : public MessagePrototypePayload {
+	ItemPayload(uint16_t itemId, uint8_t itemType, uint8_t placeholder) :
+		itemId(itemId), itemType(itemType), placeholder(placeholder){
+		}
+	uint16_t itemId;
+	uint8_t itemType;
+	uint8_t placeholder;
+};
 #endif

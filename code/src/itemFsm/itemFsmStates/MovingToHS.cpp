@@ -12,34 +12,38 @@
 #define BELT_HEIGHT 6500
 
 void MovingToHS::entry() {
-    action->setPotentialDistanceTimer();
+    action->setPotentialDistanceTimer(data, g_calibrationValues.minDistAtHs);
 }
 void MovingToHS::exit() {
     action->deletePotentialDistanceTimer();
 }
 void MovingToHS::heightSensorSample(uint32_t val) {
     if(val != BELT_HEIGHT) { // TODO: BeltHeight not implemented yet
-        if(action->validateDistance()) { //TODO: validateDistance not implemented yet
+        if(action->validateDistance(data, g_calibrationValues.minDistAtHs)) { //TODO: validateDistance not implemented yet
             action->moveSlow(data->m_itemId);
-            leavingState();
             data->m_heightSensorSamples.push_back(val);//first height sensor sample
+            leavingState();
             new(this) SensingHeight;
             enterByDefaultEntryPoint();
         } else {
             action->send(ERROR_UNEXPECTED_EVENT);
+            leavingState();
+            new(this) MovingToHS;
+            enterByDefaultEntryPoint();
         }
     }
 }
 void MovingToHS::timerEvent(uint32_t val) {
-    if(action->checkPotentialDistance() == false) { //TODO: PotentialDistance not implemented yet
+    if(action->checkPotentialDistance(data, g_calibrationValues.maxDistAtHs) == false) { //TODO: PotentialDistance not implemented yet
         action->unregisterFromAll();
         action->send(ERROR_ITEM_LOST);
         action->send(LEAVING_MSG);
         leavingState();
         new(this) PseudoEndStateItem;//TODO: Question: is this needed?
-    } else if (action->checkPotentialDistance()) {
+        enterByDefaultEntryPoint();
+    } else if (action->checkPotentialDistance(data, g_calibrationValues.maxDistAtHs)) {
             leavingState();
-            new(this) SensingHeight;
+            new(this) MovingToHS;
             enterByDefaultEntryPoint();
     }
 }

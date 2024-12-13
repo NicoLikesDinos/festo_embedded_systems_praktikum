@@ -12,7 +12,7 @@
 
 void SensingHeight::heightSensorSample(uint32_t val) {
     if(val != BELT_HEIGHT) { // TODO: BeltHeight not implemented yet
-       action->addSample();
+       action->addSample(data, val);
     } else if (val == BELT_HEIGHT){
         action->unregisterAtHS();
         action->registerAtMD();

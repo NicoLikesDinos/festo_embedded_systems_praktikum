@@ -10,6 +10,7 @@
 
 #include "../ContextItemData.h"
 #include "../ActionsItem.h"
+#include "../../global.h"
 #include <iostream>
 
 class BaseStateItem {
