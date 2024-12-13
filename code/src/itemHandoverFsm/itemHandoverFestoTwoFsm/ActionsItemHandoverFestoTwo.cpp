@@ -7,7 +7,8 @@
 
 #include "ActionsItemHandoverFestoTwo.h"
 #include "ItemHandoverFestoTwoFsmHandler.h"
-#include "ContextItemHandoverDataFestoTwo.h"
+//#include "ContextItemHandoverDataFestoTwo.h"
+#include "../../global.h"
 
 ActionsItemHandoverFestoTwo::ActionsItemHandoverFestoTwo(ItemHandoverFestoTwoFsmHandler *handler) {
 	m_fsmHandler = handler;
@@ -17,11 +18,19 @@ ActionsItemHandoverFestoTwo::~ActionsItemHandoverFestoTwo() {
 }
 
 void ActionsItemHandoverFestoTwo::send(int type, int value) {
-	m_fsmHandler->sendEvent(type, value);
+	if (InternalEvent::INTERNAL_EVENT_START < type && type < ControlEvent::CONTROL_EVENT_END){
+		m_fsmHandler->sendEvent(type, value);
+	}else{
+		perror("ActionsItemHandoverFestoTwo::send: Invalid event type");
+	}
 }
 
-void ActionsItemHandoverFestoTwo::syncBelt() {
-	// TODO send(REQUEST_BELT_SPEED, presentFestoOneBeltSpeed);
+void ActionsItemHandoverFestoTwo::syncBelt(BeltSpeed presentFestoOneBeltSpeed) {
+	if (BeltSpeed::UNREGISTER <= presentFestoOneBeltSpeed && presentFestoOneBeltSpeed <= BeltSpeed::FAST){
+		send(REQUEST_BELT_SPEED, presentFestoOneBeltSpeed);
+	}else{
+		perror("ActionsItemHandoverFestoTwo::syncBelt: Invalid speed requested");
+	}
 }
 
 void ActionsItemHandoverFestoTwo::stopSyncBelt() {

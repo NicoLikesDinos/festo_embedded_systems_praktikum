@@ -9,7 +9,9 @@
 #define SRC_ITEMHANDOVERFSM_ITEMHANDOVERFESTOTWOFSM_ACTIONSITEMHANDOVERFESTOTWO_H_
 
 #include "../../Events.h"
+#include "../../context/MotorContext.h"
 #include "../../DispatcherClient.h"
+#include <iostream>
 
 class ItemHandoverFestoTwoFsmHandler;
 
@@ -19,7 +21,7 @@ public:
     virtual ~ActionsItemHandoverFestoTwo();
 
     virtual void send(int type, int value = 0);
-    virtual void syncBelt();
+    virtual void syncBelt(BeltSpeed presentFestoOneBeltSpeed);
     virtual void stopSyncBelt();
     virtual void setPotentialDistanceTimer();
     virtual void deletePotentialDistanceTimer();

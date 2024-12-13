@@ -512,7 +512,7 @@ void Calibrator::evalCalibrationData(){
 		g_calibrationValues.minDistMetal = festo1SlowSlide.MetalDetected - g_calibrationValues.differenceRail;
 		g_calibrationValues.minDistAtLb3 = festo1Slow.lb3Detected - festo1Slow.lb1Free;
 		g_calibrationValues.maxDistAtLb3 = g_calibrationValues.minDistAtLb3 + g_calibrationValues.differenceRail;
-		g_calibrationValues.itemLengt = festo1Slow.lb2Free - festo1Slow.lb2Detected;
+		g_calibrationValues.itemLength = festo1Slow.lb2Free - festo1Slow.lb2Detected;
 		g_calibrationValues.maxDistAtLb1 = 0;
 
 		uint32_t beltCountFast = festo1Fast.lb3Free - festo1Fast.lb1Free;
@@ -529,7 +529,7 @@ void Calibrator::evalCalibrationData(){
 		g_calibrationValues.minDistMetal = festo2SlowSlide.MetalDetected - g_calibrationValues.differenceRail;
 		g_calibrationValues.minDistAtLb3 = festo2Slow.lb3Detected - festo2Slow.lb1Free;
 		g_calibrationValues.maxDistAtLb3 = g_calibrationValues.minDistAtLb3 + g_calibrationValues.differenceRail;
-		g_calibrationValues.itemLengt = festo2Slow.lb2Free - festo2Slow.lb2Detected;
+		g_calibrationValues.itemLength = festo2Slow.lb2Free - festo2Slow.lb2Detected;
 		g_calibrationValues.maxDistAtLb1 = ((festo2Slow.lb1Detected - festo2Slow.lb3F1Detected) * TOLLERANCE_TRANSITION_PERCENT)/100 + (festo2Slow.lb1Detected - festo2Slow.lb3F1Detected);
 
 		uint32_t beltCountFast = festo2Fast.lb3Free - festo2Fast.lb1Free;
