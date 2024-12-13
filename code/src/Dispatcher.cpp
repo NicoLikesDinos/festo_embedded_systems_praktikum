@@ -112,7 +112,7 @@ Dispatcher::~Dispatcher() {
     name_detach(m_subscribeChannel, 0);
     name_detach(m_unsubscribeChannel, 0);
 
-    std::cout << "[Dispatcher] Destroyed" << std::endl;
+    LOG("[Dispatcher] Destroyed");
 }
 
 void Dispatcher::dispatchRoutine() {
@@ -123,7 +123,7 @@ void Dispatcher::dispatchRoutine() {
         }
 
         if (msg.code == KILL_THREAD) {
-            std::cout << "[Dispatcher] dispatchRoutine thread killed" << std::endl;
+            LOG("[Dispatcher] dispatchRoutine thread killed");
         	return;
         }
 
@@ -147,7 +147,7 @@ void Dispatcher::extDispatchRoutine() {
 		}
 
 		if (msg.code == KILL_THREAD) {
-			std::cout << "[Dispatcher] dispatchRoutine thread killed" << std::endl;
+			LOG("[Dispatcher] dispatchRoutine thread killed");
 			return;
 		}
 
@@ -166,7 +166,7 @@ void Dispatcher::extReceivingRoutine() {
         }
 
         if (msg.code == KILL_THREAD) {
-            std::cout << "[Dispatcher] extReceivingRoutine thread killed" << std::endl;
+            LOG("[Dispatcher] extReceivingRoutine thread killed");
         	return;
         }
 
@@ -211,7 +211,7 @@ void Dispatcher::registerClient(int scoid, int choid, int eventType) {
         m_clients.push_back({eventType, choid, scoid});
         //std::cout << "[Dispatcher] Client " << scoid << " für Event Typ " << event_type << " registriert." << std::endl;
     } else {
-        std::cout << "[Dispatcher] Maximum client count reached." << std::endl;
+        LOG("[Dispatcher] Maximum client count reached.");
     }
 }
 
@@ -238,14 +238,12 @@ void Dispatcher::dispatchEvent(int eventType, int value) {
 void Dispatcher::dispatchExtEvent(int eventType, int value) {
     int externalCoId = name_open(DISPATCHER_NAME_EXT_OTHER, NAME_FLAG_ATTACH_GLOBAL);
 	if (externalCoId < 0) {
-		std::cout << "[Dispatcher] Warning! " << DISPATCHER_NAME_EXT_OTHER << " could not be reached" << std::endl;
-		
-		//m_externalCoId = name_open(DISPATCHER_NAME_EXT_OTHER, NAME_FLAG_ATTACH_GLOBAL);
+		LOG("[Dispatcher] Warning! " << DISPATCHER_NAME_EXT_OTHER << " could not be reached");
 		
 		name_detach(m_extDispatchChannelIn, 0);
 	    m_extDispatchChannelIn = name_attach(NULL, DISPATCHER_NAME_EXT_OWN, NAME_FLAG_ATTACH_GLOBAL);	    
 	    if (m_extDispatchChannelIn == NULL) {
-	    	printf("[Dispatcher] Warning! External dispatcher not found!\n");
+	    	LOG("[Dispatcher] Warning! External dispatcher not found!");
 	    }
 	    
 		return;

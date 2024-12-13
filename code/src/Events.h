@@ -27,6 +27,7 @@ enum InternalEvent {
 	RESET_LONG,						// val: ignored
 	HS_SAMPLING_RATE,				// val: rate in Hz
 	HS_SAMPLE,						// val: ADC value
+	HS_RAW_DATA_MODE,				// val: 0 stop sending raw data - 1 start sending raw data
 	MESSAGE_INIT_PIECE,				// val: struct item values
 	END_SLIDE_MSG,					// val: item values
 	END_BELT_MSG,					// val: item values
@@ -158,5 +159,14 @@ struct BeltSpeedMessage : public MessagePrototypePayload {
 	uint16_t itemId;
 	BeltSpeed speed;
 	
+};
+
+struct ItemPayload : public MessagePrototypePayload {
+	ItemPayload(uint16_t itemId, uint8_t itemType, uint8_t placeholder) :
+		itemId(itemId), itemType(itemType), placeholder(placeholder){
+		}
+	uint16_t itemId;
+	uint8_t itemType;
+	uint8_t placeholder;
 };
 #endif

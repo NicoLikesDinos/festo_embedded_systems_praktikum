@@ -12,12 +12,16 @@
 #include "../context/SensorContext.h"
 #include "../ContextClient.h"
 #include "../context/MotorContext.h"
+#include "../Timer.h"
+#include "ContextItemData.h"
 
 class ActionsItem {
 public:
     
     ContextClient *m_handler;
     MotorContext *m_motorContext;
+	Timer *m_potentialDistanceTimer;
+
 //    int m_itemID;
 
     ActionsItem(ContextClient *handler, MotorContext *motorContext);
@@ -34,18 +38,17 @@ public:
     virtual void unregisterAtMD();
     virtual void registerAtHS();
     virtual void unregisterAtHS();
-    virtual bool validateDistance();
+    virtual bool validateDistance(ContextItemData *data, uint32_t minDistAtNextSensor);
     virtual void initItem();
     virtual void moveFast(uint16_t itemID);
     virtual void moveSlow(uint16_t itemID);
     virtual void unregisterAtMotor(uint16_t itemID);
-    virtual void setPotentialDistanceTimer();
+    virtual void setPotentialDistanceTimer(ContextItemData *data, uint32_t minDistAtNextSensor);
     virtual void deletePotentialDistanceTimer();
-    virtual bool checkPotentialDistance();
-    virtual void enterMetalValue();
-    virtual void timerEvent();
+    virtual bool checkPotentialDistance(ContextItemData *data, uint32_t maxDistAtNextSensor);
+    virtual void enterMetalValue(ContextItemData *data);
     virtual void unregisterFromAll();
-    virtual void addSample();
+    virtual void addSample(ContextItemData *data, uint32_t);
 
 };    
 

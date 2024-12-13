@@ -31,22 +31,8 @@
 #define LOG_FILE_NAME "Height_Log_"
 
 HeightSensor::HeightSensor()
-: m_height(0), m_shouldSend(0), m_beltMeasurementCount(0)
+: m_height(0), m_beltMeasurementCount(0), m_shouldSend(false), m_rawMode(false)
 {
-	m_chanID = ChannelCreate(0); // Create channel to receive interrupt pulse messages.
-	if (m_chanID < 0)
-	{
-		perror("[HeightSensor] Could not create a channel!\n");
-		exit(EXIT_FAILURE);
-	}
-
-	m_conID = ConnectAttach(0, 0, m_chanID, _NTO_SIDE_CHANNEL, 0); // Connect to channel.
-	if (m_conID < 0)
-	{
-		perror("[HeightSensor] Could not connect to channel!");
-		exit(EXIT_FAILURE);
-	}
-
 	createLogFile();
 
 	m_tsc = new TSCADC();
@@ -54,20 +40,6 @@ HeightSensor::HeightSensor()
 }
 
 HeightSensor::~HeightSensor() {
-	int detach_status = ConnectDetach(m_conID);
-	if (detach_status != EOK)
-	{
-		perror("[HeightSensor] Detaching channel failed!");
-		exit(EXIT_FAILURE);
-	}
-
-	int destroy_status = ChannelDestroy(m_chanID);
-	if (destroy_status != EOK)
-	{
-		perror("[HeightSensor] Destroying channel failed!");
-		exit(EXIT_FAILURE);
-	}
-
 	if (m_logFile.is_open()) {
 		m_logFile.close();
 	}
@@ -96,38 +68,33 @@ void HeightSensor::createLogFile() {
 	m_logFile.open(filePath.str());
 }
 
-void HeightSensor::receivingRoutine(int channelID, ADC* adc)
+void HeightSensor::receivingRoutine()
 {
 	ThreadCtl(_NTO_TCTL_IO, 0); // Request IO privileges for this thread.
-	bool receivingRunning = true;
 
 	printf("[HeightSensor] Message thread started.\n");
 
-	while (receivingRunning)
+	while (true)
 	{
-		_pulse msg;
-		if (!receiveAppPulse(channelID, &msg, sizeof(_pulse), nullptr)) {
-			continue;
-		}
+		Event event = listen();
 
-		if (msg.code == KILL_THREAD) {
-			receivingRunning = false;
-			continue;
+		if (event.type == KILL_THREAD) {
+			return;
 		}
-
-		if (msg.code == PULSE_ADC_SAMLING_DONE) {
-			printf("[HeightSensor] Value from adc with value %d!\n", msg.value);
-			sendHeight(msg.value.sival_int);
-			adc->sample();
+		else if (event.type == HS_RAW_DATA_MODE) {
+			m_rawMode = event.value;
+		}
+		else if (event.type == PULSE_ADC_SAMLING_DONE) {
+			printf("[HeightSensor] Value from adc with value %d!\n", event.value);
+			sendHeight(event.value);
+			m_adc->sample();
 		}
 	}
-
-	printf("[HeightSensor] Message thread stops...\n");
 }
 
 void HeightSensor::startMeasurement() {
-	m_adc->registerAdcISR(m_conID, PULSE_ADC_SAMLING_DONE);
-	m_receivingThread = std::thread(&HeightSensor::receivingRoutine, this, m_chanID, m_adc);
+	m_adc->registerAdcISR(m_coid, PULSE_ADC_SAMLING_DONE);
+	m_receivingThread = std::thread(&HeightSensor::receivingRoutine, this);
 
 	m_adc->sample();
 }
@@ -136,7 +103,7 @@ void HeightSensor::stopMeasurement() {
 	m_adc->adcDisable();
 	m_adc->unregisterAdcISR();
 
-	MsgSendPulse(m_conID, -1, KILL_THREAD, 0);
+	MsgSendPulse(m_coid, -1, KILL_THREAD, 0);
 	m_receivingThread.join();
 }
 
@@ -166,7 +133,7 @@ void HeightSensor::sendHeight(int digitalValue) {
 		}
 	}
 
-	if (m_shouldSend) {
+	if (m_shouldSend || m_rawMode) {
 		sendEvent(HS_SAMPLE, m_height);
 	}
 }
