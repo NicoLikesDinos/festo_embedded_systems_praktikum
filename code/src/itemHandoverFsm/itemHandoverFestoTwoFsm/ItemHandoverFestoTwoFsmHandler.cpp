@@ -7,7 +7,7 @@
 
 #include "ItemHandoverFestoTwoFsmHandler.h"
 
-ItemHandoverFestoTwoFsmHandler::ItemHandoverFestoTwoFsmHandler() {
+ItemHandoverFestoTwoFsmHandler::ItemHandoverFestoTwoFsmHandler(MotorContext *motorContext) : m_motorContext(motorContext) {
 	m_fsmHandlingThread = std::thread(&ItemHandoverFestoTwoFsmHandler::fsmRoutine, this);
 }
 
@@ -22,7 +22,7 @@ void ItemHandoverFestoTwoFsmHandler::fsmRoutine(){
 	}
 
 
-	ActionsItemHandoverFestoTwo *actions = new ActionsItemHandoverFestoTwo(this);
+	ActionsItemHandoverFestoTwo *actions = new ActionsItemHandoverFestoTwo(this, m_motorContext);
 	ContextItemHandoverFestoTwo fsmItemHandoverFestoTwo(actions);
 	while(true){
 		DispatcherClient::Event event = listen();

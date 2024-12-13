@@ -23,6 +23,7 @@ public:
     virtual ~ContextItemHandoverFestoTwo();
 
     // Internal Triggers
+    void timerEvent(uint32_t val);
     void estopClear(uint32_t val);
     void resetMachine(uint32_t val);
     void leavingMsg(uint32_t val);

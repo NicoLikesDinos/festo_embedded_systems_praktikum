@@ -15,4 +15,3 @@ ContextItemHandoverDataFestoTwo::ContextItemHandoverDataFestoTwo() {
 ContextItemHandoverDataFestoTwo::~ContextItemHandoverDataFestoTwo() {
 	// TODO Auto-generated destructor stub
 }
-

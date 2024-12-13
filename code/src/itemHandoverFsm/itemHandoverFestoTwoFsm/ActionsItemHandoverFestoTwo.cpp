@@ -7,35 +7,53 @@
 
 #include "ActionsItemHandoverFestoTwo.h"
 #include "ItemHandoverFestoTwoFsmHandler.h"
-#include "ContextItemHandoverDataFestoTwo.h"
+//#include "ContextItemHandoverDataFestoTwo.h"
+#include "../../global.h"
 
-ActionsItemHandoverFestoTwo::ActionsItemHandoverFestoTwo(ItemHandoverFestoTwoFsmHandler *handler) {
+ActionsItemHandoverFestoTwo::ActionsItemHandoverFestoTwo(ItemHandoverFestoTwoFsmHandler *handler, MotorContext *motorContext) {
 	m_fsmHandler = handler;
+	m_motorContext = motorContext;
+	m_timer = new Timer();
 }
 
 ActionsItemHandoverFestoTwo::~ActionsItemHandoverFestoTwo() {
+	delete(m_timer);
 }
 
 void ActionsItemHandoverFestoTwo::send(int type, int value) {
-	m_fsmHandler->sendEvent(type, value);
+	if (InternalEvent::INTERNAL_EVENT_START < type && type < ControlEvent::CONTROL_EVENT_END){
+		m_fsmHandler->sendEvent(type, value);
+	}else{
+		perror("ActionsItemHandoverFestoTwo::send: Invalid event type");
+	}
 }
 
-void ActionsItemHandoverFestoTwo::syncBelt() {
-	// TODO send(REQUEST_BELT_SPEED, presentFestoOneBeltSpeed);
+void ActionsItemHandoverFestoTwo::syncBelt(BeltSpeed presentFestoOneBeltSpeed) {
+	if (BeltSpeed::UNREGISTER <= presentFestoOneBeltSpeed && presentFestoOneBeltSpeed <= BeltSpeed::FAST){
+		send(REQUEST_BELT_SPEED, presentFestoOneBeltSpeed);
+	}else{
+		perror("ActionsItemHandoverFestoTwo::syncBelt: Invalid speed requested");
+	}
 }
 
 void ActionsItemHandoverFestoTwo::stopSyncBelt() {
 	send(REQUEST_BELT_SPEED, BeltSpeed::UNREGISTER);
 }
 
-void ActionsItemHandoverFestoTwo::setPotentialDistanceTimer() {
-	// TODO
+void ActionsItemHandoverFestoTwo::setPotentialDistanceTimer(uint32_t ticksToGo, uint32_t ticksPerMS) {
+	int coidHandler = m_fsmHandler->m_coid;
+	if (ticksToGo >= 0){
+		m_timer->set(coidHandler, (ticksToGo/ticksPerMS), -1);
+	}else{
+		perror("ActionsItemHandoverFestoTwo::setPotentialDistanceTimer: Negative value received");
+	}
 }
 
 void ActionsItemHandoverFestoTwo::deletePotentialDistanceTimer() {
-	// TODO
+	m_timer->stop();
 }
 
-void ActionsItemHandoverFestoTwo::checkPotentialDistance() {
+bool ActionsItemHandoverFestoTwo::checkPotentialDistance() {
 	// TODO
+	return true;
 }

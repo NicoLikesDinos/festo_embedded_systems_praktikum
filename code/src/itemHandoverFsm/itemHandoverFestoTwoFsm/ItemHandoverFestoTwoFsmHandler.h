@@ -10,16 +10,19 @@
 
 #include <thread>
 #include "../../DispatcherClient.h"
+#include "../../Context/MotorContext.h"
 #include <map>
 #include "ActionsItemHandoverFestoTwo.h"
 #include "ContextItemHandoverFestoTwo.h"
 
 class ItemHandoverFestoTwoFsmHandler : public DispatcherClient {
 public:
-	ItemHandoverFestoTwoFsmHandler();
+	ItemHandoverFestoTwoFsmHandler(MotorContext *motorContext);
 	virtual ~ItemHandoverFestoTwoFsmHandler();
 private:
 	typedef void (ContextItemHandoverFestoTwo::* fmptr) (uint32_t val);
+
+	MotorContext *m_motorContext = nullptr;
 
 	std::map<int,fmptr> m_eventsMap = {
 				{E_STOP_CLR, &ContextItemHandoverFestoTwo::estopClear},
