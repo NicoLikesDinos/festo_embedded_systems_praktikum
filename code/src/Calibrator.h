@@ -99,23 +99,6 @@ enum sortingEvents{
 	SRT_METAL_FREE,
 };
 
-int eventsToSubscribe [] = {
-		LB1,
-		LB2,
-		LB3,
-		LB4,
-		METAL,
-		EXT_LB1,
-		EXT_LB3,
-		CALIBRATION,
-		EXT_CALIBRATION,
-		E_STOP,
-		EXT_ESTOP,
-		CONNECTION_LOST,
-		KILL_THREAD,
-		START_SHORT,
-		HS_SAMPLE
-};
 
 class Calibrator: public DispatcherClient {
 public:
@@ -156,6 +139,24 @@ private:
 	void heightCalibration();
 	void pusherFlipper();
 	void subscribeEvents();
+
+	int eventsToSubscribeCalibrator [15] = {
+			LB1,
+			LB2,
+			LB3,
+			LB4,
+			METAL,
+			EXT_LB1,
+			EXT_LB3,
+			CALIBRATION,
+			EXT_CALIBRATION,
+			E_STOP,
+			EXT_ESTOP,
+			CONNECTION_LOST,
+			KILL_THREAD,
+			START_SHORT,
+			HS_SAMPLE
+	};
 };
 
 #endif /* SRC_CALIBRATOR_H_ */

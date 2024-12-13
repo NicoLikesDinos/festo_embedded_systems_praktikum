@@ -12,6 +12,8 @@
 #include <iostream>
 #include <chrono>
 
+#define OWN_REQUEST 0xAFFE //for E-STOP / Connection Lost
+
 MotorContext::MotorContext() : m_speed(STOP), m_speedFast(0), m_speedSlow(0), m_distance(0), m_running(true) {
 	m_motorHandlingThread = std::thread(&MotorContext::motorHandlingRoutine, this);
 	m_motorTickThread = std::thread(&MotorContext::motorTickRoutine, this);
@@ -79,11 +81,23 @@ void MotorContext::setMotorSpeed() {
 
 void MotorContext::motorHandlingRoutine() {
 	subscribe(REQUEST_BELT_SPEED);
+	subscribe(E_STOP);
+	subscribe(EXT_ESTOP);
+	subscribe(CONNECTION_LOST);
+	subscribe(RESET_MACHINE);
+	subscribe(E_STOP_CLR);
 	while (m_running) {
 		DispatcherClient::Event event = listen();
 
 		if (event.type == KILL_THREAD) {
 			return;
+		}
+
+		if ((event.type == E_STOP) | (event.type == EXT_ESTOP) | (event.type == CONNECTION_LOST)){
+			estopConLost();
+		}
+		if(event.type == E_STOP_CLR){
+			m_requests[STOP].clear();
 		}
 
 		if (event.type == REQUEST_BELT_SPEED) {
@@ -118,6 +132,16 @@ void MotorContext::motorTickRoutine() {
 			break;
 		}
 	}
+}
+
+void MotorContext::estopConLost(){
+	g_actors->driveStop();
+	sendEvent(MOTOR_SPEED_CHANGE, BeltSpeed::STOP);
+
+	m_requests[FAST].clear();
+	m_requests[SLOW].clear();
+	m_requests[STOP].clear();
+	m_requests[STOP].push_back(OWN_REQUEST);
 }
 
 uint32_t MotorContext::getBeltCount(){

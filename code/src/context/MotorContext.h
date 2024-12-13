@@ -62,6 +62,7 @@ private:
 	void setMotorSpeed();
 	void motorHandlingRoutine();
 	void motorTickRoutine();
+	void estopConLost();
 };
 
 
