@@ -100,21 +100,21 @@ enum sortingEvents{
 };
 
 int eventsToSubscribe [] = {
-		LB1,
-		LB2,
-		LB3,
-		LB4,
-		METAL,
-		EXT_LB1,
-		EXT_LB3,
-		CALIBRATION,
-		EXT_CALIBRATION,
-		E_STOP,
-		EXT_ESTOP,
-		CONNECTION_LOST,
-		KILL_THREAD,
-		START_SHORT,
-		HS_SAMPLE
+	LB1,
+	LB2,
+	LB3,
+	LB4,
+	METAL,
+	EXT_LB1,
+	EXT_LB3,
+	CALIBRATION,
+	EXT_CALIBRATION,
+	E_STOP,
+	EXT_ESTOP,
+	CONNECTION_LOST,
+	KILL_THREAD,
+	START_SHORT,
+	HS_SAMPLE
 };
 
 class Calibrator: public DispatcherClient {
