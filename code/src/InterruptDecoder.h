@@ -26,10 +26,10 @@ class InterruptDecoder:DispatcherClient {
 public:
 	InterruptDecoder();
 	virtual ~InterruptDecoder();
-	int initInerruptDecoder();
-	int runInterruptDecoder();
 
 private:
+	int initInerruptDecoder();
+	int runInterruptDecoder();
 	void handleEvents(void);
 	void handleInterrupt(void);
 

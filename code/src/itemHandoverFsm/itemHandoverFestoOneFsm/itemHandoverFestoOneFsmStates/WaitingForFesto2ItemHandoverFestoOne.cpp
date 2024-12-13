@@ -11,7 +11,7 @@
 #include "WaitingForFesto2ItemHandoverFestoOne.h"
 
 void WaitingForFesto2ItemHandoverFestoOne::entry(){
-	action->send(REQUEST_BELT_SPEED, BeltSpeed::STOP);
+	action->send(REQUEST_BELT_SPEED, BeltSpeedMessage::STOP);
 }
 
 void WaitingForFesto2ItemHandoverFestoOne::estopClear(uint32_t val){
@@ -28,7 +28,7 @@ void WaitingForFesto2ItemHandoverFestoOne::resetMachine(uint32_t val){
 
 void WaitingForFesto2ItemHandoverFestoOne::extSyncBeltCont(uint32_t val){
 	leavingState();
-	action->send(REQUEST_BELT_SPEED, BeltSpeed::FAST);
+	action->send(REQUEST_BELT_SPEED, BeltSpeedMessage::FAST);
 	new(this) PublishSpeedItemHandoverFestoOne;
 	enterByDefaultEntryPoint();
 }

@@ -27,7 +27,7 @@ public:
 	MotorContext *m_motorContext;
 
     virtual void send(int type, int value = 0);
-    virtual void syncBelt(BeltSpeed presentFestoOneBeltSpeed);
+    virtual void syncBelt(BeltSpeedMessage::BeltSpeed presentFestoOneBeltSpeed);
     virtual void stopSyncBelt();
     virtual void setPotentialDistanceTimer(uint32_t ticksToGo, uint32_t ticksPerMS);
     virtual void deletePotentialDistanceTimer();

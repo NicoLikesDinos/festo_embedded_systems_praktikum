@@ -28,8 +28,8 @@ void ActionsItemHandoverFestoTwo::send(int type, int value) {
 	}
 }
 
-void ActionsItemHandoverFestoTwo::syncBelt(BeltSpeed presentFestoOneBeltSpeed) {
-	if (BeltSpeed::UNREGISTER <= presentFestoOneBeltSpeed && presentFestoOneBeltSpeed <= BeltSpeed::FAST){
+void ActionsItemHandoverFestoTwo::syncBelt(BeltSpeedMessage::BeltSpeed presentFestoOneBeltSpeed) {
+	if (BeltSpeedMessage::UNREGISTER <= presentFestoOneBeltSpeed && presentFestoOneBeltSpeed <= BeltSpeedMessage::FAST){
 		send(REQUEST_BELT_SPEED, presentFestoOneBeltSpeed);
 	}else{
 		perror("ActionsItemHandoverFestoTwo::syncBelt: Invalid speed requested");
@@ -37,7 +37,7 @@ void ActionsItemHandoverFestoTwo::syncBelt(BeltSpeed presentFestoOneBeltSpeed) {
 }
 
 void ActionsItemHandoverFestoTwo::stopSyncBelt() {
-	send(REQUEST_BELT_SPEED, BeltSpeed::UNREGISTER);
+	send(REQUEST_BELT_SPEED, BeltSpeedMessage::UNREGISTER);
 }
 
 void ActionsItemHandoverFestoTwo::setPotentialDistanceTimer(uint32_t ticksToGo, uint32_t ticksPerMS) {

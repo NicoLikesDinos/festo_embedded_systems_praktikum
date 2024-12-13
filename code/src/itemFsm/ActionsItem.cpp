@@ -53,15 +53,15 @@ void ActionsItem::unregisterAtHS() {
     m_handler->unsubscribeContext("HS");
 }
 void ActionsItem::moveFast(uint16_t itemID) {
-    BeltSpeedMessage payload = {itemID, FAST};
+    BeltSpeedMessage payload = {itemID, BeltSpeedMessage::FAST};
     m_handler->sendEvent(REQUEST_BELT_SPEED, payload);
 }
 void ActionsItem::moveSlow(uint16_t itemID) {
-    BeltSpeedMessage payload = {itemID, SLOW};
+    BeltSpeedMessage payload = {itemID, BeltSpeedMessage::SLOW};
     m_handler->sendEvent(REQUEST_BELT_SPEED, payload);
 }
 void ActionsItem::unregisterAtMotor(uint16_t itemID) {
-    BeltSpeedMessage payload = {itemID, UNREGISTER};
+    BeltSpeedMessage payload = {itemID, BeltSpeedMessage::UNREGISTER};
     m_handler->sendEvent(REQUEST_BELT_SPEED, payload);
 }
 void ActionsItem::setPotentialDistanceTimer(ContextItemData *data, uint32_t minDistAtNextSensor) {

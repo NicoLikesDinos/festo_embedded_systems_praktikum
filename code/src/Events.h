@@ -143,18 +143,16 @@ struct ErrorPayload : public MessagePrototypePayload {
 	Positions position;
 };
 
-
-enum BeltSpeed : uint16_t {
+struct BeltSpeedMessage : public MessagePrototypePayload {
+	enum BeltSpeed : uint16_t {
 		UNREGISTER = 0xFFFF,
 		STOP = 0,
 		SLOW = 1,
 		FAST = 2
-};
+	};
 
-struct BeltSpeedMessage : public MessagePrototypePayload {
-	BeltSpeedMessage(uint16_t itemId, BeltSpeed speed) :
-	itemId(itemId), speed(speed){
-	}
+	BeltSpeedMessage(uint16_t itemId, BeltSpeed speed)
+	: itemId(itemId), speed(speed) { }
 
 	uint16_t itemId;
 	BeltSpeed speed;
@@ -162,9 +160,9 @@ struct BeltSpeedMessage : public MessagePrototypePayload {
 };
 
 struct ItemPayload : public MessagePrototypePayload {
-	ItemPayload(uint16_t itemId, uint8_t itemType, uint8_t placeholder) :
-		itemId(itemId), itemType(itemType), placeholder(placeholder){
-		}
+	ItemPayload(uint16_t itemId, uint8_t itemType, uint8_t placeholder)
+	: itemId(itemId), itemType(itemType), placeholder(placeholder) { }
+
 	uint16_t itemId;
 	uint8_t itemType;
 	uint8_t placeholder;

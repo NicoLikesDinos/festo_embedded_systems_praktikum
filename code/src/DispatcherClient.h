@@ -19,11 +19,8 @@ public:
     	int value;
     };
 
-
     int m_coid;
     int m_chanid;
-
-    //virtual void handleEvents() = 0;
 
     Event listen();
     void sendEvent(Event event);

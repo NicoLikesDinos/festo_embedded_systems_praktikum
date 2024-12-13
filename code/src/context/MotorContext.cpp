@@ -14,7 +14,7 @@
 
 #define OWN_REQUEST 0xAFFE //for E-STOP / Connection Lost
 
-MotorContext::MotorContext() : m_speed(STOP), m_speedFast(0), m_speedSlow(0), m_distance(0), m_running(true) {
+MotorContext::MotorContext() : m_speed(BeltSpeedMessage::STOP), m_speedFast(0), m_speedSlow(0), m_distance(0), m_running(true) {
 	m_motorHandlingThread = std::thread(&MotorContext::motorHandlingRoutine, this);
 	m_motorTickThread = std::thread(&MotorContext::motorTickRoutine, this);
 }
@@ -51,31 +51,31 @@ void MotorContext::unregisterItem(uint16_t itemId) {
 
 void MotorContext::registerItem(const BeltSpeedMessage& message) {
 	unregisterItem(message.itemId);
-	if (message.speed >= STOP && message.speed <= FAST) {
+	if (message.speed >= BeltSpeedMessage::STOP && message.speed <= BeltSpeedMessage::FAST) {
 		m_requests[message.speed].push_back(message.itemId);
 	}
 }
 
 void MotorContext::setMotorSpeed() {
-	if (!m_requests[STOP].empty()) {
-		m_speed = STOP;
+	if (!m_requests[BeltSpeedMessage::STOP].empty()) {
+		m_speed = BeltSpeedMessage::STOP;
 		g_actors->driveStop();
-		sendEvent(MOTOR_SPEED_CHANGE, BeltSpeed::STOP);
+		sendEvent(MOTOR_SPEED_CHANGE, BeltSpeedMessage::STOP);
 	}
-	else if (!m_requests[SLOW].empty()) {
-		m_speed = SLOW;
+	else if (!m_requests[BeltSpeedMessage::SLOW].empty()) {
+		m_speed = BeltSpeedMessage::SLOW;
 		g_actors->driveForwardSlow();
-		sendEvent(MOTOR_SPEED_CHANGE, BeltSpeed::SLOW);
+		sendEvent(MOTOR_SPEED_CHANGE, BeltSpeedMessage::SLOW);
 	}
-	else if (!m_requests[FAST].empty()) {
-		m_speed = FAST;
+	else if (!m_requests[BeltSpeedMessage::FAST].empty()) {
+		m_speed = BeltSpeedMessage::FAST;
 		g_actors->driveForward();
-		sendEvent(MOTOR_SPEED_CHANGE, BeltSpeed::FAST);
+		sendEvent(MOTOR_SPEED_CHANGE, BeltSpeedMessage::FAST);
 	}
 	else {
-		m_speed = BeltSpeed::STOP;
+		m_speed = BeltSpeedMessage::STOP;
 		g_actors->driveStop();
-		sendEvent(MOTOR_SPEED_CHANGE, BeltSpeed::STOP);
+		sendEvent(MOTOR_SPEED_CHANGE, BeltSpeedMessage::STOP);
 	}
 }
 
@@ -97,12 +97,12 @@ void MotorContext::motorHandlingRoutine() {
 			estopConLost();
 		}
 		if(event.type == E_STOP_CLR){
-			m_requests[STOP].clear();
+			m_requests[BeltSpeedMessage::STOP].clear();
 		}
 
 		if (event.type == REQUEST_BELT_SPEED) {
 			BeltSpeedMessage* message = (BeltSpeedMessage*)&event.value;
-			if (message->speed == UNREGISTER) {
+			if (message->speed == BeltSpeedMessage::UNREGISTER) {
 				unregisterItem(message->itemId);
 			}
 			else {
@@ -122,10 +122,10 @@ void MotorContext::motorTickRoutine() {
 		startTime = stopTime;
 
 		switch (m_speed) {
-		case SLOW:
+		case BeltSpeedMessage::SLOW:
 			m_distance += m_speedSlow * periode;
 			break;
-		case FAST:
+		case BeltSpeedMessage::FAST:
 			m_distance += m_speedFast * periode;
 			break;
 		default:
@@ -136,12 +136,12 @@ void MotorContext::motorTickRoutine() {
 
 void MotorContext::estopConLost(){
 	g_actors->driveStop();
-	sendEvent(MOTOR_SPEED_CHANGE, BeltSpeed::STOP);
+	sendEvent(MOTOR_SPEED_CHANGE, BeltSpeedMessage::STOP);
 
-	m_requests[FAST].clear();
-	m_requests[SLOW].clear();
-	m_requests[STOP].clear();
-	m_requests[STOP].push_back(OWN_REQUEST);
+	m_requests[BeltSpeedMessage::FAST].clear();
+	m_requests[BeltSpeedMessage::SLOW].clear();
+	m_requests[BeltSpeedMessage::STOP].clear();
+	m_requests[BeltSpeedMessage::STOP].push_back(OWN_REQUEST);
 }
 
 uint32_t MotorContext::getBeltCount(){

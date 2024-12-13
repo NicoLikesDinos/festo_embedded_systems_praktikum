@@ -72,7 +72,7 @@ void HeightSensor::receivingRoutine()
 {
 	ThreadCtl(_NTO_TCTL_IO, 0); // Request IO privileges for this thread.
 
-	printf("[HeightSensor] Message thread started.\n");
+	LOG("[HeightSensor] Message thread started.");
 
 	while (true)
 	{
@@ -85,7 +85,7 @@ void HeightSensor::receivingRoutine()
 			m_rawMode = event.value;
 		}
 		else if (event.type == PULSE_ADC_SAMLING_DONE) {
-			printf("[HeightSensor] Value from adc with value %d!\n", event.value);
+			LOG("[HeightSensor] Value from adc with value!\n" << event.value);
 			sendHeight(event.value);
 			m_adc->sample();
 		}

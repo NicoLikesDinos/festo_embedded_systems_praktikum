@@ -31,21 +31,18 @@ DispatcherClient::DispatcherClient() {
 }
 
 DispatcherClient::~DispatcherClient() {
-	LOG("[DispatcherClient] destructior")
+	LOG("[DispatcherClient] destructor")
 	unsubscribeAll();
-    ConnectDetach(m_coid);
-    ConnectDetach(m_chanid);
+	ConnectDetach(m_coid);
+	ConnectDetach(m_chanid);
 }
 
 DispatcherClient::Event DispatcherClient::listen() {
     _pulse msg;
-
-    if (MsgReceivePulse(m_chanid, &msg, sizeof(_pulse), nullptr) < 0) {
+    if (!receiveAppPulse(m_chanid, &msg, sizeof(_pulse), nullptr)) {
         perror("[DispatcherClient] MsgReceive");
         exit(EXIT_FAILURE);
     }
-
-    //std::cout << "[DispatcherClient] Empfangenes Event " << (int)msg.code << " Wert " << msg.value.sival_int << std::endl;
 
     return { msg.code, msg.value.sival_int };
 }

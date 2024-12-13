@@ -18,7 +18,6 @@
 #include "context/ButtonContext.h"
 #include "context/SensorContext.h"
 #include "context/FlipperContext.h"
-#include "Item.h"
 #include "Timer.h"
 
 #include "global.h"
@@ -29,9 +28,11 @@
 #include "ConnectionDaemon/ConnectionDaemonHandler.h"
 #include "context/LightContext.h"
 
+#define USAGE "Usage %s -festo1 | -festo2\nEdit launch configuration -> Arguments: \"-festo1 | -festo2\"", argv[0]
+
 void handleMainArguments(int argc, char** argv) {
 	if (argc < 2) {
-		printf("Usage %s -festo1 | -festo2\nEdit launch configuration -> Arguments: \"-festo1 | -festo2\"", argv[0]);
+		printf(USAGE);
 		 exit(EXIT_FAILURE);
 	}
 	else if (strcmp(argv[1], "-festo1") == 0) {
@@ -47,7 +48,7 @@ void handleMainArguments(int argc, char** argv) {
 		system("gns -Q");
 	}
 	else {
-		printf("Usage %s -festo1 | -festo2 \nEdit launch configuration -> Arguments: \"-festo1 | -festo2\"", argv[0]);
+		printf(USAGE);
 		exit(EXIT_FAILURE);
 	}
 }
@@ -58,20 +59,16 @@ int main(int argc, char** argv) {
 		LOG("[Main] Hello World from FESTO_" << g_festoNumber << "!");
 
 		Dispatcher dispatcher;
-		LOG("[Main] dispatcher");
+		LOG("[Main] dispatcher created");
 
 		InterruptDecoder decoder;
-		LOG("[Main] decoder");
-		decoder.initInerruptDecoder();
-		LOG("[Main] initInerruptDecoder");
-		decoder.runInterruptDecoder();
-		LOG("[Main] runInterruptDecoder");
+		LOG("[Main] decoder created");
 
 		g_actors = new Actors();
-		LOG("[Main] Actors");
+		LOG("[Main] Actors created");
 
 		FlipperContext flipperContext;
-		LOG("[Main] flipperContext");
+		LOG("[Main] flipperContext created");
 
 		// testing flipper. this will be in calibration //
 		DispatcherClient client;
@@ -79,28 +76,28 @@ int main(int argc, char** argv) {
 		// flipper test done //
 
 		ButtonContext buttonContext;
-		LOG("[Main] buttonContext");
+		LOG("[Main] buttonContext created");
 
 		LightContext lightContext(g_actors);
-		LOG("[Main] lightContext");
+		LOG("[Main] lightContext created");
 
 		// todo initialize the sensor cotexts
 		SensorContextReferences sensorContextReferences;
-		LOG("[Main] sensorContextReferences");
+		LOG("[Main] sensorContextReferences created");
 
 		MachineFsmHandler machineFsmHandler(sensorContextReferences);
-		LOG("[Main] machineFsmHandler");
+		LOG("[Main] machineFsmHandler created");
 
 		MotorContext motorContext;
-		LOG("[Main] motorContext");
+		LOG("[Main] motorContext created");
 
 		Calibrator calibrator(& motorContext);
-		LOG("[Main] calibrator");
+		LOG("[Main] calibrator created");
 
 		ConnectionDaemonHandler connectionDeamonHandler;
-		LOG("[Main] connectionDeamonHandler");
+		LOG("[Main] connectionDeamonHandler created");
 
 		while (true) sleep(1);
 	}
-	LOG("[Main] ende");
+	LOG("[Main] end");
 }

@@ -25,8 +25,7 @@ public:
 	virtual ~MotorContext();
 
 /*
-	enum BeltSpeed : uint16_t {
-		UNREGISTER = 0xFFFF,
+	enum BeltSpeed : uint16_t {BeltSpeedMessage::UNREGISTER = 0xFFFF,
 		STOP = 0,
 		SLOW = 1,
 		FAST = 2
@@ -50,7 +49,7 @@ private:
 	std::thread m_motorHandlingThread;
 	std::thread m_motorTickThread;
 
-	BeltSpeed m_speed;
+	BeltSpeedMessage::BeltSpeed m_speed;
 	uint32_t m_speedFast; // distance per ms
 	uint32_t m_speedSlow;
 	uint32_t m_distance;
