@@ -16,6 +16,8 @@ void SubCheckSensorsClear::entry(){
 	LOG("[SubCheckSensorsClear]::entry")
 }
 
+//exit not modeled explicitly but is handled in all transitions
+
 TriggerProcessingState SubCheckSensorsClear::timerEvent(uint32_t val){
 	if(action->allSensorsClear()){
 		leavingState();
@@ -23,8 +25,9 @@ TriggerProcessingState SubCheckSensorsClear::timerEvent(uint32_t val){
 		action->setLampsWaitingEstopReset();
 		new(this) SubWaitingForReset;
 		enterByDefaultEntryPoint();
+		return TriggerProcessingState::consumed;
 	}
-	return TriggerProcessingState::consumed;
+	return TriggerProcessingState::pending;
 }
 
 TriggerProcessingState SubCheckSensorsClear::intEstop(uint32_t val){

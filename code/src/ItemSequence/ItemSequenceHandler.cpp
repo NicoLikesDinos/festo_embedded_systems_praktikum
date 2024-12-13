@@ -13,16 +13,17 @@
 
 ItemSequenceHandler::ItemSequenceHandler(int festoNumber) {
 	if(g_isFesto1){
-		m_itemSequence = new ItemSequenceFesto1(); //todo this übergeben damit send in aktionen
+		m_itemSequence = new ItemSequenceFesto1(this);
 	} else if(g_isFesto2){
-		m_itemSequence = new ItemSequenceFesto2();
+		m_itemSequence = new ItemSequenceFesto2(this);
 	} //else error
-
+	m_itemSequenceHandlerThread = std::thread(&ItemSequenceHandler::itemSequenceRoutine, this);
 }
 
 ItemSequenceHandler::~ItemSequenceHandler() {
-	kill();
 	delete m_itemSequence;
+	kill();
+	m_itemSequenceHandlerThread.join();
 }
 
 

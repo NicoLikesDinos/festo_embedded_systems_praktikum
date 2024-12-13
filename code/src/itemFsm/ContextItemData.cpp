@@ -8,7 +8,8 @@
 #include "ContextItemData.h"
 
 
-ContextItemData::ContextItemData() {
+ContextItemData::ContextItemData(MotorContext *motorContext, uint16_t itemID) :
+m_motorContext(motorContext), m_itemId(itemID), m_startBeltCount(BELT_COUNT_UNKOWN), m_metalValue(false){
 	// TODO Auto-generated constructor stub
 
 }

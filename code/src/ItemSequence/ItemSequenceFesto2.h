@@ -8,11 +8,16 @@
 #ifndef SRC_ITEMSEQUENCE_ITEMSEQUENCEFESTO2_H_
 #define SRC_ITEMSEQUENCE_ITEMSEQUENCEFESTO2_H_
 
-#include "ItemSequenceInterface.h"
+#include "ItemSequenceBase.h"
 
-class ItemSequenceFesto2 : public ItemSequenceInterface{
+class ItemSequenceFesto2 : public ItemSequenceBase{
 public:
-	ItemSequenceFesto2();
+
+	void processEventInRunning(int type, int value) override;
+	void processEventInError(int type, int value) override;
+	void processEventInErrorSortingRequest(int type, int value) override;
+
+	ItemSequenceFesto2(DispatcherClient *itemSequenceHandler);
 	virtual ~ItemSequenceFesto2();
 
 	void processEvent(DispatcherClient::Event event) override;

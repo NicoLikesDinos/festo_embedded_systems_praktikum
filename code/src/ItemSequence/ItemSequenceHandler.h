@@ -8,17 +8,17 @@
 #ifndef SRC_ITEMSEQUENCE_ITEMSEQUENCEHANDLER_H_
 #define SRC_ITEMSEQUENCE_ITEMSEQUENCEHANDLER_H_
 
-#include "ItemSequenceInterface.h"
 #include "../DispatcherClient.h"
 #include "../Events.h"
 #include <iostream>
 #include <thread>
+#include "ItemSequenceBase.h"
 
 
 class ItemSequenceHandler: public DispatcherClient {
 private:
 	std::thread m_itemSequenceHandlerThread;
-	ItemSequenceInterface *m_itemSequence;
+	ItemSequenceBase *m_itemSequence;
 	void itemSequenceRoutine();
 public:
 	ItemSequenceHandler(int festoNumber);

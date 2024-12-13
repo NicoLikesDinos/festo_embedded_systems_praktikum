@@ -16,10 +16,10 @@ class ContextItem {
 private:
     BaseStateItem *state; // current state of state machine
     ActionsItem *action;
-    ContextItemData data;
+    ContextItemData *data;
 
 public:
-    ContextItem(ActionsItem *shared_action);
+    ContextItem(ActionsItem *shared_action, MotorContext *motorContext, uint16_t itemID);
     virtual ~ContextItem();
 
     void lightBarrier1(uint32_t val);

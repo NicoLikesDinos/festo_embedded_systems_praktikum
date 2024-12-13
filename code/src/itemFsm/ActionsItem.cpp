@@ -11,6 +11,7 @@
 ActionsItem::ActionsItem(ContextClient *handler, MotorContext *motorContext) {
     m_handler = handler;
     m_motorContext = motorContext;
+    m_potentialDistanceTimer = new Timer();
 //    m_itemID = itemID;
 }
 
@@ -63,28 +64,41 @@ void ActionsItem::unregisterAtMotor(uint16_t itemID) {
     BeltSpeedMessage payload = {itemID, UNREGISTER};
     m_handler->sendEvent(REQUEST_BELT_SPEED, payload);
 }
-void ActionsItem::setPotentialDistanceTimer() {
-
-
+void ActionsItem::setPotentialDistanceTimer(ContextItemData *data, uint32_t minDistAtNextSensor) {
+	uint32_t currentPosition = m_motorContext->getBeltCount() - data->m_startBeltCount;
+	uint32_t beltCountToNextSensor = minDistAtNextSensor - currentPosition;
+	int time = beltCountToNextSensor * m_motorContext->getSpeedFast();
+	m_potentialDistanceTimer->stop();
+	m_potentialDistanceTimer->set(m_handler->m_coid, time,-1, STD_TIMER_EXPIRED, 0);
 }
 void ActionsItem::deletePotentialDistanceTimer() {
+	m_potentialDistanceTimer->stop();
 }
-bool ActionsItem::checkPotentialDistance() {
+bool ActionsItem::checkPotentialDistance(ContextItemData *data, uint32_t maxDistAtNextSensor){
 	//todo: was sinnvolles schreiben
-	return true;
+	if(m_motorContext->getBeltCount() - data->m_startBeltCount > maxDistAtNextSensor){
+		return false;
+	}else {
+		return true;
+	}
 }
-void ActionsItem::enterMetalValue() {
+void ActionsItem::enterMetalValue(ContextItemData *data) {
+	data->m_metalValue = true;
 }
-void ActionsItem::timerEvent() {
+void ActionsItem::addSample(ContextItemData *data, uint32_t val) {
+	data->m_heightSensorSamples.push_back(val);
 }
-void ActionsItem::addSample() {
-}
-bool ActionsItem::validateDistance() {
-	return true;
+bool ActionsItem::validateDistance(ContextItemData *data, uint32_t minDistAtNextSensor) {
+	if(m_motorContext->getBeltCount() - data->m_startBeltCount < minDistAtNextSensor){
+		return false;
+	}else{
+		return true;
+	}
 }
 void ActionsItem::initItem() {
 
 }
 void ActionsItem::unregisterFromAll() {
+	m_handler->unsubscribeAllContexts();
 
 }

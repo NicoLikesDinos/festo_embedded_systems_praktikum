@@ -9,9 +9,7 @@
 #include "WaitingForConnectionEstMachine.h"
 #include "IdleMachine.h"
 
-void SubEstopMachine::entry() {
-	// todo
-}
+void SubEstopMachine::entry() {}
 
 void SubEstopMachine::enterByDefaultEntryPoint(){
 	entry();
@@ -29,7 +27,7 @@ void SubEstopMachine::enterByExternalEstopEntryPoint(){
 }
 
 void SubEstopMachine::handleDefaultExit(const TriggerProcessingState &processingstate) {
-    // Alternative: Check sub state machine is in endstate, maybe saver.
+    // Alternative: Check sub state machine is in endstate, maybe safer.
     if (processingstate == TriggerProcessingState::endstatereached) {
         // leavingState();         // not needed, as sub-state machine cannot act anymore.
     	subStateMachineEstop->exit();   // just call own exit.

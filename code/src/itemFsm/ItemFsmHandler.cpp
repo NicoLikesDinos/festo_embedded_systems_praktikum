@@ -7,8 +7,8 @@
 
 #include "ItemFsmHandler.h"
 
-ItemFsmHandler::ItemFsmHandler(MotorContext *motorContext) {
-    m_itemThread = std::thread(&ItemFsmHandler::itemRoutine, this, motorContext);
+ItemFsmHandler::ItemFsmHandler(MotorContext *motorContext, uint16_t itemID) {
+    m_itemThread = std::thread(&ItemFsmHandler::itemRoutine, this, motorContext, itemID);
 }
 
 ItemFsmHandler::~ItemFsmHandler() {
@@ -16,10 +16,10 @@ ItemFsmHandler::~ItemFsmHandler() {
     m_itemThread.join();
 }
 
-void ItemFsmHandler::itemRoutine(MotorContext *motorContext) {
+void ItemFsmHandler::itemRoutine(MotorContext *motorContext, uint16_t itemID) {
 
     ActionsItem *actions = new ActionsItem(this, motorContext);
-    ContextItem fsmItem(actions);
+    ContextItem fsmItem(actions, motorContext, itemID);
     while (true) {
         ContextClient::Event event = listen();
         if (event.type == KILL_THREAD) {

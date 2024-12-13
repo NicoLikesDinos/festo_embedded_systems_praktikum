@@ -30,6 +30,7 @@ struct CalibrationValues {
 	uint32_t minDistAtLb3;
 	uint32_t maxDistAtLb3;
 	uint32_t itemLength;
+	uint32_t maxDistanceAtLb4;
 
 	uint32_t factor;
 } extern g_calibrationValues;

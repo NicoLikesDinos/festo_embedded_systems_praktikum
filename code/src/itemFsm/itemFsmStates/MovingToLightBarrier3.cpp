@@ -9,7 +9,7 @@
 #include "InLightBarrier3.h"
 
 void MovingToLightBarrier3::entry() {
-    action->setPotentialDistanceTimer();
+    action->setPotentialDistanceTimer(data, g_calibrationValues.minDistAtLb3);
 }
 void MovingToLightBarrier3::exit() {
     action->deletePotentialDistanceTimer();
@@ -17,7 +17,7 @@ void MovingToLightBarrier3::exit() {
 
 void MovingToLightBarrier3::lightBarrier3(uint32_t val) {
     if(val == 1) {
-        if(action->validateDistance()) {
+        if(action->validateDistance(data, g_calibrationValues.minDistAtLb3)) {
             leavingState();
             new(this) InLightBarrier3;
             enterByDefaultEntryPoint();
@@ -28,5 +28,15 @@ void MovingToLightBarrier3::lightBarrier3(uint32_t val) {
 }
 
 void MovingToLightBarrier3::timerEvent(uint32_t val) {
-
+    if(action->checkPotentialDistance(data, g_calibrationValues.maxDistAtLb3) == false) { //TODO: PotentialDistance not implemented yet
+        action->unregisterFromAll();
+        action->send(ERROR_ITEM_LOST);
+        action->send(LEAVING_MSG);
+        leavingState();
+        new(this) InLightBarrier3;//TODO: Question: is this needed?
+    } else if (action->checkPotentialDistance(data, g_calibrationValues.maxDistAtLb3)) {
+            leavingState();
+            new(this) MovingToLightBarrier3;
+            enterByDefaultEntryPoint();
+    }
 }

@@ -8,15 +8,15 @@
 #include "ContextItem.h"
 #include "itemFsmStates/PseudoStartStateItem.h"
 
-ContextItem::ContextItem(ActionsItem *shared_action) :
-action(shared_action) {
+ContextItem::ContextItem(ActionsItem *shared_action, MotorContext *motorContext, uint16_t itemID) {
+	action = shared_action;
 	state = new PseudoStartStateItem();
-
+	data = new ContextItemData(motorContext, itemID);
 	//no sub state machines
 	//state->initSubStateMachines();
 
 	// all state pointer should be initialised now
-	state->setData(&data);
+	state->setData(data);
 	state->setAction(shared_action);
 
 	// ready to go ...

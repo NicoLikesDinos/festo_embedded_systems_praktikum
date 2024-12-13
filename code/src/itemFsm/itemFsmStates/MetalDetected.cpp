@@ -11,7 +11,7 @@
 #include "MovingToJunction.h"
 
 void MetalDetected::entry() {
-    action->setPotentialDistanceTimer();
+    action->setPotentialDistanceTimer(data, g_calibrationValues.minDistAtLb2);
 }
 void MetalDetected::exit() {
     action->deletePotentialDistanceTimer();
@@ -19,26 +19,32 @@ void MetalDetected::exit() {
 
 void MetalDetected::lightBarrier2(uint32_t val) {
     if(val == 1) {
-        if(action->validateDistance()) {
+        if(action->validateDistance(data, g_calibrationValues.minDistAtLb2)) {
             leavingState();
             new(this) Sorting;
             enterByDefaultEntryPoint();
         } else {
             action->send(ERROR_UNEXPECTED_EVENT);
+            leavingState();
+            new(this) MetalDetected;
+            enterByDefaultEntryPoint();
+
         }
     }
 }
 
 void MetalDetected::timerEvent(uint32_t val) {
-    if (action->checkPotentialDistance()) {
-        leavingState();
-        new(this) MovingToJunction;
-        enterByDefaultEntryPoint();
-    } else {
+    if(action->checkPotentialDistance(data, g_calibrationValues.maxDistAtLb2) == false) { //TODO: PotentialDistance not implemented yet
         action->unregisterFromAll();
         action->send(ERROR_ITEM_LOST);
         action->send(LEAVING_MSG);
         leavingState();
-        new(this) PseudoEndStateItem;
+        new(this) PseudoEndStateItem;//TODO: Question: is this needed?
+        enterByDefaultEntryPoint();
+    } else if (action->checkPotentialDistance(data, g_calibrationValues.maxDistAtLb2)) {
+            leavingState();
+            new(this) MetalDetected;
+            enterByDefaultEntryPoint();
     }
+
 }

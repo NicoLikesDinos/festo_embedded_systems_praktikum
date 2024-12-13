@@ -27,16 +27,15 @@ public:
 	int getHeight();
 
 private:
-	void receivingRoutine(int channelID, ADC *adc);
+	void receivingRoutine();
 	void createLogFile();
 	void sendHeight(int digitalValue);
 
 	int m_height;
-	int m_shouldSend;
 	int m_beltMeasurementCount;
+	bool m_shouldSend;
+	bool m_rawMode;
 
-	int m_chanID;
-	int m_conID;
 	std::thread m_receivingThread;
 	std::ofstream m_logFile;
 	TSCADC* m_tsc;
