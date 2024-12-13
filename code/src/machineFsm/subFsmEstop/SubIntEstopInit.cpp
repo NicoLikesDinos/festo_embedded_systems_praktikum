@@ -20,8 +20,9 @@ TriggerProcessingState SubIntEstopInit::intEstop(uint32_t val){
 		action->send(EXT_ESTOP, 0);
 		new(this) SubCheckSensorsClear;
 		enterByDefaultEntryPoint();
+		return TriggerProcessingState::consumed;
 	}
-	return TriggerProcessingState::consumed;
+	return TriggerProcessingState::pending;
 }
 
 TriggerProcessingState SubIntEstopInit::extEstop(uint32_t val){
@@ -32,6 +33,6 @@ TriggerProcessingState SubIntEstopInit::extEstop(uint32_t val){
 		return TriggerProcessingState::consumed;
 	}
 	perror("SubIntEstopInit got extEstop(val) != 1");
-	return TriggerProcessingState::consumed;
+	return TriggerProcessingState::pending;
 }
 

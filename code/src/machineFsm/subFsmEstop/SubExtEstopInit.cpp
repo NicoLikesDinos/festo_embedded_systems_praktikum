@@ -19,6 +19,7 @@ TriggerProcessingState SubExtEstopInit::intEstop(uint32_t val){
 		action->send(EXT_ESTOP, 1);
 		new(this) SubEstopInBoth;
 		enterByDefaultEntryPoint();
+		return TriggerProcessingState::consumed;
 	}
 	return TriggerProcessingState::pending;
 }

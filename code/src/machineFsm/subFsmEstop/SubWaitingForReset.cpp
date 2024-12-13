@@ -13,7 +13,6 @@
 
 void SubWaitingForReset::entry(){
 	action->deleteAllItems();
-	LOG("XXXXXXXXXXXXXXXXXXXXX[SubWaitingForReset]::entry")
 }
 
 TriggerProcessingState SubWaitingForReset::resetShort(uint32_t val){

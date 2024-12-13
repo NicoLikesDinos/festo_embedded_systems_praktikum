@@ -19,8 +19,9 @@ TriggerProcessingState SubEstopInBoth::intEstop(uint32_t val){
 		leavingState();
 		new(this) SubWaitingForExternalEstopButtonDeactivated;
 		enterByDefaultEntryPoint();
+		return TriggerProcessingState::consumed;
 	}
-	return TriggerProcessingState::consumed;
+	return TriggerProcessingState::pending;
 }
 
 TriggerProcessingState SubEstopInBoth::extEstop(uint32_t val){
@@ -30,5 +31,5 @@ TriggerProcessingState SubEstopInBoth::extEstop(uint32_t val){
 		enterByDefaultEntryPoint();
 		return TriggerProcessingState::consumed;
 	}
-	return TriggerProcessingState::consumed;
+	return TriggerProcessingState::pending;
 }
