@@ -19,7 +19,7 @@ public:
 
 	ErrorPayload errorPayload;
 	BeltSpeedMessage::BeltSpeed presentFestoOneBeltSpeed = BeltSpeedMessage::STOP;
-	uint32_t startBeltCount = 0;
+	ItemPayload itemPayload = {0, 0, 0};
 	// TODO Save data of item from Festo 1 received with EXT_ITEM_DATA during transition from IDLE to WaitingForItem
 };
 

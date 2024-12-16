@@ -14,6 +14,7 @@ ActionsItemHandoverFestoTwo::ActionsItemHandoverFestoTwo(ItemHandoverFestoTwoFsm
 	m_fsmHandler = handler;
 	m_motorContext = motorContext;
 	m_timer = new Timer();
+	m_startBeltCount = 0;
 }
 
 ActionsItemHandoverFestoTwo::~ActionsItemHandoverFestoTwo() {
@@ -40,12 +41,14 @@ void ActionsItemHandoverFestoTwo::stopSyncBelt() {
 	send(REQUEST_BELT_SPEED, BeltSpeedMessage::UNREGISTER);
 }
 
-void ActionsItemHandoverFestoTwo::setPotentialDistanceTimer(uint32_t ticksToGo, uint32_t ticksPerMS) {
+void ActionsItemHandoverFestoTwo::setPotentialDistanceTimer() {
+	uint32_t ticksRemaining = g_calibrationValues.maxDistAtLb1 - (m_motorContext->getBeltCount() - m_startBeltCount);
+	uint32_t timeTillNextTimeEvent = ticksRemaining / (m_motorContext->getSpeedFast());
 	int coidHandler = m_fsmHandler->m_coid;
-	if (ticksToGo >= 0){
-		m_timer->set(coidHandler, (ticksToGo/ticksPerMS), -1);
+	if (ticksRemaining >= 0){
+		m_timer->set(coidHandler, timeTillNextTimeEvent, -1);
 	}else{
-		perror("ActionsItemHandoverFestoTwo::setPotentialDistanceTimer: Negative value received");
+		perror("ActionsItemHandoverFestoTwo::setPotentialDistanceTimer: Item lost");
 	}
 }
 
@@ -54,6 +57,10 @@ void ActionsItemHandoverFestoTwo::deletePotentialDistanceTimer() {
 }
 
 bool ActionsItemHandoverFestoTwo::checkPotentialDistance() {
-	// TODO
-	return true;
+	uint32_t ticksRemaining = g_calibrationValues.maxDistAtLb1 - (m_motorContext->getBeltCount() - m_startBeltCount);
+	return (ticksRemaining >= 0) ? true : false;
+}
+
+bool ActionsItemHandoverFestoTwo::setStartBeltCount() {
+	m_startBeltCount = m_motorContext->getBeltCount();
 }

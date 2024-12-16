@@ -11,8 +11,8 @@
 
 void IdleItemHandoverFestoTwo::extItemData(uint32_t val){
 	leavingState();
-	// TODO save val data of item from Festo 1 in data class
-	data->startBeltCount = action->m_motorContext->getBeltCount();
+	ItemPayload *receivedPayload = (ItemPayload*) val;
+	data->itemPayload = (ItemPayload){receivedPayload->itemId, receivedPayload->itemType, receivedPayload->height};
 	action->send(EXT_ITEM_ACK);
 	new(this) WaitingForItemItemHandoverFestoTwo;
 	enterByDefaultEntryPoint();
@@ -33,7 +33,6 @@ void IdleItemHandoverFestoTwo::errorUnexpectedEvent(uint32_t val){
 void IdleItemHandoverFestoTwo::errorSwitchedItem(uint32_t val){
 	transitionToErrorState(val);
 }
-
 
 void IdleItemHandoverFestoTwo::errorSorting(uint32_t val){
 	transitionToErrorState(val);
