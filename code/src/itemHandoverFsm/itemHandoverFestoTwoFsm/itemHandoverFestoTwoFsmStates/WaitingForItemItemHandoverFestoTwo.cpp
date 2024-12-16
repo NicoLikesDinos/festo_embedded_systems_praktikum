@@ -6,12 +6,74 @@
  */
 
 #include "WaitingForItemItemHandoverFestoTwo.h"
+#include "IdleItemHandoverFestoTwo.h"
+#include "InLightBarrier1ItemHandoverFestoTwo.h"
+#include "WaitingForErrorClrWhileTransferItemHandoverFestoTwo.h"
 
 void WaitingForItemItemHandoverFestoTwo::entry() {
-    //action->setPotentialDistanceTimer();
+    action->setPotentialDistanceTimer();
 }
 void WaitingForItemItemHandoverFestoTwo::exit() {
     action->deletePotentialDistanceTimer();
 }
 
-// TODO MESSAGE_INIT_ITEM(Festo1 item data)
+void WaitingForItemItemHandoverFestoTwo::timerEvent(uint32_t val) {
+	leavingState();
+	if (action->checkPotentialDistance()){
+		new(this) WaitingForItemItemHandoverFestoTwo;
+		enterByDefaultEntryPoint();
+	}else{
+		action->send(ERROR_ITEM_LOST);
+		action->send(EXT_TRANSFER_LOST);
+		action->stopSyncBelt();
+		new(this) IdleItemHandoverFestoTwo;
+		enterByDefaultEntryPoint();
+	}
+}
+
+void WaitingForItemItemHandoverFestoTwo::lb1(uint32_t val) {
+	if (val == 1){
+		leavingState();
+		action->send(MESSAGE_INIT_ITEM, data->itemPayload);
+		new(this) InLightBarrier1ItemHandoverFestoTwo;
+		enterByDefaultEntryPoint();
+	}
+}
+
+void WaitingForItemItemHandoverFestoTwo::extMtrSpdChange(uint32_t val) {
+	leavingState();
+	action->syncBelt((BeltSpeedMessage::BeltSpeed) val);
+	new(this) WaitingForItemItemHandoverFestoTwo;
+	enterByDefaultEntryPoint();
+}
+
+void WaitingForItemItemHandoverFestoTwo::errorValidateDistance(uint32_t val) {
+	transitionToWaitingForErrorClrWhileTransferItemHandoverFestoTwo(val);
+}
+
+void WaitingForItemItemHandoverFestoTwo::errorUnexpectedEvent(uint32_t val) {
+	transitionToWaitingForErrorClrWhileTransferItemHandoverFestoTwo(val);
+}
+
+void WaitingForItemItemHandoverFestoTwo::errorSwitchedItem(uint32_t val) {
+	transitionToWaitingForErrorClrWhileTransferItemHandoverFestoTwo(val);
+}
+
+void WaitingForItemItemHandoverFestoTwo::errorSorting(uint32_t val) {
+	transitionToWaitingForErrorClrWhileTransferItemHandoverFestoTwo(val);
+}
+
+void WaitingForItemItemHandoverFestoTwo::errorStuckItem(uint32_t val) {
+	transitionToWaitingForErrorClrWhileTransferItemHandoverFestoTwo(val);
+}
+
+void WaitingForItemItemHandoverFestoTwo::errorTooHigh(uint32_t val) {
+	transitionToWaitingForErrorClrWhileTransferItemHandoverFestoTwo(val);
+}
+
+void WaitingForItemItemHandoverFestoTwo::transitionToWaitingForErrorClrWhileTransferItemHandoverFestoTwo(uint32_t val) {
+	leavingState();
+	action->send(EXT_SYNC_BELT_STOP);
+	new(this) WaitingForErrorClrWhileTransferItemHandoverFestoTwo;
+	enterByDefaultEntryPoint();
+}

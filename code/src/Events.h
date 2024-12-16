@@ -28,7 +28,7 @@ enum InternalEvent {
 	HS_SAMPLING_RATE,				// val: rate in Hz
 	HS_SAMPLE,						// val: ADC value
 	HS_RAW_DATA_MODE,				// val: 0 stop sending raw data - 1 start sending raw data
-	MESSAGE_INIT_PIECE,				// val: struct item values
+	MESSAGE_INIT_ITEM,				// val: struct item values
 	END_SLIDE_MSG,					// val: item values
 	END_BELT_MSG,					// val: item values
 	REQUEST_BELT_SPEED,				// val: WS_ID, requested speed / unregiste
@@ -161,12 +161,13 @@ struct BeltSpeedMessage : public MessagePrototypePayload {
 };
 
 struct ItemPayload : public MessagePrototypePayload {
-	ItemPayload(uint16_t itemId, uint8_t itemType, uint8_t placeholder)
-	: itemId(itemId), itemType(itemType), placeholder(placeholder) { }
+	ItemPayload(uint16_t itemId, uint8_t itemType, uint8_t height)
+	: itemId(itemId), itemType(itemType), height(height) { }
 
 	uint16_t itemId;
 	uint8_t itemType;
 	uint8_t placeholder;
+	uint8_t height;
 
 	enum ItemTypes : uint8_t {
 		ITEM_TYPE_FLAT,
