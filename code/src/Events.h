@@ -117,6 +117,7 @@ enum ControlEvent {
 	STD_TIMER_EXPIRED,
 	TIMER_EVENT_CONCHECK,
 	TIMER_EVENT_CONCHECK_WAIT_TIMEOUT,
+	SORTER,							//
 
 	CONTROL_EVENT_END
 };
@@ -166,5 +167,17 @@ struct ItemPayload : public MessagePrototypePayload {
 	uint16_t itemId;
 	uint8_t itemType;
 	uint8_t placeholder;
+
+	enum ItemTypes : uint8_t {
+		ITEM_TYPE_FLAT,
+		ITEM_TYPE_HIGH_W_HOLE_W_METAL,
+		ITEM_TYPE_HIGH_W_HOLE_NO_METAL,
+		ITEM_TYPE_HIGH_NO_HOLE_NO_METAL,
+		ITEM_TYPE_BINARY_EVEN,
+		ITEM_TYPE_BINARY_ODD,
+		ITEM_TYPE_MISMATCH,
+		ITEM_TPYE_MISMATCH_BINARY,
+		ITEM_TYPE_UNKNOWN
+	};
 };
 #endif

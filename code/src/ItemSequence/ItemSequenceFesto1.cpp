@@ -6,17 +6,17 @@
  */
 
 #include "ItemSequenceFesto1.h"
-#include "../Events.h"
+
 #include "ItemSequenceBase.h"
 
-ItemSequenceFesto1::ItemSequenceFesto1(DispatcherClient *itemSequenceHandler)
-	: ItemSequenceBase(itemSequenceHandler){
-
+ItemSequenceFesto1::ItemSequenceFesto1(DispatcherClient *itemSequenceHandler, MotorContext *motorContext)
+	: ItemSequenceBase(itemSequenceHandler, motorContext){
+	nextItemID = 0;
 	this->createNewItem();
 }
 
 ItemSequenceFesto1::~ItemSequenceFesto1() {
-	// TODO Auto-generated destructor stub
+	// TODO kill all item threads
 }
 
 void ItemSequenceFesto1::processEvent(DispatcherClient::Event event){
@@ -38,19 +38,26 @@ void ItemSequenceFesto1::processEvent(DispatcherClient::Event event){
 			this->updateItemSequence();
 			this->runItemSequence();
 			break;
+		case E_STOP_CLR:
+		case RESET_MACHINE:
+			this->m_currentState = IT_SQ_ST_RUNNING;
+			deleteAllItems();
+			nextItemID = 0;
+			createNewItem();
+			break;
 		default:
 			break;
 	}
 
 	//process transitions that are dependent on state
 	switch(m_currentState){
-		case RUNNING:
+		case IT_SQ_ST_RUNNING:
 			processEventInRunning(eventType, payload);
 			break;
-		case ERROR:
+		case IT_SQ_ST_ERROR:
 			processEventInError(eventType, payload);
 			break;
-		case ERROR_SORTING_REQUEST:
+		case IT_SQ_ST_ERROR_SORTING_REQUEST:
 			processEventInErrorSortingRequest(eventType, payload);
 			break;
 		default:
@@ -58,18 +65,32 @@ void ItemSequenceFesto1::processEvent(DispatcherClient::Event event){
 	}
 }
 
-void ItemSequenceFesto1::processEventInRunning(int eventType, int value){
-	switch(eventType){//TODO
-		case TEST_EXT:
+void ItemSequenceFesto1::processEventInRunning(int eventType, int value_ItemData){
+	switch(eventType){
+		case SORTING_REQUEST: {
+			int sortingAnswer = evalSortingRequest(value_ItemData);
+			//TODO: sorting answer an channel von item schicken
+			this->m_itemSequenceHandler->sendEvent(SORTER, sortingAnswer);
 			break;
+		}
 		default:
+			if(ERROR_EVENT_START < eventType && eventType < ERROR_EVENT_END){
+				this->m_currentState = IT_SQ_ST_ERROR;
+			}
 			break;
 	}
 }
 
 void ItemSequenceFesto1::processEventInError(int eventType, int value){
-	switch(eventType){//TODO
-		case TEST_EXT:
+	switch(eventType){
+		case SORTING_REQUEST:
+			this->m_currentState = IT_SQ_ST_ERROR_SORTING_REQUEST;
+			if(this->m_nextSortingAnswerData == SORTING_ANSWER_CONSUMED){
+				this->m_nextSortingAnswerData = value;
+			}//else ignored
+			break;
+		case ERROR_CLR:
+			this->m_currentState = IT_SQ_ST_RUNNING;
 			break;
 		default:
 			break;
@@ -77,9 +98,14 @@ void ItemSequenceFesto1::processEventInError(int eventType, int value){
 }
 
 void ItemSequenceFesto1::processEventInErrorSortingRequest(int eventType, int value){
-	switch(eventType){//TODO
-		case TEST_EXT:
+	switch(eventType){
+		case ERROR_CLR: {
+			int sortingAnswer = evalSortingRequest(m_nextSortingAnswerData);
+			//this->m_itemSequenceHandler->sendEvent(SORTING_ANSWER, sortingAnswer); //TODO: send sorting answer to item
+			this->m_itemSequenceHandler->sendEvent(SORTER, sortingAnswer);
+			this->m_nextSortingAnswerData = SORTING_ANSWER_CONSUMED;
 			break;
+		}
 		default:
 			break;
 	}
@@ -103,4 +129,9 @@ void ItemSequenceFesto1::runItemSequence(){//TODO
 void ItemSequenceFesto1::updateItemSequence(){//TODO
 	//item was am ende von anlage 2 erwartet wird updaten
 
+}
+
+int ItemSequenceFesto1::evalSortingRequest(int itemData){//TODO
+
+	return 0;
 }

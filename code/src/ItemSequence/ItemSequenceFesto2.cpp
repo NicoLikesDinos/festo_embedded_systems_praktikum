@@ -7,8 +7,8 @@
 
 #include "ItemSequenceFesto2.h"
 
-ItemSequenceFesto2::ItemSequenceFesto2(DispatcherClient *itemSequenceHandler)
-	: ItemSequenceBase(itemSequenceHandler){
+ItemSequenceFesto2::ItemSequenceFesto2(DispatcherClient *itemSequenceHandler, MotorContext *motorContext)
+	: ItemSequenceBase(itemSequenceHandler, motorContext){
 	//TODO
 }
 

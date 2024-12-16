@@ -11,24 +11,28 @@
 #include "../global.h"
 #include "../Events.h"
 
-ItemSequenceHandler::ItemSequenceHandler(int festoNumber) {
+ItemSequenceHandler::ItemSequenceHandler(int festoNumber, MotorContext *motorContext) {
 	if(g_isFesto1){
-		m_itemSequence = new ItemSequenceFesto1(this);
+		m_itemSequence = new ItemSequenceFesto1(this, motorContext);
 	} else if(g_isFesto2){
-		m_itemSequence = new ItemSequenceFesto2(this);
+		m_itemSequence = new ItemSequenceFesto2(this, motorContext);
 	} //else error
 	m_itemSequenceHandlerThread = std::thread(&ItemSequenceHandler::itemSequenceRoutine, this);
 }
 
 ItemSequenceHandler::~ItemSequenceHandler() {
-	delete m_itemSequence;
+	if(g_isFesto1){
+		~ItemSequenceFesto1(m_itemSequence);
+	} else if(g_isFesto2) {
+		~ItemSequenceFesto2(m_itemSequence);
+	} //else error
 	kill();
 	m_itemSequenceHandlerThread.join();
 }
 
 
 void ItemSequenceHandler::itemSequenceRoutine(){
-	//subscribe to necessary events
+	//TODO: subscribe to necessary events
 
 	while(true){
 		DispatcherClient::Event event = listen();

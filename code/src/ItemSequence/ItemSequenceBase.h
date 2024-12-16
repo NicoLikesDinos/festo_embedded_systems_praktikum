@@ -9,13 +9,17 @@
 #define SRC_ITEMSEQUENCE_ITEMSEQUENCEBASE_H_
 
 #include "../DispatcherClient.h"
+#include "../Events.h"
+#include "../context/MotorContext.h"
+
+#define SORTING_ANSWER_CONSUMED -1
 
 class ItemSequenceBase {
 protected:
 	enum ItemSequenceStates {
-		RUNNING,
-		ERROR,
-		ERROR_SORTING_REQUEST
+		IT_SQ_ST_RUNNING,
+		IT_SQ_ST_ERROR,
+		IT_SQ_ST_ERROR_SORTING_REQUEST
 	};
 	enum ItemTypesForSortingSeq {
 		B0,
@@ -25,6 +29,8 @@ protected:
 
 	int m_currentState;
 	int m_currentExpectedItem;
+	int m_nextSortingAnswerData;
+	MotorContext *m_MotorContext;
 
 
 	//TODO move declarations for actions like create new item here to avoid redundancy
@@ -32,8 +38,9 @@ protected:
 	virtual void processEventInRunning(int type, int value) = 0;
 	virtual void processEventInError(int type, int value) = 0;
 	virtual void processEventInErrorSortingRequest(int type, int value) = 0;
+
 public:
-	ItemSequenceBase(DispatcherClient *itemSequenceHandler);
+	ItemSequenceBase(DispatcherClient *itemSequenceHandler, MotorContext *motorContext);
 	virtual ~ItemSequenceBase();
 
 	virtual void processEvent(DispatcherClient::Event event) = 0;
