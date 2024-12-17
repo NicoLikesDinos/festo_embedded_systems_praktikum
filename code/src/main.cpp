@@ -143,6 +143,9 @@ void itemProfileTest() {
 		if (section.lenght < 20) {
 			continue;
 		}
+
+		// TODO
+
 		printf("start: %d, length: %d, height %d, prominence: %d\n", section.startIndex, section.lenght, section.height, section.prominence);
 	}
 
@@ -184,10 +187,10 @@ void handleMainArguments(int argc, char** argv) {
 }
 
 int main(int argc, char** argv) {
-	itemProfileTest();
-
-	printf("done\n");
-	return 0;
+//	itemProfileTest();
+//
+//	printf("done\n");
+//	return 0;
 
 	handleMainArguments(argc, argv);
 	{
