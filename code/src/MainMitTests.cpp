@@ -16,7 +16,6 @@
 //#include "context/SensorContext.h"
 //#include "context/MotorContext.h"
 //#include "context/SensorContext.h"
-//#include "Item.h"
 //#include "Timer.h"
 //
 //#include "global.h"
@@ -244,15 +243,15 @@
 //        return -1;
 //    }
 //    else if (strcmp(argv[1], "-festo1") == 0) {
-//    	isFesto1 = true;
-//    	isFesto2 = false;
-//    	festoNumber = 1;
+//    	g_isFesto1 = true;
+//    	g_isFesto2 = false;
+//    	g_festoNumber = 1;
 //    	system("gns -s -Q");
 //    }
 //    else if (strcmp(argv[1], "-festo2") == 0) {
-//    	isFesto1 = false;
-//    	isFesto2 = true;
-//    	festoNumber = 2;
+//    	g_isFesto1 = false;
+//    	g_isFesto2 = true;
+//    	g_festoNumber = 2;
 //    	system("gns -Q");
 //    }
 //    else {
@@ -260,15 +259,15 @@
 //        return -1;
 //    }
 //
-//	std::cout << "[Main] Hello World from FESTO_" << festoNumber << "!" << std::endl;
+//	std::cout << "[Main] Hello World from FESTO_" << g_festoNumber << "!" << std::endl;
 //
 //	TimerTest();
 //
-//	if (isFesto1) {
+//	if (g_isFesto1) {
 //		ExternalEventOutTest();
 //	}
 //
-//	if (isFesto2) {
+//	if (g_isFesto2) {
 //		ExternalEventInTest();
 //	}
 //

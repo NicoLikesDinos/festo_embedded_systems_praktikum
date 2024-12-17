@@ -121,6 +121,11 @@ void ItemSequenceFesto1::deleteItem(int itemId){//TODO
 
 }
 
+void ItemSequenceFesto1::deleteAllItems() {//TODO
+
+
+}
+
 void ItemSequenceFesto1::runItemSequence(){//TODO
 	//evaluieren, welches item das neue expected item ist
 
