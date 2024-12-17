@@ -1,0 +1,49 @@
+/*
+ * SortingSlowSubCali.cpp
+ *
+ *  Created on: 16.12.2024
+ *      Author: pfks9
+ */
+
+#include "SortingSlowSubCali.h"
+
+void SortingSlowSubCali::entry() {
+	action->signalCalibrationWaiting();
+}
+
+TriggerProcessingState SortingSlowSubCali::lightBarrier1(uint32_t val) {
+	action->handleSlowSortingLightBarrier1(val);
+	if(val == 1){
+		action->signalCalibrationDoing();
+		action->motorSlow();
+	}
+	return TriggerProcessingState::consumed;
+}
+
+TriggerProcessingState SortingSlowSubCali::heightSensorSample(uint32_t val) {
+	action->handleSlowSortingHeightSample(val);
+	return TriggerProcessingState::consumed;
+}
+
+TriggerProcessingState SortingSlowSubCali::lightBarrier2(uint32_t val) {
+	action->handleSlowSortingLightBarrier2(val);
+	return TriggerProcessingState::consumed;
+}
+
+TriggerProcessingState SortingSlowSubCali::metal(uint32_t val) {
+	action->handleSlowSortingMetal(val);
+	return TriggerProcessingState::consumed;
+}
+
+TriggerProcessingState SortingSlowSubCali::lightBarrier4(uint32_t val) {
+	action->handleSlowSortingLightBarrier4(val);
+	return TriggerProcessingState::consumed;
+}
+
+TriggerProcessingState SortingSlowSubCali::startShort(uint32_t val) {
+	virtual void writeCalibrationFileOK();
+	leavingState();
+	new(this) PseudoEndStateSubCali;
+	enterByDefaultEntryPoint();
+	return TriggerProcessingState::endstatereached;
+}
