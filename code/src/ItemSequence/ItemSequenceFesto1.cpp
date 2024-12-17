@@ -132,6 +132,7 @@ void ItemSequenceFesto1::updateItemSequence(){//TODO
 }
 
 int ItemSequenceFesto1::evalSortingRequest(int itemData){//TODO
-
+	//compare with expected item
+	//in case of binary, reject or pass, specific to festo1
 	return 0;
 }
