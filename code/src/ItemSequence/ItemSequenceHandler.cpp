@@ -21,11 +21,8 @@ ItemSequenceHandler::ItemSequenceHandler(int festoNumber, MotorContext *motorCon
 }
 
 ItemSequenceHandler::~ItemSequenceHandler() {
-	if(g_isFesto1){
-		~ItemSequenceFesto1(m_itemSequence);
-	} else if(g_isFesto2) {
-		~ItemSequenceFesto2(m_itemSequence);
-	} //else error
+	delete m_itemSequence;
+
 	kill();
 	m_itemSequenceHandlerThread.join();
 }

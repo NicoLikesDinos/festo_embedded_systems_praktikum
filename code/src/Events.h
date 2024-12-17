@@ -161,15 +161,7 @@ struct BeltSpeedMessage : public MessagePrototypePayload {
 };
 
 struct ItemPayload : public MessagePrototypePayload {
-	ItemPayload(uint16_t itemId, uint8_t itemType, uint8_t height)
-	: itemId(itemId), itemType(itemType), height(height) { }
-
-	uint16_t itemId;
-	uint8_t itemType;
-	uint8_t placeholder;
-	uint8_t height;
-
-	enum ItemTypes : uint8_t {
+	enum ItemType : uint8_t {
 		ITEM_TYPE_FLAT,
 		ITEM_TYPE_HIGH_W_HOLE_W_METAL,
 		ITEM_TYPE_HIGH_W_HOLE_NO_METAL,
@@ -180,5 +172,13 @@ struct ItemPayload : public MessagePrototypePayload {
 		ITEM_TPYE_MISMATCH_BINARY,
 		ITEM_TYPE_UNKNOWN
 	};
+
+	ItemPayload(uint16_t itemId, ItemType itemType, uint8_t height)
+	: itemId(itemId), itemType(itemType), height(height) { }
+
+	uint16_t itemId;
+	ItemType itemType;
+	uint8_t height;
 };
+
 #endif
