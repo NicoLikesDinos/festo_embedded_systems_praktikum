@@ -113,7 +113,8 @@ void ItemSequenceFesto1::processEventInErrorSortingRequest(int eventType, int va
 
 void ItemSequenceFesto1::createNewItem(){//TODO
 
-
+	//message to set initial item values
+	//overflow check on itemid
 }
 
 void ItemSequenceFesto1::deleteItem(int itemId){//TODO
@@ -137,6 +138,9 @@ void ItemSequenceFesto1::updateItemSequence(){//TODO
 }
 
 int ItemSequenceFesto1::evalSortingRequest(int itemData){//TODO
+	//handle case where slide is full, so warning, wait for
 
+	//compare with expected item
+	//in case of binary, reject or pass, specific to festo1
 	return 0;
 }

@@ -117,7 +117,7 @@ enum ControlEvent {
 	STD_TIMER_EXPIRED,
 	TIMER_EVENT_CONCHECK,
 	TIMER_EVENT_CONCHECK_WAIT_TIMEOUT,
-	SORTER,							//
+	SORTER,							// val 0 : sort next out, val 1 : pass
 
 	CONTROL_EVENT_END
 };
