@@ -15,6 +15,7 @@
 class ItemSequenceFesto1 : public ItemSequenceBase{
 private:
 	//TODO auf vector über neue klasse die item id, itemfsmhandler und coid des handler enthält
+	//ghost item kann schon itemid bekommen
 	//item typ muss vom item intern gespeichert werden
 	//item muss intern default unknown sein
 
