@@ -28,3 +28,7 @@ void ItemFsmHandler::itemRoutine(MotorContext *motorContext, uint16_t itemID) {
         (fsmItem.*(m_eventsMap[event.type]))(event.value);
     }
 }
+
+ItemFsmHandler::getCoid(){
+	return this->m_coid;
+}
