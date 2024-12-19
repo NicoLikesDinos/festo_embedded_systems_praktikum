@@ -6,6 +6,7 @@
  */
 
 #include "SlowTransferFesto1SubCali.h"
+#include "SortingFastSubCali.h"
 
 void SlowTransferFesto1SubCali::entry() {
 	action->signalCalibrationWaiting();

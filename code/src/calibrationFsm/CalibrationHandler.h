@@ -8,6 +8,8 @@
 #ifndef SRC_CALIBRATIONFSM_CALIBRATIONHANDLER_H_
 #define SRC_CALIBRATIONFSM_CALIBRATIONHANDLER_H_
 
+#include "../DispatcherClient.h"
+
 class CalibrationHandler: public DispatcherClient {
 public:
 	CalibrationHandler();

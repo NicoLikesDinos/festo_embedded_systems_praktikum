@@ -6,6 +6,7 @@
  */
 
 #include "HeightItemSubCali.h"
+#include "SynchroToFastSubCali.h"
 
 void HeightItemSubCali::entry(){
 	action->signalCalibrationDoing();

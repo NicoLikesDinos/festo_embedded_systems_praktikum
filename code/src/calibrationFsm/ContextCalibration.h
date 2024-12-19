@@ -39,6 +39,7 @@ public:
     void intEstop(uint32_t val);
     void extEstop(uint32_t val);
     void connectionLost(uint32_t val);
+    void startCalibration(uint32_t val);
 
 };
 

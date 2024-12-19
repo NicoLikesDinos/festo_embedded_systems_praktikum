@@ -6,6 +6,7 @@
  */
 
 #include "SortingSlowSubCali.h"
+#include "PseudoEndStateSubCali.h"
 
 void SortingSlowSubCali::entry() {
 	action->signalCalibrationWaiting();
@@ -41,7 +42,7 @@ TriggerProcessingState SortingSlowSubCali::lightBarrier4(uint32_t val) {
 }
 
 TriggerProcessingState SortingSlowSubCali::startShort(uint32_t val) {
-	virtual void writeCalibrationFileOK();
+	action->writeCalibrationFileOK();
 	leavingState();
 	new(this) PseudoEndStateSubCali;
 	enterByDefaultEntryPoint();

@@ -12,17 +12,23 @@
 #include "../DispatcherClient.h"
 #include "../Timer.h"
 #include "../global.h"
+#include "../util.h"
+#include "ContextCalibrationData.h"
+#include "../context/MotorContext.h"
 
 class ActionsCalibration {
 protected:
-	Timer *m_reapeatingTimer;
+	Timer *m_repeatingTimer;
 public:
 	DispatcherClient *m_handler;
+	ContextCalibrationData *m_data;
+	MotorContext *m_motor;
 
-	ActionsCalibration(DispatcherClient *handler);
+	ActionsCalibration(DispatcherClient *handler, ContextCalibrationData *data, MotorContext *motor);
 	virtual ~ActionsCalibration();
 
 	virtual void writeNokCalibrationFile();
+	virtual void writeCalibrationFileOK();
 	virtual void pusherFlipperCali();
 	virtual void signalCalibrationWaiting();
 	virtual void signalCalibrationDoing();
@@ -57,6 +63,12 @@ public:
 	virtual void handleSlowLightBarrier3(uint32_t val);
 	virtual void handleSlowExtLightBarrier1(uint32_t val);
 	virtual void handleSlowExtLightBarrier3(uint32_t val);
+
+	virtual void handleFastSortingLightBarrier1(uint32_t val);
+	virtual void handleFastSortingHeightSample(uint32_t val);
+	virtual void handleFastSortingLightBarrier2(uint32_t val);
+	virtual void handleFastSortingMetal(uint32_t val);
+	virtual void handleFastSortingLightBarrier4(uint32_t val);
 
 	virtual void handleSlowSortingLightBarrier1(uint32_t val);
 	virtual void handleSlowSortingHeightSample(uint32_t val);

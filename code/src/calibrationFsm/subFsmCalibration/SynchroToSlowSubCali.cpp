@@ -6,6 +6,8 @@
  */
 
 #include "SynchroToSlowSubCali.h"
+#include "SlowTransferFesto1SubCali.h"
+#include "SlowTransferFesto2SubCali.h"
 
 void SynchroToSlowSubCali::entry(){
 	action->signalCalibrationDoing();

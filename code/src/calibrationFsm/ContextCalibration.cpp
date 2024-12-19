@@ -84,3 +84,7 @@ void ContextCalibration::extEstop(uint32_t val){
 void ContextCalibration::connectionLost(uint32_t val){
 	state->connectionLost(val);
 }
+
+void ContextCalibration::startCalibration(uint32_t val){
+	state->startCalibration(val);
+}

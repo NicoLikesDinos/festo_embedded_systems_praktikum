@@ -6,6 +6,7 @@
  */
 
 #include "InitSubCali.h"
+#include "HeightBeltSubCali.h"
 
 void InitSubCali::entry(){
 	action->signalCalibrationWaiting();

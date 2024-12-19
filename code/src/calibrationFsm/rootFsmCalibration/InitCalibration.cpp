@@ -6,6 +6,7 @@
  */
 
 #include "InitCalibration.h"
+#include "IdleCalibration.h"
 
 	void InitCalibration::enterByDefaultEntryPoint(){
 	entry();
@@ -17,11 +18,11 @@
 	exit();
 	}
 
-	void InitCalibration::handleDefaultExit(const TriggerProcessingState &handled) {
+	void InitCalibration::handleDefaultExit(const TriggerProcessingState &processingstate) {
 		if (processingstate == TriggerProcessingState::endstatereached) {
 			// leavingState();         // not needed, as sub-state machine cannot act anymore.
-			subStateMachineEstop->exit();   // just call own exit.
-			new(this) InitCalibration;
+			subStateMachineCalibration->exit();   // just call own exit.
+			new(this) IdleCalibration;
 			enterByDefaultEntryPoint();
 		}
 	}
@@ -74,8 +75,8 @@
     	handleDefaultExit(processingstate);
 	}
 
-    void InitCalibration::extLightBarrier4(uint32_t val){
-    	TriggerProcessingState processingstate = subStateMachineCalibration->extLightBarrier4(val);
+    void InitCalibration::extLightBarrier1(uint32_t val){
+    	TriggerProcessingState processingstate = subStateMachineCalibration->extLightBarrier1(val);
     	handleDefaultExit(processingstate);
 	}
 
@@ -98,20 +99,20 @@
     void InitCalibration::intEstop(uint32_t val){
 	subStateMachineCalibration->leavingState();
 	exit();
-	new(this)InitCalibration;
+	new(this)IdleCalibration;
 	enterByDefaultEntryPoint();
 	}
 
     void InitCalibration::extEstop(uint32_t val){
 	subStateMachineCalibration->leavingState();
 	exit();
-	new(this)InitCalibration;
+	new(this)IdleCalibration;
 	enterByDefaultEntryPoint();
 	}
 
     void InitCalibration::connectionLost(uint32_t val){
 	subStateMachineCalibration->leavingState();
 	exit();
-	new(this)InitCalibration;
+	new(this)IdleCalibration;
 	enterByDefaultEntryPoint();
 	}

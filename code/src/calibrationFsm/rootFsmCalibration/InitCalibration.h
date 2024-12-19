@@ -16,7 +16,7 @@ public:
 	void enterByDefaultEntryPoint()override;
 	void leavingState()override;
 
-	void handleDefaultExit(const TriggerProcessingState &handled) override;
+	void handleDefaultExit(const TriggerProcessingState &processingstate) override;
 	void entry()override;
 	void exit()override;
 

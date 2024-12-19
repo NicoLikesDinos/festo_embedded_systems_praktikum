@@ -9,6 +9,9 @@
 #define SRC_CALIBRATIONFSM_SUBFSMCALIBRATION_SUBBASESTATECALIBRATION_H_
 
 #include "../../global.h"
+#include "../ContextCalibrationData.h"
+#include "../ActionsCalibration.h"
+#include "../../subFsmCommon/TriggerProcessingState.h"
 
 class SubBaseStateCalibration {
 protected:

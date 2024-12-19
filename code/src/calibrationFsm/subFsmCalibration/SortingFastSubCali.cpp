@@ -6,4 +6,41 @@
  */
 
 #include "SortingFastSubCali.h"
+#include "SortingSlowSubCali.h"
 
+TriggerProcessingState SortingFastSubCali::lightBarrier1(uint32_t val) {
+	action->handleFastSortingLightBarrier1(val);
+	if(val == 1){
+		action->signalCalibrationDoing();
+		action->motorFast();
+	}
+	return TriggerProcessingState::consumed;
+}
+
+TriggerProcessingState SortingFastSubCali::heightSensorSample(uint32_t val) {
+	action->handleFastSortingHeightSample(val);
+	return TriggerProcessingState::consumed;
+}
+
+TriggerProcessingState SortingFastSubCali::lightBarrier2(uint32_t val) {
+	action->handleFastSortingLightBarrier2(val);
+	return TriggerProcessingState::consumed;
+}
+
+TriggerProcessingState SortingFastSubCali::metal(uint32_t val) {
+	action->handleFastSortingMetal(val);
+	return TriggerProcessingState::consumed;
+}
+
+TriggerProcessingState SortingFastSubCali::lightBarrier4(uint32_t val) {
+	action->handleFastSortingLightBarrier4(val);
+	return TriggerProcessingState::consumed;
+}
+
+TriggerProcessingState SortingFastSubCali::startShort(uint32_t val) {
+	action->writeCalibrationFileOK();
+	leavingState();
+	new(this) SortingSlowSubCali;
+	enterByDefaultEntryPoint();
+	return TriggerProcessingState::consumed;
+}

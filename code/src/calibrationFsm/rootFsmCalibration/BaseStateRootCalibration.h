@@ -8,6 +8,10 @@
 #ifndef SRC_CALIBRATIONFSM_ROOTFSMCALIBRATION_BASESTATEROOTCALIBRATION_H_
 #define SRC_CALIBRATIONFSM_ROOTFSMCALIBRATION_BASESTATEROOTCALIBRATION_H_
 
+#include "../ContextCalibrationData.h"
+#include "../ActionsCalibration.h"
+#include "../subFsmCalibration/SubBaseStateCalibration.h"
+
 class BaseStateRootCalibration {
 protected:
     ContextCalibrationData *data;
@@ -51,6 +55,8 @@ public:
     virtual void intEstop(uint32_t val){};
     virtual void extEstop(uint32_t val){};
     virtual void connectionLost(uint32_t val){};
+    virtual void startCalibration(uint32_t val){};
+
 
 
 };

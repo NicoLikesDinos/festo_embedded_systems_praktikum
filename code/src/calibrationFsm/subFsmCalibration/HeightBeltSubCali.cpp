@@ -6,6 +6,7 @@
  */
 
 #include "HeightBeltSubCali.h"
+#include "HeightItemSubCali.h"
 
 void HeightBeltSubCali::entry(){
 	action->signalCalibrationDoing();
