@@ -6,7 +6,7 @@
  */
 
 #include "ItemSequenceFesto1.h"
-
+#include <memory>
 #include "ItemSequenceBase.h"
 
 ItemSequenceFesto1::ItemSequenceFesto1(DispatcherClient *itemSequenceHandler, MotorContext *motorContext)
@@ -16,7 +16,7 @@ ItemSequenceFesto1::ItemSequenceFesto1(DispatcherClient *itemSequenceHandler, Mo
 }
 
 ItemSequenceFesto1::~ItemSequenceFesto1() {
-	// TODO kill all item threads
+	deleteAllItems();
 }
 
 void ItemSequenceFesto1::processEvent(DispatcherClient::Event event){
@@ -41,6 +41,8 @@ void ItemSequenceFesto1::processEvent(DispatcherClient::Event event){
 		case E_STOP_CLR:
 		case RESET_MACHINE:
 			this->m_currentState = IT_SQ_ST_RUNNING;
+			m_currentExpectedItemFesto1 = B0;
+			m_nextSortingAnswerItemData = SORTING_ANSWER_CONSUMED;
 			deleteAllItems();
 			nextItemID = 0;
 			createNewItem();
@@ -85,8 +87,8 @@ void ItemSequenceFesto1::processEventInError(int eventType, int value){
 	switch(eventType){
 		case SORTING_REQUEST:
 			this->m_currentState = IT_SQ_ST_ERROR_SORTING_REQUEST;
-			if(this->m_nextSortingAnswerData == SORTING_ANSWER_CONSUMED){
-				this->m_nextSortingAnswerData = value;
+			if(this->m_nextSortingAnswerItemData == SORTING_ANSWER_CONSUMED){
+				this->m_nextSortingAnswerItemData = value;
 			}//else ignored
 			break;
 		case ERROR_CLR:
@@ -100,10 +102,11 @@ void ItemSequenceFesto1::processEventInError(int eventType, int value){
 void ItemSequenceFesto1::processEventInErrorSortingRequest(int eventType, int value){
 	switch(eventType){
 		case ERROR_CLR: {
-			int sortingAnswer = evalSortingRequest(m_nextSortingAnswerData);
+			int sortingAnswer = evalSortingRequest(m_nextSortingAnswerItemData);
+			//MsgSendPulse(, -1, SORTING_ANSWER, sortingAnswer);
 			//this->m_itemSequenceHandler->sendEvent(SORTING_ANSWER, sortingAnswer); //TODO: send sorting answer to item
 			this->m_itemSequenceHandler->sendEvent(SORTER, sortingAnswer);
-			this->m_nextSortingAnswerData = SORTING_ANSWER_CONSUMED;
+			this->m_nextSortingAnswerItemData = SORTING_ANSWER_CONSUMED;
 			break;
 		}
 		default:
@@ -111,20 +114,35 @@ void ItemSequenceFesto1::processEventInErrorSortingRequest(int eventType, int va
 	}
 }
 
-void ItemSequenceFesto1::createNewItem(){//TODO
-
-	//message to set initial item values
-	//overflow check on itemid
+void ItemSequenceFesto1::createNewItem() {
+    ItemHyperContext item;
+    item.itemFsmHandler = std::make_unique<ItemFsmHandler>(this->m_MotorContext, nextItemID);
+    item.itemCoid = item.itemFsmHandler->getCoid();
+    item.itemId = nextItemID;
+    item.itemType = ItemPayload::ItemType::ITEM_TYPE_UNKNOWN;
+    presentItems.push_back(std::move(item));
 }
 
-void ItemSequenceFesto1::deleteItem(int itemId){//TODO
 
+void ItemSequenceFesto1::deleteItem(int itemId) {
+    int indexToRemove = -1;
+    for (size_t i = 0; i < presentItems.size(); ++i) {
+        if (presentItems[i].itemId == itemId) {
+            indexToRemove = static_cast<int>(i);
+            break;
+        }
+    }
 
+    if (indexToRemove != -1) {
+        presentItems.erase(presentItems.begin() + indexToRemove);
+    } else {
+        std::cout << "Item with ID " << itemId << " not found." << std::endl;
+    }
 }
 
-void ItemSequenceFesto1::deleteAllItems() {//TODO
 
-
+void ItemSequenceFesto1::deleteAllItems() {
+	presentItems.clear();
 }
 
 void ItemSequenceFesto1::runItemSequence(){//TODO
@@ -134,6 +152,7 @@ void ItemSequenceFesto1::runItemSequence(){//TODO
 
 void ItemSequenceFesto1::updateItemSequence(){//TODO
 	//item was am ende von anlage 2 erwartet wird updaten
+	//minifsm eins weiter drehen
 
 }
 

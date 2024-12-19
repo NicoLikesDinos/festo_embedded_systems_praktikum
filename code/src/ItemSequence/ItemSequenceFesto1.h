@@ -20,8 +20,7 @@ private:
 	//item muss intern default unknown sein
 
 
-	std::vector<ItemPayload> itemsOnFesto1;
-	std::vector<ItemPayload> itemsOnFesto2;
+	std::vector<ItemHyperContext> presentItems;
 	uint16_t nextItemID;
 
 	void processEventInRunning(int type, int value) override;

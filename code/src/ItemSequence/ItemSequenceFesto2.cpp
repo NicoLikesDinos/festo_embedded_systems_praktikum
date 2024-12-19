@@ -35,6 +35,7 @@ void ItemSequenceFesto2::processEventInErrorSortingRequest(int type, int value){
 
 }
 //TODO
+//newitem //message to set initial item values
 //TODO
 //TODO
 //no new item ID
