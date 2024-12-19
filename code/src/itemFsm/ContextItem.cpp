@@ -57,6 +57,10 @@ void ContextItem::lightBarrier4(uint32_t val) {
 	state->lightBarrier4(val);
 }
 
+void ContextItem::initItemMsg(uint32_t val){
+	state->initItemMsg(val);
+}
+
 void ContextItem::timerEvent(uint32_t val) {
 	state->timerEvent(val);
 }

@@ -29,6 +29,7 @@ public:
     void sortingAnswer(uint32_t val);
     void lightBarrier3(uint32_t val);
     void lightBarrier4(uint32_t val);
+    void initItemMsg(uint32_t val);
     void timerEvent(uint32_t val);
 
 };

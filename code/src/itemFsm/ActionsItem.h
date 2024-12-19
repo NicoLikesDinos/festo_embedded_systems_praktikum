@@ -39,7 +39,7 @@ public:
     virtual void registerAtHS();
     virtual void unregisterAtHS();
     virtual bool validateDistance(ContextItemData *data, uint32_t minDistAtNextSensor);
-    virtual void initItem();
+    virtual void initItem(ContextItemData *data);
     virtual void moveFast(uint16_t itemID);
     virtual void moveSlow(uint16_t itemID);
     virtual void unregisterAtMotor(uint16_t itemID);
