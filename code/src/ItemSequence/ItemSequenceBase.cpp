@@ -7,10 +7,13 @@
 
 #include "ItemSequenceBase.h"
 
-ItemSequenceBase::ItemSequenceBase(DispatcherClient *itemSequenceHandler){
+
+ItemSequenceBase::ItemSequenceBase(DispatcherClient *itemSequenceHandler, MotorContext *motorContext){
 	this->m_itemSequenceHandler = itemSequenceHandler;
-	m_currentState = RUNNING;
+	m_currentState = IT_SQ_ST_RUNNING;
 	m_currentExpectedItem = B0;
+	m_nextSortingAnswerData = SORTING_ANSWER_CONSUMED;
+	m_MotorContext = motorContext;
 }
 
 ItemSequenceBase::~ItemSequenceBase(){

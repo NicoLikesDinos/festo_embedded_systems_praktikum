@@ -36,6 +36,7 @@ private:
 public:
     ItemFsmHandler(MotorContext *motorContext, uint16_t itemID);
     virtual ~ItemFsmHandler();
+    int getCoid();
 };
 
 #endif /* SRC_ITEMFSM_ITEMFSMHANDLER_H_ */

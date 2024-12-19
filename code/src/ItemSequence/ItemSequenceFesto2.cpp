@@ -7,9 +7,10 @@
 
 #include "ItemSequenceFesto2.h"
 
-ItemSequenceFesto2::ItemSequenceFesto2(DispatcherClient *itemSequenceHandler)
-	: ItemSequenceBase(itemSequenceHandler){
+ItemSequenceFesto2::ItemSequenceFesto2(DispatcherClient *itemSequenceHandler, MotorContext *motorContext)
+	: ItemSequenceBase(itemSequenceHandler, motorContext){
 	//TODO
+	//ghost item id -> -1
 }
 
 ItemSequenceFesto2::~ItemSequenceFesto2() {
@@ -36,3 +37,7 @@ void ItemSequenceFesto2::processEventInErrorSortingRequest(int type, int value){
 //TODO
 //TODO
 //TODO
+//no new item ID
+//item already exists when recieving
+//item init message after recieving info from passitemfsm
+//in case of warning when answering sorting request consider everything

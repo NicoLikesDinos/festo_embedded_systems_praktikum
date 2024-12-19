@@ -17,7 +17,7 @@ public:
 	void processEventInError(int type, int value) override;
 	void processEventInErrorSortingRequest(int type, int value) override;
 
-	ItemSequenceFesto2(DispatcherClient *itemSequenceHandler);
+	ItemSequenceFesto2(DispatcherClient *itemSequenceHandler, MotorContext *motorContext);
 	virtual ~ItemSequenceFesto2();
 
 	void processEvent(DispatcherClient::Event event) override;

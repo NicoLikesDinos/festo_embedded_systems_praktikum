@@ -12,6 +12,17 @@
 
 class InLightBarrier1ItemHandoverFestoTwo: public BaseStateItemHandoverFestoTwo {
 public:
+	void lb1(uint32_t val) override;
+	void extMtrSpdChange(uint32_t val) override;
+
+	void errorItemLost(uint32_t val) override;
+	void errorUnexpectedEvent(uint32_t val) override;
+	void errorSwitchedItem(uint32_t val) override;
+	void errorSorting(uint32_t val) override;
+	void errorStuckItem(uint32_t val) override;
+	void errorTooHigh(uint32_t val) override;
+
+	void transitionToErrorWhileInLightBarrier1ItemHandoverFestoTwo(uint32_t val);
 };
 
 #endif /* SRC_ITEMHANDOVERFSM_ITEMHANDOVERFESTOTWOFSM_ITEMHANDOVERFESTOTWOFSMSTATES_INLIGHTBARRIER1ITEMHANDOVERFESTOTWO_H_ */

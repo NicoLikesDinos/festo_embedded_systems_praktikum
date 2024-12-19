@@ -28,7 +28,7 @@ enum InternalEvent {
 	HS_SAMPLING_RATE,				// val: rate in Hz
 	HS_SAMPLE,						// val: ADC value
 	HS_RAW_DATA_MODE,				// val: 0 stop sending raw data - 1 start sending raw data
-	MESSAGE_INIT_PIECE,				// val: struct item values
+	MESSAGE_INIT_ITEM,				// val: struct item values
 	END_SLIDE_MSG,					// val: item values
 	END_BELT_MSG,					// val: item values
 	REQUEST_BELT_SPEED,				// val: WS_ID, requested speed / unregiste
@@ -117,6 +117,7 @@ enum ControlEvent {
 	STD_TIMER_EXPIRED,
 	TIMER_EVENT_CONCHECK,
 	TIMER_EVENT_CONCHECK_WAIT_TIMEOUT,
+	SORTER,							// val 0 : sort next out, val 1 : pass
 
 	CONTROL_EVENT_END
 };
@@ -143,18 +144,16 @@ struct ErrorPayload : public MessagePrototypePayload {
 	Positions position;
 };
 
-
-enum BeltSpeed : uint16_t {
+struct BeltSpeedMessage : public MessagePrototypePayload {
+	enum BeltSpeed : uint16_t {
 		UNREGISTER = 0xFFFF,
 		STOP = 0,
 		SLOW = 1,
 		FAST = 2
-};
+	};
 
-struct BeltSpeedMessage : public MessagePrototypePayload {
-	BeltSpeedMessage(uint16_t itemId, BeltSpeed speed) :
-	itemId(itemId), speed(speed){
-	}
+	BeltSpeedMessage(uint16_t itemId, BeltSpeed speed)
+	: itemId(itemId), speed(speed) { }
 
 	uint16_t itemId;
 	BeltSpeed speed;
@@ -162,11 +161,24 @@ struct BeltSpeedMessage : public MessagePrototypePayload {
 };
 
 struct ItemPayload : public MessagePrototypePayload {
-	ItemPayload(uint16_t itemId, uint8_t itemType, uint8_t placeholder) :
-		itemId(itemId), itemType(itemType), placeholder(placeholder){
-		}
+	enum ItemType : uint8_t {
+		ITEM_TYPE_FLAT,
+		ITEM_TYPE_HIGH_W_HOLE_W_METAL,
+		ITEM_TYPE_HIGH_W_HOLE_NO_METAL,
+		ITEM_TYPE_HIGH_NO_HOLE_NO_METAL,
+		ITEM_TYPE_BINARY_EVEN,
+		ITEM_TYPE_BINARY_ODD,
+		ITEM_TYPE_MISMATCH,
+		ITEM_TPYE_MISMATCH_BINARY,
+		ITEM_TYPE_UNKNOWN
+	};
+
+	ItemPayload(uint16_t itemId, ItemType itemType, uint8_t height)
+	: itemId(itemId), itemType(itemType), height(height) { }
+
 	uint16_t itemId;
-	uint8_t itemType;
-	uint8_t placeholder;
+	ItemType itemType;
+	uint8_t height;
 };
+
 #endif

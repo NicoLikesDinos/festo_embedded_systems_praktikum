@@ -18,8 +18,8 @@ public:
 	virtual ~ContextItemHandoverDataFestoTwo();
 
 	ErrorPayload errorPayload;
-	BeltSpeed presentFestoOneBeltSpeed = STOP;
-	uint32_t startBeltCount = 0;
+	BeltSpeedMessage::BeltSpeed presentFestoOneBeltSpeed = BeltSpeedMessage::STOP;
+	ItemPayload itemPayload = {0, ItemPayload::ITEM_TYPE_UNKNOWN, 0};
 	// TODO Save data of item from Festo 1 received with EXT_ITEM_DATA during transition from IDLE to WaitingForItem
 };
 

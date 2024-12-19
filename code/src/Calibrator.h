@@ -132,30 +132,30 @@ private:
 	void CalibrationRoutine();
 	void routineSubs(bool fast, bool slide, bool last);
 	void syncCalibration();
-	void calibrationFesto1Straight(CalibrationFesto1Straight *calibrationData, BeltSpeed speed);
-	void calibrationFesto2Straight(CalibrationFesto2Straight *calibrationData, BeltSpeed speed);
-	void calibrationFestoSorting(CalibrationFestoSorting *calibrationData, BeltSpeed speed);
+	void calibrationFesto1Straight(CalibrationFesto1Straight *calibrationData, BeltSpeedMessage::BeltSpeed speed);
+	void calibrationFesto2Straight(CalibrationFesto2Straight *calibrationData, BeltSpeedMessage::BeltSpeed speed);
+	void calibrationFestoSorting(CalibrationFestoSorting *calibrationData, BeltSpeedMessage::BeltSpeed speed);
 	void evalCalibrationData();
 	void heightCalibration();
 	void pusherFlipper();
 	void subscribeEvents();
 
 	int eventsToSubscribeCalibrator [15] = {
-			LB1,
-			LB2,
-			LB3,
-			LB4,
-			METAL,
-			EXT_LB1,
-			EXT_LB3,
-			CALIBRATION,
-			EXT_CALIBRATION,
-			E_STOP,
-			EXT_ESTOP,
-			CONNECTION_LOST,
-			KILL_THREAD,
-			START_SHORT,
-			HS_SAMPLE
+		LB1,
+		LB2,
+		LB3,
+		LB4,
+		METAL,
+		EXT_LB1,
+		EXT_LB3,
+		CALIBRATION,
+		EXT_CALIBRATION,
+		E_STOP,
+		EXT_ESTOP,
+		CONNECTION_LOST,
+		KILL_THREAD,
+		START_SHORT,
+		HS_SAMPLE
 	};
 };
 

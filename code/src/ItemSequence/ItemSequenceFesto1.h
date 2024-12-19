@@ -14,8 +14,15 @@
 
 class ItemSequenceFesto1 : public ItemSequenceBase{
 private:
-	std::vector<int> itemsOnFesto1;
-	std::vector<int> itemsOnFesto2;
+	//TODO auf vector über neue klasse die item id, itemfsmhandler und coid des handler enthält
+	//ghost item kann schon itemid bekommen
+	//item typ muss vom item intern gespeichert werden
+	//item muss intern default unknown sein
+
+
+	std::vector<ItemPayload> itemsOnFesto1;
+	std::vector<ItemPayload> itemsOnFesto2;
+	uint16_t nextItemID;
 
 	void processEventInRunning(int type, int value) override;
 	void processEventInError(int type, int value) override;
@@ -25,9 +32,13 @@ private:
 	void updateItemSequence();
 	void deleteItem(int itemId);
 	void createNewItem();
+	void deleteAllItems();
+	int evalSortingRequest(int itemData);
+
+	//methode die eine sorting answer an das item schickt
 
 public:
-	ItemSequenceFesto1(DispatcherClient *itemSequenceHandler);
+	ItemSequenceFesto1(DispatcherClient *itemSequenceHandler, MotorContext *motorContext);
 	virtual ~ItemSequenceFesto1();
 
 	void processEvent(DispatcherClient::Event event) override;

@@ -7,6 +7,7 @@
 
 #include "FlipperContext.h"
 #include "../Actors.h"
+#include "../util.h"
 
 #include <iostream>
 
@@ -34,6 +35,10 @@ void FlipperContext::passItemFlipper() {
 }
 
 void FlipperContext::deactivate() {
+	// TODO nico
+	// belt count checken und gucken ob es wirklich schließen soll
+	// wenn es noch bleiben muss dann neuen timer setzen
+
 	g_actors->deactivateJunction();
 	g_actors->update();
 
@@ -70,6 +75,8 @@ void FlipperContext::calibrateFlipper() {
 
 	m_isPusher = event.value;
 
+	LOG("[FlipperContext] Machine has a " << (m_isPusher ? "pusher" : "flipper"))
+
 	unsubscribe(JUNCTION_SENSOR);
 
 	g_actors->deactivateJunction();
@@ -79,7 +86,7 @@ void FlipperContext::calibrateFlipper() {
 
 void FlipperContext::flipperHandlingRoutine() {
 	subscribe(CALIBRATE_FLIPPER);
-	subscribe(SORTING_ANSWER);
+	subscribe(SORTER);
 
 	while (true) {
 		DispatcherClient::Event event = listen();
@@ -91,7 +98,7 @@ void FlipperContext::flipperHandlingRoutine() {
 		if (event.type == CALIBRATE_FLIPPER) {
 			calibrateFlipper();
 		}
-		else if (event.type == SORTING_ANSWER && event.value == 0) {
+		else if (event.type == SORTER && event.value == 0) {
 			removeItem();
 		}
 		else if (event.type == STD_TIMER_EXPIRED) {

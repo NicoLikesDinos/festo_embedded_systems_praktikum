@@ -14,7 +14,10 @@
 InterruptDecoder::InterruptDecoder()
 : DispatcherClient(), m_chanID(0), m_conID(0), m_interruptID(0), m_recvID(-1), m_port0BaseAddr(0), m_oldRegister(0), m_newRegister(0), m_receivingRunning(false)
 {
-	printf("[InterruptDecoder] Decoder created\n");
+	LOG("[InterruptDecoder] Decoder created");
+
+	initInerruptDecoder();
+	runInterruptDecoder();
 }
 
 InterruptDecoder::~InterruptDecoder() {
@@ -86,7 +89,7 @@ int InterruptDecoder::initInerruptDecoder() {
 		perror("[InterruptDecoder] Interrupt was not able to be attached!");
 		return EXIT_FAILURE;
 	}
-	printf("[InterruptDecoder] interruptID is 0x%X \n", m_interruptID);
+	LOG("[InterruptDecoder] interruptID is 0x" << std::hex << m_interruptID << std::dec);
 
 	/* ### Configure registers to receive irq events. */
 	m_port0BaseAddr = mmap_device_io(MAP_IO_SIZE, GPIO_PORT_0);
@@ -136,7 +139,7 @@ void InterruptDecoder::handleEvents() {
 	_pulse msg;
 	m_receivingRunning = true;
 
-	printf("[InterruptDecoder] thread running!\n");
+	LOG("[InterruptDecoder] thread running!");
 
 	while (m_receivingRunning) {
 		if(!receiveAppPulse(m_chanID, &msg, sizeof(_pulse), nullptr)){
@@ -145,7 +148,7 @@ void InterruptDecoder::handleEvents() {
 
 		//Stop thread while it blocks.
 		if (msg.code == KILL_THREAD) {
-			printf("[InterruptDecoder] Thread kill code received!\n");
+			LOG("[InterruptDecoder] Thread kill code received!");
 			m_receivingRunning = false;
 		}
 

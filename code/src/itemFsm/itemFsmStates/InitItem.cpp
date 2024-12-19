@@ -24,3 +24,10 @@ void InitItem::lightBarrier1(uint32_t val){
     }
 }
 
+void InitItem::initItemMsg(uint32_t val){
+	data->m_itemId = (val & 0xFFFF0000) >> 16;
+	data->m_itemType = (ItemPayload::ItemType) ((val & 0x0000FF00) >> 8);
+    data->m_height = (val & 0x000000FF);
+}
+
+

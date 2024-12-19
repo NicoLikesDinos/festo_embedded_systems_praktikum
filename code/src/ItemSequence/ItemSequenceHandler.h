@@ -13,6 +13,7 @@
 #include <iostream>
 #include <thread>
 #include "ItemSequenceBase.h"
+#include "../context/MotorContext.h"
 
 
 class ItemSequenceHandler: public DispatcherClient {
@@ -21,7 +22,7 @@ private:
 	ItemSequenceBase *m_itemSequence;
 	void itemSequenceRoutine();
 public:
-	ItemSequenceHandler(int festoNumber);
+	ItemSequenceHandler(int festoNumber, MotorContext *motorContext);
 	virtual ~ItemSequenceHandler();
 };
 

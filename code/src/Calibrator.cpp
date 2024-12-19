@@ -153,29 +153,29 @@ void Calibrator::routineSubs(bool fast, bool slide, bool last){
 	if(g_isFesto1){
 		if(fast){
 			if(slide){
-				calibrationFestoSorting(&festo1FastSlide, FAST); // slide && fast
+				calibrationFestoSorting(&festo1FastSlide, BeltSpeedMessage::FAST); // slide && fast
 			}else{
-				calibrationFesto1Straight(&festo1Fast, FAST); // not slide && fast
+				calibrationFesto1Straight(&festo1Fast, BeltSpeedMessage::FAST); // not slide && fast
 			}
 		}else{
 			if(slide){
-				calibrationFestoSorting(&festo1SlowSlide, SLOW); // slide && slow
+				calibrationFestoSorting(&festo1SlowSlide, BeltSpeedMessage::SLOW); // slide && slow
 			}else{
-				calibrationFesto1Straight(&festo1Slow, SLOW); // not slide && slow
+				calibrationFesto1Straight(&festo1Slow, BeltSpeedMessage::SLOW); // not slide && slow
 			}
 		}
 	}else{ //festo2
 		if(fast){
 			if(slide){
-				calibrationFestoSorting(&festo2FastSlide, FAST); // slide && fast
+				calibrationFestoSorting(&festo2FastSlide, BeltSpeedMessage::FAST); // slide && fast
 			}else{
-				calibrationFesto2Straight(&festo2Fast, FAST); // not slide && fast
+				calibrationFesto2Straight(&festo2Fast, BeltSpeedMessage::FAST); // not slide && fast
 			}
 		}else{
 			if(slide){
-				calibrationFestoSorting(&festo2SlowSlide, SLOW); // slide && slow
+				calibrationFestoSorting(&festo2SlowSlide, BeltSpeedMessage::SLOW); // slide && slow
 			}else{
-				calibrationFesto2Straight(&festo2Slow, SLOW); // not slide && slow
+				calibrationFesto2Straight(&festo2Slow, BeltSpeedMessage::SLOW); // not slide && slow
 			}
 		}
 	}
@@ -204,7 +204,7 @@ void Calibrator::subscribeEvents(){
 	}
 }
 
-void Calibrator::calibrationFesto1Straight(CalibrationFesto1Straight *calibrationData, BeltSpeed speed){
+void Calibrator::calibrationFesto1Straight(CalibrationFesto1Straight *calibrationData, BeltSpeedMessage::BeltSpeed speed){
 	uint32_t flags = 0;
 	bool estop = false;
 	BeltSpeedMessage beltSpeed = {ID_FOR_MOTOR, speed};
@@ -286,7 +286,7 @@ void Calibrator::calibrationFesto1Straight(CalibrationFesto1Straight *calibratio
 }
 
 
-void Calibrator::calibrationFesto2Straight(CalibrationFesto2Straight *calibrationData, BeltSpeed speed){
+void Calibrator::calibrationFesto2Straight(CalibrationFesto2Straight *calibrationData, BeltSpeedMessage::BeltSpeed speed){
 	uint32_t flags = 0;
 	bool estop = false;
 	BeltSpeedMessage beltSpeed = {ID_FOR_MOTOR, speed};
@@ -368,7 +368,7 @@ void Calibrator::calibrationFesto2Straight(CalibrationFesto2Straight *calibratio
 }
 
 
-void Calibrator::calibrationFestoSorting(CalibrationFestoSorting *calibrationData, BeltSpeed speed){
+void Calibrator::calibrationFestoSorting(CalibrationFestoSorting *calibrationData, BeltSpeedMessage::BeltSpeed speed){
 	uint32_t flags = EXPECTED_SORTING_EVENTS;
 	bool estop = false;
 	BeltSpeedMessage beltSpeed {ID_FOR_MOTOR, speed};

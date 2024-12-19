@@ -25,5 +25,7 @@ class ContextItemData {
 		MotorContext *m_motorContext;
 		uint32_t m_startBeltCount;
 		bool m_metalValue;
+		ItemPayload::ItemType m_itemType;
+		uint8_t m_height;
 };
 #endif
