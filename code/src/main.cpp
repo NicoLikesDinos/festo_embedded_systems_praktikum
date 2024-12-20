@@ -248,6 +248,7 @@ int main(int argc, char** argv) {
 			LOG("[Main] itemHandoverFestoTwoFsmHandler created");
 		}
 		client.sendEvent(END_BELT_MSG, ItemPayload(0, ItemPayload::ITEM_TYPE_FLAT, 0));
+
 		while (true) sleep(1);
 	}
 	LOG("[Main] end");
