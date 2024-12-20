@@ -11,6 +11,9 @@
 #include "../DispatcherClient.h"
 #include "../Events.h"
 #include "../context/MotorContext.h"
+#include "../itemFsm/ItemFsmHandler.h"
+#include <vector>
+#include <iostream>
 
 #define SORTING_ANSWER_CONSUMED -1
 
@@ -27,10 +30,19 @@ protected:
 		B2
 	};
 
+
+	struct ItemHyperContext {
+	    std::unique_ptr<ItemFsmHandler> itemFsmHandler = nullptr; //smart pointer
+	    ItemPayload::ItemType itemType = {};
+	    int itemId = {};
+	    int itemCoid = {};
+	};
+
+
 	int m_currentState;
-	int m_currentExpectedItem;
-	int m_nextSortingAnswerData;
+	int m_nextSortingAnswerItemData;
 	MotorContext *m_MotorContext;
+	bool m_warningPresent;
 
 
 	//TODO move declarations for actions like create new item here to avoid redundancy

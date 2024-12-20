@@ -35,9 +35,16 @@ void ItemSequenceFesto2::processEventInErrorSortingRequest(int type, int value){
 
 }
 //TODO
+//newitem //message to set initial item values
 //TODO
 //TODO
 //no new item ID
 //item already exists when recieving
 //item init message after recieving info from passitemfsm
 //in case of warning when answering sorting request consider everything
+
+
+//end belt msg: send(ext_update_end, Itemtypesforsortingseq::type)
+
+
+//wenn binär falsch error

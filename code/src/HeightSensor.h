@@ -11,6 +11,7 @@
 #include <thread>
 #include <fstream>
 #include "DispatcherClient.h"
+#include "Timer.h"
 
 class ADC;
 class TSCADC;
@@ -26,6 +27,8 @@ public:
 
 	int getHeight();
 
+	std::ofstream* getLogFile();
+
 private:
 	void receivingRoutine();
 	void createLogFile();
@@ -40,6 +43,7 @@ private:
 	std::ofstream m_logFile;
 	TSCADC* m_tsc;
 	ADC* m_adc;
+	Timer m_timer;
 };
 
 #endif /* SRC_HEIGHTSENSOR_H_ */

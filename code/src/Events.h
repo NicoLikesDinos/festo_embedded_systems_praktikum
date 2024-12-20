@@ -41,6 +41,7 @@ enum InternalEvent {
 	SET_LIGHT,						// val: light setting (enum - LightContext.h)
 	MOTOR_SPEED_CHANGE,				// val: enum BeltSpeed 
 	CALIBRATE_FLIPPER,
+	SLIDE_WARNIG,					// val 1 : slide full, val 0 slide not full anymore
 
 	INTERNAL_EVENT_END
 };
@@ -169,7 +170,7 @@ struct ItemPayload : public MessagePrototypePayload {
 		ITEM_TYPE_BINARY_EVEN,
 		ITEM_TYPE_BINARY_ODD,
 		ITEM_TYPE_MISMATCH,
-		ITEM_TPYE_MISMATCH_BINARY,
+		ITEM_TYPE_MISMATCH_BINARY,
 		ITEM_TYPE_UNKNOWN
 	};
 

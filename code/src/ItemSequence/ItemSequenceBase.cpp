@@ -11,10 +11,11 @@
 ItemSequenceBase::ItemSequenceBase(DispatcherClient *itemSequenceHandler, MotorContext *motorContext){
 	this->m_itemSequenceHandler = itemSequenceHandler;
 	m_currentState = IT_SQ_ST_RUNNING;
-	m_currentExpectedItem = B0;
-	m_nextSortingAnswerData = SORTING_ANSWER_CONSUMED;
+	m_nextSortingAnswerItemData = SORTING_ANSWER_CONSUMED;
 	m_MotorContext = motorContext;
+	m_warningPresent = false;
 }
+
 
 ItemSequenceBase::~ItemSequenceBase(){
 
