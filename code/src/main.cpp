@@ -30,6 +30,8 @@
 #include "machineFsm/MachineFsmHandler.h"
 #include "ConnectionDaemon/ConnectionDaemonHandler.h"
 #include "context/LightContext.h"
+#include "itemHandoverFsm/itemHandoverFestoOneFsm/ItemHandoverFestoOneFsmHandler.h"
+#include "itemHandoverFsm/itemHandoverFestoTwoFsm/ItemHandoverFestoTwoFsmHandler.h"
 
 #define min(a,b) ((a)<(b)?(a):(b))
 #define max(a,b) ((a)>(b)?(a):(b))
@@ -235,6 +237,17 @@ int main(int argc, char** argv) {
 		ConnectionDaemonHandler connectionDeamonHandler;
 		LOG("[Main] connectionDeamonHandler created");
 
+		ItemHandoverFestoOneFsmHandler *itemHandoverFestoOneFsmHandler = nullptr;
+		ItemHandoverFestoTwoFsmHandler *itemHandoverFestoTwoFsmHandler = nullptr;
+
+		if (g_festoNumber == 1){
+			itemHandoverFestoOneFsmHandler = new ItemHandoverFestoOneFsmHandler();
+			LOG("[Main] itemHandoverFestoOneFsmHandler created");
+		} else if (g_festoNumber == 2){
+			itemHandoverFestoTwoFsmHandler = new ItemHandoverFestoTwoFsmHandler(& motorContext);
+			LOG("[Main] itemHandoverFestoTwoFsmHandler created");
+		}
+		client.sendEvent(END_BELT_MSG);
 		while (true) sleep(1);
 	}
 	LOG("[Main] end");
