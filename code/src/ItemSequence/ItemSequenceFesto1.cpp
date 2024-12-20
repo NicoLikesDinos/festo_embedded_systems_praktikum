@@ -164,8 +164,6 @@ int ItemSequenceFesto1::evalSortingRequest(int itemData){//TODO
 	return 0;
 }
 
-#include <vector>
-#include <iostream>
 
 int ItemSequenceFesto1::getItemCoid(const std::vector<ItemHyperContext>& presentItems, int itemPayloadAsInt) {
     uint16_t itemId = static_cast<uint16_t>(itemPayloadAsInt & 0xFFFF);
