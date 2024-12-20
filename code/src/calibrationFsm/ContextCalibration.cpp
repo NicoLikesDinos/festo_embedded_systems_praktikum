@@ -16,7 +16,7 @@ ContextCalibration::ContextCalibration(ActionsCalibration *shared_action) {
 
 	state->setData(&data);
 	state->setAction(shared_action);
-
+	shared_action->setCalibrationData(&data);
 	state->enterViaPseudoStart();
 }
 

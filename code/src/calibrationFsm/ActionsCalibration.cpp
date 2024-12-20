@@ -24,6 +24,10 @@ ActionsCalibration::~ActionsCalibration() {
 }
 
 
+void ActionsCalibration::setCalibrationData(ContextCalibrationData *data) {
+	m_data = data;
+}
+
 void ActionsCalibration::writeNokCalibrationFile(){
 	m_data->cnt_beltValues = 0;
 	m_data->cnt_flatValues = 0;

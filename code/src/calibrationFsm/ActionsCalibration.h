@@ -28,6 +28,8 @@ public:
 	ContextCalibrationData *m_data;
 	MotorContext *m_motor;
 
+	void setCalibrationData(ContextCalibrationData *data);
+
 	ActionsCalibration(DispatcherClient *handler, ContextCalibrationData *data, MotorContext *motor);
 	virtual ~ActionsCalibration();
 

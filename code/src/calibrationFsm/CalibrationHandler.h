@@ -11,13 +11,14 @@
 #include "../DispatcherClient.h"
 #include "ContextCalibration.h"
 #include "ActionsCalibration.h"
+#include "../context/MotorContext.h"
 #include "../Events.h"
 #include <thread>
 #include <map>
 
 class CalibrationHandler: public DispatcherClient {
 private:
-	typedef void (ContextMachine::* fmptr)(uint32_t val);
+	typedef void (ContextCalibration::* fmptr)(uint32_t val);
 
 	std::thread m_machineThread;
 
@@ -41,9 +42,9 @@ private:
 			{EXT_ESTOP,  &ContextCalibration::extEstop}
 
 	};
-
+	void calibrationRoutine(MotorContext *motor);
 public:
-	CalibrationHandler();
+	CalibrationHandler(MotorContext *motor);
 	virtual ~CalibrationHandler();
 };
 
