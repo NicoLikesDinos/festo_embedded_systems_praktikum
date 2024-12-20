@@ -28,14 +28,14 @@ void ExitingToSlide::lightBarrier4(uint32_t val) {
 }
 
 void ExitingToSlide::timerEvent(uint32_t val) {
-    if(action->checkPotentialDistance(data, g_calibrationValues.maxDistanceAtLb4) == false) { //TODO: PotentialDistance not implemented yet
+    if(action->checkPotentialDistance(data, g_calibrationValues.maxDistAtLb4) == false) { //TODO: PotentialDistance not implemented yet
         action->unregisterFromAll();
         action->send(ERROR_ITEM_LOST);
         action->send(LEAVING_MSG);
         leavingState();
         new(this) PseudoEndStateItem;//TODO: Question: is this needed?
         enterByDefaultEntryPoint();
-    } else if (action->checkPotentialDistance(data, g_calibrationValues.maxDistanceAtLb4)) {
+    } else if (action->checkPotentialDistance(data, g_calibrationValues.maxDistAtLb4)) {
             leavingState();
             new(this) ExitingToSlide;
             enterByDefaultEntryPoint();

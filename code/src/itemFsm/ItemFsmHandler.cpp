@@ -29,6 +29,6 @@ void ItemFsmHandler::itemRoutine(MotorContext *motorContext, uint16_t itemID) {
     }
 }
 
-ItemFsmHandler::getCoid(){
+int ItemFsmHandler::getCoid(){
 	return this->m_coid;
 }

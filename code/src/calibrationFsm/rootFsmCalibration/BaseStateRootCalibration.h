@@ -19,7 +19,7 @@ protected:
     SubBaseStateCalibration *subStateMachineCalibration;
 
 public:
-	BaseStateRootCalibration();
+	//BaseStateRootCalibration();
 	virtual ~BaseStateRootCalibration();
 
 	virtual void initSubStateMachines();

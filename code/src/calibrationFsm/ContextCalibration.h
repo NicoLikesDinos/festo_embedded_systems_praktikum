@@ -26,7 +26,7 @@ public:
     void heightSensorSample(uint32_t val);
     void lightBarrier2(uint32_t val);
     void metal(uint32_t val);
-    void sortingAnswer(uint32_t val);
+    void sortingAnswer(uint32_t val);//kann irgendwann noch raus
     void lightBarrier3(uint32_t val);
     void lightBarrier4(uint32_t val);
     void extLightBarrier3(uint32_t val);

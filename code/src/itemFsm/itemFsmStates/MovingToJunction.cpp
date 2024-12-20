@@ -36,7 +36,7 @@ void MovingToJunction::lightBarrier2(uint32_t val) {
 }
 void MovingToJunction::metal(uint32_t val) {
     if(val == 1) {
-        if(action->validateDistance(data, g_calibrationValues.minDistMetal)) {
+        if(action->validateDistance(data, g_calibrationValues.minDistAtMetal)) {
             action->enterMetalValue(data);
             leavingState();
             new(this) MetalDetected;

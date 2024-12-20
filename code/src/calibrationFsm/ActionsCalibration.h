@@ -15,10 +15,14 @@
 #include "../util.h"
 #include "ContextCalibrationData.h"
 #include "../context/MotorContext.h"
+#include <iostream>
 
 class ActionsCalibration {
 protected:
 	Timer *m_repeatingTimer;
+	void handleBinarySensor(uint32_t val, uint32_t* pointerDetected, uint32_t* pointerFree);
+	void handleHeightSensor(uint32_t val, uint32_t* pointerDetected, uint32_t* pointerFree);
+	void calculateBeltCalibration();
 public:
 	DispatcherClient *m_handler;
 	ContextCalibrationData *m_data;
