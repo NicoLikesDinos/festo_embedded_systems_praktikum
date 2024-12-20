@@ -13,7 +13,7 @@
 class WaitingForFesto2ItemHandoverFestoOne : public BaseStateItemHandoverFestoOne {
 public:
     void entry() override;
-
+    void printState(){LOG("[ItemHandoverFestoOne] WaitingForFesto2");};
     // Trigger
     void estopClear(uint32_t val) override;
     void resetMachine(uint32_t val) override;

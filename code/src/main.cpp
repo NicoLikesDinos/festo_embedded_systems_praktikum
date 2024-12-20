@@ -231,11 +231,11 @@ int main(int argc, char** argv) {
 		MotorContext motorContext;
 		LOG("[Main] motorContext created");
 
-		Calibrator calibrator(& motorContext);
-		LOG("[Main] calibrator created");
+		//Calibrator calibrator(& motorContext);
+		//LOG("[Main] calibrator created");
 
-		ConnectionDaemonHandler connectionDeamonHandler;
-		LOG("[Main] connectionDeamonHandler created");
+		//ConnectionDaemonHandler connectionDeamonHandler;
+		//LOG("[Main] connectionDeamonHandler created");
 
 		ItemHandoverFestoOneFsmHandler *itemHandoverFestoOneFsmHandler = nullptr;
 		ItemHandoverFestoTwoFsmHandler *itemHandoverFestoTwoFsmHandler = nullptr;
