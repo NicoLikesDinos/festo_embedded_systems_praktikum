@@ -1,0 +1,120 @@
+/*
+ * FestoCore.cpp
+ *
+ *  Created on: 20.12.2024
+ *      Author: Nico
+ */
+
+#include "FestoCore.h"
+
+#define SAFE_DELETE(x)if (x != NULL) {LOG("[FestoCore] Deleting " << x); delete x;}
+
+FestoCore::FestoCore() {
+	m_dispatcher = new Dispatcher();
+	LOG("[FestoCore] dispatcher created");
+
+	m_decoder = new InterruptDecoder();
+	LOG("[FestoCore] decoder created");
+
+	g_actors = new Actors();
+	LOG("[FestoCore] Actors created");
+
+//	m_heightSensor = new HeightSensor();
+//	LOG("[FestoCore] heightSensor created");
+
+//	m_flipperContext = new FlipperContext();
+//	LOG("[FestoCore] flipperContext created");
+//
+//	client.sendEvent(CALIBRATE_FLIPPER, 0);
+//	// flipper test done //
+//
+//	m_buttonContext = new ButtonContext();
+//	LOG("[FestoCore] buttonContext created");
+//
+//	m_lightContext = new LightContext(g_actors);
+//	LOG("[FestoCore] lightContext created");
+//
+//	// todo initialize the sensor cotexts
+//	m_sensorContextReferences = new SensorContextReferences();
+//	LOG("[FestoCore] sensorContextReferences created");
+//
+//	m_machineFsmHandler = new MachineFsmHandler(sensorContextReferences);
+//	LOG("[FestoCore] machineFsmHandler created");
+//
+//	m_motorContext = new MotorContext();
+//	LOG("[FestoCore] motorContext created");
+//
+//	m_calibrator = new Calibrator(& motorContext);
+//	LOG("[FestoCore] calibrator created");
+//
+//	m_connectionDeamonHandler = new ConnectionDaemonHandler();
+//	LOG("[FestoCore] connectionDeamonHandler created");
+//
+//	client.subscribe(HS_SAMPLE);
+//
+//	while (true) std::cout << "[FestoCore] " << client.listen().value << std::endl;
+
+}
+
+FestoCore::~FestoCore() {
+	SAFE_DELETE(m_dispatcher);
+	SAFE_DELETE(m_decoder);
+	SAFE_DELETE(m_heightSensor);
+	SAFE_DELETE(m_flipperContext);
+	SAFE_DELETE(m_buttonContext);
+	SAFE_DELETE(m_lightContext);
+	SAFE_DELETE(m_sensorContextReferences);
+	SAFE_DELETE(m_machineFsmHandler);
+	SAFE_DELETE(m_motorContext);
+	SAFE_DELETE(m_calibrator);
+	SAFE_DELETE(m_connectionDeamonHandler);
+}
+
+void FestoCore::run() {
+//	testing flipper. this will be in calibration //
+	DispatcherClient client;
+//	client.sendEvent(HS_RAW_DATA_MODE, 1);
+
+	HeightSensor* heightSensor = NULL;
+	bool wasMetal = false;
+
+	client.subscribe(START_BUTTON);
+	client.subscribe(STOP_BUTTON);
+	client.subscribe(METAL);
+	while (true)
+	{
+		int type = client.listen().type;
+		if (type == START_BUTTON && heightSensor == NULL)
+		{
+			LOG("[FestoCore] Forward");
+			heightSensor = new HeightSensor();
+			sleep(0);
+			g_actors->driveForwardSlow();
+			g_actors->activateJunction();
+
+		}
+		else if (type == STOP_BUTTON && heightSensor != NULL)
+		{
+			LOG("[FestoCore] Stop")
+
+			heightSensor->stopMeasurement();
+			sleep(0);
+			*heightSensor->getLogFile() << "isMetal: " << (wasMetal ? "true" : "false");
+			wasMetal = false;
+			delete heightSensor;
+			heightSensor = NULL;
+			sleep(0);
+			g_actors->deactivateJunction();
+			g_actors->driveStop();
+			continue;
+		}
+		else if (type == METAL)
+		{
+			wasMetal = true;
+		}
+		else if (type == E_STOP)
+		{
+			break;
+		}
+	}
+}

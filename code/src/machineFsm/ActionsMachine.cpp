@@ -117,6 +117,9 @@ void ActionsMachine::lampsShowSolvedNoReset(){
 }
 
 void ActionsMachine::lampsShowEstop(){
+//	auto duration = std::chrono::system_clock::now().time_since_epoch();
+//	auto millis = std::chrono::duration_cast<std::chrono::milliseconds>(duration).count();
+//	LOG("[ActionsMachine] lampsShowEstop Timestamp" << millis);
 	m_handler->sendEvent(SET_LIGHT, LIGHT_ESTOP);
 }
 

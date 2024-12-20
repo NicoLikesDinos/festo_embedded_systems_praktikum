@@ -7,6 +7,7 @@
 
 #include "Actors.h"
 #include "FestoDefines.h"
+#include "util.h"
 
 #include <iostream>
 #include <sys/mman.h>
@@ -86,6 +87,11 @@ void Actors::clearBitGPIO2(char bit) {
 
 void Actors::lightRedOn() {
 	std::lock_guard<std::mutex> lock(m_mutex);
+
+//	auto duration = std::chrono::system_clock::now().time_since_epoch();
+//	auto millis = std::chrono::duration_cast<std::chrono::milliseconds>(duration).count();
+//	LOG("[Actors] RedLightOn Timestamp" << millis);
+
 	setBitGPIO1(GPIO1_LIGHT_RED);
 }
 
@@ -184,13 +190,11 @@ void Actors::driveBackward() {
 }
 
 void Actors::driveForwardSlow() {
-	std::lock_guard<std::mutex> lock(m_mutex);
 	driveForward();
 	setBitGPIO1(GPIO1_DRIVE_SLOW);
 }
 
 void Actors::driveBackwardSlow() {
-	std::lock_guard<std::mutex> lock(m_mutex);
 	driveBackward();
 	setBitGPIO1(GPIO1_DRIVE_SLOW);
 }

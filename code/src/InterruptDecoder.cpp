@@ -175,6 +175,9 @@ void InterruptDecoder::handleInterrupt(void) {
 			//send E_STOP value 1 = executed
 			sendEvent(E_STOP, 1);
 		}
+//		auto duration = std::chrono::system_clock::now().time_since_epoch();
+//		auto millis = std::chrono::duration_cast<std::chrono::milliseconds>(duration).count();
+//		LOG("[InterruptDecoder] Estop Timestamp" << millis);
 	}
 
 	//Check Reset
