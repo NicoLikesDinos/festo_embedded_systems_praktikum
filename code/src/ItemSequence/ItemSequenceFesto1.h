@@ -12,16 +12,15 @@
 #include <vector>
 #include <iostream>
 
+#define NOK -1
+
 class ItemSequenceFesto1 : public ItemSequenceBase{
 private:
-	//TODO auf vector über neue klasse die item id, itemfsmhandler und coid des handler enthält
-	//ghost item kann schon itemid bekommen
-	//item typ muss vom item intern gespeichert werden
-	//item muss intern default unknown sein
-
 
 	std::vector<ItemHyperContext> presentItems;
 	uint16_t nextItemID;
+	ItemTypesForSortingSeq m_currentExpectedItemFesto1;
+	ItemTypesForSortingSeq m_expectedAtEndFesto2;
 
 	void processEventInRunning(int type, int value) override;
 	void processEventInError(int type, int value) override;
@@ -36,6 +35,7 @@ private:
 	int getItemCoid(const std::vector<ItemHyperContext>& presentItems, int itemIdAsInt);
 
 	//methode die eine sorting answer an das item schickt
+	void sendSortingAnswer(int sortingAnswer, int value_ItemData);
 
 public:
 	ItemSequenceFesto1(DispatcherClient *itemSequenceHandler, MotorContext *motorContext);
