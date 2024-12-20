@@ -33,6 +33,7 @@ private:
 	void createNewItem();
 	void deleteAllItems();
 	int evalSortingRequest(int itemData);
+	int getItemCoid(const std::vector<ItemHyperContext>& presentItems, int itemIdAsInt);
 
 	//methode die eine sorting answer an das item schickt
 
@@ -41,6 +42,7 @@ public:
 	virtual ~ItemSequenceFesto1();
 
 	void processEvent(DispatcherClient::Event event) override;
+
 };
 
 #endif /* SRC_ITEMSEQUENCE_ITEMSEQUENCEFESTO1_H_ */

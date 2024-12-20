@@ -14,6 +14,7 @@ ItemSequenceBase::ItemSequenceBase(DispatcherClient *itemSequenceHandler, MotorC
 	m_currentExpectedItemFesto1 = B0;
 	m_nextSortingAnswerItemData = SORTING_ANSWER_CONSUMED;
 	m_MotorContext = motorContext;
+	m_expectedAtEndFesto2 = B0;
 }
 
 

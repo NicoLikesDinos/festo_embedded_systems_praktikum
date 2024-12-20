@@ -12,6 +12,8 @@
 #include "../Events.h"
 #include "../context/MotorContext.h"
 #include "../itemFsm/ItemFsmHandler.h"
+#include <vector>
+#include <iostream>
 
 #define SORTING_ANSWER_CONSUMED -1
 

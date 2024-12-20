@@ -6,7 +6,7 @@
  */
 
 #include "ItemSequenceFesto1.h"
-#include <memory>
+
 #include "ItemSequenceBase.h"
 
 ItemSequenceFesto1::ItemSequenceFesto1(DispatcherClient *itemSequenceHandler, MotorContext *motorContext)
@@ -116,7 +116,7 @@ void ItemSequenceFesto1::processEventInErrorSortingRequest(int eventType, int va
 
 void ItemSequenceFesto1::createNewItem() {
     ItemHyperContext item;
-    item.itemFsmHandler = std::make_unique<ItemFsmHandler>(this->m_MotorContext, nextItemID);
+    item.itemFsmHandler.reset(new ItemFsmHandler(this->m_MotorContext, nextItemID)); // smart pointer
     item.itemCoid = item.itemFsmHandler->getCoid();
     item.itemId = nextItemID;
     item.itemType = ItemPayload::ItemType::ITEM_TYPE_UNKNOWN;
@@ -162,4 +162,17 @@ int ItemSequenceFesto1::evalSortingRequest(int itemData){//TODO
 	//compare with expected item
 	//in case of binary, reject or pass, specific to festo1
 	return 0;
+}
+
+#include <vector>
+#include <iostream>
+
+int ItemSequenceFesto1::getItemCoid(const std::vector<ItemHyperContext>& presentItems, int itemPayloadAsInt) {
+    uint16_t itemId = static_cast<uint16_t>(itemPayloadAsInt & 0xFFFF);
+    for (size_t i = 0; i < presentItems.size(); ++i) {
+        if (presentItems[i].itemId == itemId) {
+            return presentItems[i].itemCoid;
+        }
+    }
+    return -1; // Sentinel value for "not found"
 }
