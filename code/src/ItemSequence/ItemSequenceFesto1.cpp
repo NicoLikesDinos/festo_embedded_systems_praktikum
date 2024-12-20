@@ -25,6 +25,13 @@ void ItemSequenceFesto1::processEvent(DispatcherClient::Event event){
 
 	//process self transitions that apply in every "state"
 	switch(eventType){
+		case SLIDE_WARNIG:
+			if(payload){
+				m_warningPresent = true;
+			} else {
+				m_warningPresent = false;
+			}
+			break;
 		case DELETE_ITEM:
 		case EXT_ERRASE_CURRENT_ITEM:
 			this->deleteItem(payload);
