@@ -9,8 +9,15 @@
 #include "IdleItemHandoverFestoOne.h"
 #include "WaitingForAnswerItemHandoverFestoOne.h"
 
-// TODO:
-// do / send(EXT_MTR_SPD_CHANGE)
+// TODO: Festlegen, welcher ID beim REQUEST_BELT_SPEED mitgeschickt wird, muss eindeutig festgelegt werden damit später keine Konflikte mit Requests durch Items entstehen
+// Aktuell 0
+
+void PublishSpeedItemHandoverFestoOne::motorSpeedChange(uint32_t val){
+	leavingState();
+	action->send(EXT_MTR_SPD_CHANGE, val);
+	new(this) PublishSpeedItemHandoverFestoOne;
+	enterByDefaultEntryPoint();
+}
 
 void PublishSpeedItemHandoverFestoOne::estopClear(uint32_t val){
 	leavingState();
@@ -26,7 +33,7 @@ void PublishSpeedItemHandoverFestoOne::resetMachine(uint32_t val){
 
 void PublishSpeedItemHandoverFestoOne::extItemRc(uint32_t val){
 	leavingState();
-    action->send(REQUEST_BELT_SPEED, BeltSpeedMessage::UNREGISTER);
+    action->send(REQUEST_BELT_SPEED, BeltSpeedMessage(0, BeltSpeedMessage::UNREGISTER));
 	new(this) IdleItemHandoverFestoOne;
 	enterByDefaultEntryPoint();
 }
@@ -46,7 +53,7 @@ void PublishSpeedItemHandoverFestoOne::extSyncBeltStop(uint32_t val){
 void PublishSpeedItemHandoverFestoOne::extTransferLost(uint32_t val){
 	leavingState();
     action->send(ERROR_ITEM_LOST);
-    action->send(REQUEST_BELT_SPEED, BeltSpeedMessage::UNREGISTER);
+    action->send(REQUEST_BELT_SPEED, BeltSpeedMessage(0, BeltSpeedMessage::UNREGISTER));
 	new(this) IdleItemHandoverFestoOne;
 	enterByDefaultEntryPoint();
 }
