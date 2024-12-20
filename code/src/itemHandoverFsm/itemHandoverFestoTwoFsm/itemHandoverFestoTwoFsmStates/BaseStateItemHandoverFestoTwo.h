@@ -28,7 +28,7 @@ public:
 
     virtual bool isPseudoStartState() {return false;};
 
-    virtual void enterByDefaultEntryPoint(){entry();};
+    virtual void enterByDefaultEntryPoint(){entry();printState();};
     virtual void enterByDefaultEntryPoint(uint32_t val){entry();printState();};
 
     virtual void leavingState(){exit();};
