@@ -12,6 +12,7 @@
 #include "../ActionsItemHandoverFestoTwo.h"
 #include "../ContextItemHandoverDataFestoTwo.h"
 #include "../../../context/MotorContext.h"
+#include "../../../util.h"
 
 class BaseStateItemHandoverFestoTwo {
 protected:
