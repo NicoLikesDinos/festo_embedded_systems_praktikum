@@ -44,6 +44,7 @@ protected:
 	ItemTypesForSortingSeq m_expectedAtEndFesto2;
 	int m_nextSortingAnswerItemData;
 	MotorContext *m_MotorContext;
+	bool m_warningPresent;
 
 
 	//TODO move declarations for actions like create new item here to avoid redundancy
