@@ -37,12 +37,15 @@ HeightSensor::HeightSensor()
 
 	m_tsc = new TSCADC();
 	m_adc = new ADC(*m_tsc);
+
+	startMeasurement();
 }
 
 HeightSensor::~HeightSensor() {
 	if (m_logFile.is_open()) {
 		m_logFile.close();
 	}
+
 
 	delete m_tsc;
 	delete m_adc;
@@ -56,14 +59,24 @@ void HeightSensor::createLogFile() {
 	std::time_t now = std::time(nullptr);
 	std::tm* localTime = std::localtime(&now);
 
+	static int count = 0;
+
+	if (count == 7) count++;
+
 	std::ostringstream filePath;
-	filePath << LOG_FOLDER_NAME << "/" << LOG_FILE_NAME
-			<< localTime->tm_mday << "."
-			<< (1 + localTime->tm_mon) << "."
-			<< (1900 + localTime->tm_year) << "_"
-			<< localTime->tm_hour << ":"
-			<< localTime->tm_min << ":"
-			<< localTime->tm_sec << ".csv";
+	filePath << LOG_FOLDER_NAME << "/" << LOG_FILE_NAME << count << ".csv";
+
+	count++;
+
+
+//	std::ostringstream filePath;
+//	filePath << LOG_FOLDER_NAME << "/" << LOG_FILE_NAME
+//			<< localTime->tm_mday << "."
+//			<< (1 + localTime->tm_mon) << "."
+//			<< (1900 + localTime->tm_year) << "_"
+//			<< localTime->tm_hour << ":"
+//			<< localTime->tm_min << ":"
+//			<< localTime->tm_sec << ".csv";
 
 	m_logFile.open(filePath.str());
 }
@@ -73,6 +86,8 @@ void HeightSensor::receivingRoutine()
 	ThreadCtl(_NTO_TCTL_IO, 0); // Request IO privileges for this thread.
 
 	LOG("[HeightSensor] Message thread started.");
+
+	bool measurementDone = false;
 
 	while (true)
 	{
@@ -84,9 +99,13 @@ void HeightSensor::receivingRoutine()
 		else if (event.type == HS_RAW_DATA_MODE) {
 			m_rawMode = event.value;
 		}
-		else if (event.type == PULSE_ADC_SAMLING_DONE) {
-			LOG("[HeightSensor] Value from adc with value!\n" << event.value);
+		else if (event.type == PULSE_ADC_SAMLING_DONE && measurementDone == false) {
+			//LOG("[HeightSensor] Value from adc with value!" << event.value);
 			sendHeight(event.value);
+			measurementDone = true;
+		}
+		else if (event.type == STD_TIMER_EXPIRED) {
+			measurementDone = false;
 			m_adc->sample();
 		}
 	}
@@ -95,16 +114,20 @@ void HeightSensor::receivingRoutine()
 void HeightSensor::startMeasurement() {
 	m_adc->registerAdcISR(m_coid, PULSE_ADC_SAMLING_DONE);
 	m_receivingThread = std::thread(&HeightSensor::receivingRoutine, this);
-
-	m_adc->sample();
+	m_timer.set(m_coid, 10, 10);
+	//m_adc->sample();
 }
 
 void HeightSensor::stopMeasurement() {
+	m_timer.stop();
 	m_adc->adcDisable();
 	m_adc->unregisterAdcISR();
-
 	MsgSendPulse(m_coid, -1, KILL_THREAD, 0);
 	m_receivingThread.join();
+}
+
+std::ofstream* HeightSensor::getLogFile() {
+	return &m_logFile;
 }
 
 int HeightSensor::getHeight() {

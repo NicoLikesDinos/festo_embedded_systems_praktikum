@@ -127,7 +127,7 @@ void Dispatcher::dispatchRoutine() {
         	return;
         }
 
-		LOG("[Dispatcher] got internal event " << (int)msg.code)
+		//LOG("[Dispatcher] got internal event " << (int)msg.code)
 
         if (EXTERNAL_EVENT_START < msg.code && msg.code < EXTERNAL_EVENT_END) {
         	continue;

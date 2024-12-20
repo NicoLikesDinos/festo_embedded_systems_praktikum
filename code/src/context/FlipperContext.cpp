@@ -73,7 +73,7 @@ void FlipperContext::calibrateFlipper() {
 		event = listen();
 	}
 
-	m_isPusher = event.value;
+	m_isPusher = event.value == 0;
 
 	LOG("[FlipperContext] Machine has a " << (m_isPusher ? "pusher" : "flipper"))
 

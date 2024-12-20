@@ -36,6 +36,9 @@ private:
     void forwardEvent(Event event);
     void subscriptionRoutine();
     void forwardingEventRoutine();
+
+    virtual void onErrorClr();
+    virtual void onEvent(Event& event);
 };
 
 struct SensorContextReferences{
