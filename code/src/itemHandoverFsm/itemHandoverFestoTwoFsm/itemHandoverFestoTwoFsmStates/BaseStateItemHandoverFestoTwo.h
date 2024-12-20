@@ -23,10 +23,12 @@ public:
     void setData(ContextItemHandoverDataFestoTwo *data);
     void setAction(ActionsItemHandoverFestoTwo *action);
 
+    virtual void printState(){LOG("[ItemHandoverFestoTwo] BaseState");};
+
     virtual bool isPseudoStartState() {return false;};
 
     virtual void enterByDefaultEntryPoint(){entry();};
-    virtual void enterByDefaultEntryPoint(uint32_t val){entry();};
+    virtual void enterByDefaultEntryPoint(uint32_t val){entry();printState();};
 
     virtual void leavingState(){exit();};
 

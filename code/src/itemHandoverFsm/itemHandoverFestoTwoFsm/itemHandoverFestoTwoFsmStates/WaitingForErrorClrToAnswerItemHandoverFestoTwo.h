@@ -12,6 +12,7 @@
 
 class WaitingForErrorClrToAnswerItemHandoverFestoTwo: public BaseStateItemHandoverFestoTwo {
 public:
+	void printState(){LOG("[ItemHandoverFestoTwo] WaitingForErrorClrToAnswer");};
 	void errorClr(uint32_t val) override;
 };
 

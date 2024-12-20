@@ -15,6 +15,7 @@ private:
 	void transitionToErrorState(uint32_t val);
 
 public:
+	void printState(){LOG("[ItemHandoverFestoTwo] WaitingForItemGoneToAnswer");};
 	void leavingMsg(uint32_t val) override;
 
     // Error Triggers

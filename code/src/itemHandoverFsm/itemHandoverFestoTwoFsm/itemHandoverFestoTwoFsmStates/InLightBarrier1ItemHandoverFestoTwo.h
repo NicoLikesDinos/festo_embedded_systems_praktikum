@@ -12,6 +12,7 @@
 
 class InLightBarrier1ItemHandoverFestoTwo: public BaseStateItemHandoverFestoTwo {
 public:
+	void printState(){LOG("[ItemHandoverFestoTwo] InLightBarrier1");};
 	void lb1(uint32_t val) override;
 	void extMtrSpdChange(uint32_t val) override;
 

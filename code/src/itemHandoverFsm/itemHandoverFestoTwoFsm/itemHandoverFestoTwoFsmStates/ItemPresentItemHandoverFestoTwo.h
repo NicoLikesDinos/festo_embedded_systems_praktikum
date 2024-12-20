@@ -12,6 +12,7 @@
 
 class ItemPresentItemHandoverFestoTwo: public BaseStateItemHandoverFestoTwo {
 public:
+	void printState(){LOG("[ItemHandoverFestoTwo] ItemPresent");};
     // Internal Triggers
     void leavingMsg(uint32_t val) override;
 

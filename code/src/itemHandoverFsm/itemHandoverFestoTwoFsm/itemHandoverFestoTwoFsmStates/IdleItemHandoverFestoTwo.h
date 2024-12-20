@@ -15,6 +15,7 @@ private:
 	void transitionToErrorState(uint32_t val);
 
 public:
+	void printState(){LOG("[ItemHandoverFestoTwo] Idle");};
     // External Triggers
     void extItemData(uint32_t val) override;
 
