@@ -17,7 +17,7 @@ public:
 
     bool checkIfClear();
 
-private:
+protected:
     std::vector<int> m_sensorEventIDs;
     const char* m_sensorContextGNSName;
     ErrorPayload::Positions m_sensorPosition;
@@ -29,7 +29,6 @@ private:
     std::thread m_subscriptionThread;
 
     bool m_sensorBlocked;
-    bool m_errorState;
 
     void registerPiece(int coid);
     void unregisterPiece(int coid);
@@ -37,8 +36,11 @@ private:
     void subscriptionRoutine();
     void forwardingEventRoutine();
 
+    virtual void onEvent(Event event);
     virtual void onErrorClr();
-    virtual void onEvent(Event& event);
+
+private:
+    bool m_errorState;
 };
 
 struct SensorContextReferences{

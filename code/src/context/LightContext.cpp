@@ -109,6 +109,7 @@ void LightContext::toggleLamp(LightColor color, Action action) {
 }
 
 void LightContext::blinkLamp(LightColor color, int frequency) {
+    toggleLamp(color, TURN_ON);
     Action next_action = Action::TURN_OFF;
     auto start = std::chrono::steady_clock::now();
 
