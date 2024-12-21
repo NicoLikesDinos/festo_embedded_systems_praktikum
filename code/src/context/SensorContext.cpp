@@ -111,3 +111,11 @@ void SensorContext::forwardingEventRoutine() {
 bool SensorContext::checkIfClear() {
 	return !m_sensorBlocked;
 }
+
+void SensorContext::onErrorClr(){
+	//TODO: etwas sinnvolles?? oder auch leer lassen
+}
+
+void SensorContext::onEvent(Event& event){
+	//TODO: etwas sinnvolles?? oder auch leer lassen
+}
