@@ -524,7 +524,7 @@ void Calibrator::evalCalibrationData(){
 		g_calibrationValues.minDistAtLb2 = festo1Slow.lb1F2Detected - festo1Slow.lb1Free;
 		g_calibrationValues.maxDistAtLb2 = festo1SlowSlide.lb1Detected - festo1SlowSlide.lb1Free;
 		g_calibrationValues.differenceRail = g_calibrationValues.maxDistAtHs - g_calibrationValues.minDistAtHs;
-		g_calibrationValues.minDistMetal = festo1SlowSlide.MetalDetected - g_calibrationValues.differenceRail;
+		//g_calibrationValues.minDistMetal = festo1SlowSlide.MetalDetected - g_calibrationValues.differenceRail;
 		g_calibrationValues.minDistAtLb3 = festo1Slow.lb3Detected - festo1Slow.lb1Free;
 		g_calibrationValues.maxDistAtLb3 = g_calibrationValues.minDistAtLb3 + g_calibrationValues.differenceRail;
 		g_calibrationValues.itemLength = festo1Slow.lb2Free - festo1Slow.lb2Detected;
@@ -541,7 +541,7 @@ void Calibrator::evalCalibrationData(){
 		g_calibrationValues.minDistAtLb2 = festo2Slow.lb2Detected - festo2Slow.lb1Free;
 		g_calibrationValues.maxDistAtLb2 = festo2SlowSlide.lb1Detected - festo2SlowSlide.lb1Free;
 		g_calibrationValues.differenceRail = g_calibrationValues.maxDistAtHs - g_calibrationValues.minDistAtHs;
-		g_calibrationValues.minDistMetal = festo2SlowSlide.MetalDetected - g_calibrationValues.differenceRail;
+		//g_calibrationValues.minDistMetal = festo2SlowSlide.MetalDetected - g_calibrationValues.differenceRail;
 		g_calibrationValues.minDistAtLb3 = festo2Slow.lb3Detected - festo2Slow.lb1Free;
 		g_calibrationValues.maxDistAtLb3 = g_calibrationValues.minDistAtLb3 + g_calibrationValues.differenceRail;
 		g_calibrationValues.itemLength = festo2Slow.lb2Free - festo2Slow.lb2Detected;

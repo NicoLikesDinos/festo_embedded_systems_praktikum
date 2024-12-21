@@ -29,7 +29,7 @@ ItemSequenceHandler::~ItemSequenceHandler() {
 
 
 void ItemSequenceHandler::itemSequenceRoutine(){
-	//TODO: subscribe to necessary events
+	//TODO: subscribe to necessary events, depending on which festo
 
 	while(true){
 		DispatcherClient::Event event = listen();
