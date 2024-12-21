@@ -44,11 +44,9 @@ void SensorContext::unregisterPiece(int coid) {
 
 void SensorContext::forwardEvent(Event event) {
     if(m_pieces.empty()) {
-    	if (!m_errorState) {
-    		ErrorPayload errorPayload;
-			errorPayload.position = m_sensorPosition;
-			sendEvent(ERROR_UNEXPECTED_EVENT, *(int*)&errorPayload);
-    	}
+		ErrorPayload errorPayload;
+		errorPayload.position = m_sensorPosition;
+		sendEvent(ERROR_UNEXPECTED_EVENT, *(int*)&errorPayload);
     }
     else
     {
@@ -76,11 +74,18 @@ void SensorContext::subscriptionRoutine() {
 }
 
 void SensorContext::forwardingEventRoutine() {
-
 	for (auto& eventType : m_sensorEventIDs) {
 		//std::cout << "[SensorContext] forwardingEventRoutine subscribing to event.type: " << eventType << std::endl;
 		subscribe(eventType);
 	}
+
+	for (int i = ERROR_EVENT_START + 1; i < ERROR_EVENT_END; i++) {
+		subscribe(i);
+	}
+
+	subscribe(E_STOP);
+	subscribe(CONNECTION_LOST);
+	subscribe(E_STOP_CLR);
 
     while (true) {
         Event event = listen();
@@ -91,19 +96,27 @@ void SensorContext::forwardingEventRoutine() {
         	return;
         }
 
-        if (ERROR_EVENT_START < event.type && event.type < ERROR_EVENT_END) {
-        	if (m_errorState && event.type == ERROR_CLR) {
+        if ((ERROR_EVENT_START < event.type && event.type < ERROR_EVENT_END)
+        		|| event.type == E_STOP || event.type == CONNECTION_LOST || event.type == E_STOP_CLR) {
+        	if (m_errorState && (event.type == ERROR_CLR || event.type == E_STOP_CLR)) {
         		// eigentlich war es so gedacht dass eine sensorContext klasse mehrere event typen verarbeiten kann. hier ist das momentan nicht möglich
         		sendEvent(m_sensorEventIDs[0], m_sensorBlocked);
         		m_errorState = false;
+        		LOG("[SensorContext] errorState = false")
+        		onErrorClr();
         	}
         	else {
         		m_errorState = true;
+        		LOG("[SensorContext] errorState = true")
         	}
         }
         else {
         	m_sensorBlocked = event.value;
-            forwardEvent(event);
+    		LOG("[SensorContext] m_errorState" << m_errorState)
+        	if (!m_errorState) {
+				onEvent(event);
+				forwardEvent(event);
+        	}
         }
     }
 }
@@ -112,10 +125,11 @@ bool SensorContext::checkIfClear() {
 	return !m_sensorBlocked;
 }
 
-void SensorContext::onErrorClr(){
-	//TODO: etwas sinnvolles?? oder auch leer lassen
+
+void SensorContext::onErrorClr() {
+	// can be overwritten
 }
 
-void SensorContext::onEvent(Event& event){
-	//TODO: etwas sinnvolles?? oder auch leer lassen
+void SensorContext::onEvent(Event event) {
+	// can be overwritten
 }

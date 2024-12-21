@@ -14,10 +14,6 @@
 #include <thread>
 #include "../Events.h"
 
-// dispatcher
-// liste mit wünschen
-// distanz berechnen
-
 class MotorContext : public DispatcherClient
 {
 public:

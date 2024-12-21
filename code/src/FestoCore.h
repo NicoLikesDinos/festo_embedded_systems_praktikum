@@ -40,6 +40,7 @@
 #include "machineFsm/MachineFsmHandler.h"
 #include "ConnectionDaemon/ConnectionDaemonHandler.h"
 #include "context/LightContext.h"
+#include "context/LightBarrierSlideContext.h"
 
 class FestoCore {
 public:
@@ -51,15 +52,19 @@ public:
 private:
 	Dispatcher* m_dispatcher;
 	InterruptDecoder* m_decoder;
+
 	HeightSensor* m_heightSensor;
+
 	FlipperContext* m_flipperContext;
 	ButtonContext* m_buttonContext;
 	LightContext* m_lightContext;
-	SensorContextReferences* m_sensorContextReferences;
-	MachineFsmHandler* m_machineFsmHandler;
+	LightBarrierSlideContext* m_lightBarrierSlideContext;
 	MotorContext* m_motorContext;
-	Calibrator* m_calibrator;
+	SensorContextReferences* m_sensorContextReferences;
+
+	MachineFsmHandler* m_machineFsmHandler;
 	ConnectionDaemonHandler* m_connectionDeamonHandler;
+	Calibrator* m_calibrator;
 
 	static void safeDelete();
 };
