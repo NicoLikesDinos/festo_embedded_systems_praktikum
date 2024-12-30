@@ -29,8 +29,6 @@ protected:
 		C1,
 		B2
 	};
-
-
 	struct ItemHyperContext {
 	    std::unique_ptr<ItemFsmHandler> itemFsmHandler = nullptr; //smart pointer
 	    ItemPayload::ItemType itemType = {};
@@ -38,12 +36,11 @@ protected:
 	    int itemCoid = {};
 	};
 
-
 	int m_currentState;
 	int m_nextSortingAnswerItemData;
 	MotorContext *m_MotorContext;
 	bool m_warningPresent;
-
+	bool m_waitingToDeliverSortingAnswer;
 
 	//TODO move declarations for actions like create new item here to avoid redundancy
 
@@ -54,11 +51,8 @@ protected:
 public:
 	ItemSequenceBase(DispatcherClient *itemSequenceHandler, MotorContext *motorContext);
 	virtual ~ItemSequenceBase();
-
 	virtual void processEvent(DispatcherClient::Event event) = 0;
-
 	DispatcherClient *m_itemSequenceHandler;
-
 };
 
 #endif /* SRC_ITEMSEQUENCE_ITEMSEQUENCEBASE_H_ */
