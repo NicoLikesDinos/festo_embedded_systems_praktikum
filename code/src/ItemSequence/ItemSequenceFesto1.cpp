@@ -85,7 +85,7 @@ void ItemSequenceFesto1::processEvent(DispatcherClient::Event event){
 	}
 }
 
-//TODO handle error case: multiple sorting requests received, but no answers sent due to warning status
+//TODO handle error case?: multiple sorting requests received, but no answers sent due to warning status
 void ItemSequenceFesto1::processEventInRunning(int eventType, int value_ItemData){
 	switch(eventType){
 		case SORTING_REQUEST: {
@@ -147,7 +147,11 @@ void ItemSequenceFesto1::createNewItem() {//TODO check if item id enters forbidd
     item.itemId = nextItemID;
     item.itemType = ItemPayload::ItemType::ITEM_TYPE_UNKNOWN;
     presentItems.push_back(std::move(item));
+
     nextItemID++;
+//    if(nextItemID >= g_maxItemId){ TODO
+//    	nextItemID = 0;
+//    }
 }
 
 
