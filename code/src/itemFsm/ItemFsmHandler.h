@@ -29,6 +29,7 @@ private:
     {SORTING_ANSWER, &ContextItem::sortingAnswer},
     {LB3, &ContextItem::lightBarrier3},
     {LB4, &ContextItem::lightBarrier4},
+	{MESSAGE_INIT_ITEM, &ContextItem::initItemMsg},
     {STD_TIMER_EXPIRED, &ContextItem::timerEvent}
     };
 

@@ -22,8 +22,6 @@ public:
     MotorContext *m_motorContext;
 	Timer *m_potentialDistanceTimer;
 
-//    int m_itemID;
-
     ActionsItem(ContextClient *handler, MotorContext *motorContext);
     virtual ~ActionsItem();
 
@@ -49,6 +47,8 @@ public:
     virtual void enterMetalValue(ContextItemData *data);
     virtual void unregisterFromAll();
     virtual void addSample(ContextItemData *data, uint32_t);
+    virtual void evalType(ContextItemData *data);
+    virtual void validatedType(ContextItemData *data);
 
 };    
 

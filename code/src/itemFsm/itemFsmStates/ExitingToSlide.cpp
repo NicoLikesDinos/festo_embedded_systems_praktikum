@@ -9,7 +9,7 @@
 #include "PseudoEndStateItem.h"
 
 void ExitingToSlide::entry() {
-    action->setPotentialDistanceTimer(data, g_calibrationValues.minDistAtHs);
+    action->setPotentialDistanceTimer(data, g_calibrationValues.maxDistAtHs);
 }
 void ExitingToSlide::exit() {
     action->deletePotentialDistanceTimer();
