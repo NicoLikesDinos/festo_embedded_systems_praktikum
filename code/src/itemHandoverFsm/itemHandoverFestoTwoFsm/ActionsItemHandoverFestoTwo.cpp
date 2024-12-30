@@ -61,6 +61,6 @@ bool ActionsItemHandoverFestoTwo::checkPotentialDistance() {
 	return (ticksRemaining >= 0) ? true : false;
 }
 
-bool ActionsItemHandoverFestoTwo::setStartBeltCount() {
+void ActionsItemHandoverFestoTwo::setStartBeltCount() {
 	m_startBeltCount = m_motorContext->getBeltCount();
 }
