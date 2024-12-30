@@ -163,6 +163,14 @@ struct BeltSpeedMessage : public MessagePrototypePayload {
 
 struct ItemPayload : public MessagePrototypePayload {
 	enum ItemType : uint8_t {
+		ITEM_TYPE_BINARY_0 = 0,
+		ITEM_TYPE_BINARY_1,
+		ITEM_TYPE_BINARY_2,
+		ITEM_TYPE_BINARY_3,
+		ITEM_TYPE_BINARY_4,
+		ITEM_TYPE_BINARY_5,
+		ITEM_TYPE_BINARY_6,
+		ITEM_TYPE_BINARY_7,
 		ITEM_TYPE_FLAT,
 		ITEM_TYPE_HIGH_W_HOLE_W_METAL,
 		ITEM_TYPE_HIGH_W_HOLE_NO_METAL,
