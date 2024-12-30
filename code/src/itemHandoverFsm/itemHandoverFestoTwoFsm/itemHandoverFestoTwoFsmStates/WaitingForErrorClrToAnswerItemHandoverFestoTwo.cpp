@@ -11,6 +11,7 @@
 void WaitingForErrorClrToAnswerItemHandoverFestoTwo::errorClr(uint32_t val){
 	leavingState();
 	action->send(EXT_ITEM_ACK);
+	action->setStartBeltCount();
 	new(this) WaitingForItemItemHandoverFestoTwo;
 	enterByDefaultEntryPoint();
 }

@@ -11,9 +11,9 @@
 
 void IdleItemHandoverFestoTwo::extItemData(uint32_t val){
 	leavingState();
-	ItemPayload *receivedPayload = (ItemPayload*) val;
-	data->itemPayload = (ItemPayload){receivedPayload->itemId, receivedPayload->itemType, receivedPayload->height};
+	data->itemPayload = *(ItemPayload*) &val;
 	action->send(EXT_ITEM_ACK);
+	action->setStartBeltCount();
 	new(this) WaitingForItemItemHandoverFestoTwo;
 	enterByDefaultEntryPoint();
 }

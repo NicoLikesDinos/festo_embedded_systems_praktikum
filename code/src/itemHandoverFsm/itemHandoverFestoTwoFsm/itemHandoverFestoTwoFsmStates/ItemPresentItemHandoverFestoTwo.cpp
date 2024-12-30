@@ -18,8 +18,7 @@ void ItemPresentItemHandoverFestoTwo::leavingMsg(uint32_t val){
 
 void ItemPresentItemHandoverFestoTwo::extItemData(uint32_t val) {
 	leavingState();
-	ItemPayload *receivedPayload = (ItemPayload*) val;
-	data->itemPayload = (ItemPayload){receivedPayload->itemId, receivedPayload->itemType, receivedPayload->height};
+	data->itemPayload = *(ItemPayload*) &val;
 	new(this) WaitingForItemGoneToAnswerItemHandoverFestoTwo;
 	enterByDefaultEntryPoint();
 }
