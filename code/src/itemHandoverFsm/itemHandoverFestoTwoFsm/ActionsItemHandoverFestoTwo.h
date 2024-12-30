@@ -33,7 +33,7 @@ public:
     virtual void setPotentialDistanceTimer();
     virtual void deletePotentialDistanceTimer();
     virtual bool checkPotentialDistance();
-    virtual bool setStartBeltCount();
+    virtual void setStartBeltCount();
 };
 
 #endif /* SRC_ITEMHANDOVERFSM_ITEMHANDOVERFESTOTWOFSM_ACTIONSITEMHANDOVERFESTOTWO_H_ */

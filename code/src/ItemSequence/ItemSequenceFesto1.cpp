@@ -6,7 +6,6 @@
  */
 
 #include "ItemSequenceFesto1.h"
-
 #include "ItemSequenceBase.h"
 
 ItemSequenceFesto1::ItemSequenceFesto1(DispatcherClient *itemSequenceHandler, MotorContext *motorContext)
@@ -32,8 +31,17 @@ void ItemSequenceFesto1::processEvent(DispatcherClient::Event event){
 				m_warningPresent = true;
 			} else {
 				m_warningPresent = false;
+
+				//calculate sorting answer and reply to pending sorting request
+				if(m_waitingToDeliverSortingAnswer){
+					int sortingAnswer = evalSortingRequest(m_nextSortingAnswerItemData);
+					sendSortingAnswer(sortingAnswer, m_nextSortingAnswerItemData);
+					m_nextSortingAnswerItemData = SORTING_ANSWER_CONSUMED;
+					m_waitingToDeliverSortingAnswer = false;
+				}//else ignored
 			}
 			break;
+		case END_SLIDE_MSG:	//item deleted after reaching slide
 		case DELETE_ITEM:
 		case EXT_ERRASE_CURRENT_ITEM:
 			this->deleteItem(payload);
@@ -77,12 +85,17 @@ void ItemSequenceFesto1::processEvent(DispatcherClient::Event event){
 	}
 }
 
+//TODO handle error case: multiple sorting requests received, but no answers sent due to warning status
 void ItemSequenceFesto1::processEventInRunning(int eventType, int value_ItemData){
 	switch(eventType){
 		case SORTING_REQUEST: {
 			int sortingAnswer = evalSortingRequest(value_ItemData);
-			sendSortingAnswer(sortingAnswer, value_ItemData);
-			this->m_itemSequenceHandler->sendEvent(SORTER, sortingAnswer);
+			if(!m_warningPresent){
+				sendSortingAnswer(sortingAnswer, value_ItemData);
+				this->m_nextSortingAnswerItemData = SORTING_ANSWER_CONSUMED;
+			} else {
+				m_nextSortingAnswerItemData = value_ItemData;
+			}
 			break;
 		}
 		default:
@@ -99,7 +112,7 @@ void ItemSequenceFesto1::processEventInError(int eventType, int value_ItemData){
 			this->m_currentState = IT_SQ_ST_ERROR_SORTING_REQUEST;
 			if(this->m_nextSortingAnswerItemData == SORTING_ANSWER_CONSUMED){
 				this->m_nextSortingAnswerItemData = value_ItemData;
-			}//else ignored
+			}//else, additional sorting requests while in error are ignored.
 			break;
 		case ERROR_CLR:
 			this->m_currentState = IT_SQ_ST_RUNNING;
@@ -113,9 +126,13 @@ void ItemSequenceFesto1::processEventInErrorSortingRequest(int eventType, int va
 	switch(eventType){
 		case ERROR_CLR: {
 			int sortingAnswer = evalSortingRequest(m_nextSortingAnswerItemData);
-			sendSortingAnswer(sortingAnswer, value_ItemData);
-			this->m_itemSequenceHandler->sendEvent(SORTER, sortingAnswer);
-			this->m_nextSortingAnswerItemData = SORTING_ANSWER_CONSUMED;
+			if(!m_warningPresent){
+				sendSortingAnswer(sortingAnswer, value_ItemData);
+				this->m_nextSortingAnswerItemData = SORTING_ANSWER_CONSUMED;
+			} else {
+				m_nextSortingAnswerItemData = value_ItemData;
+			}
+			this->m_currentState = IT_SQ_ST_RUNNING;
 			break;
 		}
 		default:
@@ -123,13 +140,14 @@ void ItemSequenceFesto1::processEventInErrorSortingRequest(int eventType, int va
 	}
 }
 
-void ItemSequenceFesto1::createNewItem() {
+void ItemSequenceFesto1::createNewItem() {//TODO check if item id enters forbidden range
     ItemHyperContext item;
     item.itemFsmHandler.reset(new ItemFsmHandler(this->m_MotorContext, nextItemID)); // smart pointer
     item.itemCoid = item.itemFsmHandler->getCoid();
     item.itemId = nextItemID;
     item.itemType = ItemPayload::ItemType::ITEM_TYPE_UNKNOWN;
     presentItems.push_back(std::move(item));
+    nextItemID++;
 }
 
 
@@ -141,45 +159,142 @@ void ItemSequenceFesto1::deleteItem(int itemId) {
             break;
         }
     }
-
     if (indexToRemove != -1) {
         presentItems.erase(presentItems.begin() + indexToRemove);
     } else {
-        perror("tried deleting item that is not known on festo1");
+        perror("tried deleting item on festo1 that is not known");
     }
 }
-
 
 void ItemSequenceFesto1::deleteAllItems() {
 	presentItems.clear();
 }
 
-void ItemSequenceFesto1::runItemSequence(){//TODO
+void ItemSequenceFesto1::runItemSequence(){
 	//evaluieren, welches item das neue expected item ist
-	//als ausgangspunkt immer das item welches am ende von festo2 erwartet wird nehmen.
+	//als ausgangspunkt immer das item welches am ende von festo2 erwartet wird nehmen
 
+	switch(m_expectedAtEndFesto2){
+		case B0:
+			m_currentExpectedItemFesto1 = C1;
+			break;
+		case C1:
+			m_currentExpectedItemFesto1 = B2;
+			break;
+		case B2:
+			m_currentExpectedItemFesto1 = B0;
+			break;
+		default:
+			//default B0?
+			break;
+	}
+
+	//iterate over present items and update the expected item, based on the current item sequence
+	for (int i = presentItems.size() - 1; i >= 0; --i) {
+		bool matches = false;
+
+		switch(presentItems[i].itemType){
+			case ItemPayload::ItemType::ITEM_TYPE_HIGH_W_HOLE_W_METAL: // type B
+				if(m_currentExpectedItemFesto1 == B0 || m_currentExpectedItemFesto1 == B2){
+					matches = true;
+				}
+				break;
+			case ItemPayload::ItemType::ITEM_TYPE_HIGH_W_HOLE_NO_METAL: //type C
+				if(m_currentExpectedItemFesto1 == C1){
+					matches = true;
+				}
+				break;
+			default:
+				//matches = false
+				break;
+		}
+
+		if(matches){
+			switch(m_currentExpectedItemFesto1){
+				case B0:
+					m_currentExpectedItemFesto1 = C1;
+					break;
+				case C1:
+					m_currentExpectedItemFesto1 = B2;
+					break;
+				case B2:
+					m_currentExpectedItemFesto1 = B0;
+					break;
+				default:
+					//default B0?
+					break;
+			}
+		}
+	}
 }
 
-void ItemSequenceFesto1::updateItemSequence(){//TODO
-	//item wurde von festo2 planmäßig weggenommen
-	//item was am ende von anlage 2 erwartet wird updaten
-	//minifsm eins weiter drehen
-
+void ItemSequenceFesto1::updateItemSequence(){
+	//expected item was moved to end of belt on festo2 successfully
+	switch(m_expectedAtEndFesto2){
+		case B0:
+			m_expectedAtEndFesto2 = C1;
+			break;
+		case C1:
+			m_expectedAtEndFesto2 = B2;
+			break;
+		case B2:
+			m_expectedAtEndFesto2 = B0;
+			break;
+		default:
+			//default B0?
+			break;
+	}
 }
 
-int ItemSequenceFesto1::evalSortingRequest(int itemData){//TODO
-	int sortingAnswer = 0;
-	//handle case where slide is full, so warning, wait for slide empty and then answer
-
+int ItemSequenceFesto1::evalSortingRequest(int itemData){//sort answ val: 0 muss raus - val: 1 darf durch
+	int sortingAnswer = 0;	//if set to 0 again its for didactical purpose
+	setItemType(itemData);
+	ItemPayload::ItemType currentItemItemType = ((ItemPayload*)&itemData)->itemType;
+	//festo 1: even binary aussortieren
 
 	if(m_warningPresent){
+		switch(currentItemItemType){
+			case ItemPayload::ItemType::ITEM_TYPE_BINARY_EVEN:
+				sortingAnswer = 0;
+				m_waitingToDeliverSortingAnswer = true;
+				ErrorPayload errorPayload;
+				errorPayload.position = ErrorPayload::Positions::LB4;
+				errorPayload.itemID = ((ItemPayload*)&itemData)->itemId;
+				this->m_itemSequenceHandler->sendEvent(ERROR_SORTING, *(int*)&errorPayload);
+				break;
+			default:
+				sortingAnswer = 1;
+				break;
+		}
 		// Fälle bei rutsche voll
-		//binär muss raus -> error sorting, (at lb4) auf error clr warten, dann sorting answer etc senden
-		//binär muss auf festo2 raus -> nicht raus
+		//binär even ->  muss raus, error sorting, auf slide warning(clr) wird answer geschickt
+		//binär odd -> nicht raus
 		//non binär muss raus -> nicht raus
 		//non binär muss nicht raus -> nicht raus
 		//unbekannt -> nicht raus
 	} else {
+		switch(currentItemItemType){
+			case ItemPayload::ItemType::ITEM_TYPE_BINARY_ODD:
+				sortingAnswer = 1;
+				break;
+			case ItemPayload::ItemType::ITEM_TYPE_HIGH_W_HOLE_W_METAL:
+				if(m_currentExpectedItemFesto1 == B0 || m_currentExpectedItemFesto1 == B2){
+					sortingAnswer = 1;
+				} else {
+					sortingAnswer = 0;
+				}
+				break;
+			case ItemPayload::ItemType::ITEM_TYPE_HIGH_W_HOLE_NO_METAL:
+				if(m_currentExpectedItemFesto1 == C1){
+					sortingAnswer = 1;
+				} else {
+					sortingAnswer = 0;
+				}
+				break;
+			default:
+				sortingAnswer = 0;
+				break;
+		}
 		//Fälle bei rutsche nicht voll
 		//binär muss raus -> raus
 		//binär muss auf festo2 raus -> nicht raus
@@ -187,16 +302,18 @@ int ItemSequenceFesto1::evalSortingRequest(int itemData){//TODO
 		//non binär muss nicht raus -> nicht raus
 		//unbekannt -> raus
 	}
-
-
-
-
-
-	//compare item sending request with expected item
-
 	return sortingAnswer;
 }
 
+void ItemSequenceFesto1::setItemType(int itemData){
+	uint16_t specificItemId = ((ItemPayload*)&itemData)->itemId;
+	ItemPayload::ItemType specificItemType = ((ItemPayload*)&itemData)->itemType;
+	for (size_t i = 0; i < presentItems.size(); ++i) {
+		if (presentItems[i].itemId == specificItemId) {
+			presentItems[i].itemType = specificItemType;
+		}
+	}
+}
 
 int ItemSequenceFesto1::getItemCoid(const std::vector<ItemHyperContext>& presentItems, int itemPayloadAsInt) {
     uint16_t itemId = ((ItemPayload*)&itemPayloadAsInt)->itemId;
@@ -214,9 +331,7 @@ void ItemSequenceFesto1::sendSortingAnswer(int sortingAnswer, int value_ItemData
 		perror("tried sending SORTING_ANSWER to item that does not exist");
 	} else {
 		MsgSendPulse(itemcoid, -1, SORTING_ANSWER, sortingAnswer);
-		this->m_itemSequenceHandler->sendEvent(SORTING_ANSWER, sortingAnswer);
+		this->m_itemSequenceHandler->sendEvent(SORTING_ANSWER, sortingAnswer); //TODO is this needed?
+		this->m_itemSequenceHandler->sendEvent(SORTER, sortingAnswer);
 	}
-
 }
-
-

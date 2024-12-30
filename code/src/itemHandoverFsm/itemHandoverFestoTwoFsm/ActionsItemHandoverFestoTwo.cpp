@@ -57,10 +57,9 @@ void ActionsItemHandoverFestoTwo::deletePotentialDistanceTimer() {
 }
 
 bool ActionsItemHandoverFestoTwo::checkPotentialDistance() {
-	uint32_t ticksRemaining = g_calibrationValues.maxDistAtLb1 - (m_motorContext->getBeltCount() - m_startBeltCount);
-	return (ticksRemaining >= 0) ? true : false;
+	return g_calibrationValues.maxDistAtLb1 >= (m_motorContext->getBeltCount() - m_startBeltCount);
 }
 
-bool ActionsItemHandoverFestoTwo::setStartBeltCount() {
+void ActionsItemHandoverFestoTwo::setStartBeltCount() {
 	m_startBeltCount = m_motorContext->getBeltCount();
 }

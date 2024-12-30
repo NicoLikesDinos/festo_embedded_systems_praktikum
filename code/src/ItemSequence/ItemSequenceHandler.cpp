@@ -29,7 +29,30 @@ ItemSequenceHandler::~ItemSequenceHandler() {
 
 
 void ItemSequenceHandler::itemSequenceRoutine(){
-	//TODO: subscribe to necessary events, depending on which festo
+	if(g_isFesto1){
+
+		DispatcherClient::subscribe(SLIDE_WARNIG);
+		DispatcherClient::subscribe(END_SLIDE_MSG);
+		DispatcherClient::subscribe(DELETE_ITEM);
+		DispatcherClient::subscribe(EXT_ERRASE_CURRENT_ITEM);
+		DispatcherClient::subscribe(NEW_ITEM);
+		DispatcherClient::subscribe(EXT_UPDATE_END);
+		DispatcherClient::subscribe(E_STOP_CLR);
+		DispatcherClient::subscribe(RESET_MACHINE);
+		DispatcherClient::subscribe(SORTING_REQUEST);
+		DispatcherClient::subscribe(ERROR_CLR);
+		DispatcherClient::subscribe(ERROR_VALIDATE_DISTANCE);
+		DispatcherClient::subscribe(ERROR_ITEM_LOST);
+		DispatcherClient::subscribe(ERROR_UNEXPECTED_EVENT);
+		DispatcherClient::subscribe(ERROR_SWITCHED_ITEM);
+		DispatcherClient::subscribe(ERROR_STUCK_ITEM);
+		DispatcherClient::subscribe(ERROR_TOO_HIGH);
+
+
+	} else if(g_isFesto2){
+		DispatcherClient::subscribe(SLIDE_WARNIG);
+
+	}
 
 	while(true){
 		DispatcherClient::Event event = listen();

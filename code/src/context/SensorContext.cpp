@@ -125,6 +125,7 @@ bool SensorContext::checkIfClear() {
 	return !m_sensorBlocked;
 }
 
+
 void SensorContext::onErrorClr() {
 	// can be overwritten
 }
