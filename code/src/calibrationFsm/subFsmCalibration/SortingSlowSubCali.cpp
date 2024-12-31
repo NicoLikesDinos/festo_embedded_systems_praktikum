@@ -38,11 +38,16 @@ TriggerProcessingState SortingSlowSubCali::metal(uint32_t val) {
 
 TriggerProcessingState SortingSlowSubCali::lightBarrier4(uint32_t val) {
 	action->handleSlowSortingLightBarrier4(val);
+	if(val == 0){
+		action->signalCalibrationWaiting();
+		action->motorStop();
+	}
 	return TriggerProcessingState::consumed;
 }
 
 TriggerProcessingState SortingSlowSubCali::startShort(uint32_t val) {
 	action->writeCalibrationFileOK();
+	action->motorUnregister();
 	leavingState();
 	new(this) PseudoEndStateSubCali;
 	enterByDefaultEntryPoint();

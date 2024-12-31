@@ -3,6 +3,8 @@
  *
  *  Created on: 07.12.2024
  *      Author: pfks9
+ *
+ *      not to be used, some ideas can be taken from here but don't use this class!!!
  */
 
 #ifndef SRC_CALIBRATOR_H_
