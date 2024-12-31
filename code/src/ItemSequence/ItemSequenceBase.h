@@ -16,6 +16,7 @@
 #include <iostream>
 
 #define SORTING_ANSWER_CONSUMED -1
+#define NOK -1
 
 class ItemSequenceBase {
 protected:

@@ -24,10 +24,12 @@ private:
 	void processEventInError(int type, int value) override;
 	void processEventInErrorSortingRequest(int type, int value) override;
 
+	int evalSortingRequest(int itemData);
+	void updateItemSequence();
 	void createNewItem();
 	void initCurrentItem(int itemPayload);
-	int evalSortingRequest(int itemData);
-	void sendSortingAnswer(int sortingAnswer, int value_ItemData);
+	void sendSortingAnswer(int sortingAnswer);
+
 };
 
 #endif /* SRC_ITEMSEQUENCE_ITEMSEQUENCEFESTO2_H_ */

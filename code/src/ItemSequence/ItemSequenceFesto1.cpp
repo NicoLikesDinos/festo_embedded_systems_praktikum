@@ -256,7 +256,7 @@ int ItemSequenceFesto1::evalSortingRequest(int itemData){//sort answ val: 0 muss
 	ItemPayload::ItemType currentItemItemType = ((ItemPayload*)&itemData)->itemType;
 	//festo 1: even binary aussortieren
 
-	if(m_warningPresent){
+	if(m_warningPresent){							//slide full
 		switch(currentItemItemType){
 			case ItemPayload::ItemType::ITEM_TYPE_BINARY_EVEN:
 				sortingAnswer = 0;
@@ -276,7 +276,7 @@ int ItemSequenceFesto1::evalSortingRequest(int itemData){//sort answ val: 0 muss
 		//non binär muss raus -> nicht raus
 		//non binär muss nicht raus -> nicht raus
 		//unbekannt -> nicht raus
-	} else {
+	} else {										//slide empty
 		switch(currentItemItemType){
 			case ItemPayload::ItemType::ITEM_TYPE_BINARY_ODD:
 				sortingAnswer = 1;

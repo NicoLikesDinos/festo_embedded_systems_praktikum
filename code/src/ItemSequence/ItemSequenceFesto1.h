@@ -12,7 +12,7 @@
 #include <vector>
 #include <iostream>
 
-#define NOK -1
+
 
 class ItemSequenceFesto1 : public ItemSequenceBase{
 public:
