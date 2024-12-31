@@ -20,7 +20,7 @@ ItemSequenceFesto1::~ItemSequenceFesto1() {
 	deleteAllItems();
 }
 
-void ItemSequenceFesto1::processEvent(DispatcherClient::Event event){//TODO: ERROR_CLR and all ERROR Messages should be handeled here
+void ItemSequenceFesto1::processEvent(DispatcherClient::Event event){
 	int eventType = event.type;
 	int payload = event.value;
 
@@ -149,9 +149,9 @@ void ItemSequenceFesto1::createNewItem() {//TODO check if item id enters forbidd
     presentItems.push_back(std::move(item));
 
     nextItemID++;
-//    if(nextItemID >= g_maxItemId){ TODO
-//    	nextItemID = 0;
-//    }
+    if(nextItemID >= g_maxItemId){
+    	nextItemID = 0;
+    }
 }
 
 

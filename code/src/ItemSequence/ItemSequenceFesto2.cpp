@@ -46,7 +46,7 @@ void ItemSequenceFesto2::processEvent(DispatcherClient::Event event){//TODO
 			updateItemSequence();
 			break;
 		case DELETE_ITEM:
-		case LEAVING_MSG: //an philipp: muss hier nicht auch send(ext_errase_current.. gemacht werden? ist nicht in der modellierung
+		case LEAVING_MSG: //an philipp: muss hier nicht auch send(ext_errase_current.. gemacht werden? ist nicht in der modellierung --- ja doch durchaus, ist ja drin
 			if(m_currentItemFesto2->itemId != NOK){
 				delete m_currentItemFesto2;
 				createNewItem();
