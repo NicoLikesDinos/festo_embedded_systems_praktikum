@@ -20,7 +20,7 @@ ItemSequenceFesto1::~ItemSequenceFesto1() {
 	deleteAllItems();
 }
 
-void ItemSequenceFesto1::processEvent(DispatcherClient::Event event){
+void ItemSequenceFesto1::processEvent(DispatcherClient::Event event){//TODO: ERROR_CLR and all ERROR Messages should be handeled here
 	int eventType = event.type;
 	int payload = event.value;
 
