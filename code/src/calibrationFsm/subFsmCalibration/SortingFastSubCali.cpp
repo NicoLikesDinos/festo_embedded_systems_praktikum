@@ -34,6 +34,10 @@ TriggerProcessingState SortingFastSubCali::metal(uint32_t val) {
 
 TriggerProcessingState SortingFastSubCali::lightBarrier4(uint32_t val) {
 	action->handleFastSortingLightBarrier4(val);
+	if(val == 0){
+		action->signalCalibrationWaiting();
+		action->motorStop();
+	}
 	return TriggerProcessingState::consumed;
 }
 

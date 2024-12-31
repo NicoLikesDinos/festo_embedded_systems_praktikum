@@ -14,6 +14,13 @@ extern bool g_isFesto1;
 extern bool g_isFesto2;
 extern int g_festoNumber;
 
+extern uint16_t g_itemHandoverFsmId;
+extern uint16_t g_itemSequenceFsmId;
+extern uint16_t g_machineFsmId;
+extern uint16_t g_calibrationFsmId;
+
+extern uint16_t g_maxItemId;
+
 struct CalibrationValues {
 	uint32_t beltHeight;
 	uint32_t itemHeight;
@@ -55,8 +62,6 @@ struct CalibrationValues {
 	uint32_t maxDistAtLb4;
 	uint32_t minDistLeaveLb4;
 	uint32_t maxDistLeaveLb4;
-
-
 
 
 } extern g_calibrationValues;

@@ -3,6 +3,8 @@
  *
  *  Created on: 07.12.2024
  *      Author: pfks9
+ *
+ *      not to be used, some ideas can be taken from here but don't use this class!!!
  */
 
 #include "Calibrator.h"
@@ -14,7 +16,7 @@
 #include <stdint.h>
 
 #define FACTOR_BELTCOUNT 2
-#define ID_FOR_MOTOR 0xAAAA
+//#define ID_FOR_MOTOR 0xAAAA
 #define SLEEPTIME 250000 //250 ms
 #define EXPECTED_STRAIGHT_EVENTS 0x3FF
 #define EXPECTED_SORTING_EVENTS 0x3FF
@@ -24,6 +26,7 @@ Calibrator::Calibrator(MotorContext *motorContext) :
 m_running(true), m_waitingForAnswer(false), m_cycle(0), m_beltHeight(0), m_itemHeight(0), m_digitPerMillimeter(0), m_motorContext(motorContext)/*,
 festo1Fast(0), festo1Slow(0), festo1FastSlide(0), festo1SlowSlide(0),
 festo2Fast(0), festo2Slow(0), festo2FastSlide(0), festo2SlowSlide(0)*/ {
+
 
 	m_calibrationThread = std::thread(&Calibrator::CalibrationRoutine, this);
 }
@@ -37,7 +40,7 @@ Calibrator::~Calibrator() {
 
 
 void Calibrator::CalibrationRoutine() {
-	LOG("[Calibrator] calibrator created")
+	LOG("XXX[Calibrator]XXX calibrator created even though shouldn't please change code!!! XXXXXXX")
 	subscribeEvents();
 	m_motorContext->setSpeedFast(FACTOR_BELTCOUNT);
 	m_motorContext->setSpeedSlow(FACTOR_BELTCOUNT);
@@ -207,7 +210,7 @@ void Calibrator::subscribeEvents(){
 void Calibrator::calibrationFesto1Straight(CalibrationFesto1Straight *calibrationData, BeltSpeedMessage::BeltSpeed speed){
 	uint32_t flags = 0;
 	bool estop = false;
-	BeltSpeedMessage beltSpeed = {ID_FOR_MOTOR, speed};
+	BeltSpeedMessage beltSpeed = {g_calibrationFsmId, speed};
 	sendEvent(REQUEST_BELT_SPEED, beltSpeed);
 
 	while((flags != EXPECTED_STRAIGHT_EVENTS) && !estop){
@@ -289,7 +292,7 @@ void Calibrator::calibrationFesto1Straight(CalibrationFesto1Straight *calibratio
 void Calibrator::calibrationFesto2Straight(CalibrationFesto2Straight *calibrationData, BeltSpeedMessage::BeltSpeed speed){
 	uint32_t flags = 0;
 	bool estop = false;
-	BeltSpeedMessage beltSpeed = {ID_FOR_MOTOR, speed};
+	BeltSpeedMessage beltSpeed = {g_calibrationFsmId, speed};
 	sendEvent(REQUEST_BELT_SPEED, beltSpeed);
 
 	while((flags != EXPECTED_STRAIGHT_EVENTS) && !estop){
@@ -371,7 +374,7 @@ void Calibrator::calibrationFesto2Straight(CalibrationFesto2Straight *calibratio
 void Calibrator::calibrationFestoSorting(CalibrationFestoSorting *calibrationData, BeltSpeedMessage::BeltSpeed speed){
 	uint32_t flags = EXPECTED_SORTING_EVENTS;
 	bool estop = false;
-	BeltSpeedMessage beltSpeed {ID_FOR_MOTOR, speed};
+	BeltSpeedMessage beltSpeed {g_calibrationFsmId, speed};
 	sendEvent(REQUEST_BELT_SPEED, beltSpeed);
 
 	while((flags != 0) && !estop){
