@@ -47,9 +47,11 @@ void ItemSequenceFesto2::processEvent(DispatcherClient::Event event){//TODO
 			break;
 		case DELETE_ITEM:
 		case LEAVING_MSG: //an philipp: muss hier nicht auch send(ext_errase_current.. gemacht werden? ist nicht in der modellierung
-			delete m_currentItemFesto2;
-			createNewItem();
-			this->m_itemSequenceHandler->sendEvent(EXT_ERRASE_CURRENT_ITEM, payload);
+			if(m_currentItemFesto2->itemId != NOK){
+				delete m_currentItemFesto2;
+				createNewItem();
+				this->m_itemSequenceHandler->sendEvent(EXT_ERRASE_CURRENT_ITEM, payload);
+			}
 			break;
 		case E_STOP_CLR:
 		case RESET_MACHINE:
@@ -136,16 +138,17 @@ void ItemSequenceFesto2::processEventInErrorSortingRequest(int eventType, int va
 
 int ItemSequenceFesto2::evalSortingRequest(int itemData){
 	int sortingAnswer = 0;
+	//festo 2: odd binary aussortieren
 
 	//binär even: egal was, -> error, muss entfernt werden, error at LB3, delete item
 
-	if(m_warningPresent){//slide full
+	if(m_warningPresent){		//slide full
 
 		//binär odd: raus, error sorting, auf slide warning(clr) warten und dann aussortieren
 		//non binär in sequenz: durch
 		//non binär (bzw egal was) nicht in sequenz: raus, error sorting, auf slide warning(clr) warten....
 
-	} else { //slide empty
+	} else { 					//slide empty
 
 		//non binär in sequenz: druch
 		//binär odd: raus
@@ -195,7 +198,7 @@ void ItemSequenceFesto2::initCurrentItem(int itemPayload){  //not checking for d
 		m_currentItemFesto2->itemCoid = m_currentItemFesto2->itemFsmHandler->getCoid();
 		m_currentItemFesto2->itemId = ((ItemPayload*)&itemPayload)->itemId;
 		m_currentItemFesto2->itemType = ((ItemPayload*)&itemPayload)->itemType;
-		this->m_itemSequenceHandler->sendEvent(MESSAGE_INIT_ITEM, itemPayload);
+		MsgSendPulse(m_currentItemFesto2->itemCoid, -1, MESSAGE_INIT_ITEM, itemPayload);
 
 	} else {
 		perror("tried initializing item on festo2 that was nullptr");
@@ -207,7 +210,6 @@ void ItemSequenceFesto2::sendSortingAnswer(int sortingAnswer){
 		int coid = m_currentItemFesto2->itemCoid;
 		if(coid != NOK){
 			MsgSendPulse(coid, -1, SORTING_ANSWER, sortingAnswer);
-			this->m_itemSequenceHandler->sendEvent(SORTING_ANSWER, sortingAnswer); //TODO is this needed?
 			this->m_itemSequenceHandler->sendEvent(SORTER, sortingAnswer);
 
 		} else {

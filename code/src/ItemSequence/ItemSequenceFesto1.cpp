@@ -335,7 +335,6 @@ void ItemSequenceFesto1::sendSortingAnswer(int sortingAnswer, int value_ItemData
 		perror("tried sending SORTING_ANSWER to item that does not exist");
 	} else {
 		MsgSendPulse(itemcoid, -1, SORTING_ANSWER, sortingAnswer);
-		this->m_itemSequenceHandler->sendEvent(SORTING_ANSWER, sortingAnswer); //TODO is this needed?
 		this->m_itemSequenceHandler->sendEvent(SORTER, sortingAnswer);
 	}
 }
