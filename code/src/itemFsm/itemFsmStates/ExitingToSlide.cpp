@@ -19,10 +19,7 @@ void ExitingToSlide::lightBarrier4(uint32_t val) {
     if(val == 1) {
         action->unregisterAtLB4();
         action->unregisterAtMotor(data->m_itemId);
-        ItemPayload payload;
-        payload.height = data->m_height;
-        payload.itemId = data->m_itemId;
-        payload.itemType = data->m_itemType;
+        ItemPayload payload =  ItemPayload(data->m_itemId, data->m_itemType, data->m_height);
         action->send(LEAVING_MSG, payload);
         action->send(END_SLIDE_MSG, payload);
         leavingState();
@@ -34,10 +31,7 @@ void ExitingToSlide::lightBarrier4(uint32_t val) {
 void ExitingToSlide::timerEvent(uint32_t val) {
     if(action->checkPotentialDistance(data, g_calibrationValues.maxDistAtLb4) == false) { //TODO: PotentialDistance not implemented yet
         action->unregisterFromAll();
-        ItemPayload itemPayload;
-        itemPayload.height = data->m_height;
-        itemPayload.itemId = data->m_itemId;
-        itemPayload.itemType = data->m_itemType;
+        ItemPayload itemPayload =  ItemPayload(data->m_itemId, data->m_itemType, data->m_height);
         ErrorPayload errorPayload;
         errorPayload.itemID = data->m_itemId;
         errorPayload.position = ErrorPayload::LB4;

@@ -9,10 +9,7 @@
 #include "PseudoEndStateItem.h"
 
 void InLightBarrier3::entry() {
-    ItemPayload payload;
-    payload.height = data->m_height;
-    payload.itemId = data->m_itemId;
-    payload.itemType = data->m_itemType;
+    ItemPayload payload =  ItemPayload(data->m_itemId, data->m_itemType, data->m_height);
     action->send(END_BELT_MSG, payload);
 }
 void InLightBarrier3::exit() {
@@ -20,10 +17,7 @@ void InLightBarrier3::exit() {
 }
 void InLightBarrier3::lightBarrier3(uint32_t val) {
     if(val == 0) {
-        ItemPayload payload;
-        payload.height = data->m_height;
-        payload.itemId = data->m_itemId;
-        payload.itemType = data->m_itemType;
+        ItemPayload payload =  ItemPayload(data->m_itemId, data->m_itemType, data->m_height);
         action->send(LEAVING_MSG, payload);
         leavingState();
         new(this) PseudoEndStateItem;
