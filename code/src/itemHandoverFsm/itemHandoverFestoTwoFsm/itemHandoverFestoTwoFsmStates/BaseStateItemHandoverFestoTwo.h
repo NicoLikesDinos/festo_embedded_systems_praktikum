@@ -32,14 +32,16 @@ public:
 
     virtual void enterViaPseudoStart();
 
+    // same behavior for all states
+    virtual void estopClear(uint32_t val);
+    virtual void resetMachine(uint32_t val);
+
     // entry/exit-actions
     virtual void entry(){};
     virtual void exit(){};
 
     // Internal Triggers
     virtual void timerEvent(uint32_t val){};
-    virtual void estopClear(uint32_t val){};
-    virtual void resetMachine(uint32_t val){};
     virtual void leavingMsg(uint32_t val){};
     virtual void lb1(uint32_t val){};
 

@@ -25,3 +25,15 @@ void BaseStateItemHandoverFestoTwo::enterViaPseudoStart(){
     enterByDefaultEntryPoint();   // Entry of initial state
 
 }
+
+void BaseStateItemHandoverFestoTwo::estopClear(uint32_t val){
+    leavingState();
+    new(this) IdleItemHandoverFestoTwo;
+    enterByDefaultEntryPoint(); 
+}
+
+void BaseStateItemHandoverFestoTwo::resetMachine(uint32_t val){
+    leavingState();
+    new(this) IdleItemHandoverFestoTwo;
+    enterByDefaultEntryPoint(); 
+}
