@@ -37,7 +37,7 @@ enum InternalEvent {
 	CONNECTION_LOST,
 	CONNECTION_EST,
 	E_STOP_CLR,
-	LEAVING_MSG,
+	LEAVING_MSG,					// val: itempayload
 	SET_LIGHT,						// val: light setting (enum - LightContext.h)
 	MOTOR_SPEED_CHANGE,				// val: enum BeltSpeed 
 	CALIBRATE_FLIPPER,
@@ -84,7 +84,7 @@ enum ExternalEvents {
 
 	TEST_EXT,
 	EXT_MTR_SPD_CHANGE,				// val: enum Beltspeed
-	EXT_ERRASE_CURRENT_ITEM,
+	EXT_ERRASE_CURRENT_ITEM,		// val: itempayload
 	EXT_UPDATE_END,
 	EXT_ITEM_RC,
 	EXT_SYNC_BELT_STOP,
@@ -179,6 +179,8 @@ struct ItemPayload : public MessagePrototypePayload {
 		ITEM_TYPE_BINARY_ODD,
 		ITEM_TYPE_MISMATCH,
 		ITEM_TYPE_MISMATCH_BINARY,
+		ITEM_TYPE_MISMATCH_BINARY_EVEN,
+		ITEM_TYPE_MISMATCH_BINARY_ODD,
 		ITEM_TYPE_UNKNOWN
 	};
 

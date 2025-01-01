@@ -337,17 +337,25 @@ void ActionsCalibration::send(int event, int value){
 
 
 void ActionsCalibration::motorFast(){
-	m_handler->sendEvent(REQUEST_BELT_SPEED, BeltSpeedMessage::FAST);
+	m_handler->sendEvent(REQUEST_BELT_SPEED, BeltSpeedMessage(g_calibrationFsmId,BeltSpeedMessage::FAST));
+	//m_handler->sendEvent(REQUEST_BELT_SPEED, BeltSpeedMessage::FAST);
 }
 
 
 void ActionsCalibration::motorSlow(){
-	m_handler->sendEvent(REQUEST_BELT_SPEED, BeltSpeedMessage::SLOW);
+	m_handler->sendEvent(REQUEST_BELT_SPEED, BeltSpeedMessage(g_calibrationFsmId,BeltSpeedMessage::SLOW));
+	//m_handler->sendEvent(REQUEST_BELT_SPEED, BeltSpeedMessage::SLOW);
 }
 
 
 void ActionsCalibration::motorStop(){
-	m_handler->sendEvent(REQUEST_BELT_SPEED, BeltSpeedMessage::STOP);
+	m_handler->sendEvent(REQUEST_BELT_SPEED, BeltSpeedMessage(g_calibrationFsmId,BeltSpeedMessage::STOP));
+	//m_handler->sendEvent(REQUEST_BELT_SPEED, BeltSpeedMessage::STOP);
+}
+
+
+void ActionsCalibration::motorUnregister(){
+	m_handler->sendEvent(REQUEST_BELT_SPEED, BeltSpeedMessage(g_calibrationFsmId,BeltSpeedMessage::UNREGISTER));
 }
 
 

@@ -12,15 +12,24 @@
 
 class ItemSequenceFesto2 : public ItemSequenceBase{
 public:
+	ItemSequenceFesto2(DispatcherClient *itemSequenceHandler, MotorContext *motorContext);
+	virtual ~ItemSequenceFesto2();
+	void processEvent(DispatcherClient::Event event) override;
+
+private:
+	ItemTypesForSortingSeq m_currentExpectedItemFesto2;
+	ItemHyperContext *m_currentItemFesto2 = nullptr;
 
 	void processEventInRunning(int type, int value) override;
 	void processEventInError(int type, int value) override;
 	void processEventInErrorSortingRequest(int type, int value) override;
 
-	ItemSequenceFesto2(DispatcherClient *itemSequenceHandler, MotorContext *motorContext);
-	virtual ~ItemSequenceFesto2();
+	int evalSortingRequest(int itemData);
+	void updateItemSequence();
+	void createNewItem();
+	void initCurrentItem(int itemPayload);
+	void sendSortingAnswer(int sortingAnswer);
 
-	void processEvent(DispatcherClient::Event event) override;
 };
 
 #endif /* SRC_ITEMSEQUENCE_ITEMSEQUENCEFESTO2_H_ */

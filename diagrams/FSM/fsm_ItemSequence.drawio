@@ -1,6 +1,6 @@
 <mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/25.0.2 Chrome/128.0.6613.186 Electron/32.2.5 Safari/537.36" version="25.0.2" pages="2">
   <diagram name="Seite-1" id="9Jgo57gjiIuuu1Bhk8vu">
-    <mxGraphModel dx="1173" dy="565" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+    <mxGraphModel dx="1518" dy="731" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -322,8 +322,14 @@
         <mxCell id="9WAoDMRY4-zEeNHwHW98-45" value="on Festo1 newItems triggered by Items, on Festo2 new Items triggered by leaving of last item." style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;fontFamily=Helvetica;fontSize=11;fontColor=default;labelBackgroundColor=default;size=18;" parent="1" vertex="1">
           <mxGeometry x="1770" y="440" width="170" height="100" as="geometry" />
         </mxCell>
-        <mxCell id="20Kw_kUOkrFG_dtZEtlr-1" value="in all states:&lt;div&gt;E_STOP_CLR and RESET_MACHINE&amp;nbsp;&lt;/div&gt;&lt;div&gt;change state to running and delete all items&lt;/div&gt;" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;" vertex="1" parent="1">
+        <mxCell id="20Kw_kUOkrFG_dtZEtlr-1" value="in all states:&lt;div&gt;E_STOP_CLR and RESET_MACHINE&amp;nbsp;&lt;/div&gt;&lt;div&gt;change state to running and delete all items&lt;/div&gt;" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;" parent="1" vertex="1">
           <mxGeometry x="1780" y="190" width="160" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="ie50uDWLN-09r8gjA6mL-1" value="würde man so konsequent modellieren, würde bei verschwindendem item das item nicht gelöscht werden.&amp;nbsp;&lt;div&gt;daher auf leaving_msg noch immer item löschen und andere anlage informieren.&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;end belt nur als signalisierung&amp;nbsp;&lt;/div&gt;" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;" vertex="1" parent="1">
+          <mxGeometry x="1780" y="610" width="230" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="ie50uDWLN-09r8gjA6mL-2" value="runitemsequence braucht man nicht&lt;div&gt;bzw darf es nicht geben&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;nur auf end belt msg wird updateitemseq&lt;/div&gt;&lt;div&gt;ausgeführt (mini fsm eins weiter)&lt;/div&gt;" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;" vertex="1" parent="1">
+          <mxGeometry x="1780" y="770" width="240" height="120" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>

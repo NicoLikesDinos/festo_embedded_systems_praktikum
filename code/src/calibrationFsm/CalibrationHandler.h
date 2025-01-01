@@ -36,10 +36,10 @@ private:
 			{STD_TIMER_EXPIRED, &ContextCalibration::timerEvent},
 			{EXT_CALIBRATION, &ContextCalibration::syncEvent},
 
-			{CALIBRATION,  &ContextCalibration::startCalibration},
-			{CONNECTION_LOST,  &ContextCalibration::connectionLost},
-			{E_STOP,  &ContextCalibration::intEstop},
-			{EXT_ESTOP,  &ContextCalibration::extEstop}
+			{CALIBRATION, &ContextCalibration::startCalibration},
+			{CONNECTION_LOST, &ContextCalibration::connectionLost},
+			{E_STOP, &ContextCalibration::intEstop},
+			{EXT_ESTOP, &ContextCalibration::extEstop}
 
 	};
 	void calibrationRoutine(MotorContext *motor);

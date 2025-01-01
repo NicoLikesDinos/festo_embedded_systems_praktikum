@@ -17,8 +17,7 @@ void ErrorItemHandoverFestoTwo::errorClr(uint32_t val){
 
 void ErrorItemHandoverFestoTwo::extItemData(uint32_t val){
 	leavingState();
-	ItemPayload *receivedPayload = (ItemPayload*) val;
-	data->itemPayload = (ItemPayload){receivedPayload->itemId, receivedPayload->itemType, receivedPayload->height};
+	data->itemPayload = *(ItemPayload*) &val;
 	new(this) WaitingForErrorClrToAnswerItemHandoverFestoTwo;
 	enterByDefaultEntryPoint();
 }

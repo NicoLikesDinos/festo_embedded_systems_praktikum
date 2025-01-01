@@ -85,7 +85,7 @@ void ItemSequenceFesto1::processEvent(DispatcherClient::Event event){
 	}
 }
 
-//TODO handle error case: multiple sorting requests received, but no answers sent due to warning status
+//TODO handle error case?: multiple sorting requests received, but no answers sent due to warning status
 void ItemSequenceFesto1::processEventInRunning(int eventType, int value_ItemData){
 	switch(eventType){
 		case SORTING_REQUEST: {
@@ -147,7 +147,11 @@ void ItemSequenceFesto1::createNewItem() {//TODO check if item id enters forbidd
     item.itemId = nextItemID;
     item.itemType = ItemPayload::ItemType::ITEM_TYPE_UNKNOWN;
     presentItems.push_back(std::move(item));
+
     nextItemID++;
+    if(nextItemID >= g_maxItemId){
+    	nextItemID = 0;
+    }
 }
 
 
@@ -252,7 +256,7 @@ int ItemSequenceFesto1::evalSortingRequest(int itemData){//sort answ val: 0 muss
 	ItemPayload::ItemType currentItemItemType = ((ItemPayload*)&itemData)->itemType;
 	//festo 1: even binary aussortieren
 
-	if(m_warningPresent){
+	if(m_warningPresent){							//slide full
 		switch(currentItemItemType){
 			case ItemPayload::ItemType::ITEM_TYPE_BINARY_EVEN:
 				sortingAnswer = 0;
@@ -272,7 +276,7 @@ int ItemSequenceFesto1::evalSortingRequest(int itemData){//sort answ val: 0 muss
 		//non binär muss raus -> nicht raus
 		//non binär muss nicht raus -> nicht raus
 		//unbekannt -> nicht raus
-	} else {
+	} else {										//slide empty
 		switch(currentItemItemType){
 			case ItemPayload::ItemType::ITEM_TYPE_BINARY_ODD:
 				sortingAnswer = 1;
@@ -331,7 +335,6 @@ void ItemSequenceFesto1::sendSortingAnswer(int sortingAnswer, int value_ItemData
 		perror("tried sending SORTING_ANSWER to item that does not exist");
 	} else {
 		MsgSendPulse(itemcoid, -1, SORTING_ANSWER, sortingAnswer);
-		this->m_itemSequenceHandler->sendEvent(SORTING_ANSWER, sortingAnswer); //TODO is this needed?
 		this->m_itemSequenceHandler->sendEvent(SORTER, sortingAnswer);
 	}
 }

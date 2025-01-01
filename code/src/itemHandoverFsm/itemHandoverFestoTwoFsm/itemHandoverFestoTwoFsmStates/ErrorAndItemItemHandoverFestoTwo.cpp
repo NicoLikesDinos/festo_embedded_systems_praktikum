@@ -10,6 +10,7 @@
 
 void ErrorAndItemItemHandoverFestoTwo::extItemData(uint32_t val) {
 	leavingState();
+	data->itemPayload = *(ItemPayload*) &val;
 	new(this) WaitingErrorAndItemToAnswerItemHandoverFestoTwo;
 	enterByDefaultEntryPoint();
 }

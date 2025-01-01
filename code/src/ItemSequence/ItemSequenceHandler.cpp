@@ -44,7 +44,7 @@ void ItemSequenceHandler::itemSequenceRoutine(){
 		DispatcherClient::subscribe(ERROR_VALIDATE_DISTANCE);
 		DispatcherClient::subscribe(ERROR_ITEM_LOST);
 		DispatcherClient::subscribe(ERROR_UNEXPECTED_EVENT);
-		DispatcherClient::subscribe(ERROR_SWITCHED_ITEM);
+		DispatcherClient::subscribe(ERROR_SWITCHED_ITEM);		//wird hierauf wirklich ein error clr gesendet?
 		DispatcherClient::subscribe(ERROR_STUCK_ITEM);
 		DispatcherClient::subscribe(ERROR_TOO_HIGH);
 
