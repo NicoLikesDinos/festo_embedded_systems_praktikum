@@ -26,7 +26,7 @@ class ContextItemData {
 		uint32_t m_startBeltCount;
 		bool m_metalValue;
 		ItemPayload::ItemType m_itemType;
-		ItemPayload::ItemType m_itemTypeFestoTwo;
+		ItemPayload::ItemType m_itemTypeFestoOne;
 		ItemPayload::ItemType m_itemTypeValidated;
 		uint8_t m_height;
 };

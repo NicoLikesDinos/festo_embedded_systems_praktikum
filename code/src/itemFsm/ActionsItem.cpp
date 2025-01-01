@@ -75,7 +75,6 @@ void ActionsItem::deletePotentialDistanceTimer() {
 	m_potentialDistanceTimer->stop();
 }
 bool ActionsItem::checkPotentialDistance(ContextItemData *data, uint32_t maxDistAtNextSensor){
-	//todo: was sinnvolles schreiben
 	if(m_motorContext->getBeltCount() - data->m_startBeltCount > maxDistAtNextSensor){
 		return false;
 	}else {

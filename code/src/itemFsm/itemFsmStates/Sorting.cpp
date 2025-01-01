@@ -10,6 +10,8 @@
 #include "ExitingToSlide.h"
 
 void Sorting::entry() {
+
+	//TODO welches value?
     action->send(SORTING_REQUEST);
 }
 
