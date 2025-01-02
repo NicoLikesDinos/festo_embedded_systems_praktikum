@@ -10,9 +10,11 @@
 #include "SubEstopMachine.h"
 #include "SubOperationErrorMachine.h"
 #include "PauseMachine.h"
+#include "../../context/LightContext.h"
 
 void RunningMachine::entry(){
 	action->send(RUNNING);
+	action->send(SET_LIGHT, LIGHT_RUNNING);
 }
 
 void RunningMachine::stopShort(uint32_t val) {

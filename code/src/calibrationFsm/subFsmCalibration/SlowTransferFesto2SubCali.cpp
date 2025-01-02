@@ -10,7 +10,6 @@
 
 void SlowTransferFesto2SubCali::entry() {
 	action->signalCalibrationWaiting();
-	action->initBeltFactors();
 }
 
 TriggerProcessingState SlowTransferFesto2SubCali::extLightBarrier3(uint32_t val) {

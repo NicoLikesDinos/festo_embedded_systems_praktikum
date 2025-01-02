@@ -30,6 +30,7 @@ TriggerProcessingState FastTransferFesto1SubCali::heightSensorSample(uint32_t va
 
 TriggerProcessingState FastTransferFesto1SubCali::lightBarrier2(uint32_t val) {
 	action->handleFastLightBarrier2(val);
+	LOG("[FastTransferFesto1SubCali] ::lightBarrier2 val: "<< val)
 	if(val == 1){
 		action->letItemPass();
 	}

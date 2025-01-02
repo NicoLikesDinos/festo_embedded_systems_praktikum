@@ -231,7 +231,7 @@ void InterruptDecoder::handleInterrupt(void) {
 			sendEvent(LB2, 0);
 		}else{
 			//send LS2 value 1 = disrupted
-			sendEvent(LB1, 1);
+			sendEvent(LB2, 1);
 		}
 	}
 

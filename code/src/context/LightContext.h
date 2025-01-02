@@ -28,8 +28,10 @@ enum LightSetting {
 	LIGHT_CONNECTION_LOST,
 	LIGHT_CALIBRATION_ERROR,
 	LIGHT_SLIDE_FULL,
-    LIGHT_CALIBRATION_RUNNING,
+	LIGHT_RUNNING,
+	LIGHT_CALIBRATION_RUNNING,
     LIGHT_CALIBRATION_SYNCING,
+
 
     END
 };
@@ -91,6 +93,7 @@ private:
     void lampsShowConnectionLost(); 
     void lampsShowCalibrationError(); 
     void lampsShowSlideFull();
+    void lampsShowRunning();
 
     void lampsShowCalibrationRunning(); 
     void lampsShowCalibrationSyncing();

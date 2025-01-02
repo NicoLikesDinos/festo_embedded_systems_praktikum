@@ -49,6 +49,7 @@ TriggerProcessingState SortingSlowSubCali::lightBarrier4(uint32_t val) {
 TriggerProcessingState SortingSlowSubCali::startShort(uint32_t val) {
 	action->writeCalibrationFileOK();
 	action->motorUnregister();
+	action->send(CALIBRATION, 0);
 	leavingState();
 	new(this) PseudoEndStateSubCali;
 	enterByDefaultEntryPoint();

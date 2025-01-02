@@ -49,14 +49,14 @@ void ActionsCalibration::calculateBeltCalibration(){
 	//beltSpeedFactor
 	{
 		if(g_isFesto1){
-			uint32_t beltCountFast = m_data->festo1FastStraight.lb3Free - m_data->festo1FastStraight.lb1Free;
-			uint32_t beltCountSlow = m_data->festo1SlowStraight.lb3Free - m_data->festo1SlowStraight.lb1Free;
+			uint32_t beltCountFast = m_data->festo1FastStraight.lb3Detected - m_data->festo1FastStraight.lb1Free;
+			uint32_t beltCountSlow = m_data->festo1SlowStraight.lb3Detected - m_data->festo1SlowStraight.lb1Free;
 			LOG("[ActionsCalibration] beltCountFast" << beltCountFast)
 			g_calibrationValues.factor = (INITIAL_FACTOR_BELTCOUNT * beltCountSlow) / beltCountFast;
 		}else{
-			uint32_t beltCountFast = m_data->festo2FastStraight.lb3Free - m_data->festo2FastStraight.lb1Free;
-			uint32_t beltCountSlow = m_data->festo2SlowStraight.lb3Free - m_data->festo2SlowStraight.lb1Free;
-			LOG("[ActionsCalibration] beltCountFast: " << beltCountFast << "  lb3Free: " << m_data->festo2FastStraight.lb3Free << "  lb1Free: " << m_data->festo2FastStraight.lb1Free)
+			uint32_t beltCountFast = m_data->festo2FastStraight.lb3Detected - m_data->festo2FastStraight.lb1Free;
+			uint32_t beltCountSlow = m_data->festo2SlowStraight.lb3Detected - m_data->festo2SlowStraight.lb1Free;
+			LOG("[ActionsCalibration] beltCountFast: " << beltCountFast << "  lb3Free: " << m_data->festo2FastStraight.lb3Detected << "  lb1Free: " << m_data->festo2FastStraight.lb1Free)
 			g_calibrationValues.factor = (INITIAL_FACTOR_BELTCOUNT * beltCountSlow) / beltCountFast;
 		}
 	}
@@ -393,10 +393,12 @@ void ActionsCalibration::handleBinarySensor(uint32_t val, uint32_t* pointerDetec
 	if(val == 1){
 		if(*pointerDetected == 0){
 			*pointerDetected = m_motor->getBeltCount();
+			LOG("[ActionsCalibration::handleBinarySensor] val 1: beltcount "<< *pointerDetected)
 		}
 	}else if(val == 0){
 		if(*pointerFree == 0){
 			*pointerFree = m_motor->getBeltCount();
+			LOG("[ActionsCalibration::handleBinarySensor] val 0: beltcount "<< *pointerFree)
 		}
 	}
 }

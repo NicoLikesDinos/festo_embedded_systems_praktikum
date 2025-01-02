@@ -35,6 +35,7 @@ LightContext::LightContext(Actors *actors)
             &LightContext::lampsShowConnectionLost,
             &LightContext::lampsShowCalibrationError,
             &LightContext::lampsShowSlideFull,
+			&LightContext::lampsShowRunning,
             &LightContext::lampsShowCalibrationRunning,
             &LightContext::lampsShowCalibrationSyncing
         }
@@ -274,6 +275,14 @@ void LightContext::lampsShowSlideFull() {
 
 	m_actors->lightGreenOn();
 	blinkLamp(LightColor::YELLOW, MILLISECONDS_1000);
+}
+
+
+void LightContext::lampsShowRunning() {
+	LOG("[LightContext] lampsShowRunning")
+    turnOffAllLights();
+
+    m_actors->lightGreenOn();
 }
 
 void LightContext::lampsShowCalibrationRunning(){

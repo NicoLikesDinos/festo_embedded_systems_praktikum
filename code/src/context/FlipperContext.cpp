@@ -11,6 +11,9 @@
 
 #include <iostream>
 
+#define ITEM_LENGTH 840
+#define TICKS_PER_SEC 10
+
 FlipperContext::FlipperContext() : m_isPusher(false) {
 	m_flipperHandlingThread = std::thread(&FlipperContext::flipperHandlingRoutine, this);
 }
@@ -24,20 +27,23 @@ void FlipperContext::removeItemPusher() {
 	g_actors->activateJunction();
 	g_actors->update();
 
-	//m_timer.set(m_coid, ITEM_LENGTH * TICKS_PER_SEC /*kalibrierung muss hierfür fertig sein*/, -1);
+	m_timer.set(m_coid, ITEM_LENGTH * TICKS_PER_SEC /*kalibrierung muss hierfür fertig sein*/, -1);
 }
 
 void FlipperContext::passItemFlipper() {
 	g_actors->activateJunction();
 	g_actors->update();
+	LOG("[FlipperContext] passItemFlipper")
 
-	//m_timer.set(m_coid, ITEM_LENGTH * 2 * TICKS_PER_SEC /*kalibrierung muss hierfür fertig sein*/, -1);
+	m_timer.set(m_coid, ITEM_LENGTH * 2 * TICKS_PER_SEC /*kalibrierung muss hierfür fertig sein*/, -1);
 }
 
 void FlipperContext::deactivate() {
 	// TODO nico
 	// belt count checken und gucken ob es wirklich schließen soll
 	// wenn es noch bleiben muss dann neuen timer setzen
+
+	LOG("[FlipperContext] deactivate")
 
 	g_actors->deactivateJunction();
 	g_actors->update();
@@ -100,12 +106,15 @@ void FlipperContext::flipperHandlingRoutine() {
 		}
 		else if (event.type == SORTER && event.value == 0) {
 			removeItem();
+			LOG("[FlipperContext] removeItem call")
 		}
 		else if (event.type == SORTER && event.value == 1) {
 			passItem();
+			LOG("[FlipperContext] passItem call")
 		}
 		else if (event.type == STD_TIMER_EXPIRED) {
 			deactivate();
+			LOG("[FlipperContext] timer expired")
 		}
 		else {
 			std::cout << "[FlipperContext] Got disallowed message: " << event.type << std::endl;

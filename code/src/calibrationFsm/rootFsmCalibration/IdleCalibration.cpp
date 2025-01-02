@@ -12,7 +12,9 @@ void IdleCalibration::entry(){
 }
 
 void IdleCalibration::startCalibration(uint32_t val){
-	leavingState();
-	new(this) InitCalibration;
-	enterByDefaultEntryPoint();
+	if (val == 1){
+		leavingState();
+		new(this) InitCalibration;
+		enterByDefaultEntryPoint();
+	}
 }
