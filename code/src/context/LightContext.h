@@ -67,6 +67,7 @@ public:
 private:
 	typedef void (LightContext::* fmptr) ();
 
+	int m_currentLightSetting;
 	bool m_runningEventHandlingRoutine;
     bool m_runningLightHandlingRoutine;
     Actors *m_actors = nullptr;

@@ -8,6 +8,7 @@
 #include "HeightSensor.h"
 #include "Events.h"
 #include "FestoDefines.h"
+#include "context/MotorContext.h"
 #include "global.h"
 
 #include <iostream>
@@ -30,8 +31,8 @@
 #define LOG_FOLDER_NAME "ESEP-Team-1-1"
 #define LOG_FILE_NAME "Height_Log_"
 
-HeightSensor::HeightSensor()
-: m_height(0), m_beltMeasurementCount(0), m_shouldSend(false), m_rawMode(false)
+HeightSensor::HeightSensor(MotorContext* motorContext)
+: m_height(0), m_beltHeightMeasurementCount(0), m_motorContext(motorContext), m_shouldSend(false), m_rawMode(false)
 {
 	createLogFile();
 
@@ -67,7 +68,6 @@ void HeightSensor::createLogFile() {
 	filePath << LOG_FOLDER_NAME << "/" << LOG_FILE_NAME << count << ".csv";
 
 	count++;
-
 
 //	std::ostringstream filePath;
 //	filePath << LOG_FOLDER_NAME << "/" << LOG_FILE_NAME
@@ -137,6 +137,14 @@ int HeightSensor::getHeight() {
 }
 
 void HeightSensor::sendHeight(int digitalValue) {
+	// only use measurement if belt count has changed
+	if (m_previousBeltCount == m_motorContext->getBeltCount()) {
+		m_previousBeltCount = m_motorContext->getBeltCount();
+		return;
+	}
+
+	m_previousBeltCount = m_motorContext->getBeltCount();
+
 	m_height = digitalValue;
 
 	if (m_logFile.is_open()) {
@@ -151,9 +159,9 @@ void HeightSensor::sendHeight(int digitalValue) {
 	// sonst wenn vorher gesendet wurde
 	else if (m_shouldSend) {
 		// dann zähle wie oft der band wert gesendet wird
-		m_beltMeasurementCount++;
+		m_beltHeightMeasurementCount++;
 		// und gucke dass nicht mehr als drei band werte gesendet werden
-		if (m_beltMeasurementCount > 3) {
+		if (m_beltHeightMeasurementCount > 3) {
 			m_shouldSend = false;
 		}
 	}

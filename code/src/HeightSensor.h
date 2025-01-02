@@ -15,10 +15,11 @@
 
 class ADC;
 class TSCADC;
+class MotorContext;
 
 class HeightSensor : public DispatcherClient {
 public:
-	HeightSensor();
+	HeightSensor(MotorContext* motorContext);
 	virtual ~HeightSensor();
 
 	bool init();
@@ -35,10 +36,12 @@ private:
 	void sendHeight(int digitalValue);
 
 	int m_height;
-	int m_beltMeasurementCount;
+	int m_beltHeightMeasurementCount;
+	uint32_t m_previousBeltCount;
 	bool m_shouldSend;
 	bool m_rawMode;
 
+	MotorContext* m_motorContext;
 	std::thread m_receivingThread;
 	std::ofstream m_logFile;
 	TSCADC* m_tsc;

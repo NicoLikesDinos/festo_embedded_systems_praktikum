@@ -19,7 +19,8 @@
 #define MILLI_TO_MICROSECONDS(x) (x*1000)
 
 LightContext::LightContext(Actors *actors)
-    :   m_runningEventHandlingRoutine(true),
+    :   m_currentLightSetting(START),
+		m_runningEventHandlingRoutine(true),
         m_runningLightHandlingRoutine(false),
         m_actors(actors),
         m_setLight{
@@ -60,16 +61,17 @@ LightContext::~LightContext() {
 void LightContext::eventHandlingRoutine() {
 	subscribe(SET_LIGHT);
 	while (m_runningEventHandlingRoutine) {
-		DispatcherClient::Event event = listen();
+		Event event = listen();
 
-        if (m_runningLightHandlingRoutine){
+        if (m_runningLightHandlingRoutine) {
             m_runningLightHandlingRoutine = false;
             m_lightHandlingThread.join();
         }
 		if (event.type == KILL_THREAD) {
 			return;
 		}
-		if (LightSetting::START < event.value && event.value < LightSetting::END) {
+		if (m_currentLightSetting != event.value && LightSetting::START < event.value && event.value < LightSetting::END) {
+			m_currentLightSetting = event.value;
 			if (m_lightHandlingThread.joinable()) {
 				m_lightHandlingThread.join();
 			}
