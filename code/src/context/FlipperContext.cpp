@@ -12,7 +12,7 @@
 #include <iostream>
 
 #define ITEM_LENGTH 840
-#define TICKS_PER_SEC 10
+#define TICKS_PER_SEC 100
 
 FlipperContext::FlipperContext() : m_isPusher(false) {
 	m_flipperHandlingThread = std::thread(&FlipperContext::flipperHandlingRoutine, this);

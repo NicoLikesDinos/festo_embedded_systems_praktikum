@@ -297,18 +297,30 @@ void ActionsCalibration::requestFilteredHeightValues(){
 
 
 bool ActionsCalibration::processBeltSample(uint32_t val){
-	if(m_data->cnt_beltValues <= 100){
-		m_data->cnt_beltValues += 1;
-		m_data->m_heightBelt = m_data->m_heightBelt + (int) ( (1.0/ (double)m_data->cnt_beltValues) * (val - (int) m_data->m_heightBelt));
+	if(m_data->cnt_beltValues == 0){
+		m_data->m_heightBelt = 0;
 	}
-	return (m_data->cnt_beltValues < 100);
+	if(m_data->cnt_beltValues < 100){
+		m_data->cnt_beltValues += 1;
+		m_data->m_heightBelt += val;
+		//m_data->m_heightBelt = m_data->m_heightBelt + (int) ( (1.0/ (double)m_data->cnt_beltValues) * (val - (int) m_data->m_heightBelt));
+	}else if(m_data->cnt_beltValues == 100){
+		m_data->m_heightBelt = m_data->m_heightBelt / 100;
+	}
+	return (m_data->cnt_beltValues <= 100);
 }
 
 
 bool ActionsCalibration::processItemSample(uint32_t val){
+	if(m_data->cnt_flatValues == 0){
+		m_data->m_heightFlat = 0;
+	}
 	if(m_data->cnt_flatValues <= 100){
 		m_data->cnt_flatValues += 1;
-		m_data->m_heightFlat = m_data->m_heightFlat + (int) ( (1.0/ (double)m_data->cnt_beltValues) * (val - (int) m_data->m_heightFlat));
+		m_data->m_heightFlat += val;
+		//m_data->m_heightFlat = m_data->m_heightFlat + (int) ( (1.0/ (double)m_data->cnt_beltValues) * (val - (int) m_data->m_heightFlat));
+	}else if(m_data->cnt_beltValues == 100){
+		m_data->m_heightFlat = m_data->m_heightFlat / 100;
 	}
 	return (m_data->cnt_flatValues < 100);
 }
@@ -316,6 +328,7 @@ bool ActionsCalibration::processItemSample(uint32_t val){
 
 void ActionsCalibration::calibrateHeightSensorBelt(){
 	g_calibrationValues.beltHeight = m_data->m_heightBelt;
+	LOG("[ActionsCalibration] calibrateHeightSensorBelt belt: " << g_calibrationValues.beltHeight << "  item: " << g_calibrationValues.itemHeight)
 }
 
 
@@ -370,6 +383,7 @@ void ActionsCalibration::letItemPass(){
 
 void ActionsCalibration::sortItemOut(){
 	m_handler->sendEvent(SORTER, 0);
+	LOG("[ActionsCalibration] ::sortItemOut --  Sorter 0")
 }
 
 

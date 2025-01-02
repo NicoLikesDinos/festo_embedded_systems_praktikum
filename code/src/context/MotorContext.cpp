@@ -123,10 +123,10 @@ void MotorContext::motorTickRoutine() {
 
 		switch (m_speed) {
 		case BeltSpeedMessage::SLOW:
-			m_distance += m_speedSlow * periode;
+			m_distance += m_speedSlow; //* periode;
 			break;
 		case BeltSpeedMessage::FAST:
-			m_distance += m_speedFast * periode;
+			m_distance += m_speedFast;// * periode;
 			break;
 		default:
 			break;

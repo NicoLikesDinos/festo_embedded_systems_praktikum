@@ -88,7 +88,7 @@ void HeightSensor::receivingRoutine()
 	LOG("[HeightSensor] Message thread started.");
 
 	bool measurementDone = false;
-	//DispatcherClient::subscribe(HS_RAW_DATA_MODE);
+	DispatcherClient::subscribe(HS_RAW_DATA_MODE);
 
 	while (true)
 	{
@@ -138,7 +138,7 @@ int HeightSensor::getHeight() {
 
 void HeightSensor::sendHeight(int digitalValue) {
 	// only use measurement if belt count has changed
-	if (m_previousBeltCount == m_motorContext->getBeltCount()) {
+	if (!m_rawMode && m_previousBeltCount == m_motorContext->getBeltCount()) {
 		m_previousBeltCount = m_motorContext->getBeltCount();
 		return;
 	}
