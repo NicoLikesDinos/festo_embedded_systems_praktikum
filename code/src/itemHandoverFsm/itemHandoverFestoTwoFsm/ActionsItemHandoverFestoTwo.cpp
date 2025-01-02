@@ -31,14 +31,14 @@ void ActionsItemHandoverFestoTwo::send(int type, int value) {
 
 void ActionsItemHandoverFestoTwo::syncBelt(BeltSpeedMessage::BeltSpeed presentFestoOneBeltSpeed) {
 	if (BeltSpeedMessage::UNREGISTER <= presentFestoOneBeltSpeed && presentFestoOneBeltSpeed <= BeltSpeedMessage::FAST){
-		send(REQUEST_BELT_SPEED, presentFestoOneBeltSpeed);
+		send(REQUEST_BELT_SPEED, BeltSpeedMessage(g_itemHandoverFsmId, presentFestoOneBeltSpeed));
 	}else{
 		perror("ActionsItemHandoverFestoTwo::syncBelt: Invalid speed requested");
 	}
 }
 
 void ActionsItemHandoverFestoTwo::stopSyncBelt() {
-	send(REQUEST_BELT_SPEED, BeltSpeedMessage::UNREGISTER);
+	send(REQUEST_BELT_SPEED, BeltSpeedMessage(g_itemHandoverFsmId, BeltSpeedMessage::UNREGISTER));
 }
 
 void ActionsItemHandoverFestoTwo::setPotentialDistanceTimer() {

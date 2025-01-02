@@ -13,11 +13,11 @@
 class PublishSpeedItemHandoverFestoOne : public BaseStateItemHandoverFestoOne {
 public:
     // Trigger
+    void motorSpeedChange(uint32_t val) override;
     void estopClear(uint32_t val) override;
     void resetMachine(uint32_t val) override;
 
     void extItemRc(uint32_t val) override;
-    void extSyncBeltCont(uint32_t val) override;
     void extSyncBeltStop(uint32_t val) override;
     void extTransferLost(uint32_t val) override;
 };

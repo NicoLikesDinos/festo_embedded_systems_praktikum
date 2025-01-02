@@ -21,6 +21,7 @@
 	void InitCalibration::handleDefaultExit(const TriggerProcessingState &processingstate) {
 		if (processingstate == TriggerProcessingState::endstatereached) {
 			// leavingState();         // not needed, as sub-state machine cannot act anymore.
+			LOG("[InitCalibration] endstatereached")
 			subStateMachineCalibration->exit();   // just call own exit.
 			new(this) IdleCalibration;
 			enterByDefaultEntryPoint();

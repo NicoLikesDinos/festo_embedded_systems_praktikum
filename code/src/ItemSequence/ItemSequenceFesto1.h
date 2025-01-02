@@ -12,11 +12,15 @@
 #include <vector>
 #include <iostream>
 
-#define NOK -1
+
 
 class ItemSequenceFesto1 : public ItemSequenceBase{
-private:
+public:
+	ItemSequenceFesto1(DispatcherClient *itemSequenceHandler, MotorContext *motorContext);
+	virtual ~ItemSequenceFesto1();
+	void processEvent(DispatcherClient::Event event) override;
 
+private:
 	std::vector<ItemHyperContext> presentItems;
 	uint16_t nextItemID;
 	ItemTypesForSortingSeq m_currentExpectedItemFesto1;
@@ -35,15 +39,7 @@ private:
 	void setItemType(int itemData);
 	int getItemCoid(const std::vector<ItemHyperContext>& presentItems, int itemIdAsInt);
 
-	//methode die eine sorting answer an das item schickt
 	void sendSortingAnswer(int sortingAnswer, int value_ItemData);
-
-public:
-	ItemSequenceFesto1(DispatcherClient *itemSequenceHandler, MotorContext *motorContext);
-	virtual ~ItemSequenceFesto1();
-
-	void processEvent(DispatcherClient::Event event) override;
-
 };
 
 #endif /* SRC_ITEMSEQUENCE_ITEMSEQUENCEFESTO1_H_ */

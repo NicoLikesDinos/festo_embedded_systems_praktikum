@@ -26,9 +26,9 @@ void InLightBarrier1::lightBarrier1(uint32_t val) {
     }
 }
 void InLightBarrier1::initItemMsg(uint32_t val){
-	data->m_itemId = (val & 0xFFFF0000) >> 16;
-	data->m_itemType = (ItemPayload::ItemType) ((val & 0x0000FF00) >> 8);
-    data->m_height = (val & 0x000000FF);
+	data->m_itemId = ((ItemPayload*)&val)->itemId;
+	data->m_itemTypeFestoOne = ((ItemPayload*)&val)->itemType;
+    data->m_height = ((ItemPayload*)&val)->height;
 }
 void InLightBarrier1::timerEvent(uint32_t val) {//TODO: Implement timerEvent trigger for 
     

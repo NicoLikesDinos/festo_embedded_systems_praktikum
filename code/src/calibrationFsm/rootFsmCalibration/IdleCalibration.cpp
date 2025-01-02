@@ -6,4 +6,13 @@
  */
 
 #include "IdleCalibration.h"
+#include "InitCalibration.h"
 
+void IdleCalibration::entry(){
+}
+
+void IdleCalibration::startCalibration(uint32_t val){
+	leavingState();
+	new(this) InitCalibration;
+	enterByDefaultEntryPoint();
+}

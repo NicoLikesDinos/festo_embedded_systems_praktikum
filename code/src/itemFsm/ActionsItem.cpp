@@ -64,9 +64,9 @@ void ActionsItem::unregisterAtMotor(uint16_t itemID) {
     BeltSpeedMessage payload = {itemID, BeltSpeedMessage::UNREGISTER};
     m_handler->sendEvent(REQUEST_BELT_SPEED, payload);
 }
-void ActionsItem::setPotentialDistanceTimer(ContextItemData *data, uint32_t minDistAtNextSensor) {
+void ActionsItem::setPotentialDistanceTimer(ContextItemData *data, uint32_t maxDistAtNextSensor) {
 	uint32_t currentPosition = m_motorContext->getBeltCount() - data->m_startBeltCount;
-	uint32_t beltCountToNextSensor = minDistAtNextSensor - currentPosition;
+	uint32_t beltCountToNextSensor = maxDistAtNextSensor - currentPosition;
 	int time = beltCountToNextSensor * m_motorContext->getSpeedFast();
 	m_potentialDistanceTimer->stop();
 	m_potentialDistanceTimer->set(m_handler->m_coid, time,-1, STD_TIMER_EXPIRED, 0);
@@ -75,7 +75,6 @@ void ActionsItem::deletePotentialDistanceTimer() {
 	m_potentialDistanceTimer->stop();
 }
 bool ActionsItem::checkPotentialDistance(ContextItemData *data, uint32_t maxDistAtNextSensor){
-	//todo: was sinnvolles schreiben
 	if(m_motorContext->getBeltCount() - data->m_startBeltCount > maxDistAtNextSensor){
 		return false;
 	}else {
@@ -100,5 +99,10 @@ void ActionsItem::initItem(ContextItemData *data) {
 }
 void ActionsItem::unregisterFromAll() {
 	m_handler->unsubscribeAllContexts();
+}
+void ActionsItem::evalType(ContextItemData *data){
+	//TODO implement
+}
+void ActionsItem::validatedType(ContextItemData *data){
 
 }

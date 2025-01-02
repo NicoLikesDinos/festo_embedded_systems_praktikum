@@ -9,7 +9,7 @@
 #include "PseudoEndStateItem.h"
 
 void ExitingToSlide::entry() {
-    action->setPotentialDistanceTimer(data, g_calibrationValues.minDistAtHs);
+    action->setPotentialDistanceTimer(data, g_calibrationValues.maxDistAtHs);
 }
 void ExitingToSlide::exit() {
     action->deletePotentialDistanceTimer();
@@ -19,8 +19,9 @@ void ExitingToSlide::lightBarrier4(uint32_t val) {
     if(val == 1) {
         action->unregisterAtLB4();
         action->unregisterAtMotor(data->m_itemId);
-        action->send(LEAVING_MSG);
-        action->send(END_SLIDE_MSG);
+        ItemPayload payload =  ItemPayload(data->m_itemId, data->m_itemType, data->m_height);
+        action->send(LEAVING_MSG, payload);
+        action->send(END_SLIDE_MSG, payload);
         leavingState();
         new(this) PseudoEndStateItem;
         enterByDefaultEntryPoint();
@@ -30,8 +31,12 @@ void ExitingToSlide::lightBarrier4(uint32_t val) {
 void ExitingToSlide::timerEvent(uint32_t val) {
     if(action->checkPotentialDistance(data, g_calibrationValues.maxDistAtLb4) == false) { //TODO: PotentialDistance not implemented yet
         action->unregisterFromAll();
-        action->send(ERROR_ITEM_LOST);
-        action->send(LEAVING_MSG);
+        ItemPayload itemPayload =  ItemPayload(data->m_itemId, data->m_itemType, data->m_height);
+        ErrorPayload errorPayload;
+        errorPayload.itemID = data->m_itemId;
+        errorPayload.position = ErrorPayload::LB4;
+        action->send(ERROR_ITEM_LOST, errorPayload);
+        action->send(LEAVING_MSG, itemPayload);
         leavingState();
         new(this) PseudoEndStateItem;//TODO: Question: is this needed?
         enterByDefaultEntryPoint();

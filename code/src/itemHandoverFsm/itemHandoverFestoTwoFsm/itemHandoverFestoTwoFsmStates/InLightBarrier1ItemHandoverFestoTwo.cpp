@@ -22,7 +22,7 @@ void InLightBarrier1ItemHandoverFestoTwo::lb1(uint32_t val) {
 void InLightBarrier1ItemHandoverFestoTwo::extMtrSpdChange(uint32_t val) {
 	leavingState();
 	action->syncBelt((BeltSpeedMessage::BeltSpeed) val);
-	new(this) ErrorWhileInLightBarrier1ItemHandoverFestoTwo;
+	new(this) InLightBarrier1ItemHandoverFestoTwo;
 	enterByDefaultEntryPoint();
 }
 

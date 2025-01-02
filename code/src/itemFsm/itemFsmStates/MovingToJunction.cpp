@@ -26,7 +26,7 @@ void MovingToJunction::lightBarrier2(uint32_t val) {
             new(this) Sorting;
             enterByDefaultEntryPoint();
         } else {
-            action->send(ERROR_UNEXPECTED_EVENT);
+            action->send(ERROR_UNEXPECTED_EVENT, ErrorPayload::LB2);
             leavingState();
             new(this) MovingToHS;
             enterByDefaultEntryPoint();
@@ -49,8 +49,9 @@ void MovingToJunction::metal(uint32_t val) {
 void MovingToJunction::timerEvent(uint32_t val) {
     if(action->checkPotentialDistance(data, g_calibrationValues.maxDistAtLb2) == false) {
         action->unregisterFromAll();
-        action->send(ERROR_ITEM_LOST);
-        action->send(LEAVING_MSG);
+        ItemPayload payload =  ItemPayload(data->m_itemId, data->m_itemType, data->m_height);
+        action->send(ERROR_ITEM_LOST, payload);
+        action->send(LEAVING_MSG, payload);
         leavingState();
         new(this) PseudoEndStateItem;//TODO: Question: is this needed?
         enterByDefaultEntryPoint();

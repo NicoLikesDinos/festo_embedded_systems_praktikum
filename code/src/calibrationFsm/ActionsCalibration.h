@@ -50,6 +50,7 @@ public:
 	virtual void motorFast();
 	virtual void motorSlow();
 	virtual void motorStop();
+	virtual void motorUnregister();
 	virtual void letItemPass();
 	virtual void sortItemOut();
 

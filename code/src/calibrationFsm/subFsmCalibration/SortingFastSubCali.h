@@ -11,7 +11,7 @@
 #include "SubBaseStateCalibration.h"
 
 class SortingFastSubCali: public SubBaseStateCalibration {
-	//void entry() override;
+	void entry() override;
 
 	TriggerProcessingState lightBarrier1(uint32_t val) override;
 	TriggerProcessingState heightSensorSample(uint32_t val) override;
