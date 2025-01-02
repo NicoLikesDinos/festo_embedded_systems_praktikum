@@ -31,6 +31,7 @@ public:
     void lightBarrier4(uint32_t val);
     void initItemMsg(uint32_t val);
     void timerEvent(uint32_t val);
+    void inSensorTimer(uint32_t val);
 
 };
 

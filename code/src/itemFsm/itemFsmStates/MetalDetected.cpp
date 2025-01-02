@@ -28,7 +28,6 @@ void MetalDetected::lightBarrier2(uint32_t val) {
             leavingState();
             new(this) MetalDetected;
             enterByDefaultEntryPoint();
-
         }
     }
 }

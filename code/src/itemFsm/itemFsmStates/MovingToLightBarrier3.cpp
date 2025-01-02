@@ -19,10 +19,16 @@ void MovingToLightBarrier3::lightBarrier3(uint32_t val) {
     if(val == 1) {
         if(action->validateDistance(data, g_calibrationValues.minDistAtLb3)) {
             leavingState();
+            ItemPayload payload =  ItemPayload(data->m_itemId, data->m_itemType, data->m_height);
+            action->send(END_BELT_MSG, payload);
+            action->setBeltCountInSensor(data);
             new(this) InLightBarrier3;
             enterByDefaultEntryPoint();
         } else {
-            action->send(ERROR_UNEXPECTED_EVENT);
+        	ErrorPayload payload;
+        	payload.itemID = data->m_itemId;
+        	payload.position = ErrorPayload::LB3;
+            action->send(ERROR_UNEXPECTED_EVENT, payload);
         }
     }
 }
@@ -34,7 +40,7 @@ void MovingToLightBarrier3::timerEvent(uint32_t val) {
         action->send(ERROR_ITEM_LOST, payload);
         action->send(LEAVING_MSG, payload);
         leavingState();
-        new(this) InLightBarrier3;//TODO: Question: is this needed?
+        new(this) InLightBarrier3;
     } else if (action->checkPotentialDistance(data, g_calibrationValues.maxDistAtLb3)) {
             leavingState();
             new(this) MovingToLightBarrier3;
