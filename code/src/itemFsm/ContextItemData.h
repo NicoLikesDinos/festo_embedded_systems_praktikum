@@ -29,5 +29,6 @@ class ContextItemData {
 		ItemPayload::ItemType m_itemTypeFestoOne;
 		ItemPayload::ItemType m_itemTypeValidated;
 		uint8_t m_height;
+		uint32_t m_startBeltCountInSensor;
 };
 #endif
