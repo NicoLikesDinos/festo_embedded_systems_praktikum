@@ -8,7 +8,7 @@
 #include "PublishSpeedItemHandoverFestoOne.h"
 #include "IdleItemHandoverFestoOne.h"
 #include "WaitingForFesto2ItemHandoverFestoOne.h"
-#include "../../global.h"
+#include "../../../global.h"
 
 void PublishSpeedItemHandoverFestoOne::motorSpeedChange(uint32_t val){
 	leavingState();

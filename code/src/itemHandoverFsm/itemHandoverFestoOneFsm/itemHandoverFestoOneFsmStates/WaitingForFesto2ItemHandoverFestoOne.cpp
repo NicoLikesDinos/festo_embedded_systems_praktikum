@@ -9,7 +9,7 @@
 #include "IdleItemHandoverFestoOne.h"
 #include "PublishSpeedItemHandoverFestoOne.h"
 #include "WaitingForFesto2ItemHandoverFestoOne.h"
-#include "../../global.h"
+#include "../../../global.h"
 
 void WaitingForFesto2ItemHandoverFestoOne::entry(){
 	action->send(REQUEST_BELT_SPEED, BeltSpeedMessage(g_itemHandoverFsmId, BeltSpeedMessage::STOP));
