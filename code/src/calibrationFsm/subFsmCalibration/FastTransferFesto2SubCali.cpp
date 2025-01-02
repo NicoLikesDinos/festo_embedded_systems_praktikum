@@ -11,6 +11,7 @@
 void FastTransferFesto2SubCali::entry() {
 	action->signalCalibrationWaiting();
 	action->initBeltFactors();
+	LOG("[FastTransferFesto2SubCali] entry")
 }
 
 TriggerProcessingState FastTransferFesto2SubCali::extLightBarrier3(uint32_t val) {

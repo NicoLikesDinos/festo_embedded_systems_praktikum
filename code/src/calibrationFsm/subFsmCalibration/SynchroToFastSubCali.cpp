@@ -14,10 +14,12 @@ void SynchroToFastSubCali::entry(){
 	action->setRepeatingTimer();
 	action->send(EXT_CALIBRATION);
 	action->signalCalibrationDoing();
+	LOG("[SynchroToFastSubCali] entry")
 }
 
 void SynchroToFastSubCali::exit(){
 	action->stopRepeatingTimer();
+	action->send(EXT_CALIBRATION);
 }
 
 TriggerProcessingState SynchroToFastSubCali::timerEvent(uint32_t val){

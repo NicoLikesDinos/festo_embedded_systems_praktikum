@@ -10,6 +10,7 @@
 
 void HeightItemSubCali::entry(){
 	action->signalCalibrationDoing();
+	LOG("[HeightItemSubCali] entry")
 }
 
 void HeightItemSubCali::exit(){

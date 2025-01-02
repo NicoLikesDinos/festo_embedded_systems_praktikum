@@ -36,7 +36,8 @@
 #include "global.h"
 #include "util.h"
 
-#include "Calibrator.h"
+#include"calibrationFsm/CalibrationHandler.h"
+//#include "Calibrator.h"
 #include "machineFsm/MachineFsmHandler.h"
 #include "ConnectionDaemon/ConnectionDaemonHandler.h"
 #include "context/LightContext.h"
@@ -64,7 +65,8 @@ private:
 
 	MachineFsmHandler* m_machineFsmHandler;
 	ConnectionDaemonHandler* m_connectionDeamonHandler;
-	Calibrator* m_calibrator;
+	//Calibrator* m_calibrator;
+	CalibrationHandler* m_calibrationHandler;
 
 	static void safeDelete();
 };

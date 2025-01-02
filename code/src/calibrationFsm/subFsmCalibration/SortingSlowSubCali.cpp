@@ -10,6 +10,7 @@
 
 void SortingSlowSubCali::entry() {
 	action->signalCalibrationWaiting();
+	LOG("[SortingSlowSubCali] entry")
 }
 
 TriggerProcessingState SortingSlowSubCali::lightBarrier1(uint32_t val) {

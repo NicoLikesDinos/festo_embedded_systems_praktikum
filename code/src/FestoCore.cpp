@@ -22,8 +22,8 @@ FestoCore::FestoCore() {
 	m_lightBarrierSlideContext = new LightBarrierSlideContext();
 	LOG("[FestoCore] LightBarrierSlideContext created");
 
-//	m_heightSensor = new HeightSensor();
-//	LOG("[FestoCore] heightSensor created");
+	m_heightSensor = new HeightSensor();
+	LOG("[FestoCore] heightSensor created");
 
 	m_flipperContext = new FlipperContext();
 	LOG("[FestoCore] flipperContext created");
@@ -45,8 +45,11 @@ FestoCore::FestoCore() {
 	m_motorContext = new MotorContext();
 	LOG("[FestoCore] motorContext created");
 
-	m_calibrator = new Calibrator(m_motorContext);
-	LOG("[FestoCore] calibrator created");
+	m_calibrationHandler = new CalibrationHandler(m_motorContext);
+	LOG("[FestoCore] calibrationHandler created");
+
+	//m_calibrator = new Calibrator(m_motorContext);
+	//LOG("[FestoCore] calibrator created");
 
 	m_connectionDeamonHandler = new ConnectionDaemonHandler();
 	LOG("[FestoCore] connectionDeamonHandler created");
@@ -63,7 +66,8 @@ FestoCore::~FestoCore() {
 	SAFE_DELETE(m_sensorContextReferences);
 	SAFE_DELETE(m_machineFsmHandler);
 	SAFE_DELETE(m_motorContext);
-	SAFE_DELETE(m_calibrator);
+	//SAFE_DELETE(m_calibrator);
+	SAFE_DELETE(m_calibrationHandler);
 	SAFE_DELETE(m_connectionDeamonHandler);
 }
 
