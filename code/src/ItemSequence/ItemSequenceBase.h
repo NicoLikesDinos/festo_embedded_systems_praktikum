@@ -41,7 +41,6 @@ protected:
 	int m_nextSortingAnswerItemData;
 	MotorContext *m_MotorContext;
 	bool m_warningPresent;
-	bool m_waitingToDeliverSortingAnswer;
 
 	//TODO move declarations for actions like create new item here to avoid redundancy
 

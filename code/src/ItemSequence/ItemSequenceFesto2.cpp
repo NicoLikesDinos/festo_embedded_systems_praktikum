@@ -17,7 +17,7 @@ ItemSequenceFesto2::~ItemSequenceFesto2() {
 	delete m_currentItemFesto2;
 }
 
-void ItemSequenceFesto2::processEvent(DispatcherClient::Event event){//TODO
+void ItemSequenceFesto2::processEvent(DispatcherClient::Event event){
 	int eventType = event.type;
 	int payload = event.value;
 
@@ -28,14 +28,6 @@ void ItemSequenceFesto2::processEvent(DispatcherClient::Event event){//TODO
 				m_warningPresent = true;
 			} else {
 				m_warningPresent = false;
-
-				//calculate sorting answer and reply to pending sorting request
-				if(m_waitingToDeliverSortingAnswer){
-					int sortingAnswer = evalSortingRequest(m_nextSortingAnswerItemData);
-					sendSortingAnswer(sortingAnswer);
-					m_nextSortingAnswerItemData = SORTING_ANSWER_CONSUMED;
-					m_waitingToDeliverSortingAnswer = false;
-				}//else ignored
 			}
 			break;
 		case EXT_ITEM_DATA:
@@ -46,8 +38,8 @@ void ItemSequenceFesto2::processEvent(DispatcherClient::Event event){//TODO
 			updateItemSequence();
 			break;
 		case DELETE_ITEM:
-		case LEAVING_MSG: //an philipp: muss hier nicht auch send(ext_errase_current.. gemacht werden? ist nicht in der modellierung --- ja doch durchaus, ist ja drin
-			if(m_currentItemFesto2->itemId != NOK){
+		case LEAVING_MSG:
+			if(m_currentItemFesto2->itemId != NOK){//in case item is already deleted, avoid sending msg to festo2
 				delete m_currentItemFesto2;
 				createNewItem();
 				this->m_itemSequenceHandler->sendEvent(EXT_ERRASE_CURRENT_ITEM, payload);
@@ -86,12 +78,8 @@ void ItemSequenceFesto2::processEventInRunning(int eventType, int value_ItemData
 	switch(eventType){
 		case SORTING_REQUEST: {
 			int sortingAnswer = evalSortingRequest(value_ItemData);
-			if(!m_warningPresent){
-				sendSortingAnswer(sortingAnswer);
-				this->m_nextSortingAnswerItemData = SORTING_ANSWER_CONSUMED;
-			} else {
-				m_nextSortingAnswerItemData = value_ItemData;
-			}
+			sendSortingAnswer(sortingAnswer);
+			this->m_nextSortingAnswerItemData = SORTING_ANSWER_CONSUMED;
 			break;
 		}
 		default:
@@ -122,12 +110,8 @@ void ItemSequenceFesto2::processEventInErrorSortingRequest(int eventType, int va
 	switch(eventType){
 		case ERROR_CLR: {
 			int sortingAnswer = evalSortingRequest(m_nextSortingAnswerItemData);
-			if(!m_warningPresent){
-				sendSortingAnswer(sortingAnswer);
-				this->m_nextSortingAnswerItemData = SORTING_ANSWER_CONSUMED;
-			} else {
-				m_nextSortingAnswerItemData = value_ItemData;
-			}
+			sendSortingAnswer(sortingAnswer);
+			this->m_nextSortingAnswerItemData = SORTING_ANSWER_CONSUMED;
 			this->m_currentState = IT_SQ_ST_RUNNING;
 			break;
 		}
@@ -138,28 +122,103 @@ void ItemSequenceFesto2::processEventInErrorSortingRequest(int eventType, int va
 
 int ItemSequenceFesto2::evalSortingRequest(int itemData){
 	int sortingAnswer = 0;
+	ItemPayload::ItemType currentItemItemType = ((ItemPayload*)&itemData)->itemType;
 	//festo 2: odd binary aussortieren
 
-	//binär even: egal was, -> error, muss entfernt werden, error at LB3, delete item
+	//binär even: egal was, -> error, muss entfernt werden, error at LB2, delete item
+	//in this case, the sorting answer is of no use, because the item is already deleted
+	switch(currentItemItemType){
+		case ItemPayload::ItemType::ITEM_TYPE_BINARY_0:
+		case ItemPayload::ItemType::ITEM_TYPE_BINARY_2:
+		case ItemPayload::ItemType::ITEM_TYPE_BINARY_4:
+		case ItemPayload::ItemType::ITEM_TYPE_BINARY_6:
+		case ItemPayload::ItemType::ITEM_TYPE_BINARY_EVEN:
+		case ItemPayload::ItemType::ITEM_TYPE_MISMATCH_BINARY:
+		case ItemPayload::ItemType::ITEM_TYPE_MISMATCH_BINARY_EVEN:
+			sortingAnswer = 0;
+			ErrorPayload errorPayload;
+			errorPayload.position = ErrorPayload::Positions::LB2;
+			errorPayload.itemID = ((ItemPayload*)&itemData)->itemId;
+			this->m_itemSequenceHandler->sendEvent(ERROR_SORTING, *(int*)&errorPayload);
+			delete m_currentItemFesto2;
+			createNewItem();
+			this->m_itemSequenceHandler->sendEvent(EXT_ERRASE_CURRENT_ITEM, itemData);
+			return sortingAnswer;
+		default:
+			break;
+	}
 
 	if(m_warningPresent){		//slide full
+		switch(currentItemItemType){
+			case ItemPayload::ItemType::ITEM_TYPE_HIGH_W_HOLE_W_METAL:
+				if(m_currentExpectedItemFesto2 == B0 || m_currentExpectedItemFesto2 == B2){
+					sortingAnswer = 1;
+				} else {
+					sortingAnswer = 0;
+				}
+				break;
+			case ItemPayload::ItemType::ITEM_TYPE_HIGH_W_HOLE_NO_METAL:
+				if(m_currentExpectedItemFesto2 == C1){
+					sortingAnswer = 1;
+				} else {
+					sortingAnswer = 0;
+				}
+				break;
+			case ItemPayload::ItemType::ITEM_TYPE_BINARY_1:
+			case ItemPayload::ItemType::ITEM_TYPE_BINARY_3:
+			case ItemPayload::ItemType::ITEM_TYPE_BINARY_5:
+			case ItemPayload::ItemType::ITEM_TYPE_BINARY_7:
+			case ItemPayload::ItemType::ITEM_TYPE_BINARY_ODD:
+			case ItemPayload::ItemType::ITEM_TYPE_MISMATCH_BINARY_ODD:
+			default:
+				sortingAnswer = 0;
+				ErrorPayload errorPayload;
+				errorPayload.position = ErrorPayload::Positions::LB4;
+				errorPayload.itemID = ((ItemPayload*)&itemData)->itemId;
+				this->m_itemSequenceHandler->sendEvent(ERROR_SORTING, *(int*)&errorPayload);
+				this->m_currentState = IT_SQ_ST_ERROR_SORTING_REQUEST;
 
-		//binär odd: raus, error sorting, auf slide warning(clr) warten und dann aussortieren
+				break;
+		}
 		//non binär in sequenz: durch
+		//binär odd: raus, error sorting, auf slide warning(clr) warten und dann aussortieren
 		//non binär (bzw egal was) nicht in sequenz: raus, error sorting, auf slide warning(clr) warten....
 
-	} else { 					//slide empty
+	} else { 				//slide empty
+
+		switch(currentItemItemType){
+			case ItemPayload::ItemType::ITEM_TYPE_HIGH_W_HOLE_W_METAL:
+				if(m_currentExpectedItemFesto2 == B0 || m_currentExpectedItemFesto2 == B2){
+					sortingAnswer = 1;
+				} else {
+					sortingAnswer = 0;
+				}
+				break;
+			case ItemPayload::ItemType::ITEM_TYPE_HIGH_W_HOLE_NO_METAL:
+				if(m_currentExpectedItemFesto2 == C1){
+					sortingAnswer = 1;
+				} else {
+					sortingAnswer = 0;
+				}
+				break;
+			case ItemPayload::ItemType::ITEM_TYPE_BINARY_1:
+			case ItemPayload::ItemType::ITEM_TYPE_BINARY_3:
+			case ItemPayload::ItemType::ITEM_TYPE_BINARY_5:
+			case ItemPayload::ItemType::ITEM_TYPE_BINARY_7:
+			case ItemPayload::ItemType::ITEM_TYPE_BINARY_ODD:
+				sortingAnswer = 0;
+				break;
+
+			default:
+				sortingAnswer = 0;
+				break;
+		}
 
 		//non binär in sequenz: druch
 		//binär odd: raus
 		//non binär nicht in sequenz: raus
 
 	}
-
-
-	//TODO
-
-
 	return sortingAnswer;
 }
 
@@ -184,13 +243,14 @@ void ItemSequenceFesto2::updateItemSequence(){
 
 
 void ItemSequenceFesto2::createNewItem() {
-    ItemHyperContext *item = new ItemHyperContext();
+    ItemHyperContext *item = new ItemHyperContext();		//TODO change to smart pointer
     item->itemFsmHandler.reset(new ItemFsmHandler(this->m_MotorContext, NOK)); // smart pointer
     item->itemCoid = NOK;
     item->itemId = NOK;
     item->itemType = ItemPayload::ItemType::ITEM_TYPE_UNKNOWN;
     m_currentItemFesto2 = item;
 }
+
 
 void ItemSequenceFesto2::initCurrentItem(int itemPayload){  //not checking for double init
 	if(m_currentItemFesto2 != nullptr){

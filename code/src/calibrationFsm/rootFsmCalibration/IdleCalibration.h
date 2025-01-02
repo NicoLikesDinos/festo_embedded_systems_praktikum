@@ -11,6 +11,10 @@
 #include "BaseStateRootCalibration.h"
 
 class IdleCalibration: public BaseStateRootCalibration {
+public:
+	void entry() override;
+	void startCalibration(uint32_t val) override;
+
 };
 
 #endif /* SRC_CALIBRATIONFSM_ROOTFSMCALIBRATION_IDLECALIBRATION_H_ */

@@ -18,6 +18,7 @@ void SynchroToSlowSubCali::entry(){
 
 void SynchroToSlowSubCali::exit(){
 	action->stopRepeatingTimer();
+	action->send(EXT_CALIBRATION);
 }
 
 TriggerProcessingState SynchroToSlowSubCali::timerEvent(uint32_t val){

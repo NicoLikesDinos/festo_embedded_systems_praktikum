@@ -20,7 +20,7 @@
 #define DISPATCHER_NAME_EXT_OWN (g_isFesto1 ? DISPATCHER_NAME_EXT_FESTO_1 : DISPATCHER_NAME_EXT_FESTO_2)
 #define DISPATCHER_NAME_EXT_OTHER (g_isFesto1 ? DISPATCHER_NAME_EXT_FESTO_2 : DISPATCHER_NAME_EXT_FESTO_1)
 
-#define MAX_CLIENTS 50
+#define MAX_CLIENTS 60
 #define DISPATCHER_TEST_EVENT _PULSE_CODE_MINAVAIL + 3
 #define DISPATCHER_UNREGISTER_MESSAGE -1
 
@@ -249,7 +249,7 @@ void Dispatcher::dispatchExtEvent(int eventType, int value) {
 		return;
 	}
 
-	LOG("[Dispatcher] sending external event " << eventType)
+	//LOG("[Dispatcher] sending external event " << eventType)
 
 	MsgSendPulse(externalCoId, -1, eventType, value);
 	name_close(externalCoId);

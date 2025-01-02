@@ -23,6 +23,7 @@ void WaitingForAnswerItemHandoverFestoOne::resetMachine(uint32_t val){
 
 void WaitingForAnswerItemHandoverFestoOne::extItemAck(uint32_t val){
 	leavingState();
+	action->send(REQUEST_BELT_SPEED, BeltSpeedMessage::FAST);
 	new(this) PublishSpeedItemHandoverFestoOne;
 	enterByDefaultEntryPoint();
 }

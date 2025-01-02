@@ -37,6 +37,7 @@ void ActionsCalibration::writeNokCalibrationFile(){
 
 void ActionsCalibration::writeCalibrationFileOK(){
 	calculateBeltCalibration();
+	LOG("[ActionsCalibration]got through calculation")
 	m_data->cnt_beltValues = 0;
 	m_data->cnt_flatValues = 0;
 	writeCalibrationData();
@@ -50,10 +51,12 @@ void ActionsCalibration::calculateBeltCalibration(){
 		if(g_isFesto1){
 			uint32_t beltCountFast = m_data->festo1FastStraight.lb3Free - m_data->festo1FastStraight.lb1Free;
 			uint32_t beltCountSlow = m_data->festo1SlowStraight.lb3Free - m_data->festo1SlowStraight.lb1Free;
+			LOG("[ActionsCalibration] beltCountFast" << beltCountFast)
 			g_calibrationValues.factor = (INITIAL_FACTOR_BELTCOUNT * beltCountSlow) / beltCountFast;
 		}else{
 			uint32_t beltCountFast = m_data->festo2FastStraight.lb3Free - m_data->festo2FastStraight.lb1Free;
 			uint32_t beltCountSlow = m_data->festo2SlowStraight.lb3Free - m_data->festo2SlowStraight.lb1Free;
+			LOG("[ActionsCalibration] beltCountFast: " << beltCountFast << "  lb3Free: " << m_data->festo2FastStraight.lb3Free << "  lb1Free: " << m_data->festo2FastStraight.lb1Free)
 			g_calibrationValues.factor = (INITIAL_FACTOR_BELTCOUNT * beltCountSlow) / beltCountFast;
 		}
 	}
@@ -64,6 +67,7 @@ void ActionsCalibration::calculateBeltCalibration(){
 	}else{
 		g_calibrationValues.itemLength = (m_data->festo2SlowStraight.lb1Free - m_data->festo2SlowStraight.lb1Detected);
 	}
+	LOG("[ActionsCalibration] itemLength: " << g_calibrationValues.itemLength)
 
 	//LB1:
 	if(g_isFesto1){
@@ -303,7 +307,7 @@ bool ActionsCalibration::processBeltSample(uint32_t val){
 
 bool ActionsCalibration::processItemSample(uint32_t val){
 	if(m_data->cnt_flatValues <= 100){
-		m_data->cnt_beltValues += 1;
+		m_data->cnt_flatValues += 1;
 		m_data->m_heightFlat = m_data->m_heightFlat + (int) ( (1.0/ (double)m_data->cnt_beltValues) * (val - (int) m_data->m_heightFlat));
 	}
 	return (m_data->cnt_flatValues < 100);

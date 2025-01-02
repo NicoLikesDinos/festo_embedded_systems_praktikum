@@ -88,6 +88,7 @@ void HeightSensor::receivingRoutine()
 	LOG("[HeightSensor] Message thread started.");
 
 	bool measurementDone = false;
+	//DispatcherClient::subscribe(HS_RAW_DATA_MODE);
 
 	while (true)
 	{
@@ -98,6 +99,7 @@ void HeightSensor::receivingRoutine()
 		}
 		else if (event.type == HS_RAW_DATA_MODE) {
 			m_rawMode = event.value;
+			LOG("[HeightSensor] HS_RAW_DATA_MODE " << (int)event.value)
 		}
 		else if (event.type == PULSE_ADC_SAMLING_DONE && measurementDone == false) {
 			//LOG("[HeightSensor] Value from adc with value!" << event.value);

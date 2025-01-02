@@ -101,6 +101,9 @@ void FlipperContext::flipperHandlingRoutine() {
 		else if (event.type == SORTER && event.value == 0) {
 			removeItem();
 		}
+		else if (event.type == SORTER && event.value == 1) {
+			passItem();
+		}
 		else if (event.type == STD_TIMER_EXPIRED) {
 			deactivate();
 		}

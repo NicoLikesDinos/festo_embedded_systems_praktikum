@@ -11,6 +11,7 @@
 void HeightBeltSubCali::entry(){
 	action->signalCalibrationDoing();
 	action->requestUnfilteredHeightValues();
+	LOG("[HeightBeltSubCali] entry")
 }
 TriggerProcessingState HeightBeltSubCali::heightSensorSample(uint32_t val){
 	if(! action->processBeltSample(val)){
