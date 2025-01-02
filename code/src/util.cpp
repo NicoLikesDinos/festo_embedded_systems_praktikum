@@ -145,6 +145,7 @@ bool writeCalibrationData() {
 		return false;
 	}
 
+
 	calibrationFile.close();
 
 	return true;

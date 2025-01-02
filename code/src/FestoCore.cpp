@@ -71,57 +71,55 @@ FestoCore::~FestoCore() {
 }
 
 void FestoCore::run() {
+//	testing flipper. this will be in calibration //
 	DispatcherClient client;
 	//client.sendEvent(CALIBRATE_FLIPPER, 0);
+//	client.sendEvent(HS_RAW_DATA_MODE, 1);
 
-	//
-	// HeightSensor calibration test!!!
-	//
 
-	client.sendEvent(HS_RAW_DATA_MODE, 1);
-
-	HeightSensor* heightSensor = NULL;
-	bool wasMetal = false;
-
-	client.subscribe(START_BUTTON);
-	client.subscribe(STOP_BUTTON);
-	client.subscribe(METAL);
-	while (true)
-	{
-		int type = client.listen().type;
-		if (type == START_BUTTON && heightSensor == NULL)
-		{
-			LOG("[FestoCore] Forward");
-			heightSensor = new HeightSensor(m_motorContext);
-			sleep(0);
-			g_actors->driveForwardSlow();
-			g_actors->activateJunction();
-
-		}
-		else if (type == STOP_BUTTON && heightSensor != NULL)
-		{
-			LOG("[FestoCore] Stop")
-
-			heightSensor->stopMeasurement();
-			sleep(0);
-			*heightSensor->getLogFile() << "isMetal: " << (wasMetal ? "true" : "false");
-			wasMetal = false;
-			delete heightSensor;
-			heightSensor = NULL;
-			sleep(0);
-			g_actors->deactivateJunction();
-			g_actors->driveStop();
-			continue;
-		}
-		else if (type == METAL)
-		{
-			wasMetal = true;
-		}
-		else if (type == E_STOP)
-		{
-			break;
-		}
-	}
+//	HeightSensor* heightSensor = NULL;
+//	bool wasMetal = false;
+//
+//	client.subscribe(START_BUTTON);
+//	client.subscribe(STOP_BUTTON);
+//	client.subscribe(METAL);
+//	while (true)
+//	{
+//		int type = client.listen().type;
+//		if (type == START_BUTTON && heightSensor == NULL)
+//		{
+//			LOG("[FestoCore] Forward");
+//			heightSensor = new HeightSensor();
+//			sleep(0);
+//			g_actors->driveForwardSlow();
+//			g_actors->activateJunction();
+//
+//		}
+//		else if (type == STOP_BUTTON && heightSensor != NULL)
+//		{
+//			LOG("[FestoCore] Stop")
+//
+//			heightSensor->stopMeasurement();
+//			sleep(0);
+//			*heightSensor->getLogFile() << "isMetal: " << (wasMetal ? "true" : "false");
+//			wasMetal = false;
+//			delete heightSensor;
+//			heightSensor = NULL;
+//			sleep(0);
+//			g_actors->deactivateJunction();
+//			g_actors->driveStop();
+//			continue;
+//		}
+//		else if (type == METAL)
+//		{
+//			wasMetal = true;
+//		}
+//		else if (type == E_STOP
+//				)
+//		{
+//			break;
+//		}
+//	}
 
 	while(true) {sleep(1);}
 }
