@@ -6,6 +6,7 @@
  */
 
 #include "FestoCore.h"
+#include "FestoDefines.h"
 
 #define SAFE_DELETE(x)if (x != NULL) {LOG("[FestoCore] Deleting " << x); delete x;}
 
@@ -71,6 +72,17 @@ FestoCore::~FestoCore() {
 }
 
 void FestoCore::run() {
+	// polling every sensor and sending their state to the dispatcher
+
+	Sensors sensors;
+	if (!sensors.initSensors()) {
+		LOG("[FestoCore::run] couldn't init sensors")
+		exit(-1);
+	}
+
+	sensors.update();
+	m_decoder->sendSensorEvents(ALL_SENSORS, sensors.getRawRegister());
+
 //	testing flipper. this will be in calibration //
 	DispatcherClient client;
 	//client.sendEvent(CALIBRATE_FLIPPER, 0);

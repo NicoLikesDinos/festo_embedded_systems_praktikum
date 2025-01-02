@@ -113,8 +113,8 @@ void SensorContext::forwardingEventRoutine() {
         else {
         	m_sensorBlocked = event.value;
     		LOG("[SensorContext] m_errorState" << m_errorState)
+			onEvent(event);
         	if (!m_errorState) {
-				onEvent(event);
 				forwardEvent(event);
         	}
         }

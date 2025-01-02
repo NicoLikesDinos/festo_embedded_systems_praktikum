@@ -28,6 +28,10 @@ void Sensors::update() {
 	m_snapshotGPIO0 = in32(m_mappedGPIO0 + GPIO_IN);
 }
 
+uint32_t Sensors::getRawRegister() {
+	return m_snapshotGPIO0;
+}
+
 bool Sensors::getLs1() {
 	return !isBitSetGPIO0(GPIO0_LB_1);
 }
