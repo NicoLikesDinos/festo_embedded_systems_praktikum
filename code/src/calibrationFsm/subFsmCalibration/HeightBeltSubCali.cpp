@@ -14,10 +14,12 @@ void HeightBeltSubCali::entry(){
 	LOG("[HeightBeltSubCali] entry")
 }
 TriggerProcessingState HeightBeltSubCali::heightSensorSample(uint32_t val){
+	LOG("[HeightBeltSubCali] getting heightSensorSample" << (int)val)
 	if(! action->processBeltSample(val)){
-		action->calibrateHeightSensorBelt();
 		action->requestFilteredHeightValues();
+		action->calibrateHeightSensorBelt();
 		action->signalCalibrationWaiting();
+		LOG("[HeightBeltSubCali] enough")
 	}
 	return TriggerProcessingState::consumed;
 }
