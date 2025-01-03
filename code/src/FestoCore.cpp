@@ -29,7 +29,7 @@ FestoCore::FestoCore() {
 	m_heightSensor = new HeightSensor(m_motorContext);
 	LOG("[FestoCore] heightSensor created");
 
-	m_flipperContext = new FlipperContext();
+	m_flipperContext = new FlipperContext(m_motorContext);
 	LOG("[FestoCore] flipperContext created");
 	// flipper test done //
 

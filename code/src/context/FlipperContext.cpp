@@ -27,7 +27,7 @@ void FlipperContext::removeItemPusher() {
 	g_actors->activateJunction();
 	g_actors->update();
 
-	m_timer.set(m_coid, g_calibrationValues.itemLength * 2 * TICKS_PER_SEC /*kalibrierung muss hierfür fertig sein*/, -1);
+	m_timer.set(m_coid, g_calibrationValues.itemLength * 2 * TICKS_PER_SEC /*kalibrierung muss hierfür fertig sein*/, -1); //TODO: Anpassen auf sinnvoll niedrigen wert
 	m_timerSetBeltCount = m_motorContext->getBeltCount();
 }
 
@@ -99,6 +99,9 @@ void FlipperContext::calibrateFlipper() {
 void FlipperContext::flipperHandlingRoutine() {
 	subscribe(CALIBRATE_FLIPPER);
 	subscribe(SORTER);
+	subscribe(E_STOP);
+	subscribe(EXT_ESTOP);
+	subscribe(CONNECTION_LOST);
 
 	while (true) {
 		DispatcherClient::Event event = listen();
@@ -106,8 +109,10 @@ void FlipperContext::flipperHandlingRoutine() {
 		if (event.type == KILL_THREAD) {
 			return;
 		}
-
-		if (event.type == CALIBRATE_FLIPPER) {
+		if ((event.type == E_STOP) || (event.type == EXT_ESTOP) || (event.type == CONNECTION_LOST)){
+			deactivate();
+		}
+		else if (event.type == CALIBRATE_FLIPPER) {
 			calibrateFlipper();
 		}
 		else if (event.type == SORTER && event.value == 0) {
