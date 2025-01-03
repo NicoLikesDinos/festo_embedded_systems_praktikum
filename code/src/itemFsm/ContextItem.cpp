@@ -64,5 +64,7 @@ void ContextItem::initItemMsg(uint32_t val){
 void ContextItem::timerEvent(uint32_t val) {
 	state->timerEvent(val);
 }
-
+void ContextItem::inSensorTimer(uint32_t val){
+	state->inSensorTimer(val);
+}
 //void ContextItem::errorItemLost(uint32_t val) {

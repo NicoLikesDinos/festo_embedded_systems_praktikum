@@ -18,7 +18,7 @@ void MovingToHS::exit() {
     action->deletePotentialDistanceTimer();
 }
 void MovingToHS::heightSensorSample(uint32_t val) {
-    if(val != BELT_HEIGHT) { // TODO: BeltHeight not implemented yet
+    if(val != g_calibrationValues.beltHeight) { // TODO: Um wie viel schwankt ADC wert maximal?
         if(action->validateDistance(data, g_calibrationValues.minDistAtHs)) { //TODO: validateDistance not implemented yet
             action->moveSlow(data->m_itemId);
             data->m_heightSensorSamples.push_back(val);//first height sensor sample
@@ -26,7 +26,10 @@ void MovingToHS::heightSensorSample(uint32_t val) {
             new(this) SensingHeight;
             enterByDefaultEntryPoint();
         } else {
-            action->send(ERROR_UNEXPECTED_EVENT);
+        	ErrorPayload payload;
+        	payload.itemID = data->m_itemId;
+        	payload.position = ErrorPayload::HEIGHT_SENSOR;
+            action->send(ERROR_UNEXPECTED_EVENT, payload);
             leavingState();
             new(this) MovingToHS;
             enterByDefaultEntryPoint();

@@ -113,7 +113,7 @@ void ActionsItem::setBeltCountInSensor(ContextItemData *data){
 void ActionsItem::setInSensorTimer(ContextItemData *data){
 	int time = (m_motorContext->getBeltCount()+g_calibrationValues.itemLength) - data->m_startBeltCountInSensor;
 	time = time * 1.1;
-	m_inSensorTimer->set(m_handler->m_coid, time,-1, STD_TIMER_EXPIRED, 0);
+	m_inSensorTimer->set(m_handler->m_coid, time,-1, IN_SENSOR_TIMER, 0);
 }
 void ActionsItem::deleteInSensorTimer(){
 	m_inSensorTimer->stop();

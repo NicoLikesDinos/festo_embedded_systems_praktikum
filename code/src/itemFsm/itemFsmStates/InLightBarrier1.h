@@ -12,9 +12,10 @@
 class InLightBarrier1 : public BaseStateItem {
 public:
     void entry() override;
+    void exit() override;
     void lightBarrier1(uint32_t val) override;
     void initItemMsg(uint32_t val) override;
-    void timerEvent(uint32_t val) override;
+    void inSensorTimer(uint32_t val);
 };
 
 #endif
