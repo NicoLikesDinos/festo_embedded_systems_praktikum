@@ -566,7 +566,7 @@ void ActionsCalibration::handleFastSortingLightBarrier1(uint32_t val){
 
 
 void ActionsCalibration::handleFastSortingHeightSample(uint32_t val){
-	handleHeightSensor(val, &m_data->sortingFast.lb1Detected, &m_data->sortingFast.lb1Free);
+	handleHeightSensor(val, &m_data->sortingFast.hsDetected, &m_data->sortingFast.hsFree);
 }
 
 
@@ -593,7 +593,7 @@ void ActionsCalibration::handleSlowSortingLightBarrier1(uint32_t val){
 
 
 void ActionsCalibration::handleSlowSortingHeightSample(uint32_t val){
-	handleHeightSensor(val, &m_data->sortingSlow.lb1Detected, &m_data->sortingSlow.lb1Free);
+	handleHeightSensor(val, &m_data->sortingSlow.hsDetected, &m_data->sortingSlow.hsFree);
 }
 
 
