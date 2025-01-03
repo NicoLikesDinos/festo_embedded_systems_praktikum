@@ -37,6 +37,8 @@ public:
 
 	void update();
 
+	uint32_t getRawRegister();
+
 	/*******************
 	 * @biref returns true if light barrier 1 (in the beginning) is interrupted
 	 *******************/

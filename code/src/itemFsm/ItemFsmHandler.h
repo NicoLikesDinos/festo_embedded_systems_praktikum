@@ -30,7 +30,8 @@ private:
     {LB3, &ContextItem::lightBarrier3},
     {LB4, &ContextItem::lightBarrier4},
 	{MESSAGE_INIT_ITEM, &ContextItem::initItemMsg},
-    {STD_TIMER_EXPIRED, &ContextItem::timerEvent}
+    {IN_SENSOR_TIMER, &ContextItem::inSensorTimer},
+    {STD_TIMER_EXPIRED, &ContextItem::timerEvent},
     };
 
     void itemRoutine(MotorContext *motorContext, uint16_t itemID);

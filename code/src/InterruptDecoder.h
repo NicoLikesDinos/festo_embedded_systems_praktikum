@@ -26,12 +26,13 @@ class InterruptDecoder:DispatcherClient {
 public:
 	InterruptDecoder();
 	virtual ~InterruptDecoder();
+	void sendSensorEvents(int intrStatusReg, int newRegister);
 
 private:
 	int initInerruptDecoder();
 	int runInterruptDecoder();
-	void handleEvents(void);
-	void handleInterrupt(void);
+	void handleEvents();
+	void handleInterrupt();
 
 	int m_chanID;
 	int m_conID;

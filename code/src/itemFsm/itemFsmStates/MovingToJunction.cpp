@@ -23,6 +23,7 @@ void MovingToJunction::lightBarrier2(uint32_t val) {
     if(val == 1) {
         if(action->validateDistance(data, g_calibrationValues.minDistAtLb2)) {
             leavingState();
+            action->evalType(data);
             new(this) Sorting;
             enterByDefaultEntryPoint();
         } else {
@@ -38,10 +39,14 @@ void MovingToJunction::metal(uint32_t val) {
     if(val == 1) {
         if(action->validateDistance(data, g_calibrationValues.minDistAtMetal)) {
             action->enterMetalValue(data);
+            action->setBeltCountInSensor(data);
             leavingState();
             new(this) MetalDetected;
             enterByDefaultEntryPoint();
         } else {
+        	ErrorPayload payload;
+        	payload.itemID = data->m_itemId;
+        	payload.position = ErrorPayload::HEIGHT_SENSOR;
             action->send(ERROR_UNEXPECTED_EVENT);
         }
     }

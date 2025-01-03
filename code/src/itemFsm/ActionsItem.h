@@ -13,7 +13,9 @@
 #include "../ContextClient.h"
 #include "../context/MotorContext.h"
 #include "../Timer.h"
+#include "../global.h"
 #include "ContextItemData.h"
+
 
 class ActionsItem {
 public:
@@ -21,6 +23,7 @@ public:
     ContextClient *m_handler;
     MotorContext *m_motorContext;
 	Timer *m_potentialDistanceTimer;
+	Timer *m_inSensorTimer;
 
     ActionsItem(ContextClient *handler, MotorContext *motorContext);
     virtual ~ActionsItem();
@@ -49,6 +52,11 @@ public:
     virtual void addSample(ContextItemData *data, uint32_t);
     virtual void evalType(ContextItemData *data);
     virtual void validatedType(ContextItemData *data);
+    virtual void setBeltCountInSensor(ContextItemData *data);
+    virtual void setInSensorTimer(ContextItemData *data);
+    virtual void deleteInSensorTimer();
+    virtual bool checkInSensorDistance(ContextItemData *data);
+
 
 };    
 

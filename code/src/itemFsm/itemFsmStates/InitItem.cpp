@@ -16,10 +16,16 @@ void InitItem::lightBarrier1(uint32_t val){
     if(val == 1){
         if(action->validateDistance(data, g_calibrationValues.minDistAtLb1)){//TODO: not implemented yet
             leavingState();
+            action->setBeltCountInSensor(data);
+            action->initItem(data);
+            action->moveFast(data->m_itemId);
             new(this) InLightBarrier1;
             enterByDefaultEntryPoint();
         }else{
-            action->send(ERROR_UNEXPECTED_EVENT);
+        	ErrorPayload payload;
+        	payload.itemID = data->m_itemId;
+        	payload.position = ErrorPayload::LB1;
+            action->send(ERROR_UNEXPECTED_EVENT, payload);
         }
     }
 }

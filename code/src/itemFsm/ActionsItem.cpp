@@ -12,6 +12,7 @@ ActionsItem::ActionsItem(ContextClient *handler, MotorContext *motorContext) {
     m_handler = handler;
     m_motorContext = motorContext;
     m_potentialDistanceTimer = new Timer();
+    m_inSensorTimer = new Timer();
 //    m_itemID = itemID;
 }
 
@@ -105,4 +106,22 @@ void ActionsItem::evalType(ContextItemData *data){
 }
 void ActionsItem::validatedType(ContextItemData *data){
 
+}
+void ActionsItem::setBeltCountInSensor(ContextItemData *data){
+	data->m_startBeltCountInSensor = m_motorContext->getBeltCount();
+}
+void ActionsItem::setInSensorTimer(ContextItemData *data){
+	int time = (m_motorContext->getBeltCount()+g_calibrationValues.itemLength) - data->m_startBeltCountInSensor;
+	time = time * 1.1;
+	m_inSensorTimer->set(m_handler->m_coid, time,-1, IN_SENSOR_TIMER, 0);
+}
+void ActionsItem::deleteInSensorTimer(){
+	m_inSensorTimer->stop();
+}
+bool ActionsItem::checkInSensorDistance(ContextItemData *data){
+	if(m_motorContext->getBeltCount() >  data->m_startBeltCountInSensor + g_calibrationValues.itemLength){
+		return false;
+	} else {
+		return true;
+	}
 }

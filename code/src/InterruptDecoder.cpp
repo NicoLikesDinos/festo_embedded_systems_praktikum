@@ -158,6 +158,122 @@ void InterruptDecoder::handleEvents() {
 	}
 }
 
+// eigene funktion damit es beim startup durch pollen wiederverwendet werden kann
+void InterruptDecoder::sendSensorEvents(int intrStatusReg, int newRegister) {
+	//Check E-Stop
+		if(BIT_MASK(GPIO0_BUTTON_EMERGENCY) & intrStatusReg){
+			if(BIT_MASK(GPIO0_BUTTON_EMERGENCY) & newRegister){
+				//send E_STOP value 0 = not executed
+				sendEvent(E_STOP, 0);
+			}else{
+				//send E_STOP value 1 = executed
+				sendEvent(E_STOP, 1);
+			}
+	//		auto duration = std::chrono::system_clock::now().time_since_epoch();
+	//		auto millis = std::chrono::duration_cast<std::chrono::milliseconds>(duration).count();
+	//		LOG("[InterruptDecoder] Estop Timestamp" << millis);
+		}
+
+		//Check Reset
+		if(BIT_MASK(GPIO0_BUTTON_RESET) & intrStatusReg){
+			if(BIT_MASK(GPIO0_BUTTON_RESET) & newRegister){
+				//send RESET_BUTTON value 1 = executed
+				sendEvent(RESET_BUTTON, 1);
+			}else{
+				//send RESET_BUTTON value 0 = not executed
+				sendEvent(RESET_BUTTON, 0);
+			}
+		}
+
+		//Check Stop
+		if(BIT_MASK(GPIO0_BUTTON_STOP) & intrStatusReg){
+			if(BIT_MASK(GPIO0_BUTTON_STOP) & newRegister){
+				//send STOP_BUTTON value 0 = not executed
+				sendEvent(STOP_BUTTON, 0);
+			}else{
+				//send STOP_BUTTON value 1 = executed
+				sendEvent(STOP_BUTTON, 1);
+			}
+		}
+
+		//Check Start
+		if(BIT_MASK(GPIO0_BUTTON_START) & intrStatusReg){
+			if(BIT_MASK(GPIO0_BUTTON_START) & newRegister){
+				//send START_BUTTON value 1 = executed
+				sendEvent(START_BUTTON, 1);
+			}else{
+				//send START_BUTTON value 0 = not executed
+				sendEvent(START_BUTTON, 0);
+			}
+		}
+
+		//Check LS1
+		if(BIT_MASK(GPIO0_LB_1) & intrStatusReg){
+			if(BIT_MASK(GPIO0_LB_1) & newRegister){
+				//send LS1 value 0 = not disrupted
+				sendEvent(LB1, 0);
+			}else{
+				//send LS1 value 1 = disrupted
+				sendEvent(LB1, 1);
+			}
+		}
+
+		//Check LS2
+		if(BIT_MASK(GPIO0_LB_2) & intrStatusReg){
+			if(BIT_MASK(GPIO0_LB_2) & newRegister){
+				//send LS2 value 0 = not disrupted
+				sendEvent(LB2, 0);
+			}else{
+				//send LS2 value 1 = disrupted
+				sendEvent(LB2, 1);
+			}
+		}
+
+		//Check LS3
+		if(BIT_MASK(GPIO0_LB_3) & intrStatusReg){
+			if(BIT_MASK(GPIO0_LB_3) & newRegister){
+				//send LS3 value 0 = not disrupted
+				sendEvent(LB3, 0);
+			}else{
+				//send LS3 value 1 = disrupted
+				sendEvent(LB3, 1);
+			}
+		}
+
+		//Check LS4
+		if(BIT_MASK(GPIO0_LB_4) & intrStatusReg){
+			if(BIT_MASK(GPIO0_LB_4) & newRegister){
+				//send LS4 value 0 = not disrupted
+				sendEvent(LB4, 0);
+			}else{
+				//send LS4 value 1 = disrupted
+				sendEvent(LB4, 1);
+			}
+		}
+
+		//Check METAL_DETECTOR
+		if(BIT_MASK(GPIO0_METAL_DETECTOR) & intrStatusReg){
+			if(BIT_MASK(GPIO0_METAL_DETECTOR) & newRegister){
+				//send METAL value 1 = Metal detected
+				sendEvent(METAL, 1);
+			}else{
+				//send METAL value 0 = no Metal detected
+				sendEvent(METAL, 0);
+			}
+		}
+
+		//Check METAL_DETECTOR_JUNCTION
+		if(BIT_MASK(GPIO0_METAL_DETECTOR_JUNCTION) & intrStatusReg){
+			if(BIT_MASK(GPIO0_METAL_DETECTOR_JUNCTION) & newRegister){
+				//send JUNCTION_SENSOR value 1 = Metal detected, Junction open
+				sendEvent(JUNCTION_SENSOR, 1);
+			}else{
+				//send JUNCTION_SENSOR value 0 = no Metal detected, Junction closed
+				sendEvent(JUNCTION_SENSOR, 0);
+			}
+		}
+}
+
 void InterruptDecoder::handleInterrupt(void) {
 	unsigned int intrStatusReg = in32((uintptr_t)(m_port0BaseAddr + GPIO_IRQSTATUS_1));
 
@@ -166,118 +282,7 @@ void InterruptDecoder::handleInterrupt(void) {
 
 	m_newRegister = (m_oldRegister ^ (uint32_t)intrStatusReg);
 
-	//Check E-Stop
-	if(BIT_MASK(GPIO0_BUTTON_EMERGENCY) & intrStatusReg){
-		if(BIT_MASK(GPIO0_BUTTON_EMERGENCY) & m_newRegister){
-			//send E_STOP value 0 = not executed
-			sendEvent(E_STOP, 0);
-		}else{
-			//send E_STOP value 1 = executed
-			sendEvent(E_STOP, 1);
-		}
-//		auto duration = std::chrono::system_clock::now().time_since_epoch();
-//		auto millis = std::chrono::duration_cast<std::chrono::milliseconds>(duration).count();
-//		LOG("[InterruptDecoder] Estop Timestamp" << millis);
-	}
-
-	//Check Reset
-	if(BIT_MASK(GPIO0_BUTTON_RESET) & intrStatusReg){
-		if(BIT_MASK(GPIO0_BUTTON_RESET) & m_newRegister){
-			//send RESET_BUTTON value 1 = executed
-			sendEvent(RESET_BUTTON, 1);
-		}else{
-			//send RESET_BUTTON value 0 = not executed
-			sendEvent(RESET_BUTTON, 0);
-		}
-	}
-
-	//Check Stop
-	if(BIT_MASK(GPIO0_BUTTON_STOP) & intrStatusReg){
-		if(BIT_MASK(GPIO0_BUTTON_STOP) & m_newRegister){
-			//send STOP_BUTTON value 0 = not executed
-			sendEvent(STOP_BUTTON, 0);
-		}else{
-			//send STOP_BUTTON value 1 = executed
-			sendEvent(STOP_BUTTON, 1);
-		}
-	}
-
-	//Check Start
-	if(BIT_MASK(GPIO0_BUTTON_START) & intrStatusReg){
-		if(BIT_MASK(GPIO0_BUTTON_START) & m_newRegister){
-			//send START_BUTTON value 1 = executed
-			sendEvent(START_BUTTON, 1);
-		}else{
-			//send START_BUTTON value 0 = not executed
-			sendEvent(START_BUTTON, 0);
-		}
-	}
-
-	//Check LS1
-	if(BIT_MASK(GPIO0_LB_1) & intrStatusReg){
-		if(BIT_MASK(GPIO0_LB_1) & m_newRegister){
-			//send LS1 value 0 = not disrupted
-			sendEvent(LB1, 0);
-		}else{
-			//send LS1 value 1 = disrupted
-			sendEvent(LB1, 1);
-		}
-	}
-
-	//Check LS2
-	if(BIT_MASK(GPIO0_LB_2) & intrStatusReg){
-		if(BIT_MASK(GPIO0_LB_2) & m_newRegister){
-			//send LS2 value 0 = not disrupted
-			sendEvent(LB2, 0);
-		}else{
-			//send LS2 value 1 = disrupted
-			sendEvent(LB2, 1);
-		}
-	}
-
-	//Check LS3
-	if(BIT_MASK(GPIO0_LB_3) & intrStatusReg){
-		if(BIT_MASK(GPIO0_LB_3) & m_newRegister){
-			//send LS3 value 0 = not disrupted
-			sendEvent(LB3, 0);
-		}else{
-			//send LS3 value 1 = disrupted
-			sendEvent(LB3, 1);
-		}
-	}
-
-	//Check LS4
-	if(BIT_MASK(GPIO0_LB_4) & intrStatusReg){
-		if(BIT_MASK(GPIO0_LB_4) & m_newRegister){
-			//send LS4 value 0 = not disrupted
-			sendEvent(LB4, 0);
-		}else{
-			//send LS4 value 1 = disrupted
-			sendEvent(LB4, 1);
-		}
-	}
-
-	//Check METAL_DETECTOR
-	if(BIT_MASK(GPIO0_METAL_DETECTOR) & intrStatusReg){
-		if(BIT_MASK(GPIO0_METAL_DETECTOR) & m_newRegister){
-			//send METAL value 1 = Metal detected
-			sendEvent(METAL, 1);
-		}else{
-			//send METAL value 0 = no Metal detected
-			sendEvent(METAL, 0);
-		}
-	}
-
-	//Check METAL_DETECTOR_JUNCTION
-	if(BIT_MASK(GPIO0_METAL_DETECTOR_JUNCTION) & intrStatusReg){
-		if(BIT_MASK(GPIO0_METAL_DETECTOR_JUNCTION) & m_newRegister){
-			//send JUNCTION_SENSOR value 1 = Metal detected, Junction open
-			sendEvent(JUNCTION_SENSOR, 1);
-		}else{
-			//send JUNCTION_SENSOR value 0 = no Metal detected, Junction closed
-			sendEvent(JUNCTION_SENSOR, 0);
-		}
-	}
+	sendSensorEvents(intrStatusReg, m_newRegister);
 
 	m_oldRegister = m_newRegister;
 }
