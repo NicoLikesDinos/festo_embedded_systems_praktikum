@@ -72,7 +72,8 @@ FestoCore::~FestoCore() {
 }
 
 void FestoCore::run() {
-	// polling every sensor and sending their state to the dispatcher
+	// polling e stop and sending their state to the dispatcher
+	DispatcherClient client;
 
 	Sensors sensors;
 	if (!sensors.initSensors()) {
@@ -81,10 +82,11 @@ void FestoCore::run() {
 	}
 
 	sensors.update();
-	m_decoder->sendSensorEvents(ALL_SENSORS, sensors.getRawRegister());
+	if (sensors.getEmergency()) {
+		client.sendEvent(E_STOP, 1);
+	}
 
 //	testing flipper. this will be in calibration //
-	DispatcherClient client;
 	//client.sendEvent(CALIBRATE_FLIPPER, 0);
 //	client.sendEvent(HS_RAW_DATA_MODE, 1);
 
