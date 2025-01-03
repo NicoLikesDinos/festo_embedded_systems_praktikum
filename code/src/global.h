@@ -22,11 +22,11 @@ extern uint16_t g_calibrationFsmId;
 extern uint16_t g_maxItemId;
 
 struct CalibrationValues {
-	uint32_t beltHeight;
+	uint32_t beltHeight = 3640;
 	uint32_t itemHeight;
 	uint32_t digitPerMillimeter;
 
-	uint32_t itemLength;		//Belt Count
+	uint32_t itemLength =  85;	//Belt Count
 
 	uint32_t factor; 			// Belt speed, fast is factor times faster than slow
 

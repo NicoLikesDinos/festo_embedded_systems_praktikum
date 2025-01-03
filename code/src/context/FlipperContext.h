@@ -10,16 +10,21 @@
 
 #include "../DispatcherClient.h"
 #include "../Timer.h"
+#include "MotorContext.h"
 #include <thread>
 
 class FlipperContext : public DispatcherClient {
 public:
-	FlipperContext();
+	FlipperContext(MotorContext* motorContext);
 	virtual ~FlipperContext();
 
 private:
 	std::thread m_flipperHandlingThread;
+
+	MotorContext* m_motorContext;
+
 	Timer m_timer;
+	int m_timerSetBeltCount;
 
 	bool m_isPusher;
 
