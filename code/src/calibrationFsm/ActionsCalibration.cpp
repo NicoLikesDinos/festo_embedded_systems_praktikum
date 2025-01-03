@@ -63,9 +63,9 @@ void ActionsCalibration::calculateBeltCalibration(){
 
 	// itemLength:
 	if(g_isFesto1){
-		g_calibrationValues.itemLength = (m_data->festo1SlowStraight.lb3Free - m_data->festo1SlowStraight.lb3Detected);
+		g_calibrationValues.itemLength = (m_data->festo1SlowStraight.lb2Free - m_data->festo1SlowStraight.lb2Detected);
 	}else{
-		g_calibrationValues.itemLength = (m_data->festo2SlowStraight.lb1Free - m_data->festo2SlowStraight.lb1Detected);
+		g_calibrationValues.itemLength = (m_data->festo2SlowStraight.lb2Free - m_data->festo2SlowStraight.lb2Detected);
 	}
 	LOG("[ActionsCalibration] itemLength: " << g_calibrationValues.itemLength)
 
@@ -306,6 +306,7 @@ bool ActionsCalibration::processBeltSample(uint32_t val){
 		//m_data->m_heightBelt = m_data->m_heightBelt + (int) ( (1.0/ (double)m_data->cnt_beltValues) * (val - (int) m_data->m_heightBelt));
 	}else if(m_data->cnt_beltValues == 100){
 		m_data->m_heightBelt = m_data->m_heightBelt / 100;
+		m_data->cnt_beltValues += 1;
 	}
 	return (m_data->cnt_beltValues <= 100);
 }
@@ -315,25 +316,26 @@ bool ActionsCalibration::processItemSample(uint32_t val){
 	if(m_data->cnt_flatValues == 0){
 		m_data->m_heightFlat = 0;
 	}
-	if(m_data->cnt_flatValues <= 100){
+	if(m_data->cnt_flatValues < 100){
 		m_data->cnt_flatValues += 1;
 		m_data->m_heightFlat += val;
 		//m_data->m_heightFlat = m_data->m_heightFlat + (int) ( (1.0/ (double)m_data->cnt_beltValues) * (val - (int) m_data->m_heightFlat));
-	}else if(m_data->cnt_beltValues == 100){
+	}else if(m_data->cnt_flatValues == 100){
 		m_data->m_heightFlat = m_data->m_heightFlat / 100;
+		m_data->cnt_flatValues += 1;
 	}
-	return (m_data->cnt_flatValues < 100);
+	return (m_data->cnt_flatValues <= 100);
 }
 
 
 void ActionsCalibration::calibrateHeightSensorBelt(){
 	g_calibrationValues.beltHeight = m_data->m_heightBelt;
-	LOG("[ActionsCalibration] calibrateHeightSensorBelt belt: " << g_calibrationValues.beltHeight << "  item: " << g_calibrationValues.itemHeight)
 }
 
 
 void ActionsCalibration::calibrateHeightSensorItem(){
 	g_calibrationValues.itemHeight = m_data->m_heightFlat;
+	LOG("[ActionsCalibration] calibrateHeightSensorBelt belt: " << g_calibrationValues.beltHeight << "  item: " << g_calibrationValues.itemHeight)
 }
 
 
@@ -422,12 +424,15 @@ void ActionsCalibration::handleHeightSensor(uint32_t val, uint32_t* pointerDetec
 	if(isInToleranceAbs<uint32_t>(val, g_calibrationValues.beltHeight, 300, 300)){
 		if((*pointerDetected != 0) && (*pointerFree == 0)){
 			*pointerFree = m_motor->getBeltCount();
+			LOG("[ActionsCalibration::handleHeightSensor] free: beltcount "<< *pointerFree)
 		}
 	}else if(! isInToleranceAbs<uint32_t>(val, g_calibrationValues.beltHeight, 300, 300)){
 		if(*pointerDetected == 0){
 			*pointerDetected = m_motor->getBeltCount();
+			LOG("[ActionsCalibration::handleHeightSensor] detected: beltcount "<< *pointerDetected)
 		}
 	}
+	LOG("[ActionsCalibration]::handleHeightSensor got Height Value: "<< val)
 }
 
 

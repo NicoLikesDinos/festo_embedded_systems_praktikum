@@ -135,7 +135,7 @@ void Dispatcher::dispatchRoutine() {
 
         dispatchEvent(msg.code, msg.value.sival_int);
 
-		LOG("[Dispatcher] sent internal event " << (int)msg.code)
+		//LOG("[Dispatcher] sent internal event " << (int)msg.code)
     }
 }
 

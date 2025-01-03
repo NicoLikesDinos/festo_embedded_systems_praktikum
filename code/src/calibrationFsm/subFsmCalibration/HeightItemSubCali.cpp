@@ -10,6 +10,7 @@
 
 void HeightItemSubCali::entry(){
 	action->signalCalibrationDoing();
+	action->requestUnfilteredHeightValues();
 	LOG("[HeightItemSubCali] entry")
 }
 
@@ -22,6 +23,7 @@ TriggerProcessingState HeightItemSubCali::heightSensorSample(uint32_t val){
 	if(! action->processItemSample(val)){
 		action->signalCalibrationWaiting();
 		action->requestFilteredHeightValues();
+		LOG("[HeightItemSubCali] enough")
 	}
 	return TriggerProcessingState::consumed;
 }
