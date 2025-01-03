@@ -88,7 +88,7 @@ void HeightSensor::receivingRoutine()
 	LOG("[HeightSensor] Message thread started.");
 
 	bool measurementDone = false;
-	DispatcherClient::subscribe(HS_RAW_DATA_MODE);
+	subscribe(HS_RAW_DATA_MODE);
 
 	while (true)
 	{
@@ -151,10 +151,12 @@ void HeightSensor::sendHeight(int digitalValue) {
 		m_logFile << digitalValue << ",";
 	}
 
+
 	// wenn der gemessende wert nicht der bandhöhe entspricht
 	if (!isInToleranceRel<int>(m_height, g_calibrationValues.beltHeight, 0.1f, 0.1f)) {
 		// dann setze shouldSent auf true
 		m_shouldSend = true;
+		m_beltHeightMeasurementCount = 0;
 	}
 	// sonst wenn vorher gesendet wurde
 	else if (m_shouldSend) {

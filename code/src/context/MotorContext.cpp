@@ -86,6 +86,7 @@ void MotorContext::motorHandlingRoutine() {
 	subscribe(CONNECTION_LOST);
 	subscribe(RESET_MACHINE);
 	subscribe(E_STOP_CLR);
+
 	while (m_running) {
 		DispatcherClient::Event event = listen();
 
@@ -93,7 +94,7 @@ void MotorContext::motorHandlingRoutine() {
 			return;
 		}
 
-		if ((event.type == E_STOP) | (event.type == EXT_ESTOP) | (event.type == CONNECTION_LOST)){
+		if (event.type == E_STOP || event.type == EXT_ESTOP || event.type == CONNECTION_LOST){
 			estopConLost();
 		}
 		if(event.type == E_STOP_CLR){
