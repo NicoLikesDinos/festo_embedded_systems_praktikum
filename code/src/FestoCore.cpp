@@ -6,6 +6,7 @@
  */
 
 #include "FestoCore.h"
+#include "FestoDefines.h"
 
 #define SAFE_DELETE(x)if (x != NULL) {LOG("[FestoCore] Deleting " << x); delete x;}
 
@@ -28,7 +29,7 @@ FestoCore::FestoCore() {
 	m_heightSensor = new HeightSensor(m_motorContext);
 	LOG("[FestoCore] heightSensor created");
 
-	m_flipperContext = new FlipperContext();
+	m_flipperContext = new FlipperContext(m_motorContext);
 	LOG("[FestoCore] flipperContext created");
 	// flipper test done //
 
@@ -71,8 +72,21 @@ FestoCore::~FestoCore() {
 }
 
 void FestoCore::run() {
-//	testing flipper. this will be in calibration //
+	// polling e stop and sending their state to the dispatcher
 	DispatcherClient client;
+
+	Sensors sensors;
+	if (!sensors.initSensors()) {
+		LOG("[FestoCore::run] couldn't init sensors")
+		exit(-1);
+	}
+
+	sensors.update();
+	if (sensors.getEmergency()) {
+		client.sendEvent(E_STOP, 1);
+	}
+
+//	testing flipper. this will be in calibration //
 	//client.sendEvent(CALIBRATE_FLIPPER, 0);
 //	client.sendEvent(HS_RAW_DATA_MODE, 1);
 

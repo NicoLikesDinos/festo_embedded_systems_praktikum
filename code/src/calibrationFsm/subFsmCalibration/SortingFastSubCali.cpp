@@ -29,6 +29,9 @@ TriggerProcessingState SortingFastSubCali::heightSensorSample(uint32_t val) {
 
 TriggerProcessingState SortingFastSubCali::lightBarrier2(uint32_t val) {
 	action->handleFastSortingLightBarrier2(val);
+	if(val == 1){
+		action->sortItemOut();
+	}
 	return TriggerProcessingState::consumed;
 }
 

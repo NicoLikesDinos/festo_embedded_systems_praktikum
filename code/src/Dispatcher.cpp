@@ -170,7 +170,7 @@ void Dispatcher::extReceivingRoutine() {
         	return;
         }
 
-        LOG("[Dispatcher] received external event " << (int)msg.code)
+        //LOG("[Dispatcher] received external event " << (int)msg.code)
 
         dispatchEvent(msg.code, msg.value.sival_int);
     }

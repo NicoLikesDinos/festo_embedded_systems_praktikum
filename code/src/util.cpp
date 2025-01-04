@@ -148,6 +148,45 @@ bool writeCalibrationData() {
 
 	calibrationFile.close();
 
+
+	LOG("[util] beltHeight: " << (int)g_calibrationValues.beltHeight)
+	LOG("[util] itemHeight: " << (int)g_calibrationValues.itemHeight)
+	LOG("[util] itemLength: " << (int)g_calibrationValues.itemLength)
+	LOG("[util] digitPerMillimeter: " << (int)g_calibrationValues.digitPerMillimeter)
+	LOG("[util] factor: " << (int)g_calibrationValues.factor)
+
+	LOG("[util] minDistAtLb1: " << (int)g_calibrationValues.minDistAtLb1)
+	LOG("[util] maxDistAtLb1: " << (int)g_calibrationValues.maxDistAtLb1)
+	LOG("[util] minDistLeaveLb1: " << (int)g_calibrationValues.minDistLeaveLb1)
+	LOG("[util] maxDistLeaveLb1: " << (int)g_calibrationValues.maxDistLeaveLb1)
+
+	LOG("[util] differenceRail: " << (int)g_calibrationValues.differenceRail)
+
+	LOG("[util] minDistAtHs: " << (int)g_calibrationValues.minDistAtHs)
+	LOG("[util] maxDistAtHs: " << (int)g_calibrationValues.maxDistAtHs)
+	LOG("[util] minDistLeaveHs: " << (int)g_calibrationValues.minDistLeaveHs)
+	LOG("[util] maxDistLeaveHs: " << (int)g_calibrationValues.maxDistLeaveHs)
+
+	LOG("[util] minDistAtMetal: " << (int)g_calibrationValues.minDistAtMetal)
+	LOG("[util] maxDistAtMetal: " << (int)g_calibrationValues.maxDistAtMetal)
+	LOG("[util] minDistLeaveMetal: " << (int)g_calibrationValues.minDistLeaveMetal)
+	LOG("[util] maxDistLeaveMetal: " << (int)g_calibrationValues.maxDistLeaveMetal)
+
+	LOG("[util] minDistAtLb2: " << (int)g_calibrationValues.minDistAtLb2)
+	LOG("[util] maxDistAtLb2: " << (int)g_calibrationValues.maxDistAtLb2)
+	LOG("[util] minDistLeaveLb2: " << (int)g_calibrationValues.minDistLeaveLb2)
+	LOG("[util] maxDistLeaveLb2: " << (int)g_calibrationValues.maxDistLeaveLb2)
+
+	LOG("[util] minDistAtLb3: " << (int)g_calibrationValues.minDistAtLb3)
+	LOG("[util] maxDistAtLb3: " << (int)g_calibrationValues.maxDistAtLb3)
+	LOG("[util] minDistLeaveLb3: " << (int)g_calibrationValues.minDistLeaveLb3)
+	LOG("[util] maxDistLeaveLb3: " << (int)g_calibrationValues.maxDistLeaveLb3)
+
+	LOG("[util] minDistAtLb4: " << (int)g_calibrationValues.minDistAtLb4)
+	LOG("[util] maxDistAtLb4: " << (int)g_calibrationValues.maxDistAtLb4)
+	LOG("[util] minDistLeaveLb4: " << (int)g_calibrationValues.minDistLeaveLb4)
+	LOG("[util] maxDistLeaveLb4: " << (int)g_calibrationValues.maxDistLeaveLb4)
+
 	return true;
 }
 
