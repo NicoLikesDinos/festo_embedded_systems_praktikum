@@ -11,7 +11,7 @@
 #include "../global.h"
 #include "../Events.h"
 
-ItemSequenceHandler::ItemSequenceHandler(int festoNumber, MotorContext *motorContext) {
+ItemSequenceHandler::ItemSequenceHandler(MotorContext *motorContext) {
 	if(g_isFesto1){
 		m_itemSequence = new ItemSequenceFesto1(this, motorContext);
 	} else if(g_isFesto2){

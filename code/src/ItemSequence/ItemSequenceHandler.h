@@ -22,7 +22,7 @@ private:
 	ItemSequenceBase *m_itemSequence;
 	void itemSequenceRoutine();
 public:
-	ItemSequenceHandler(int festoNumber, MotorContext *motorContext);
+	ItemSequenceHandler(MotorContext *motorContext);
 	virtual ~ItemSequenceHandler();
 };
 

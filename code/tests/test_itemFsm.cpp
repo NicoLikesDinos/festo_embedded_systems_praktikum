@@ -33,7 +33,6 @@ public:
 		LB1Context = new SensorContext({LB1}, "LB1", ErrorPayload::Positions::LB1);
 		LB2Context = new SensorContext({LB2}, "LB2", ErrorPayload::Positions::LB2);
 		LB3Context = new SensorContext({LB3}, "LB3", ErrorPayload::Positions::LB3);
-		LB4Context = new SensorContext({LB4}, "LB4", ErrorPayload::Positions::LB4);
 		lightBarrierSlideContext = new LightBarrierSlideContext();
 		lightContext = new LightContext(actors);
 		motorContext = new MotorContext();

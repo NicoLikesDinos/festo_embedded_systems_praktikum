@@ -44,6 +44,8 @@ int main(int argc, char** argv) {
 
 		FestoCore festoCore;
 		festoCore.run();
+
+
 	}
 	LOG("[Main] end");
 }

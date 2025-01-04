@@ -48,6 +48,7 @@ struct SensorContextReferences{
 	SensorContext *lb2;
 	SensorContext *lb3;
 	SensorContext *lb4;
+	SensorContext *metalDetector;
 	SensorContext *heightSensor;
 };
 

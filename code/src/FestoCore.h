@@ -37,9 +37,12 @@
 #include "util.h"
 
 #include"calibrationFsm/CalibrationHandler.h"
-//#include "Calibrator.h"
 #include "machineFsm/MachineFsmHandler.h"
 #include "ConnectionDaemon/ConnectionDaemonHandler.h"
+#include "itemFsm/ItemFsmHandler.h"
+#include "ItemSequence/ItemSequenceHandler.h"
+#include "itemHandoverFsm/itemHandoverFestoOneFsm/ItemHandoverFestoOneFsmHandler.h"
+#include "itemHandoverFsm/itemHandoverFestoTwoFsm/ItemHandoverFestoTwoFsmHandler.h"
 #include "context/LightContext.h"
 #include "context/LightBarrierSlideContext.h"
 
@@ -65,8 +68,10 @@ private:
 
 	MachineFsmHandler* m_machineFsmHandler;
 	ConnectionDaemonHandler* m_connectionDeamonHandler;
-	//Calibrator* m_calibrator;
 	CalibrationHandler* m_calibrationHandler;
+	ItemSequenceHandler* m_itemSequenceHandler;
+	ItemHandoverFestoOneFsmHandler* m_itemHandoverFesto1;
+	ItemHandoverFestoTwoFsmHandler* m_itemHandoverFesto2;
 
 	static void safeDelete();
 };

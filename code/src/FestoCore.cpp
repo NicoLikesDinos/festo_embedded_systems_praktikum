@@ -7,53 +7,103 @@
 
 #include "FestoCore.h"
 #include "FestoDefines.h"
+#include "EventsGeneratorForTests.h"
 
 #define SAFE_DELETE(x)if (x != NULL) {LOG("[FestoCore] Deleting " << x); delete x;}
 
 FestoCore::FestoCore() {
 	m_dispatcher = new Dispatcher();
 	LOG("[FestoCore] dispatcher created");
+	sleep(5);
+
 
 	m_decoder = new InterruptDecoder();
 	LOG("[FestoCore] decoder created");
+	sleep(5);
+
 
 	g_actors = new Actors();
 	LOG("[FestoCore] Actors created");
+	sleep(5);
+
 
 	m_lightBarrierSlideContext = new LightBarrierSlideContext();
 	LOG("[FestoCore] LightBarrierSlideContext created");
+	sleep(5);
+
 
 	m_motorContext = new MotorContext();
 	LOG("[FestoCore] motorContext created");
+	sleep(5);
+
 
 	m_heightSensor = new HeightSensor(m_motorContext);
 	LOG("[FestoCore] heightSensor created");
+	sleep(5);
+
 
 	m_flipperContext = new FlipperContext(m_motorContext);
 	LOG("[FestoCore] flipperContext created");
+	sleep(5);
+
 	// flipper test done //
 
 	m_buttonContext = new ButtonContext();
 	LOG("[FestoCore] buttonContext created");
+	sleep(5);
+
 
 	m_lightContext = new LightContext(g_actors);
 	LOG("[FestoCore] lightContext created");
+	sleep(5);
+
 
 	// todo initialize the sensor cotexts
 	m_sensorContextReferences = new SensorContextReferences();
+	m_sensorContextReferences->lb1 = new SensorContext({LB1}, "LB1", ErrorPayload::Positions::LB1);
+	m_sensorContextReferences->lb2 = new SensorContext({LB2}, "LB2", ErrorPayload::Positions::LB2);
+	m_sensorContextReferences->lb3 = new SensorContext({LB3}, "LB3", ErrorPayload::Positions::LB3);
+	m_sensorContextReferences->lb4 = m_lightBarrierSlideContext;
+	m_sensorContextReferences->heightSensor = new SensorContext({HS_SAMPLE}, "HS", ErrorPayload::Positions::HEIGHT_SENSOR);
+	m_sensorContextReferences->metalDetector= new SensorContext({METAL}, "MD", ErrorPayload::Positions::METAL_DETECTOR);
 	LOG("[FestoCore] sensorContextReferences created");
+	sleep(5);
+
 
 	m_machineFsmHandler = new MachineFsmHandler(*m_sensorContextReferences);
 	LOG("[FestoCore] machineFsmHandler created");
+	sleep(5);
+
 
 	m_calibrationHandler = new CalibrationHandler(m_motorContext);
 	LOG("[FestoCore] calibrationHandler created");
+	sleep(5);
 
-	//m_calibrator = new Calibrator(m_motorContext);
-	//LOG("[FestoCore] calibrator created");
+
+	m_itemSequenceHandler = new ItemSequenceHandler(m_motorContext);
+	LOG("[FestoCore] itemSequenceHandler created");
+	sleep(5);
+
+
+	if(g_isFesto1){
+		m_itemHandoverFesto1 = new ItemHandoverFestoOneFsmHandler();
+		m_itemHandoverFesto2 = nullptr;
+		LOG("[FestoCore] m_itemHandoverFesto1 created");
+	}else{
+		m_itemHandoverFesto1 = nullptr;
+		m_itemHandoverFesto2 = new ItemHandoverFestoTwoFsmHandler(m_motorContext);
+		LOG("[FestoCore] m_itemHandoverFesto2 created");
+	}
+	sleep(5);
+
 
 	m_connectionDeamonHandler = new ConnectionDaemonHandler();
 	LOG("[FestoCore] connectionDeamonHandler created");
+	sleep(5);
+
+
+	EventsGeneratorForTests eventGenerator;
+	eventGenerator.generateTestEvents();
 }
 
 FestoCore::~FestoCore() {
@@ -66,8 +116,10 @@ FestoCore::~FestoCore() {
 	SAFE_DELETE(m_sensorContextReferences);
 	SAFE_DELETE(m_machineFsmHandler);
 	SAFE_DELETE(m_motorContext);
-	//SAFE_DELETE(m_calibrator);
 	SAFE_DELETE(m_calibrationHandler);
+	SAFE_DELETE(m_itemSequenceHandler);
+	SAFE_DELETE(m_itemHandoverFesto1);
+	SAFE_DELETE(m_itemHandoverFesto2);
 	SAFE_DELETE(m_connectionDeamonHandler);
 }
 

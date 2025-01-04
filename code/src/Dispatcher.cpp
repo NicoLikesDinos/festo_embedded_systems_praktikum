@@ -20,7 +20,7 @@
 #define DISPATCHER_NAME_EXT_OWN (g_isFesto1 ? DISPATCHER_NAME_EXT_FESTO_1 : DISPATCHER_NAME_EXT_FESTO_2)
 #define DISPATCHER_NAME_EXT_OTHER (g_isFesto1 ? DISPATCHER_NAME_EXT_FESTO_2 : DISPATCHER_NAME_EXT_FESTO_1)
 
-#define MAX_CLIENTS 60
+#define MAX_CLIENTS 150
 #define DISPATCHER_TEST_EVENT _PULSE_CODE_MINAVAIL + 3
 #define DISPATCHER_UNREGISTER_MESSAGE -1
 
@@ -210,6 +210,7 @@ void Dispatcher::registerClient(int scoid, int choid, int eventType) {
     if (m_clients.size() < MAX_CLIENTS) {
         m_clients.push_back({eventType, choid, scoid});
         //std::cout << "[Dispatcher] Client " << scoid << " für Event Typ " << event_type << " registriert." << std::endl;
+        LOG("[Dispatcher] currently registered clients: "<< m_clients.size())
     } else {
         LOG("[Dispatcher] Maximum client count reached.");
     }
