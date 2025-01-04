@@ -8,6 +8,7 @@
 #include "InitItem.h"
 #include "InLightBarrier1.h"
 
+
 void InitItem::entry(){
     action->registerAtLB1();
 }
@@ -28,6 +29,7 @@ void InitItem::lightBarrier1(uint32_t val){
             action->send(ERROR_UNEXPECTED_EVENT, payload);
         }
     }
+    LOG("[InitItem]::lightBarrier1 got Event val: " << val)
 }
 
 void InitItem::initItemMsg(uint32_t val){

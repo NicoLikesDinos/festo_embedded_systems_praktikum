@@ -66,9 +66,11 @@ void SensorContext::subscriptionRoutine() {
         }
         else if (msg.code == SUBSCRIBE) {
             registerPiece(msg.value.sival_int);
+            LOG("[SensorContext] subscriptionRoutine: got subscription")
         }
         else if (msg.code == UNSUBSCRIBE) {
             unregisterPiece(msg.value.sival_int);
+            LOG("[SensorContext] subscriptionRoutine: got UN-subscription")
         }
     }
 }

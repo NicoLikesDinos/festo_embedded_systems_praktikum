@@ -1,4 +1,7 @@
 #include "FestoCore.h"
+#include "gtest/gtest.h"
+#include "../tests/test_itemFsm.cpp"
+
 
 #define USAGE "Usage %s -festo1 | -festo2\nEdit launch configuration -> Arguments: \"-festo1 | -festo2\"", argv[0]
 
@@ -30,6 +33,10 @@ int main(int argc, char** argv) {
 //
 //	printf("done\n");
 //	return 0;
+
+	//::testing::InitGoogleTest(&argc, argv);
+	//int result = RUN_ALL_TESTS();
+
 
 	handleMainArguments(argc, argv);
 	{

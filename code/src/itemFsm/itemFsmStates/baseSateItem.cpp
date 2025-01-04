@@ -11,6 +11,7 @@
 #include "../ContextItemData.h"
 #include "../ActionsItem.h"
 
+
 BaseStateItem::~BaseStateItem() {
 }
 

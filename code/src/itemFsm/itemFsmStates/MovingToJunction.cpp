@@ -47,7 +47,7 @@ void MovingToJunction::metal(uint32_t val) {
         	ErrorPayload payload;
         	payload.itemID = data->m_itemId;
         	payload.position = ErrorPayload::HEIGHT_SENSOR;
-            action->send(ERROR_UNEXPECTED_EVENT);
+            action->send(ERROR_UNEXPECTED_EVENT, payload);
         }
     }
 }
