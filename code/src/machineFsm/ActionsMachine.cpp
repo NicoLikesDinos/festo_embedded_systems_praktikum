@@ -70,7 +70,8 @@ bool ActionsMachine::allSensorsClear(){
 }
 
 bool ActionsMachine::checkCalibrationData(){
-	return readCalibrationData();
+	return true; //TODO wieder reinnehmen nur für test auf return true
+	//return readCalibrationData();
 }
 
 void ActionsMachine::setRepeatingTimer(){

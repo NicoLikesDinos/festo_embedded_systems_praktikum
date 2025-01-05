@@ -17,7 +17,15 @@ EventsGeneratorForTests::~EventsGeneratorForTests() {
 }
 
 void EventsGeneratorForTests::generateTestEvents(){
-	sendEvent(LB1, 1);
+	sendEvent(START_BUTTON,1);
+	LOG("[EventsGeneratorForTests] sent START_BUTTON , 1")
 	usleep(1000*250);
+	sendEvent(START_BUTTON,0);
+	LOG("[EventsGeneratorForTests] sent START_BUTTON , 0")
+	usleep(1000*2000);
+	sendEvent(LB1,1);
+	LOG("[EventsGeneratorForTests] sent LB1 , 1")
+	usleep(1000*500);
 	sendEvent(LB1,0);
+	LOG("[EventsGeneratorForTests] sent LB1 , 0")
 }

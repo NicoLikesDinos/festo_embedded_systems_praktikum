@@ -51,6 +51,7 @@ void SensorContext::forwardEvent(Event event) {
     else
     {
     	MsgSendPulse(m_pieces.front(), -1, event.type, event.value);
+    	LOG("[SensorContext] forwarding event type: " << event.type << "  value: " << event.value)
     }
 }
 
@@ -88,6 +89,9 @@ void SensorContext::forwardingEventRoutine() {
 	subscribe(E_STOP);
 	subscribe(CONNECTION_LOST);
 	subscribe(E_STOP_CLR);
+	subscribe(EXT_ESTOP);
+	subscribe(RUNNING);
+	subscribe(PAUSE);
 
     while (true) {
         Event event = listen();
@@ -99,17 +103,19 @@ void SensorContext::forwardingEventRoutine() {
         }
 
         if ((ERROR_EVENT_START < event.type && event.type < ERROR_EVENT_END)
-        		|| event.type == E_STOP || event.type == CONNECTION_LOST || event.type == E_STOP_CLR) {
-        	if (m_errorState && (event.type == ERROR_CLR || event.type == E_STOP_CLR)) {
+        		|| event.type == E_STOP || event.type == EXT_ESTOP || event.type == CONNECTION_LOST || event.type == RUNNING || event.type == PAUSE) {
+        	if (m_errorState && (event.type == ERROR_CLR || event.type == RUNNING)) {
         		// eigentlich war es so gedacht dass eine sensorContext klasse mehrere event typen verarbeiten kann. hier ist das momentan nicht möglich
-        		sendEvent(m_sensorEventIDs[0], m_sensorBlocked);
+
+        		//TODO: forwardEvent on errorCLR an subscriptions bzw. error wenn value ==1 und keine subscribed
+        		//sendEvent(m_sensorEventIDs[0], m_sensorBlocked);
         		m_errorState = false;
         		LOG("[SensorContext] errorState = false")
         		onErrorClr();
         	}
         	else {
         		m_errorState = true;
-        		LOG("[SensorContext] errorState = true")
+        		LOG("[SensorContext] errorState = true because event: "<< event.type)
         	}
         }
         else {
@@ -120,6 +126,7 @@ void SensorContext::forwardingEventRoutine() {
 				forwardEvent(event);
         	}
         }
+        LOG("[SensorContext] got event: "<< event.type << " val: " << event.value)
     }
 }
 

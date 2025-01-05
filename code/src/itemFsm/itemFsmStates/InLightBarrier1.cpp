@@ -11,6 +11,7 @@
 
 void InLightBarrier1::entry() {
     action->setInSensorTimer(data);
+    LOG("[InLightBarrier1] entry")
 }
 void InLightBarrier1::exit(){
 	action->deleteInSensorTimer();
