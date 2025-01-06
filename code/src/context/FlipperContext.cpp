@@ -132,7 +132,7 @@ void FlipperContext::flipperHandlingRoutine() {
 			LOG("[FlipperContext] passItem call")
 		}
 		else if (event.type == STD_TIMER_EXPIRED) {
-			deactivate();
+			deactivate(m_isPusher);
 			LOG("[FlipperContext] timer expired")
 		}
 		else {
