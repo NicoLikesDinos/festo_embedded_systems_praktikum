@@ -44,9 +44,12 @@ void SensorContext::unregisterPiece(int coid) {
 
 void SensorContext::forwardEvent(Event event) {
     if(m_pieces.empty()) {
-		ErrorPayload errorPayload;
-		errorPayload.position = m_sensorPosition;
-		sendEvent(ERROR_UNEXPECTED_EVENT, *(int*)&errorPayload);
+    	// ignore unexpected events if the value is 0
+    	if (event.value) {
+    		ErrorPayload errorPayload;
+			errorPayload.position = m_sensorPosition;
+			sendEvent(ERROR_UNEXPECTED_EVENT, *(int*)&errorPayload);
+    	}
     }
     else
     {
