@@ -15,7 +15,6 @@ void Sorting::entry() {
 }
 
 void Sorting::sortingAnswer(uint32_t val) {
-    action->unregisterAtMD();
     if(val == 1) {
         action->registerAtLB3();
         leavingState();

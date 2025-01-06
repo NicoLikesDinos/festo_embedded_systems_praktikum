@@ -40,10 +40,12 @@ void LightBarrierSlideContext::onEvent(Event event) {
 	if (m_slideFull) {
 		LOG("[LightBarrierSlideContext] sendEvent(SET_LIGHT, LIGHT_SLIDE_FULL);");
 		sendEvent(SET_LIGHT, LIGHT_SLIDE_FULL);
+		sendEvent(SLIDE_WARNIG, 1);
 		m_lightSetWasOn = true;
 	}
 	else if (m_lightSetWasOn) {
 		LOG("[LightBarrierSlideContext] sendEvent(SET_LIGHT, LIGHT_ERROR_CLR);");
+		sendEvent(SLIDE_WARNIG, 0);
 		sendEvent(SET_LIGHT, LIGHT_ERROR_CLR);
 		m_lightSetWasOn = false;
 	}

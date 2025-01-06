@@ -22,6 +22,7 @@ ActionsItemHandoverFestoTwo::~ActionsItemHandoverFestoTwo() {
 }
 
 void ActionsItemHandoverFestoTwo::send(int type, int value) {
+	LOG("[ActionsItemHandoverFestoTwo] Action - send")
 	if (InternalEvent::INTERNAL_EVENT_START < type && type < ControlEvent::CONTROL_EVENT_END){
 		m_fsmHandler->sendEvent(type, value);
 	}else{
@@ -30,6 +31,7 @@ void ActionsItemHandoverFestoTwo::send(int type, int value) {
 }
 
 void ActionsItemHandoverFestoTwo::syncBelt(BeltSpeedMessage::BeltSpeed presentFestoOneBeltSpeed) {
+	LOG("[ActionsItemHandoverFestoTwo] Action - syncBelt")
 	if (BeltSpeedMessage::UNREGISTER <= presentFestoOneBeltSpeed && presentFestoOneBeltSpeed <= BeltSpeedMessage::FAST){
 		send(REQUEST_BELT_SPEED, BeltSpeedMessage(g_itemHandoverFsmId, presentFestoOneBeltSpeed));
 	}else{
@@ -38,10 +40,12 @@ void ActionsItemHandoverFestoTwo::syncBelt(BeltSpeedMessage::BeltSpeed presentFe
 }
 
 void ActionsItemHandoverFestoTwo::stopSyncBelt() {
+	LOG("[ActionsItemHandoverFestoTwo] Action - stopSyncBelt")
 	send(REQUEST_BELT_SPEED, BeltSpeedMessage(g_itemHandoverFsmId, BeltSpeedMessage::UNREGISTER));
 }
 
 void ActionsItemHandoverFestoTwo::setPotentialDistanceTimer() {
+	LOG("[ActionsItemHandoverFestoTwo] Action - setPotentialDistanceTimer")
 	uint32_t ticksRemaining = g_calibrationValues.maxDistAtLb1 - (m_motorContext->getBeltCount() - m_startBeltCount);
 	uint32_t timeTillNextTimeEvent = ticksRemaining / (m_motorContext->getSpeedFast());
 	int coidHandler = m_fsmHandler->m_coid;
@@ -53,13 +57,16 @@ void ActionsItemHandoverFestoTwo::setPotentialDistanceTimer() {
 }
 
 void ActionsItemHandoverFestoTwo::deletePotentialDistanceTimer() {
+	LOG("[ActionsItemHandoverFestoTwo] Action - deletePotentialDistanceTimer")
 	m_timer->stop();
 }
 
 bool ActionsItemHandoverFestoTwo::checkPotentialDistance() {
+	LOG("[ActionsItemHandoverFestoTwo] Action - checkPotentialDistance")
 	return g_calibrationValues.maxDistAtLb1 >= (m_motorContext->getBeltCount() - m_startBeltCount);
 }
 
 void ActionsItemHandoverFestoTwo::setStartBeltCount() {
+	LOG("[ActionsItemHandoverFestoTwo] Action - setStartBeltCount")
 	m_startBeltCount = m_motorContext->getBeltCount();
 }

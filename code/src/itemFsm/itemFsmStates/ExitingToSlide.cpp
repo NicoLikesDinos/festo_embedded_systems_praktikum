@@ -17,6 +17,7 @@ void ExitingToSlide::exit() {
 
 void ExitingToSlide::lightBarrier4(uint32_t val) {
     if(val == 1) {
+    	action->unregisterAtMD();
         action->unregisterAtLB4();
         action->unregisterAtMotor(data->m_itemId);
         ItemPayload payload =  ItemPayload(data->m_itemId, data->m_itemType, data->m_height);

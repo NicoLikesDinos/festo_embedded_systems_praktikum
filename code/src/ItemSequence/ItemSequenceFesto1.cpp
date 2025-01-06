@@ -31,8 +31,10 @@ void ItemSequenceFesto1::processEvent(DispatcherClient::Event event){
 		case SLIDE_WARNIG:
 			if(payload){
 				m_warningPresent = true;
+				LOG("festo1 received warning")
 			} else {
 				m_warningPresent = false;
+				LOG("festo1 received warning_clear")
 			}
 			break;
 		case END_SLIDE_MSG:	//item deleted after reaching slide

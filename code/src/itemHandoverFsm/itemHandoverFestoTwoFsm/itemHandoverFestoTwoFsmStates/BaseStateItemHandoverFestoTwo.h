@@ -28,8 +28,8 @@ public:
 
     virtual void printState(){LOG("[ItemHandoverFestoTwo] BaseState");};
 
-    virtual void enterByDefaultEntryPoint(){entry();};
-    virtual void enterByDefaultEntryPoint(uint32_t val){entry();};
+    virtual void enterByDefaultEntryPoint(){entry();printState();};
+    virtual void enterByDefaultEntryPoint(uint32_t val){entry();printState();};
 
     virtual void leavingState(){exit();};
 

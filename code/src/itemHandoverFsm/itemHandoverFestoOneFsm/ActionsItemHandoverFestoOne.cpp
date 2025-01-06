@@ -16,5 +16,6 @@ ActionsItemHandoverFestoOne::~ActionsItemHandoverFestoOne() {
 }
 
 void ActionsItemHandoverFestoOne::send(int type, int value) {
+	LOG("[ActionsItemHandoverFestoOne] Action - send")
 	m_fsmHandler->sendEvent(type, value);
 }
