@@ -76,33 +76,35 @@ void ActionsCalibration::calculateBeltCalibration(){
 		g_calibrationValues.minDistLeaveLb1 = 0;
 		g_calibrationValues.maxDistLeaveLb1 = 0;
 	}else{
-		uint32_t slow = (m_data->festo2SlowStraight.lb3F1Detected - m_data->festo2SlowStraight.lb1Detected);
-		uint32_t fast = ((m_data->festo2FastStraight.lb3F1Detected - m_data->festo2FastStraight.lb1Detected) * g_calibrationValues.factor);
+		uint32_t slow = (m_data->festo2SlowStraight.lb1Detected - m_data->festo2SlowStraight.lb3F1Detected);
+		uint32_t fast = ((m_data->festo2FastStraight.lb1Detected - m_data->festo2FastStraight.lb3F1Detected) * g_calibrationValues.factor);
+
 		g_calibrationValues.maxDistAtLb1 = (slow <= fast) ? fast : slow;
 		g_calibrationValues.minDistAtLb1 = (slow <= fast) ? slow : fast;
 
-		slow = (m_data->festo2SlowStraight.lb3F1Detected - m_data->festo2SlowStraight.lb1Free);
-		fast = ((m_data->festo2FastStraight.lb3F1Detected - m_data->festo2FastStraight.lb1Free) * g_calibrationValues.factor);
+		slow = (m_data->festo2SlowStraight.lb1Free - m_data->festo2SlowStraight.lb3F1Detected);
+		fast = ((m_data->festo2FastStraight.lb1Free - m_data->festo2FastStraight.lb3F1Detected) * g_calibrationValues.factor);
+
 		g_calibrationValues.maxDistLeaveLb1 = (slow <= fast) ? fast : slow;
 		g_calibrationValues.minDistLeaveLb1 = (slow <= fast) ? slow : fast;
 	}
 
 	//differenceRail
 	if(g_isFesto1){
-		uint32_t slowStraight = (m_data->festo1SlowStraight.lb1Free - m_data->festo1SlowStraight.lb2Detected);
-		uint32_t fastStraight = ((m_data->festo1FastStraight.lb1Free - m_data->festo1FastStraight.lb2Detected) * g_calibrationValues.factor);
-		uint32_t slowSorting = (m_data->sortingSlow.lb1Free - m_data->sortingSlow.lb2Detected);
-		uint32_t fastSorting = ((m_data->sortingFast.lb1Free - m_data->sortingFast.lb2Detected) * g_calibrationValues.factor);
+		uint32_t slowStraight = (m_data->festo1SlowStraight.lb2Detected - m_data->festo1SlowStraight.lb1Free);
+		uint32_t fastStraight = ((m_data->festo1FastStraight.lb2Detected - m_data->festo1FastStraight.lb1Free) * g_calibrationValues.factor);
+		uint32_t slowSorting = (m_data->sortingSlow.lb2Detected - m_data->sortingSlow.lb1Free);
+		uint32_t fastSorting = ((m_data->sortingFast.lb2Detected - m_data->sortingFast.lb1Free) * g_calibrationValues.factor);
 
 		uint32_t straight = (slowStraight <= fastStraight) ? slowStraight : fastStraight;
 		uint32_t sorting = (slowSorting <= fastSorting) ? fastSorting : slowSorting;
 
 		g_calibrationValues.differenceRail = sorting - straight;
 	}else{
-		uint32_t slowStraight = (m_data->festo2SlowStraight.lb1Free - m_data->festo2SlowStraight.lb2Detected);
-		uint32_t fastStraight = ((m_data->festo2FastStraight.lb1Free - m_data->festo2FastStraight.lb2Detected) * g_calibrationValues.factor);
-		uint32_t slowSorting = (m_data->sortingSlow.lb2Free - m_data->sortingSlow.lb2Detected);
-		uint32_t fastSorting = ((m_data->sortingFast.lb2Free - m_data->sortingFast.lb2Detected) * g_calibrationValues.factor);
+		uint32_t slowStraight = (m_data->festo2SlowStraight.lb2Detected - m_data->festo2SlowStraight.lb1Free);
+		uint32_t fastStraight = ((m_data->festo2FastStraight.lb2Detected - m_data->festo2FastStraight.lb1Free) * g_calibrationValues.factor);
+		uint32_t slowSorting = (m_data->sortingSlow.lb2Detected - m_data->sortingSlow.lb1Free);
+		uint32_t fastSorting = ((m_data->sortingFast.lb2Detected - m_data->sortingFast.lb1Free) * g_calibrationValues.factor);
 
 		uint32_t straight = (slowStraight <= fastStraight) ? slowStraight : fastStraight;
 		uint32_t sorting = (slowSorting <= fastSorting) ? fastSorting : slowSorting;
@@ -566,7 +568,7 @@ void ActionsCalibration::handleFastSortingLightBarrier1(uint32_t val){
 
 
 void ActionsCalibration::handleFastSortingHeightSample(uint32_t val){
-	handleHeightSensor(val, &m_data->sortingFast.lb1Detected, &m_data->sortingFast.lb1Free);
+	handleHeightSensor(val, &m_data->sortingFast.hsDetected, &m_data->sortingFast.hsFree);
 }
 
 
@@ -593,7 +595,7 @@ void ActionsCalibration::handleSlowSortingLightBarrier1(uint32_t val){
 
 
 void ActionsCalibration::handleSlowSortingHeightSample(uint32_t val){
-	handleHeightSensor(val, &m_data->sortingSlow.lb1Detected, &m_data->sortingSlow.lb1Free);
+	handleHeightSensor(val, &m_data->sortingSlow.hsDetected, &m_data->sortingSlow.hsFree);
 }
 
 
