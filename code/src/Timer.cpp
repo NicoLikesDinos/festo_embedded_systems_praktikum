@@ -78,6 +78,7 @@ void Timer::set(int connectionId, int firstTimePeriodMS, int repeatingTimePeriod
 
 	if(timer_settime(m_timerId, 0 /*relative time*/, &m_timer, NULL) != 0) {
 		perror("[Timer] Setting timer failed");
+		return;
 		exit(EXIT_FAILURE);
 	}
 
