@@ -12,6 +12,7 @@
 
 class PublishSpeedItemHandoverFestoOne : public BaseStateItemHandoverFestoOne {
 public:
+	void printState() override {LOG("[ItemHandoverFestoOne] PublishSpeed");};
     // Trigger
     void motorSpeedChange(uint32_t val) override;
     void estopClear(uint32_t val) override;

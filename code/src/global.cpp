@@ -15,6 +15,7 @@ uint16_t g_itemHandoverFsmId = 65535;
 uint16_t g_itemSequenceFsmId = 65534;
 uint16_t g_machineFsmId = 65533;
 uint16_t g_calibrationFsmId = 65532;
+uint16_t g_motorContextId = 65531;
 
 uint16_t g_maxItemId = 65531;
 

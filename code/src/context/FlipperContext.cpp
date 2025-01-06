@@ -81,15 +81,12 @@ void FlipperContext::calibrateFlipper() {
 	g_actors->activateJunction();
 	g_actors->update();
 
-	Event event = {};
-	while (event.type != JUNCTION_SENSOR) {
-		event = listen();
-	}
+	sleep(1);
 
 	g_actors->deactivateJunction();
 	g_actors->update();
 
-	event = {};
+	Event event = {};
 	while (event.type != JUNCTION_SENSOR) {
 		event = listen();
 	}

@@ -14,9 +14,11 @@
 
 void MovingToJunction::entry() {
     action->setPotentialDistanceTimer(data, g_calibrationValues.minDistAtLb2);
+    LOG("MovingToJunction::entry")
 }
 void MovingToJunction::exit() {
     action->deletePotentialDistanceTimer();
+    LOG("MovingToJunction::exit")
 }
 
 void MovingToJunction::lightBarrier2(uint32_t val) {
@@ -55,7 +57,10 @@ void MovingToJunction::timerEvent(uint32_t val) {
     if(action->checkPotentialDistance(data, g_calibrationValues.maxDistAtLb2) == false) {
         action->unregisterFromAll();
         ItemPayload payload =  ItemPayload(data->m_itemId, data->m_itemType, data->m_height);
-        action->send(ERROR_ITEM_LOST, payload);
+        ErrorPayload errorPayload;
+        errorPayload.itemID = data->m_itemId;
+        errorPayload.position = ErrorPayload::HEIGHT_SENSOR;
+        action->send(ERROR_ITEM_LOST, errorPayload);
         action->send(LEAVING_MSG, payload);
         leavingState();
         new(this) PseudoEndStateItem;//TODO: Question: is this needed?

@@ -7,6 +7,7 @@
 
 #include "../Actors.h"
 #include "../Events.h"
+#include "../global.h"
 #include "MotorContext.h"
 
 #include <iostream>
@@ -77,6 +78,7 @@ void MotorContext::unregisterItem(uint16_t itemId) {
 }
 
 void MotorContext::registerItem(const BeltSpeedMessage& message) {
+    LOG("[MotorContext]::registerItem ItemID:" << message.itemId)
 	unregisterItem(message.itemId);
 	if (message.speed >= BeltSpeedMessage::STOP && message.speed <= BeltSpeedMessage::FAST) {
 		m_requests[message.speed].push_back(message.itemId);
@@ -84,6 +86,8 @@ void MotorContext::registerItem(const BeltSpeedMessage& message) {
 }
 
 void MotorContext::setMotorSpeed() {
+    LOG("[MotorContext]::setMotorSpeed")
+
 	if (!m_requests[BeltSpeedMessage::STOP].empty()) {
 		m_speed = BeltSpeedMessage::STOP;
 		g_actors->driveStop();
@@ -95,6 +99,8 @@ void MotorContext::setMotorSpeed() {
 		sendEvent(MOTOR_SPEED_CHANGE, BeltSpeedMessage::SLOW);
 	}
 	else if (!m_requests[BeltSpeedMessage::FAST].empty()) {
+
+		LOG("FAST")
 		m_speed = BeltSpeedMessage::FAST;
 		g_actors->driveForward();
 		sendEvent(MOTOR_SPEED_CHANGE, BeltSpeedMessage::FAST);
@@ -114,6 +120,11 @@ void MotorContext::motorHandlingRoutine() {
 	subscribe(RESET_MACHINE);
 	subscribe(E_STOP_CLR);
 
+	// subscribe to all errors
+	for(int i = ERROR_EVENT_START + 1; i < ERROR_EVENT_END; i++) {
+		subscribe(i);
+	}
+
 	while (m_running) {
 		DispatcherClient::Event event = listen();
 
@@ -123,9 +134,23 @@ void MotorContext::motorHandlingRoutine() {
 
 		if (event.type == E_STOP || event.type == EXT_ESTOP || event.type == CONNECTION_LOST){
 			estopConLost();
+			return;
 		}
-		if(event.type == E_STOP_CLR){
+
+		if(event.type == E_STOP_CLR) {
 			m_requests[BeltSpeedMessage::STOP].clear();
+			return;
+		}
+
+		if (ERROR_EVENT_START < event.type && event.type < ERROR_EVENT_END) {
+			if (event.type == ERROR_CLR) {
+				unregisterItem(g_motorContextId);
+			}
+			else {
+				BeltSpeedMessage speedMessage = { g_motorContextId, BeltSpeedMessage::STOP };
+				registerItem(speedMessage);
+			}
+			return;
 		}
 
 		if (event.type == REQUEST_BELT_SPEED) {
@@ -148,13 +173,15 @@ void MotorContext::motorTickRoutine() {
 		auto stopTime = std::chrono::system_clock::now();
 		auto periode = std::chrono::duration_cast<std::chrono::milliseconds>(stopTime - startTime).count();
 		startTime = stopTime;
-
 		switch (m_speed) {
 		case BeltSpeedMessage::SLOW:
 			m_distance += m_speedSlow; //* periode;
+			//LOG("MotorContext::motorTickRoutine distance: " << m_distance)
+
 			break;
 		case BeltSpeedMessage::FAST:
 			m_distance += m_speedFast;// * periode;
+			//LOG("MotorContext::motorTickRoutine distance: " << m_distance)
 			break;
 		default:
 			break;

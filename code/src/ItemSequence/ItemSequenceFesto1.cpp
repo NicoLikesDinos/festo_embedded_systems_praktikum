@@ -88,7 +88,10 @@ void ItemSequenceFesto1::processEventInRunning(int eventType, int value_ItemData
 		}
 		default:
 			if(ERROR_EVENT_START < eventType && eventType < ERROR_EVENT_END){
-				this->m_currentState = IT_SQ_ST_ERROR;
+				if(eventType != ERROR_CLR){
+					this->m_currentState = IT_SQ_ST_ERROR;
+				} // else ignore
+
 			}
 			break;
 	}
@@ -139,7 +142,8 @@ void ItemSequenceFesto1::createNewItem() {
 }
 
 
-void ItemSequenceFesto1::deleteItem(int itemId) {
+void ItemSequenceFesto1::deleteItem(int itemPayload) {
+	int itemId = ((ItemPayload*)&itemPayload)->itemId;
     int indexToRemove = -1;
     for (size_t i = 0; i < presentItems.size(); ++i) {
         if (presentItems[i].itemId == itemId) {
@@ -290,7 +294,7 @@ int ItemSequenceFesto1::evalSortingRequest(int itemData){//sort answ val: 0 muss
 }
 
 void ItemSequenceFesto1::setItemType(int itemData){
-	uint16_t specificItemId = ((ItemPayload*)&itemData)->itemId;
+	int specificItemId = ((ItemPayload*)&itemData)->itemId;
 	ItemPayload::ItemType specificItemType = ((ItemPayload*)&itemData)->itemType;
 	for (size_t i = 0; i < presentItems.size(); ++i) {
 		if (presentItems[i].itemId == specificItemId) {
@@ -300,7 +304,7 @@ void ItemSequenceFesto1::setItemType(int itemData){
 }
 
 int ItemSequenceFesto1::getItemCoid(const std::vector<ItemHyperContext>& presentItems, int itemPayloadAsInt) {
-    uint16_t itemId = ((ItemPayload*)&itemPayloadAsInt)->itemId;
+    int itemId = ((ItemPayload*)&itemPayloadAsInt)->itemId;
     for (size_t i = 0; i < presentItems.size(); ++i) {
         if (presentItems[i].itemId == itemId) {
             return presentItems[i].itemCoid;
