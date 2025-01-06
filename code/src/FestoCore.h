@@ -68,6 +68,8 @@ private:
 	//Calibrator* m_calibrator;
 	CalibrationHandler* m_calibrationHandler;
 
+	DispatcherClient* m_client;
+
 	static void safeDelete();
 };
 
