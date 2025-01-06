@@ -154,17 +154,20 @@ void HeightSensor::sendHeight(int digitalValue) {
 	// wenn der gemessende wert nicht der bandhöhe entspricht
 	if (!isInToleranceRel<int>(m_height, g_calibrationValues.beltHeight, 0.1f, 0.1f)) {
 		// dann setze shouldSent auf true
+		LOG("[HightSensor] sending height value")
 		m_shouldSend = true;
 		m_beltHeightMeasurementCount = 0;
 	}
 	else {
-		// dann zähle wie oft der band wert gesendet wird
+		// zähle wie oft der band wert gesendet wird
 		m_beltHeightMeasurementCount++;
-		// und gucke dass nicht mehr als drei band werte gesendet werden
+		// bei drei band werten schicke band ab
 		if (m_beltHeightMeasurementCount == 3) {
+			LOG("[HightSensor] sending band height after getting 3 band values")
 			m_shouldSend = true;
 		}
 		else {
+			LOG("[HightSensor] ignoring band height")
 			m_shouldSend = false;
 		}
 	}
