@@ -142,7 +142,8 @@ void ItemSequenceFesto1::createNewItem() {
 }
 
 
-void ItemSequenceFesto1::deleteItem(int itemId) {
+void ItemSequenceFesto1::deleteItem(int itemPayload) {
+	int itemId = ((ItemPayload*)&itemPayload)->itemId;
     int indexToRemove = -1;
     for (size_t i = 0; i < presentItems.size(); ++i) {
         if (presentItems[i].itemId == itemId) {
