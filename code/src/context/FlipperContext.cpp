@@ -80,19 +80,21 @@ void FlipperContext::calibrateFlipper() {
 	g_actors->activateJunction();
 	g_actors->update();
 
+	sleep(1);
+
+	g_actors->deactivateJunction();
+	g_actors->update();
+
 	Event event = {};
 	while (event.type != JUNCTION_SENSOR) {
 		event = listen();
 	}
 
-	m_isPusher = event.value == 0;
+	m_isPusher = event.value != 0;
 
 	LOG("[FlipperContext] Machine has a " << (m_isPusher ? "pusher" : "flipper"))
 
 	unsubscribe(JUNCTION_SENSOR);
-
-	g_actors->deactivateJunction();
-	g_actors->update();
 
 }
 
