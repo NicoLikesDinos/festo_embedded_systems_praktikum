@@ -43,9 +43,12 @@ void ActionsItem::unregisterAtLB4() {
 }
 void ActionsItem::registerAtMD() {
     m_handler->subscribeContext("MD");
+    m_handler->subscribeContext("LB2");
 }
 void ActionsItem::unregisterAtMD() {
     m_handler->unsubscribeContext("MD");
+    m_handler->unsubscribeContext("LB2");
+
 }
 void ActionsItem::registerAtHS() {
     m_handler->subscribeContext("HS");
