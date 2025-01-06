@@ -14,6 +14,7 @@
 #include "../itemFsm/ItemFsmHandler.h"
 #include <vector>
 #include <iostream>
+#include "../util.h"
 
 #define SORTING_ANSWER_CONSUMED -1
 #define NOK -1
