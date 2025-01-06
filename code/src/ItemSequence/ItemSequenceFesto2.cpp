@@ -11,6 +11,7 @@ ItemSequenceFesto2::ItemSequenceFesto2(DispatcherClient *itemSequenceHandler, Mo
 	: ItemSequenceBase(itemSequenceHandler, motorContext){
 	m_currentExpectedItemFesto2 = B0;
 	createNewItem();
+	LOG("itemseq.festo2 created")
 }
 
 ItemSequenceFesto2::~ItemSequenceFesto2() {

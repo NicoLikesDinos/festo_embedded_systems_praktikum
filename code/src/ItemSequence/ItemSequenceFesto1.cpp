@@ -14,6 +14,8 @@ ItemSequenceFesto1::ItemSequenceFesto1(DispatcherClient *itemSequenceHandler, Mo
 	m_currentExpectedItemFesto1 = B0;
 	m_expectedAtEndFesto2 = B0;
 	this->createNewItem();
+
+	LOG("itemseq.festo1 created")
 }
 
 ItemSequenceFesto1::~ItemSequenceFesto1() {
