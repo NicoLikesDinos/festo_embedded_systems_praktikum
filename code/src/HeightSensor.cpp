@@ -139,7 +139,6 @@ int HeightSensor::getHeight() {
 void HeightSensor::sendHeight(int digitalValue) {
 	// only use measurement if belt count has changed
 	if (!m_rawMode && m_previousBeltCount == m_motorContext->getBeltCount()) {
-		LOG("[HightSensor] belt count unchanged")
 		m_previousBeltCount = m_motorContext->getBeltCount();
 		return;
 	}
@@ -155,7 +154,6 @@ void HeightSensor::sendHeight(int digitalValue) {
 	// wenn der gemessende wert nicht der bandhöhe entspricht
 	if (!isInToleranceRel<int>(m_height, g_calibrationValues.beltHeight, 0.1f, 0.1f)) {
 		// dann setze shouldSent auf true
-		LOG("[HightSensor] sending height value")
 		m_shouldSend = true;
 		m_beltHeightMeasurementCount = 0;
 	}
@@ -168,7 +166,6 @@ void HeightSensor::sendHeight(int digitalValue) {
 			m_shouldSend = true;
 		}
 		else {
-			LOG("[HightSensor] ignoring band height")
 			m_shouldSend = false;
 		}
 	}
