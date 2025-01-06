@@ -25,6 +25,8 @@ public:
 
     virtual bool isPseudoStartState() {return false;};
 
+    virtual void printState(){LOG("[ItemHandoverFestoTwo] BaseState");};
+
     virtual void enterByDefaultEntryPoint(){entry();};
     virtual void enterByDefaultEntryPoint(uint32_t val){entry();};
 
