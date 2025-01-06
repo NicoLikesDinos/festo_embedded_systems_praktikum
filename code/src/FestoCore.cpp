@@ -70,7 +70,7 @@ FestoCore::FestoCore() {
 	sleep(1);
 
 
-	m_machineFsmHandler = new MachineFsmHandler(*m_sensorContextReferences);
+	m_machineFsmHandler = new MachineFsmHandler(*m_sensorContextReferences, m_motorContext);
 	LOG("[FestoCore] machineFsmHandler created");
 	//sleep(3);
 

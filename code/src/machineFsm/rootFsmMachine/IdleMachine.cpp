@@ -26,6 +26,7 @@ void IdleMachine::startShort(uint32_t val){
 	leavingState();
 
 	if(action->checkCalibrationData()){
+		action->setBeltFactor();
 		new(this) RunningMachine;
 	}else{
 		new(this) CalibrationErrorMachine;

@@ -8,8 +8,8 @@
 #include "MachineFsmHandler.h"
 
 
-MachineFsmHandler::MachineFsmHandler(SensorContextReferences sensorContexts) {
-	m_machineThread = std::thread(&MachineFsmHandler::machineRoutine, this, sensorContexts);
+MachineFsmHandler::MachineFsmHandler(SensorContextReferences sensorContexts, MotorContext* motorContext) {
+	m_machineThread = std::thread(&MachineFsmHandler::machineRoutine, this, sensorContexts, motorContext);
 
 }
 
@@ -18,14 +18,14 @@ MachineFsmHandler::~MachineFsmHandler() {
 	m_machineThread.join();
 }
 
-void MachineFsmHandler::machineRoutine(SensorContextReferences sensorContexts){
+void MachineFsmHandler::machineRoutine(SensorContextReferences sensorContexts, MotorContext* motorContext){
 	for(auto pair : m_eventsMap){
 		DispatcherClient::subscribe(pair.first);
 	}
 	DispatcherClient::unsubscribe(STD_TIMER_EXPIRED);
 
 
-	ActionsMachine *actions = new ActionsMachine(sensorContexts, this);
+	ActionsMachine *actions = new ActionsMachine(sensorContexts, this, motorContext);
 	ContextMachine fsmMachine(actions);
 	while(true){
 		DispatcherClient::Event event = listen();

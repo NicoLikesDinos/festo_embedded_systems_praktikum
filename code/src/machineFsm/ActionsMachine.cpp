@@ -8,11 +8,12 @@
 #include "ActionsMachine.h"
 #include "../context/LightContext.h"
 #include "../util.h"
+#include "../global.h"
 
 #define REPEATING_TIMER_TIME_MS 100
 
-ActionsMachine::ActionsMachine(SensorContextReferences references, DispatcherClient* handler) :
-m_references(references), m_handler(handler){
+ActionsMachine::ActionsMachine(SensorContextReferences references, DispatcherClient* handler, MotorContext* motor) :
+m_motorContext(motor), m_references(references), m_handler(handler){
 	m_repeatingTimer = new Timer();
 }
 
@@ -75,6 +76,11 @@ bool ActionsMachine::allSensorsClear(){
 bool ActionsMachine::checkCalibrationData(){
 	//return true; //TODO wieder reinnehmen nur für test auf return true
 	return readCalibrationData();
+}
+
+void ActionsMachine::setBeltFactor(){
+	m_motorContext->setSpeedSlow(1);
+	m_motorContext->setSpeedFast(g_calibrationValues.factor);
 }
 
 void ActionsMachine::setRepeatingTimer(){

@@ -12,16 +12,18 @@
 #include "../context/SensorContext.h"
 #include "../DispatcherClient.h"
 #include "../Timer.h"
+#include "../context/MotorContext.h"
 
 
 class ActionsMachine {
 protected:
 	Timer *m_repeatingTimer;
+	MotorContext *m_motorContext;
 public:
 	SensorContextReferences m_references;
 	DispatcherClient *m_handler;
 
-	ActionsMachine(SensorContextReferences references, DispatcherClient *handler);
+	ActionsMachine(SensorContextReferences references, DispatcherClient *handler, MotorContext *motor);
     virtual ~ActionsMachine();
 
     virtual void lampsShowWaitingForFirstReset();
@@ -44,6 +46,7 @@ public:
     virtual bool checkErrorSolved(ErrorPayload payload);
     virtual bool allSensorsClear();
     virtual bool checkCalibrationData();
+    virtual void setBeltFactor();
 };
 
 #endif /* SRC_MACHINEFSM_ACTIONSMACHINE_H_ */

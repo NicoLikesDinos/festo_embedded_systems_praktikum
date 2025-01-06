@@ -45,9 +45,9 @@ private:
 	};
 
 
-	void machineRoutine(SensorContextReferences sensorContexts);
+	void machineRoutine(SensorContextReferences sensorContexts, MotorContext* motorContext);
 public:
-	MachineFsmHandler(SensorContextReferences sensorContexts);
+	MachineFsmHandler(SensorContextReferences sensorContexts, MotorContext* motorContext);
 	virtual ~MachineFsmHandler();
 };
 

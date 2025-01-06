@@ -47,6 +47,7 @@ void SensorContext::forwardEvent(Event event) {
 		ErrorPayload errorPayload;
 		errorPayload.position = m_sensorPosition;
 		sendEvent(ERROR_UNEXPECTED_EVENT, *(int*)&errorPayload);
+		LOG("[SensorContext] unexpected event at " << m_sensorContextGNSName)
     }
     else
     {
