@@ -1,9 +1,9 @@
 /*
- * FlipperContext.cpp
- *
- *  Created on: 10.12.2024
- *      Author: Nico
- */
+* FlipperContext.cpp
+*
+*  Created on: 10.12.2024
+*      Author: Nico
+*/
 
 #include "FlipperContext.h"
 #include "../Actors.h"
@@ -40,12 +40,16 @@ void FlipperContext::passItemFlipper() {
 	m_timerSetBeltCount = m_motorContext->getBeltCount();
 }
 
-void FlipperContext::deactivate() {
+void FlipperContext::deactivate(bool force) {
 	// TODO nico
 	// belt count checken und gucken ob es wirklich schließen soll
 	// wenn es noch bleiben muss dann neuen timer setzen
-	if (!isInToleranceRel<int>(m_motorContext->getBeltCount() - m_timerSetBeltCount, g_calibrationValues.itemLength, 0.1f, 0.1f)) {
-		m_timer.set(m_coid, g_calibrationValues.itemLength * 2 * TICKS_PER_SEC, -1);
+	int traveledDistance = m_motorContext->getBeltCount() - m_timerSetBeltCount;
+	int passedDistacne = g_calibrationValues.itemLength + g_calibrationValues.itemLength * 0.1f;
+	LOG("[FlipperContext] traveledDistance: "<< traveledDistance << " passedDist: "<< passedDistacne)
+
+	if (!force && traveledDistance < passedDistacne) {
+		m_timer.set(m_coid, (passedDistacne - traveledDistance) * 2 * TICKS_PER_SEC, -1);
 		return;
 	}
 
@@ -85,14 +89,19 @@ void FlipperContext::calibrateFlipper() {
 		event = listen();
 	}
 
-	m_isPusher = event.value == 0;
+	g_actors->deactivateJunction();
+	g_actors->update();
+
+	event = {};
+	while (event.type != JUNCTION_SENSOR) {
+		event = listen();
+	}
+
+	m_isPusher = event.value != 0;
 
 	LOG("[FlipperContext] Machine has a " << (m_isPusher ? "pusher" : "flipper"))
 
 	unsubscribe(JUNCTION_SENSOR);
-
-	g_actors->deactivateJunction();
-	g_actors->update();
 
 }
 
@@ -110,7 +119,7 @@ void FlipperContext::flipperHandlingRoutine() {
 			return;
 		}
 		if ((event.type == E_STOP) || (event.type == EXT_ESTOP) || (event.type == CONNECTION_LOST)){
-			deactivate();
+			deactivate(true);
 		}
 		else if (event.type == CALIBRATE_FLIPPER) {
 			calibrateFlipper();

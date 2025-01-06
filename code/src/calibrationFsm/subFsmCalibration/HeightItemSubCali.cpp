@@ -19,7 +19,7 @@ void HeightItemSubCali::exit(){
 }
 
 TriggerProcessingState HeightItemSubCali::heightSensorSample(uint32_t val){
-	LOG("[HeightItemSubCali] getting heightSensorSample" << (int)val)
+	//LOG("[HeightItemSubCali] getting heightSensorSample" << (int)val)
 	if(! action->processItemSample(val)){
 		action->signalCalibrationWaiting();
 		action->requestFilteredHeightValues();

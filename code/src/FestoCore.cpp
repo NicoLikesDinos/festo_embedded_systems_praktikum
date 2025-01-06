@@ -14,48 +14,48 @@
 FestoCore::FestoCore() {
 	m_dispatcher = new Dispatcher();
 	LOG("[FestoCore] dispatcher created");
-	sleep(3);
+	//sleep(3);
 
 
 	m_decoder = new InterruptDecoder();
 	LOG("[FestoCore] decoder created");
-	sleep(3);
+	//sleep(3);
 
 
 	g_actors = new Actors();
 	LOG("[FestoCore] Actors created");
-	sleep(3);
+	//sleep(3);
 
 
 	m_lightBarrierSlideContext = new LightBarrierSlideContext();
 	LOG("[FestoCore] LightBarrierSlideContext created");
-	sleep(3);
+	//sleep(3);
 
 
 	m_motorContext = new MotorContext();
 	LOG("[FestoCore] motorContext created");
-	sleep(3);
+	//sleep(3);
 
 
 	m_heightSensor = new HeightSensor(m_motorContext);
 	LOG("[FestoCore] heightSensor created");
-	sleep(3);
+	//sleep(3);
 
 
 	m_flipperContext = new FlipperContext(m_motorContext);
 	LOG("[FestoCore] flipperContext created");
-	sleep(3);
+	//sleep(3);
 
 	// flipper test done //
 
 	m_buttonContext = new ButtonContext();
 	LOG("[FestoCore] buttonContext created");
-	sleep(3);
+	//sleep(3);
 
 
 	m_lightContext = new LightContext(g_actors);
 	LOG("[FestoCore] lightContext created");
-	sleep(3);
+	//sleep(3);
 
 
 	// todo initialize the sensor cotexts
@@ -67,22 +67,22 @@ FestoCore::FestoCore() {
 	m_sensorContextReferences->heightSensor = new SensorContext({HS_SAMPLE}, "HS", ErrorPayload::Positions::HEIGHT_SENSOR);
 	m_sensorContextReferences->metalDetector= new SensorContext({METAL}, "MD", ErrorPayload::Positions::METAL_DETECTOR);
 	LOG("[FestoCore] sensorContextReferences created");
-	sleep(3);
+	//sleep(3);
 
 
 	m_machineFsmHandler = new MachineFsmHandler(*m_sensorContextReferences);
 	LOG("[FestoCore] machineFsmHandler created");
-	sleep(3);
+	//sleep(3);
 
 
 	m_calibrationHandler = new CalibrationHandler(m_motorContext);
 	LOG("[FestoCore] calibrationHandler created");
-	sleep(3);
+	//sleep(3);
 
 
 	m_itemSequenceHandler = new ItemSequenceHandler(m_motorContext);
 	LOG("[FestoCore] itemSequenceHandler created");
-	sleep(3);
+	//sleep(3);
 
 
 	if(g_isFesto1){
@@ -94,16 +94,16 @@ FestoCore::FestoCore() {
 		m_itemHandoverFesto2 = new ItemHandoverFestoTwoFsmHandler(m_motorContext);
 		LOG("[FestoCore] m_itemHandoverFesto2 created");
 	}
-	sleep(3);
+	//sleep(3);
 
 
 	m_connectionDeamonHandler = new ConnectionDaemonHandler();
 	LOG("[FestoCore] connectionDeamonHandler created");
-	sleep(5);
+	//sleep(5);
 
 
-	EventsGeneratorForTests eventGenerator;
-	eventGenerator.generateTestEvents();
+	//EventsGeneratorForTests eventGenerator;
+	//eventGenerator.generateTestEvents();
 }
 
 FestoCore::~FestoCore() {

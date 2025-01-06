@@ -49,6 +49,9 @@ bool ActionsMachine::checkErrorSolved(ErrorPayload payload){
 	case ErrorPayload::LB4:
 		return m_references.lb4->checkIfClear();
 		break;
+	case ErrorPayload::METAL_DETECTOR:
+		return m_references.metalDetector->checkIfClear();
+		break;
 	case ErrorPayload::HEIGHT_SENSOR:
 		return m_references.heightSensor->checkIfClear();
 		break;
@@ -70,8 +73,8 @@ bool ActionsMachine::allSensorsClear(){
 }
 
 bool ActionsMachine::checkCalibrationData(){
-	return true; //TODO wieder reinnehmen nur für test auf return true
-	//return readCalibrationData();
+	//return true; //TODO wieder reinnehmen nur für test auf return true
+	return readCalibrationData();
 }
 
 void ActionsMachine::setRepeatingTimer(){

@@ -26,36 +26,42 @@ void RunningMachine::stopShort(uint32_t val) {
 void RunningMachine::errorItemLost(uint32_t val) {
 	leavingState();
 	new(this) SubOperationErrorMachine;
+	LOG("[RunningMachine] got errorItemLost")
 	enterByDefaultEntryPoint(val);
 }
 
 void RunningMachine::errorUnexpectedEvent(uint32_t val){
 	leavingState();
 	new(this) SubOperationErrorMachine;
+	LOG("[RunningMachine] got errorUnexpectedEvent")
 	enterByDefaultEntryPoint(val);
 }
 
 void RunningMachine::errorSwitchedItem(uint32_t val){
 	leavingState();
 	new(this) SubOperationErrorMachine;
+	LOG("[RunningMachine] got errorSwitchedItem")
 	enterByDefaultEntryPoint(val);
 }
 
 void RunningMachine::errorSorting(uint32_t val){
 	leavingState();
 	new(this) SubOperationErrorMachine;
+	LOG("[RunningMachine] got errorSorting")
 	enterByDefaultEntryPoint(val);
 }
 
 void RunningMachine::errorStuckItem(uint32_t val){
 	leavingState();
 	new(this) SubOperationErrorMachine;
+	LOG("[RunningMachine] got errorStuckItem")
 	enterByDefaultEntryPoint(val);
 }
 
 void RunningMachine::errorTooHigh(uint32_t val){
 	leavingState();
 	new(this) SubOperationErrorMachine;
+	LOG("[RunningMachine] got errorTooHigh")
 	enterByDefaultEntryPoint(val);
 }
 

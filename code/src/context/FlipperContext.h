@@ -30,7 +30,7 @@ private:
 
 	void removeItemPusher();
 	void passItemFlipper();
-	void deactivate();
+	void deactivate(bool force = false);
 
 	void removeItem();
 	void passItem();
