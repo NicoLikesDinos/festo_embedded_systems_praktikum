@@ -27,7 +27,7 @@ void FlipperContext::removeItemPusher() {
 	g_actors->activateJunction();
 	g_actors->update();
 
-	m_timer.set(m_coid, g_calibrationValues.itemLength * 2 * TICKS_PER_SEC /*kalibrierung muss hierfür fertig sein*/, -1); //TODO: Anpassen auf sinnvoll niedrigen wert
+	m_timer.set(m_coid, 200, -1); //TODO: Anpassen auf sinnvoll niedrigen wert
 	m_timerSetBeltCount = m_motorContext->getBeltCount();
 }
 
