@@ -40,6 +40,9 @@ void ItemSequenceFesto2::processEvent(DispatcherClient::Event event){
 		case DELETE_ITEM:
 		case LEAVING_MSG:
 			if(m_currentItemFesto2->itemId != NOK){//in case item is already deleted, avoid sending msg to festo2
+
+				LOG("festo2 deleted item with id: " << m_currentItemFesto2->itemId)
+
 				delete m_currentItemFesto2;
 				createNewItem();
 				this->m_itemSequenceHandler->sendEvent(EXT_ERRASE_CURRENT_ITEM, payload);
@@ -47,6 +50,9 @@ void ItemSequenceFesto2::processEvent(DispatcherClient::Event event){
 			break;
 		case E_STOP_CLR:
 		case RESET_MACHINE:
+
+			LOG("festo2 reset and deleted item with id: " << m_currentItemFesto2->itemId)
+
 			this->m_currentState = IT_SQ_ST_RUNNING;
 			m_currentExpectedItemFesto2 = B0;
 			m_nextSortingAnswerItemData = SORTING_ANSWER_CONSUMED;
@@ -145,6 +151,8 @@ int ItemSequenceFesto2::evalSortingRequest(int itemData){
 			delete m_currentItemFesto2;
 			createNewItem();
 			this->m_itemSequenceHandler->sendEvent(EXT_ERRASE_CURRENT_ITEM, itemData);
+
+			LOG("festo 2 calculated sorting answer: " << sortingAnswer << "for itemtype: " << currentItemItemType)
 			return sortingAnswer;
 		default:
 			break;
@@ -221,6 +229,7 @@ int ItemSequenceFesto2::evalSortingRequest(int itemData){
 		//non binär nicht in sequenz: raus
 
 	}
+	LOG("festo 2 calculated sorting answer: " << sortingAnswer << "for itemtype: " << currentItemItemType)
 	return sortingAnswer;
 }
 
@@ -251,6 +260,8 @@ void ItemSequenceFesto2::createNewItem() {
     item->itemId = NOK;
     item->itemType = ItemPayload::ItemType::ITEM_TYPE_UNKNOWN;
     m_currentItemFesto2 = item;
+
+    LOG("festo2 created item with id: " << NOK)
 }
 
 
@@ -262,6 +273,7 @@ void ItemSequenceFesto2::initCurrentItem(int itemPayload){  //not checking for d
 		m_currentItemFesto2->itemType = ((ItemPayload*)&itemPayload)->itemType;
 		MsgSendPulse(m_currentItemFesto2->itemCoid, -1, MESSAGE_INIT_ITEM, itemPayload);
 
+		LOG("festo 2 initialized item with id: " << m_currentItemFesto2->itemId << " and type: " << m_currentItemFesto2->itemType)
 	} else {
 		perror("tried initializing item on festo2 that was nullptr");
 	}
