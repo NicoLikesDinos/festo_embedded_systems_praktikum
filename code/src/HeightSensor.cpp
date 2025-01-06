@@ -162,7 +162,10 @@ void HeightSensor::sendHeight(int digitalValue) {
 		// dann zähle wie oft der band wert gesendet wird
 		m_beltHeightMeasurementCount++;
 		// und gucke dass nicht mehr als drei band werte gesendet werden
-		if (m_beltHeightMeasurementCount > 3) {
+		if (m_beltHeightMeasurementCount == 3) {
+			m_shouldSend = true;
+		}
+		else {
 			m_shouldSend = false;
 		}
 	}
