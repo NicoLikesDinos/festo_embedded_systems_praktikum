@@ -84,6 +84,7 @@ void ItemSequenceFesto1::processEvent(DispatcherClient::Event event){
 void ItemSequenceFesto1::processEventInRunning(int eventType, int value_ItemData){
 	switch(eventType){
 		case SORTING_REQUEST: {
+			LOG("received sorting request")
 			int sortingAnswer = evalSortingRequest(value_ItemData);
 			sendSortingAnswer(sortingAnswer, value_ItemData);
 			this->m_nextSortingAnswerItemData = SORTING_ANSWER_CONSUMED;
@@ -103,6 +104,7 @@ void ItemSequenceFesto1::processEventInRunning(int eventType, int value_ItemData
 void ItemSequenceFesto1::processEventInError(int eventType, int value_ItemData){
 	switch(eventType){
 		case SORTING_REQUEST:
+			LOG("received sorting request in error")
 			this->m_currentState = IT_SQ_ST_ERROR_SORTING_REQUEST;
 			if(this->m_nextSortingAnswerItemData == SORTING_ANSWER_CONSUMED){
 				this->m_nextSortingAnswerItemData = value_ItemData;
