@@ -67,7 +67,7 @@ FestoCore::FestoCore() {
 	m_sensorContextReferences->heightSensor = new SensorContext({HS_SAMPLE}, "HS", ErrorPayload::Positions::HEIGHT_SENSOR);
 	m_sensorContextReferences->metalDetector= new SensorContext({METAL}, "MD", ErrorPayload::Positions::METAL_DETECTOR);
 	LOG("[FestoCore] sensorContextReferences created");
-	//sleep(3);
+	sleep(1);
 
 
 	m_machineFsmHandler = new MachineFsmHandler(*m_sensorContextReferences);
@@ -102,10 +102,11 @@ FestoCore::FestoCore() {
 	//sleep(5);
 
 	sleep(1);
-	m_motorContext->setSpeedFast(2);
+/*	m_motorContext->setSpeedFast(2);
 	m_motorContext->setSpeedSlow(1);
 	EventsGeneratorForTests eventGenerator;
 	eventGenerator.generateTestEvents();
+	*/
 }
 
 FestoCore::~FestoCore() {
