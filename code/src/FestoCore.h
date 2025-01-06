@@ -73,6 +73,8 @@ private:
 	ItemHandoverFestoOneFsmHandler* m_itemHandoverFesto1;
 	ItemHandoverFestoTwoFsmHandler* m_itemHandoverFesto2;
 
+	DispatcherClient* m_client;
+
 	static void safeDelete();
 };
 

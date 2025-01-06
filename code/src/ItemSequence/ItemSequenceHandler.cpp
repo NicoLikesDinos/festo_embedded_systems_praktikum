@@ -48,9 +48,23 @@ void ItemSequenceHandler::itemSequenceRoutine(){
 		DispatcherClient::subscribe(ERROR_STUCK_ITEM);
 		DispatcherClient::subscribe(ERROR_TOO_HIGH);
 
-
 	} else if(g_isFesto2){
+
 		DispatcherClient::subscribe(SLIDE_WARNIG);
+		DispatcherClient::subscribe(EXT_ITEM_DATA);
+		DispatcherClient::subscribe(END_BELT_MSG);
+		DispatcherClient::subscribe(DELETE_ITEM);
+		DispatcherClient::subscribe(LEAVING_MSG);
+		DispatcherClient::subscribe(E_STOP_CLR);
+		DispatcherClient::subscribe(RESET_MACHINE);
+		DispatcherClient::subscribe(SORTING_REQUEST);
+		DispatcherClient::subscribe(ERROR_CLR);
+		DispatcherClient::subscribe(ERROR_VALIDATE_DISTANCE);
+		DispatcherClient::subscribe(ERROR_ITEM_LOST);
+		DispatcherClient::subscribe(ERROR_UNEXPECTED_EVENT);
+		DispatcherClient::subscribe(ERROR_SWITCHED_ITEM);		//wird hierauf wirklich ein error clr gesendet?
+		DispatcherClient::subscribe(ERROR_STUCK_ITEM);
+		DispatcherClient::subscribe(ERROR_TOO_HIGH);
 
 	}
 

@@ -18,6 +18,7 @@ extern uint16_t g_itemHandoverFsmId;
 extern uint16_t g_itemSequenceFsmId;
 extern uint16_t g_machineFsmId;
 extern uint16_t g_calibrationFsmId;
+extern uint16_t g_motorContextId;
 
 extern uint16_t g_maxItemId;
 

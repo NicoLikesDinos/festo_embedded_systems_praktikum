@@ -12,6 +12,8 @@
 
 class WaitingErrorAndItemToAnswerItemHandoverFestoTwo: public BaseStateItemHandoverFestoTwo {
 public:
+	void printState() override {LOG("[ItemHandoverFestoTwo] WaitingErrorAndItemToAnswer");};
+
 	void leavingMsg(uint32_t val) override;
 	void errorClr(uint32_t val) override;
 };

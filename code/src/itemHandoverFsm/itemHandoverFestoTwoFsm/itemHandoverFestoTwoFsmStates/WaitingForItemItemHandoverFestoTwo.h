@@ -12,6 +12,8 @@
 
 class WaitingForItemItemHandoverFestoTwo: public BaseStateItemHandoverFestoTwo {
 public:
+	void printState() override {LOG("[ItemHandoverFestoTwo] WaitingForItem");};
+
 	void entry() override;
 	void exit() override;
 
