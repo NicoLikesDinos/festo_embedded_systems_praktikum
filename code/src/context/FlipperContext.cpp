@@ -27,7 +27,7 @@ void FlipperContext::removeItemPusher() {
 	g_actors->activateJunction();
 	g_actors->update();
 
-	m_timer.set(m_coid, g_calibrationValues.itemLength * 2 * TICKS_PER_SEC /*kalibrierung muss hierfür fertig sein*/, -1); //TODO: Anpassen auf sinnvoll niedrigen wert
+	m_timer.set(m_coid, m_motorContext->beltCountToMSEstimate(g_calibrationValues.itemLength * 2) /*kalibrierung muss hierfür fertig sein*/, -1); //TODO: Anpassen auf sinnvoll niedrigen wert
 	m_timerSetBeltCount = m_motorContext->getBeltCount();
 }
 
@@ -36,20 +36,17 @@ void FlipperContext::passItemFlipper() {
 	g_actors->update();
 	LOG("[FlipperContext] passItemFlipper")
 
-	m_timer.set(m_coid, g_calibrationValues.itemLength * 2 * TICKS_PER_SEC /*kalibrierung muss hierfür fertig sein*/, -1);
+	m_timer.set(m_coid, m_motorContext->beltCountToMSEstimate(g_calibrationValues.itemLength * 2) /*kalibrierung muss hierfür fertig sein*/, -1);
 	m_timerSetBeltCount = m_motorContext->getBeltCount();
 }
 
 void FlipperContext::deactivate(bool force) {
-	// TODO nico
-	// belt count checken und gucken ob es wirklich schließen soll
-	// wenn es noch bleiben muss dann neuen timer setzen
 	int traveledDistance = m_motorContext->getBeltCount() - m_timerSetBeltCount;
 	int passedDistacne = g_calibrationValues.itemLength + g_calibrationValues.itemLength * 0.1f;
 	LOG("[FlipperContext] traveledDistance: "<< traveledDistance << " passedDist: "<< passedDistacne)
 
 	if (!force && traveledDistance < passedDistacne) {
-		m_timer.set(m_coid, (passedDistacne - traveledDistance) * 2 * TICKS_PER_SEC, -1);
+		m_timer.set(m_coid, m_motorContext->beltCountToMSEstimate((passedDistacne - traveledDistance) * 2), -1);
 		return;
 	}
 
@@ -66,13 +63,13 @@ void FlipperContext::removeItem() {
 		removeItemPusher();
 	}
 	else {
-		deactivate();
+		deactivate(true);
 	}
 }
 
 void FlipperContext::passItem() {
 	if (m_isPusher) {
-		deactivate();
+		deactivate(true);
 	}
 	else {
 		passItemFlipper();

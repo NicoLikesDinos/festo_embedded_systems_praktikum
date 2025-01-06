@@ -12,6 +12,9 @@
 #include <iostream>
 #include <chrono>
 
+#define TICK_INTERVAL_MS 10
+#define TICK_PER_SEC 1000 / TICK_INTERVAL
+
 #define OWN_REQUEST 0xAFFE //for E-STOP / Connection Lost
 
 MotorContext::MotorContext() : m_speed(BeltSpeedMessage::STOP), m_speedFast(0), m_speedSlow(0), m_distance(0), m_running(true) {
@@ -27,12 +30,36 @@ MotorContext::~MotorContext() {
 	m_motorTickThread.join();
 }
 
+uint32_t MotorContext::beltCountToMSEstimate(uint32_t beltCount) {
+	return beltCount * getCurrentSpeed() * TICK_INTERVAL_MS;
+}
+
 void MotorContext::setSpeedFast(uint32_t speedFast) {
 	m_speedFast = speedFast;
 }
 
 void MotorContext::setSpeedSlow(uint32_t speedSlow) {
 	m_speedSlow = speedSlow;
+}
+
+uint32_t MotorContext::getBeltCount(){
+	return m_distance;
+}
+
+uint32_t MotorContext::getSpeedFast() {
+	return m_speedFast;
+}
+
+uint32_t MotorContext::getCurrentSpeed() {
+	if (m_speed == BeltSpeedMessage::FAST) {
+		return m_speedFast;
+	}
+
+	if (m_speed == BeltSpeedMessage::SLOW) {
+		return m_speedSlow;
+	}
+
+	return 0;
 }
 
 void MotorContext::unregisterItem(uint16_t itemId) {
@@ -117,7 +144,7 @@ void MotorContext::motorHandlingRoutine() {
 void MotorContext::motorTickRoutine() {
 	auto startTime = std::chrono::system_clock::now();
 	while (m_running) {
-		usleep(1000*10);
+		usleep(1000*TICK_INTERVAL_MS);
 		auto stopTime = std::chrono::system_clock::now();
 		auto periode = std::chrono::duration_cast<std::chrono::milliseconds>(stopTime - startTime).count();
 		startTime = stopTime;
@@ -143,12 +170,4 @@ void MotorContext::estopConLost(){
 	m_requests[BeltSpeedMessage::SLOW].clear();
 	m_requests[BeltSpeedMessage::STOP].clear();
 	m_requests[BeltSpeedMessage::STOP].push_back(OWN_REQUEST);
-}
-
-uint32_t MotorContext::getBeltCount(){
-	return m_distance;
-}
-
-uint32_t MotorContext::getSpeedFast() {
-	return m_speedFast;
 }

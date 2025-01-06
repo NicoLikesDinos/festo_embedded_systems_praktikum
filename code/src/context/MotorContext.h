@@ -20,23 +20,11 @@ public:
 	MotorContext();
 	virtual ~MotorContext();
 
-/*
-	enum BeltSpeed : uint16_t {BeltSpeedMessage::UNREGISTER = 0xFFFF,
-		STOP = 0,
-		SLOW = 1,
-		FAST = 2
-	};
-
-	struct BeltSpeedMessage : public MessagePrototypePayload {
-		BeltSpeedMessage(uint16_t itemId, BeltSpeed speed) : itemId(itemId), speed(speed) {};
-
-		uint16_t itemId;
-		BeltSpeed speed;
-	};
-	*/
+	uint32_t beltCountToMSEstimate(uint32_t beltCount);
 
 	void setSpeedFast(uint32_t speedFast);
 	void setSpeedSlow(uint32_t speedSlow);
+	uint32_t getCurrentSpeed();
 	uint32_t getSpeedFast();
 	uint32_t getBeltCount();
 
