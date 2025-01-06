@@ -7,6 +7,7 @@
 
 #include "../Actors.h"
 #include "../Events.h"
+#include "../global.h"
 #include "MotorContext.h"
 
 #include <iostream>
@@ -87,6 +88,11 @@ void MotorContext::motorHandlingRoutine() {
 	subscribe(RESET_MACHINE);
 	subscribe(E_STOP_CLR);
 
+	// subscribe to all errors
+	for(int i = ERROR_EVENT_START + 1; i < ERROR_EVENT_END; i++) {
+		subscribe(i);
+	}
+
 	while (m_running) {
 		DispatcherClient::Event event = listen();
 
@@ -96,9 +102,23 @@ void MotorContext::motorHandlingRoutine() {
 
 		if (event.type == E_STOP || event.type == EXT_ESTOP || event.type == CONNECTION_LOST){
 			estopConLost();
+			return;
 		}
-		if(event.type == E_STOP_CLR){
+
+		if(event.type == E_STOP_CLR) {
 			m_requests[BeltSpeedMessage::STOP].clear();
+			return;
+		}
+
+		if (ERROR_EVENT_START < event.type && event.type < ERROR_EVENT_END) {
+			if (event.type == ERROR_CLR) {
+				unregisterItem(g_motorContextId);
+			}
+			else {
+				BeltSpeedMessage speedMessage = { g_motorContextId, BeltSpeedMessage::STOP };
+				registerItem(speedMessage);
+			}
+			return;
 		}
 
 		if (event.type == REQUEST_BELT_SPEED) {
