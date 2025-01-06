@@ -139,6 +139,7 @@ int HeightSensor::getHeight() {
 void HeightSensor::sendHeight(int digitalValue) {
 	// only use measurement if belt count has changed
 	if (!m_rawMode && m_previousBeltCount == m_motorContext->getBeltCount()) {
+		LOG("[HightSensor] belt count unchanged")
 		m_previousBeltCount = m_motorContext->getBeltCount();
 		return;
 	}
