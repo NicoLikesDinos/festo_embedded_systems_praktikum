@@ -88,7 +88,10 @@ void ItemSequenceFesto1::processEventInRunning(int eventType, int value_ItemData
 		}
 		default:
 			if(ERROR_EVENT_START < eventType && eventType < ERROR_EVENT_END){
-				this->m_currentState = IT_SQ_ST_ERROR;
+				if(eventType != ERROR_CLR){
+					this->m_currentState = IT_SQ_ST_ERROR;
+				} // else ignore
+
 			}
 			break;
 	}
