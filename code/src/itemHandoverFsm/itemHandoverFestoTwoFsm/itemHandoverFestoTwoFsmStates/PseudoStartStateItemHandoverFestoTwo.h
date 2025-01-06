@@ -12,6 +12,8 @@
 
 class PseudoStartStateItemHandoverFestoTwo : public BaseStateItemHandoverFestoTwo {
 public:
+	void printState() override {LOG("[ItemHandoverFestoTwo] PsuedoStartState");};
+
 	bool isPseudoStartState() override;
 
 };

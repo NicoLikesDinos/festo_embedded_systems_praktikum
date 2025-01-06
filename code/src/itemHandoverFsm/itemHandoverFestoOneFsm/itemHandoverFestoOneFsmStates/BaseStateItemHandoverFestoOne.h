@@ -12,6 +12,7 @@
 #include "../ActionsItemHandoverFestoOne.h"
 #include "../ContextItemHandoverDataFestoOne.h"
 #include "../../../context/MotorContext.h"
+#include "../../../util.h"
 
 class BaseStateItemHandoverFestoOne {
 protected:
@@ -25,8 +26,10 @@ public:
 
     virtual bool isPseudoStartState() {return false;};
 
+    virtual void printState(){LOG("[ItemHandoverFestoOne] BaseState");};
+
     virtual void enterByDefaultEntryPoint(){entry();};
-    virtual void enterByDefaultEntryPoint(uint32_t val){entry();};
+    virtual void enterByDefaultEntryPoint(uint32_t val){entry();printState();};
 
     virtual void leavingState(){exit();};
 

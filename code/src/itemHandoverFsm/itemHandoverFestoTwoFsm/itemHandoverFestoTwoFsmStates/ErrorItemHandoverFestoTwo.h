@@ -12,6 +12,8 @@
 
 class ErrorItemHandoverFestoTwo : public BaseStateItemHandoverFestoTwo {
 public:
+	void printState() override {LOG("[ItemHandoverFestoTwo] ErrorItem");};
+
 	void errorClr(uint32_t val) override;
 	void extItemData(uint32_t val) override;
 };

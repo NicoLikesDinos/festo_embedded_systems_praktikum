@@ -12,6 +12,7 @@
 
 class IdleItemHandoverFestoOne : public BaseStateItemHandoverFestoOne {
 public:
+	void printState() override {LOG("[ItemHandoverFestoOne] Idle");};
     // Trigger
     void endBeltMsg(uint32_t val) override;
 };
