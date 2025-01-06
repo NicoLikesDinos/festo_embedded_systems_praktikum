@@ -7,22 +7,31 @@
 
 #include "SensingHeight.h"
 #include "MovingToJunction.h"
+#include "PseudoEndStateItem.h"
 
 #define BELT_HEIGHT 6500
 void SensingHeight::entry(){
 	action->setInSensorTimer(data);
+	LOG("[SensingHeight::entry")
 }
 void SensingHeight::exit(){
 	action->deleteInSensorTimer();
+	LOG("[SensingHeight::entry")
+
 }
 void SensingHeight::heightSensorSample(uint32_t val) {
-    if(val != BELT_HEIGHT) { // TODO: maximale SChwankung raus finden
+    if(val <  g_calibrationValues.beltHeight - 300) { // TODO: maximale SChwankung raus finden
        action->addSample(data, val);
-    } else if (val == BELT_HEIGHT){ //TODO siehe oben
+       LOG("SensingHeight::heightSensorSample val != Belt")
+       leavingState();
+       new(this) SensingHeight;
+       enterByDefaultEntryPoint();
+
+    } else {
        action->unregisterAtHS();
        action->registerAtMD();
        action->moveFast(data->m_itemId);
-
+       LOG("SensingHeight::heightSensorSample val == Belt")
        leavingState();
        new(this) MovingToJunction;
        enterByDefaultEntryPoint();
@@ -30,10 +39,17 @@ void SensingHeight::heightSensorSample(uint32_t val) {
 }
 
 void SensingHeight::inSensorTimer(uint32_t val){
-	action->checkInSensorDistance(data);
-	leavingState();
-	new(this) SensingHeight;
-	enterByDefaultEntryPoint();
+	if(action->checkInSensorDistance(data)){
+		LOG("SensingHeight::inSensorTimer checkInSensorDistance OK")
+		leavingState();
+		new(this) SensingHeight;
+		enterByDefaultEntryPoint();
+	} else {
+		LOG("SensingHeight::inSensorTimer checkInSensorDistance NOK")
+		leavingState();
+		new(this) PseudoEndStateItem;
+		enterByDefaultEntryPoint();
+	}
 }
 
     

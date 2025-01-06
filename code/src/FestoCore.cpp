@@ -102,8 +102,15 @@ FestoCore::FestoCore() {
 	//sleep(5);
 
 
+<<<<<<< Updated upstream
 	//EventsGeneratorForTests eventGenerator;
 	//eventGenerator.generateTestEvents();
+=======
+	m_motorContext->setSpeedFast(2);
+	m_motorContext->setSpeedSlow(1);
+	EventsGeneratorForTests eventGenerator;
+	eventGenerator.generateTestEvents();
+>>>>>>> Stashed changes
 }
 
 FestoCore::~FestoCore() {

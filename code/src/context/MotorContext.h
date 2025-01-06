@@ -13,6 +13,7 @@
 #include <vector>
 #include <thread>
 #include "../Events.h"
+#include "../util.h"
 
 class MotorContext : public DispatcherClient
 {
@@ -46,8 +47,8 @@ private:
 	std::thread m_motorTickThread;
 
 	BeltSpeedMessage::BeltSpeed m_speed;
-	uint32_t m_speedFast; // distance per ms
-	uint32_t m_speedSlow;
+	uint32_t m_speedFast = 2; // distance per ms
+	uint32_t m_speedSlow = 1;
 	uint32_t m_distance;
 
 	bool m_running;

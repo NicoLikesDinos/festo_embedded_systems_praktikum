@@ -17,6 +17,7 @@ EventsGeneratorForTests::~EventsGeneratorForTests() {
 }
 
 void EventsGeneratorForTests::generateTestEvents(){
+
 	sendEvent(START_BUTTON,1);
 	LOG("[EventsGeneratorForTests] sent START_BUTTON , 1")
 	usleep(1000*250);
@@ -25,7 +26,16 @@ void EventsGeneratorForTests::generateTestEvents(){
 	usleep(1000*2000);
 	sendEvent(LB1,1);
 	LOG("[EventsGeneratorForTests] sent LB1 , 1")
-	usleep(1000*500);
+	usleep(1000*250);
 	sendEvent(LB1,0);
 	LOG("[EventsGeneratorForTests] sent LB1 , 0")
+	sleep(2);
+	sendEvent(HS_SAMPLE, 500);
+	LOG("[EventsGeneratorForTests] sent HS_SAMPLE , 500")
+	sleep(10);
+	sendEvent(HS_SAMPLE, 3600);
+	LOG("[EventsGeneratorForTests] sent HS_SAMPLE , 3600")
+
+
+
 }

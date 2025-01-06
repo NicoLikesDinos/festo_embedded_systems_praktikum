@@ -77,6 +77,7 @@ void ActionsItem::deletePotentialDistanceTimer() {
 }
 bool ActionsItem::checkPotentialDistance(ContextItemData *data, uint32_t maxDistAtNextSensor){
 	if(m_motorContext->getBeltCount() - data->m_startBeltCount > maxDistAtNextSensor){
+		LOG("ActionsItem::checkPotentialDistance: false")
 		return false;
 	}else {
 		return true;
@@ -111,14 +112,23 @@ void ActionsItem::setBeltCountInSensor(ContextItemData *data){
 	data->m_startBeltCountInSensor = m_motorContext->getBeltCount();
 }
 void ActionsItem::setInSensorTimer(ContextItemData *data){
-	int time = (m_motorContext->getBeltCount()+g_calibrationValues.itemLength) - data->m_startBeltCountInSensor;
-	time = time * 1.1;
-	m_inSensorTimer->set(m_handler->m_coid, time,-1, IN_SENSOR_TIMER, 0);
+	int time = (data->m_startBeltCountInSensor+g_calibrationValues.itemLength) - m_motorContext->getBeltCount();
+	time = time * 12;
+	time = time / 10;
+	LOG("[ActionsItem] Time for inSensorTimer in ms: " << time);
+
+	if(time > 0){
+		m_inSensorTimer->set(m_handler->m_coid, time,-1, IN_SENSOR_TIMER, 0);
+	}
+
 }
 void ActionsItem::deleteInSensorTimer(){
 	m_inSensorTimer->stop();
 }
 bool ActionsItem::checkInSensorDistance(ContextItemData *data){
+	LOG("[ActionsItem] checkInSensorDistance BeltCount: " << m_motorContext->getBeltCount());
+	LOG("[ActionsItem] checkInSensorDistance StartBeltCount + ItemLenght: " <<data->m_startBeltCountInSensor + g_calibrationValues.itemLength);
+
 	if(m_motorContext->getBeltCount() >  data->m_startBeltCountInSensor + g_calibrationValues.itemLength){
 		return false;
 	} else {
