@@ -11,7 +11,7 @@
 #include "../util.h"
 
 LightBarrierSlideContext::LightBarrierSlideContext()
-: m_slideFull(false), m_lightSetWasOn(false), SensorContext({LB4}, CONTEXT_NAME_LB4, ErrorPayload::LB4) {
+: m_slideFull(false), m_warningWasSent(false), m_blockedTimer(), SensorContext({LB4}, CONTEXT_NAME_LB4, ErrorPayload::LB4) {
 
 }
 
@@ -20,10 +20,11 @@ LightBarrierSlideContext::~LightBarrierSlideContext() {
 }
 
 void LightBarrierSlideContext::onEvent(Event event) {
-	LOG("[LightBarrierSlideContext] Event:" << event.type << " value: " << event.value << " slideFull: " << m_slideFull << " lightWasOn " << m_lightSetWasOn);
+	LOG("[LightBarrierSlideContext] Event:" << event.type << " value: " << event.value << " slideFull: " << m_slideFull << " lightWasOn " << m_warningWasSent);
 
 	if (event.type == STD_TIMER_EXPIRED) {
-		m_slideFull = true;
+
+		m_slideFull = m_sensorBlocked;
 	}
 	else if (event.type == LB4) {
 		if (event.value == 1) {
@@ -41,13 +42,13 @@ void LightBarrierSlideContext::onEvent(Event event) {
 		LOG("[LightBarrierSlideContext] sendEvent(SET_LIGHT, LIGHT_SLIDE_FULL);");
 		sendEvent(SET_LIGHT, LIGHT_SLIDE_FULL);
 		sendEvent(SLIDE_WARNIG, 1);
-		m_lightSetWasOn = true;
+		m_warningWasSent = true;
 	}
-	else if (m_lightSetWasOn) {
+	else if (m_warningWasSent) {
 		LOG("[LightBarrierSlideContext] sendEvent(SET_LIGHT, LIGHT_ERROR_CLR);");
 		sendEvent(SLIDE_WARNIG, 0);
 		sendEvent(SET_LIGHT, LIGHT_ERROR_CLR);
-		m_lightSetWasOn = false;
+		m_warningWasSent = false;
 	}
 }
 

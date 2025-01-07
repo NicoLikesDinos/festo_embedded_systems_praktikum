@@ -44,7 +44,7 @@ int mean(const std::vector<int>& data, int start, int end) {
 	int count = end - start;
 
 	if (count < 1) {
-        printf("error mean range must be at least 1\n");
+        printf("error mean range must be at least 1. start: %d, end: %d\n", start, end);
         exit(EXIT_FAILURE);
 	}
 
@@ -57,7 +57,7 @@ int mean(const std::vector<int>& data, int start, int end) {
 
 void fill(std::vector<int>& data, int value, int start, int end) {
 	if (start < 0 || end >= (int)data.size()) {
-		printf("error mean start or end out of range\n");
+		printf("error fill start or end out of range\n");
 		exit(EXIT_FAILURE);
 	}
 
@@ -78,9 +78,11 @@ std::vector<Section> findSections(std::vector<int>& data, int sectionHeightThrea
 			sections.push_back({startIndex, sectionLength, mean(data, startIndex, i)});
 			startIndex = i;
 		}
+		printf("%f\n", fabs(data[i] - data[startIndex]));
 	}
 
 	int sectionLength = i - startIndex;
+	printf("data.size() %d\n", data.size());
 	sections.push_back({startIndex, sectionLength, mean(data, startIndex, i - 1)});
 
 	return sections;
@@ -100,6 +102,8 @@ void itemProfileTest() {
 	while (std::getline(file, cell, ';')) {
 		values.push_back(std::stoi(cell));
 	}
+
+	// todo: check the size of the data list
 
 	medianFilter(values, 61);
 	std::vector<Section> sections = findSections(values, 75, 20);
