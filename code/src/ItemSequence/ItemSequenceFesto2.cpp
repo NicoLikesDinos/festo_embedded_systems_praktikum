@@ -21,7 +21,7 @@ ItemSequenceFesto2::~ItemSequenceFesto2() {
 void ItemSequenceFesto2::processEvent(DispatcherClient::Event event){
 	int eventType = event.type;
 	int payload = event.value;
-	LOG("itemseqfesto1 received event: " << event.type << " with value: " << event.value)
+	LOG("itemseqfesto2 received event: " << event.type << " with value: " << event.value)
 	//process self transitions
 	switch(eventType){
 		case SLIDE_WARNIG:
@@ -31,7 +31,7 @@ void ItemSequenceFesto2::processEvent(DispatcherClient::Event event){
 				m_warningPresent = false;
 			}
 			break;
-		case EXT_ITEM_DATA:
+		case MESSAGE_INIT_ITEM:
 			initCurrentItem(payload);
 			break;
 		case END_BELT_MSG:
