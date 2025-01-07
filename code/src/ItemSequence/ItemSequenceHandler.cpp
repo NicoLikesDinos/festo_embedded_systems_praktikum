@@ -51,7 +51,7 @@ void ItemSequenceHandler::itemSequenceRoutine(){
 	} else if(g_isFesto2){
 
 		DispatcherClient::subscribe(SLIDE_WARNIG);
-		DispatcherClient::subscribe(EXT_ITEM_DATA);
+		DispatcherClient::subscribe(MESSAGE_INIT_ITEM);
 		DispatcherClient::subscribe(END_BELT_MSG);
 		DispatcherClient::subscribe(DELETE_ITEM);
 		DispatcherClient::subscribe(LEAVING_MSG);
