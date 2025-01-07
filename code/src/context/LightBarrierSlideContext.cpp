@@ -11,7 +11,7 @@
 #include "../util.h"
 
 LightBarrierSlideContext::LightBarrierSlideContext()
-: SensorContext({LB4}, CONTEXT_NAME_LB4, ErrorPayload::LB4) {
+: m_slideFull(false), m_lightSetWasOn(false), SensorContext({LB4}, CONTEXT_NAME_LB4, ErrorPayload::LB4) {
 
 }
 
