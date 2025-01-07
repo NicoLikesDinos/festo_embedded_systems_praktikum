@@ -34,7 +34,6 @@ void WaitingForItemItemHandoverFestoTwo::timerEvent(uint32_t val) {
 void WaitingForItemItemHandoverFestoTwo::lb1(uint32_t val) {
 	if (val == 1){
 		leavingState();
-		action->send(MESSAGE_INIT_ITEM, data->itemPayload);
 		new(this) InLightBarrier1ItemHandoverFestoTwo;
 		enterByDefaultEntryPoint();
 	}
