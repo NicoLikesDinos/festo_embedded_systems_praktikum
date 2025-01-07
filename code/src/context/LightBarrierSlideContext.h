@@ -18,7 +18,7 @@ public:
 
 private:
 	bool m_slideFull;
-	bool m_lightSetWasOn;
+	bool m_warningWasSent;
 
 	Timer m_blockedTimer;
 

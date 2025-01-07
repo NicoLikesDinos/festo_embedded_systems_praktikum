@@ -2,6 +2,7 @@
 #include "gtest/gtest.h"
 #include "../tests/test_itemFsm.cpp"
 
+#include "SortingTest.h"
 
 #define USAGE "Usage %s -festo1 | -festo2\nEdit launch configuration -> Arguments: \"-festo1 | -festo2\"", argv[0]
 
@@ -29,7 +30,7 @@ void handleMainArguments(int argc, char** argv) {
 }
 
 int main(int argc, char** argv) {
-//	itemProfileTest();
+	itemProfileTest();
 //
 //	printf("done\n");
 //	return 0;
