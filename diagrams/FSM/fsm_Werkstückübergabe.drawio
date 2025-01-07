@@ -467,7 +467,7 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="26" value="ERROR_CLR&lt;div style=&quot;border-color: var(--border-color);&quot;&gt;/ send(EXT_ITEM_ACK)&lt;span style=&quot;background-color: light-dark(#ffffff, var(--ge-dark-color, #121212)); color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;,&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;border-color: var(--border-color);&quot;&gt;setStartBeltCount()&lt;/div&gt;" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontFamily=Helvetica;fontColor=default;" parent="24" connectable="0" vertex="1">
+        <mxCell id="26" value="ERROR_CLR&lt;div style=&quot;border-color: var(--border-color);&quot;&gt;/ send(EXT_ITEM_ACK)&lt;span style=&quot;background-color: light-dark(#ffffff, var(--ge-dark-color, #121212)); color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;,&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;border-color: var(--border-color);&quot;&gt;setStartBeltCount(), send(MESSAGE_INIT_ITEM)&lt;/div&gt;" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontFamily=Helvetica;fontColor=default;" parent="24" connectable="0" vertex="1">
           <mxGeometry x="-0.6949" relative="1" as="geometry">
             <mxPoint as="offset" />
           </mxGeometry>
