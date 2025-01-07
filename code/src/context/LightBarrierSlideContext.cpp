@@ -24,7 +24,7 @@ void LightBarrierSlideContext::onEvent(Event event) {
 
 	if (event.type == STD_TIMER_EXPIRED) {
 
-		m_slideFull = m_sensorBlocked;
+		m_slideFull = true;
 	}
 	else if (event.type == LB4) {
 		if (event.value == 1) {

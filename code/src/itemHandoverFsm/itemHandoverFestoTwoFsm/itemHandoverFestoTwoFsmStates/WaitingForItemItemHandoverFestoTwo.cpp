@@ -18,6 +18,7 @@ void WaitingForItemItemHandoverFestoTwo::exit() {
 }
 
 void WaitingForItemItemHandoverFestoTwo::timerEvent(uint32_t val) {
+	LOG("[WaitingForItem]::timerEvent")
 	leavingState();
 	if (action->checkPotentialDistance()){
 		new(this) WaitingForItemItemHandoverFestoTwo;
@@ -32,6 +33,8 @@ void WaitingForItemItemHandoverFestoTwo::timerEvent(uint32_t val) {
 }
 
 void WaitingForItemItemHandoverFestoTwo::lb1(uint32_t val) {
+	LOG("[WaitingForItem]::lb1 val: " << val)
+
 	if (val == 1){
 		leavingState();
 		new(this) InLightBarrier1ItemHandoverFestoTwo;
@@ -40,6 +43,7 @@ void WaitingForItemItemHandoverFestoTwo::lb1(uint32_t val) {
 }
 
 void WaitingForItemItemHandoverFestoTwo::extMtrSpdChange(uint32_t val) {
+	LOG("[WaitingForItem]::extMtrSpdChange val: " << val)
 	leavingState();
 	action->syncBelt((BeltSpeedMessage::BeltSpeed) val);
 	new(this) WaitingForItemItemHandoverFestoTwo;
