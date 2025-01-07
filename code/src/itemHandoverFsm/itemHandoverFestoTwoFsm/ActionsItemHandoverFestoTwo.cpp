@@ -32,7 +32,7 @@ void ActionsItemHandoverFestoTwo::send(int type, int value) {
 
 void ActionsItemHandoverFestoTwo::syncBelt(BeltSpeedMessage::BeltSpeed presentFestoOneBeltSpeed) {
 	LOG("[ActionsItemHandoverFestoTwo] Action - syncBelt")
-	if (BeltSpeedMessage::UNREGISTER <= presentFestoOneBeltSpeed && presentFestoOneBeltSpeed <= BeltSpeedMessage::FAST){
+	if (BeltSpeedMessage::SLOW <= presentFestoOneBeltSpeed && presentFestoOneBeltSpeed <= BeltSpeedMessage::FAST){
 		send(REQUEST_BELT_SPEED, BeltSpeedMessage(g_itemHandoverFsmId, presentFestoOneBeltSpeed));
 	}else{
 		perror("ActionsItemHandoverFestoTwo::syncBelt: Invalid speed requested");
