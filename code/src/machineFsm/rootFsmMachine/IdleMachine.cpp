@@ -15,6 +15,7 @@
 void IdleMachine::entry(){
 	action->send(PAUSE);
 	LOG("[MachineFSM]: entered IDLE")
+
 }
 
 void IdleMachine::startLong(uint32_t val){
