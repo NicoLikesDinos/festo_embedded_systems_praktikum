@@ -14,6 +14,8 @@ ItemSequenceFesto1::ItemSequenceFesto1(DispatcherClient *itemSequenceHandler, Mo
 	m_currentExpectedItemFesto1 = B0;
 	m_expectedAtEndFesto2 = B0;
 	this->createNewItem();
+
+	LOG("itemseq.festo1 created")
 }
 
 ItemSequenceFesto1::~ItemSequenceFesto1() {
@@ -73,6 +75,7 @@ void ItemSequenceFesto1::processEvent(DispatcherClient::Event event){
 			processEventInErrorSortingRequest(eventType, payload);
 			break;
 		default:
+			perror("festo1 was in an unexpected state");
 			break;
 	}
 }
@@ -139,6 +142,7 @@ void ItemSequenceFesto1::createNewItem() {
     if(nextItemID >= g_maxItemId){
     	nextItemID = 0;
     }
+    LOG("festo1 created item with id: " << item.itemId)
 }
 
 
@@ -156,10 +160,12 @@ void ItemSequenceFesto1::deleteItem(int itemPayload) {
     } else {
         perror("tried deleting item on festo1 that is not known");
     }
+    LOG("festo1 deleted item with ID:" << itemId)
 }
 
 void ItemSequenceFesto1::deleteAllItems() {
 	presentItems.clear();
+	LOG("festo1 deleted all items")
 }
 
 void ItemSequenceFesto1::runItemSequence(){
@@ -290,6 +296,7 @@ int ItemSequenceFesto1::evalSortingRequest(int itemData){//sort answ val: 0 muss
 		//non binär muss nicht raus -> nicht raus
 		//unbekannt -> raus
 	}
+	LOG("festo 1 calculated sorting answer: " << sortingAnswer << "for itemtype: " << currentItemItemType)
 	return sortingAnswer;
 }
 
