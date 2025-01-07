@@ -119,6 +119,8 @@ void MotorContext::motorHandlingRoutine() {
 	subscribe(CONNECTION_LOST);
 	subscribe(RESET_MACHINE);
 	subscribe(E_STOP_CLR);
+	subscribe(PAUSE);
+	subscribe(RUNNING);
 
 	// subscribe to all errors
 	for(int i = ERROR_EVENT_START + 1; i < ERROR_EVENT_END; i++) {
@@ -134,6 +136,19 @@ void MotorContext::motorHandlingRoutine() {
 
 		if (event.type == E_STOP || event.type == EXT_ESTOP || event.type == CONNECTION_LOST){
 			estopConLost();
+			continue;
+		}
+
+		if(event.type == PAUSE){
+			BeltSpeedMessage speedMessage = { g_motorContextId, BeltSpeedMessage::STOP };
+			registerItem(speedMessage);
+			setMotorSpeed();
+			continue;
+		}
+
+		if(event.type == RUNNING){
+			unregisterItem(g_motorContextId);
+			setMotorSpeed();
 			continue;
 		}
 
