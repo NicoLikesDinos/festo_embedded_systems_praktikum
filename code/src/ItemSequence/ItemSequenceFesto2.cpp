@@ -184,6 +184,7 @@ int ItemSequenceFesto2::evalSortingRequest(int itemData){
 			case ItemPayload::ItemType::ITEM_TYPE_BINARY_ODD:
 			case ItemPayload::ItemType::ITEM_TYPE_MISMATCH_BINARY_ODD:
 			default:
+				LOG("itemseqfesto2 ERROR SORTING")
 				sortingAnswer = 0;
 				ErrorPayload errorPayload;
 				errorPayload.position = ErrorPayload::Positions::LB4;
