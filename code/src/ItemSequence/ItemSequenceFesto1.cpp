@@ -25,7 +25,7 @@ ItemSequenceFesto1::~ItemSequenceFesto1() {
 void ItemSequenceFesto1::processEvent(DispatcherClient::Event event){
 	int eventType = event.type;
 	int payload = event.value;
-
+	LOG("itemseqfesto1 received event: " << event.type << " with value: " << event.value)
 	//process self transitions that apply in every "state"
 	switch(eventType){
 		case SLIDE_WARNIG:
