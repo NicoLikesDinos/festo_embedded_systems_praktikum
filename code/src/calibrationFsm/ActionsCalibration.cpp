@@ -337,7 +337,8 @@ void ActionsCalibration::calibrateHeightSensorBelt(){
 
 void ActionsCalibration::calibrateHeightSensorItem(){
 	g_calibrationValues.itemHeight = m_data->m_heightFlat;
-	LOG("[ActionsCalibration] calibrateHeightSensorBelt belt: " << g_calibrationValues.beltHeight << "  item: " << g_calibrationValues.itemHeight)
+	g_calibrationValues.digitPerMillimeter = (g_calibrationValues.beltHeight-g_calibrationValues.itemHeight)/21;
+	LOG("[ActionsCalibration] calibrateHeightSensorBelt belt: " << g_calibrationValues.beltHeight << "  item: " << g_calibrationValues.itemHeight << "digit/mm: "<< g_calibrationValues.digitPerMillimeter)
 }
 
 
