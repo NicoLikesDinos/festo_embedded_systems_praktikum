@@ -8,6 +8,7 @@
 #include "WaitingForAnswerItemHandoverFestoOne.h"
 #include "IdleItemHandoverFestoOne.h"
 #include "PublishSpeedItemHandoverFestoOne.h"
+#include "../../../global.h"
 
 void WaitingForAnswerItemHandoverFestoOne::estopClear(uint32_t val){
 	leavingState();
@@ -23,7 +24,7 @@ void WaitingForAnswerItemHandoverFestoOne::resetMachine(uint32_t val){
 
 void WaitingForAnswerItemHandoverFestoOne::extItemAck(uint32_t val){
 	leavingState();
-	action->send(REQUEST_BELT_SPEED, BeltSpeedMessage::FAST);
+	action->send(REQUEST_BELT_SPEED, BeltSpeedMessage(g_itemHandoverFsmId, BeltSpeedMessage::FAST));
 	new(this) PublishSpeedItemHandoverFestoOne;
 	enterByDefaultEntryPoint();
 }
