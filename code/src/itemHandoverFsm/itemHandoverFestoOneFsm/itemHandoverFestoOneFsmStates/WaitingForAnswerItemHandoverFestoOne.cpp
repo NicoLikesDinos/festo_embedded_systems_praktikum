@@ -10,6 +10,10 @@
 #include "PublishSpeedItemHandoverFestoOne.h"
 #include "../../../global.h"
 
+void WaitingForAnswerItemHandoverFestoOne::entry(){
+	action->send(REQUEST_BELT_SPEED, BeltSpeedMessage(g_itemHandoverFsmId, BeltSpeedMessage::STOP));
+}
+
 void WaitingForAnswerItemHandoverFestoOne::estopClear(uint32_t val){
 	leavingState();
 	new(this) IdleItemHandoverFestoOne;
