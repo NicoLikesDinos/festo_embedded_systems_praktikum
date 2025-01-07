@@ -14,9 +14,11 @@
 
 void IdleMachine::entry(){
 	action->send(PAUSE);
+	LOG("[MachineFSM]: entered IDLE")
 }
 
 void IdleMachine::startLong(uint32_t val){
+	LOG("[MachineFSM]: entering CALibration from Idle")
 	leavingState();
 	new(this) CalibrationMachine;
 	enterByDefaultEntryPoint();
@@ -26,9 +28,11 @@ void IdleMachine::startShort(uint32_t val){
 	leavingState();
 
 	if(action->checkCalibrationData()){
+		LOG("[MachineFSM]: entering RUNning from Idle")
 		action->setBeltFactor();
 		new(this) RunningMachine;
 	}else{
+		LOG("[MachineFSM]: entering CAL ERR from Idle")
 		new(this) CalibrationErrorMachine;
 	}
 	enterByDefaultEntryPoint();

@@ -15,6 +15,7 @@
 void RunningMachine::entry(){
 	action->send(RUNNING);
 	action->send(SET_LIGHT, LIGHT_RUNNING);
+	LOG("[MachineFSM]: entered RUNning")
 }
 
 void RunningMachine::stopShort(uint32_t val) {

@@ -9,6 +9,7 @@
 #include "../subFsmOperationError/SubPseudoStartStateOperationError.h"
 #include "../subFsmEstop/SubPseudoStartStateEstop.h"
 #include "IdleMachine.h"
+#include "../../util.h"
 
 
 BaseStateRootMachine::~BaseStateRootMachine() {
