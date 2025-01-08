@@ -84,10 +84,12 @@ void ItemSequenceFesto2::processEvent(DispatcherClient::Event event){
 void ItemSequenceFesto2::processEventInRunning(int eventType, int value_ItemData){
 	switch(eventType){
 		case SORTING_REQUEST: {
-			LOG("received sorting request")
+			LOG("festo 2 received sorting request")
 			int sortingAnswer = evalSortingRequest(value_ItemData);
-			sendSortingAnswer(sortingAnswer);
-			this->m_nextSortingAnswerItemData = SORTING_ANSWER_CONSUMED;
+			if(sortingAnswer != NOK){
+				sendSortingAnswer(sortingAnswer);
+				this->m_nextSortingAnswerItemData = SORTING_ANSWER_CONSUMED;
+			}
 			break;
 		}
 		default:
@@ -121,9 +123,13 @@ void ItemSequenceFesto2::processEventInErrorSortingRequest(int eventType, int va
 	switch(eventType){
 		case ERROR_CLR: {
 			int sortingAnswer = evalSortingRequest(m_nextSortingAnswerItemData);
-			sendSortingAnswer(sortingAnswer);
-			this->m_nextSortingAnswerItemData = SORTING_ANSWER_CONSUMED;
-			this->m_currentState = IT_SQ_ST_RUNNING;
+			if(sortingAnswer != NOK){
+				sendSortingAnswer(sortingAnswer);
+				this->m_nextSortingAnswerItemData = SORTING_ANSWER_CONSUMED;
+				this->m_currentState = IT_SQ_ST_RUNNING;
+			} else {
+				LOG("itemseqfesto2 slide NOT empty on ERR CLR")
+			}
 			break;
 		}
 		default:
@@ -143,7 +149,6 @@ int ItemSequenceFesto2::evalSortingRequest(int itemData){
 		case ItemPayload::ItemType::ITEM_TYPE_BINARY_2:
 		case ItemPayload::ItemType::ITEM_TYPE_BINARY_4:
 		case ItemPayload::ItemType::ITEM_TYPE_BINARY_6:
-		case ItemPayload::ItemType::ITEM_TYPE_BINARY_EVEN:
 		case ItemPayload::ItemType::ITEM_TYPE_MISMATCH_BINARY:
 		case ItemPayload::ItemType::ITEM_TYPE_MISMATCH_BINARY_EVEN:
 			sortingAnswer = 0;
@@ -181,11 +186,10 @@ int ItemSequenceFesto2::evalSortingRequest(int itemData){
 			case ItemPayload::ItemType::ITEM_TYPE_BINARY_3:
 			case ItemPayload::ItemType::ITEM_TYPE_BINARY_5:
 			case ItemPayload::ItemType::ITEM_TYPE_BINARY_7:
-			case ItemPayload::ItemType::ITEM_TYPE_BINARY_ODD:
 			case ItemPayload::ItemType::ITEM_TYPE_MISMATCH_BINARY_ODD:
 			default:
 				LOG("itemseqfesto2 ERROR SORTING")
-				sortingAnswer = 0;
+				sortingAnswer = NOK;
 				ErrorPayload errorPayload;
 				errorPayload.position = ErrorPayload::Positions::LB4;
 				errorPayload.itemID = ((ItemPayload*)&itemData)->itemId;

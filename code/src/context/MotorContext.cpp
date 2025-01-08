@@ -121,6 +121,7 @@ void MotorContext::motorHandlingRoutine() {
 	subscribe(E_STOP_CLR);
 	subscribe(PAUSE);
 	subscribe(RUNNING);
+	subscribe(CALIBRATION);
 
 	// subscribe to all errors
 	for(int i = ERROR_EVENT_START + 1; i < ERROR_EVENT_END; i++) {
@@ -180,6 +181,18 @@ void MotorContext::motorHandlingRoutine() {
 				registerItem(*message);
 			}
 			setMotorSpeed();
+		}
+
+		if(event.type == CALIBRATION){
+			if(event.value == 1){
+				unregisterItem(g_motorContextId);
+				setMotorSpeed();
+				continue;
+			}else{
+				BeltSpeedMessage speedMessage = { g_motorContextId, BeltSpeedMessage::STOP };
+				registerItem(speedMessage);
+				setMotorSpeed();
+			}
 		}
 	}
 }
