@@ -15,6 +15,7 @@
 #include "../Timer.h"
 #include "../global.h"
 #include "../util.h"
+#include "../EvalItemType.h"
 #include "ContextItemData.h"
 
 

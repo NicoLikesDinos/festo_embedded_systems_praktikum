@@ -106,7 +106,7 @@ void ActionsItem::unregisterFromAll() {
 	m_handler->unsubscribeAllContexts();
 }
 void ActionsItem::evalType(ContextItemData *data){
-	//TODO implement
+	data->m_itemType = evalItemType(data->m_heightSensorSamples);
 }
 void ActionsItem::validatedType(ContextItemData *data){
 
