@@ -10,6 +10,14 @@
 #include "SubIntEstopInit.h"
 #include "SubExtEstopInit.h"
 
+void SubWaitingOtherMachineReset::entry(){
+	LOG("[ESTOP] [SubWaitingOtherMachineReset] entry")
+}
+
+void SubWaitingOtherMachineReset::exit(){
+	action->send(EXT_ESTOP_RESET, 0);
+}
+
 TriggerProcessingState SubWaitingOtherMachineReset::extEstopReset(uint32_t val){
 	leavingState();
 	action->setLampsEstopCleared();

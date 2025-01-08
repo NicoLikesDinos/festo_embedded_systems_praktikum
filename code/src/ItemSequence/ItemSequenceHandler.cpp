@@ -53,6 +53,7 @@ void ItemSequenceHandler::itemSequenceRoutine(){
 		DispatcherClient::subscribe(SLIDE_WARNIG);
 		DispatcherClient::subscribe(MESSAGE_INIT_ITEM);
 		DispatcherClient::subscribe(END_BELT_MSG);
+		DispatcherClient::subscribe(END_SLIDE_MSG);
 		DispatcherClient::subscribe(DELETE_ITEM);
 		DispatcherClient::subscribe(LEAVING_MSG);
 		DispatcherClient::subscribe(E_STOP_CLR);

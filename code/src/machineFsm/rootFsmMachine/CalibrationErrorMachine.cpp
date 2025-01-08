@@ -12,6 +12,7 @@
 
 void CalibrationErrorMachine::entry(){
 	action->lampsShowCalibrationError();
+	LOG("[MachineFSM]: entered CalibrationError")
 }
 
 void CalibrationErrorMachine::exit(){

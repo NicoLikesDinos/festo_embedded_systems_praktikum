@@ -1,9 +1,9 @@
 /*
- * LightBarrierSlide.cpp
- *
- *  Created on: 20.12.2024
- *      Author: Nico
- */
+* LightBarrierSlide.cpp
+*
+*  Created on: 20.12.2024
+*      Author: Nico
+*/
 
 #include "LightBarrierSlideContext.h"
 #include "LightContext.h"
@@ -23,7 +23,6 @@ void LightBarrierSlideContext::onEvent(Event event) {
 	LOG("[LightBarrierSlideContext] Event:" << event.type << " value: " << event.value << " slideFull: " << m_slideFull << " lightWasOn " << m_warningWasSent);
 
 	if (event.type == STD_TIMER_EXPIRED) {
-
 		m_slideFull = true;
 	}
 	else if (event.type == LB4) {
@@ -38,17 +37,19 @@ void LightBarrierSlideContext::onEvent(Event event) {
 		}
 	}
 
-	if (m_slideFull) {
-		LOG("[LightBarrierSlideContext] sendEvent(SET_LIGHT, LIGHT_SLIDE_FULL);");
-		sendEvent(SET_LIGHT, LIGHT_SLIDE_FULL);
-		sendEvent(SLIDE_WARNIG, 1);
-		m_warningWasSent = true;
-	}
-	else if (m_warningWasSent) {
-		LOG("[LightBarrierSlideContext] sendEvent(SET_LIGHT, LIGHT_ERROR_CLR);");
-		sendEvent(SLIDE_WARNIG, 0);
-		sendEvent(SET_LIGHT, LIGHT_ERROR_CLR);
-		m_warningWasSent = false;
+	if (!m_errorState) {
+		if (m_slideFull) {
+			LOG("[LightBarrierSlideContext] sendEvent(SET_LIGHT, LIGHT_SLIDE_FULL);");
+			sendEvent(SET_LIGHT, LIGHT_SLIDE_FULL);
+			sendEvent(SLIDE_WARNIG, 1);
+			m_warningWasSent = true;
+		}
+		else if (m_warningWasSent) {
+			LOG("[LightBarrierSlideContext] sendEvent(SET_LIGHT, LIGHT_ERROR_CLR);");
+			sendEvent(SLIDE_WARNIG, 0);
+			sendEvent(SET_LIGHT, LIGHT_ERROR_CLR);
+			m_warningWasSent = false;
+		}
 	}
 }
 

@@ -12,6 +12,8 @@
 
 class SubWaitingOwnMachineReset: public SubBaseStateEstop {
 
+	void entry() override;
+
 	TriggerProcessingState resetShort(uint32_t val) override;
 
 	TriggerProcessingState intEstop(uint32_t val) override;
