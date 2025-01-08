@@ -304,7 +304,7 @@ int ItemSequenceFesto1::evalSortingRequest(int itemData){//sort answ val: 0 muss
 		//non binär muss nicht raus -> nicht raus
 		//unbekannt -> raus
 	}
-	LOG("festo 1 calculated sorting answer: " << sortingAnswer << "for itemtype: " << currentItemItemType)
+	LOG("festo 1 calculated sorting answer: " << sortingAnswer << " for itemtype: " << currentItemItemType)
 	return sortingAnswer;
 }
 
