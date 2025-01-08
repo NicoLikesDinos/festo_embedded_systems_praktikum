@@ -193,7 +193,7 @@ int ItemSequenceFesto2::evalSortingRequest(int itemData){
 				sortingAnswer = NOK;
 				ErrorPayload errorPayload;
 				errorPayload.position = ErrorPayload::Positions::LB4;
-				errorPayload.itemID = ((ItemPayload*)&itemData)->itemId;
+				errorPayload.itemID = g_invalidItemId;
 				this->m_itemSequenceHandler->sendEvent(ERROR_SORTING, *(int*)&errorPayload);
 				this->m_currentState = IT_SQ_ST_ERROR_SORTING_REQUEST;
 
@@ -294,6 +294,7 @@ void ItemSequenceFesto2::sendSortingAnswer(int sortingAnswer){
 		if(coid != NOK){
 			MsgSendPulse(coid, -1, SORTING_ANSWER, sortingAnswer);
 			this->m_itemSequenceHandler->sendEvent(SORTER, sortingAnswer);
+			LOG("festo1 sent sorting answer " << sortingAnswer << " for itemtype: " << m_currentItemFesto2->itemType)
 
 		} else {
 			perror("tried sending sorting answer to uninitialized item");
