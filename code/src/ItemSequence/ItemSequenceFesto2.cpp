@@ -27,8 +27,10 @@ void ItemSequenceFesto2::processEvent(DispatcherClient::Event event){
 		case SLIDE_WARNIG:
 			if(payload){
 				m_warningPresent = true;
+				LOG("festo2 received warning")
 			} else {
 				m_warningPresent = false;
+				LOG("festo2 received warning_clear")
 			}
 			break;
 		case MESSAGE_INIT_ITEM:
@@ -150,7 +152,7 @@ int ItemSequenceFesto2::evalSortingRequest(int itemData){
 		case ItemPayload::ItemType::ITEM_TYPE_BINARY_4:
 		case ItemPayload::ItemType::ITEM_TYPE_BINARY_6:
 		case ItemPayload::ItemType::ITEM_TYPE_MISMATCH_BINARY:
-		case ItemPayload::ItemType::ITEM_TYPE_MISMATCH_BINARY_EVEN:
+		case ItemPayload::ItemType::ITEM_TYPE_MISMATCH_BINARY_EVEN: {
 			sortingAnswer = 0;
 			ErrorPayload errorPayload;
 			errorPayload.position = ErrorPayload::Positions::LB2;
@@ -162,6 +164,7 @@ int ItemSequenceFesto2::evalSortingRequest(int itemData){
 
 			LOG("festo 2 calculated sorting answer: " << sortingAnswer << "for itemtype: " << currentItemItemType)
 			return sortingAnswer;
+		}
 		default:
 			break;
 	}
@@ -237,7 +240,7 @@ int ItemSequenceFesto2::evalSortingRequest(int itemData){
 		//non binär nicht in sequenz: raus
 
 	}
-	LOG("festo 2 calculated sorting answer: " << sortingAnswer << "for itemtype: " << currentItemItemType)
+	LOG("festo 2 calculated sorting answer: " << sortingAnswer << " for itemtype: " << currentItemItemType)
 	return sortingAnswer;
 }
 
@@ -293,6 +296,7 @@ void ItemSequenceFesto2::sendSortingAnswer(int sortingAnswer){
 		if(coid != NOK){
 			MsgSendPulse(coid, -1, SORTING_ANSWER, sortingAnswer);
 			this->m_itemSequenceHandler->sendEvent(SORTER, sortingAnswer);
+			LOG("festo1 sent sorting answer " << sortingAnswer << " for itemtype: " << m_currentItemFesto2->itemType)
 
 		} else {
 			perror("tried sending sorting answer to uninitialized item");

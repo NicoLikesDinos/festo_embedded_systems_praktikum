@@ -26,7 +26,7 @@ void MovingToLightBarrier3::lightBarrier3(uint32_t val) {
             enterByDefaultEntryPoint();
         } else {
         	ErrorPayload payload;
-        	payload.itemID = data->m_itemId;
+        	payload.itemID = g_invalidItemId;
         	payload.position = ErrorPayload::LB3;
             action->send(ERROR_UNEXPECTED_EVENT, payload);
         }
