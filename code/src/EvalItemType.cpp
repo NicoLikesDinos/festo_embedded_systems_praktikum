@@ -113,7 +113,7 @@ static int mean(const std::vector<int>& data, int start, int end) {
 	int count = end - start;
 
 	if (count < 1) {
-        printf("error mean range must be at least 1. start: %d, end: %d\n", start, end);
+        LOG("error mean range must be at least 1. start: " << start << ", end: " << end);
         exit(EXIT_FAILURE);
 	}
 
@@ -126,7 +126,7 @@ static int mean(const std::vector<int>& data, int start, int end) {
 
 static void fill(std::vector<int>& data, int value, int start, int end) {
 	if (start < 0 || end >= (int)data.size()) {
-		printf("error fill start or end out of range\n");
+		LOG("error fill start or end out of range");
 		exit(EXIT_FAILURE);
 	}
 
@@ -145,32 +145,36 @@ static std::vector<Section> findSections(std::vector<int>& data, int sectionHeig
 		if (fabs(data[i] - data[startIndex]) > 75) {
 			int sectionLength = i - startIndex;
 			printf("hello\n");
-			sections.push_back({startIndex, sectionLength, mean(data, startIndex, i)});
+			if (sectionLength >= minSectionLenght) {
+				sections.push_back({startIndex, sectionLength, mean(data, startIndex, i)});
+			}
 			startIndex = i;
 		}
 	}
 
 	printf("hi\n");
 	int sectionLength = i - startIndex;
-	sections.push_back({startIndex, sectionLength, mean(data, startIndex, i - 1)});
+	if (sectionLength >= minSectionLenght) {
+		sections.push_back({startIndex, sectionLength, mean(data, startIndex, i - 1)});
+	}
 
 	return sections;
 }
 
-static ItemPayload::ItemType getItemType(const std::vector<Section>& sections, int minSectionLength) {
+static ItemPayload::ItemType getItemType(const std::vector<Section>& sections) {
 	// loop sections and see if their height matches the the height of any profile
 	// invalidate profiles that don't match
 	int validSectionIt = 0;
 	for (int i = 0; i < sections.size(); i++) {
 		auto& section = sections[i];
-		if (section.length < minSectionLength) {
-			continue;
-		}
+		//if (section.length < minSectionLength) {
+		//	continue;
+		//}
 
 		if (i != 0 && i != sections.size() - 1) {
 			if ((sections[i - 1].height < section.height && section.height < sections[i + 1].height) ||
 				(sections[i - 1].height > section.height && section.height > sections[i + 1].height)) {
-				printf("found sattel\n");
+				LOG("found settle\n");
 				continue;
 			}
 		}
@@ -183,9 +187,11 @@ static ItemPayload::ItemType getItemType(const std::vector<Section>& sections, i
 			profile.second.isValid = isInToleranceAbs(section.height, profile.second.pattern[validSectionIt], 100, 100);
 
 			if (!profile.second.isValid) {
-				printf("not valid anymore. it %d, height %d, expected %d\n", validSectionIt, section.height, profile.second.pattern[validSectionIt]);
+				LOG("not valid anymore. it "<< validSectionIt << ", height " << section.height << ", expected "<< profile.second.pattern[validSectionIt]);
 			}
 		}
+
+		LOG("section.height " << ", section.start " << section.startIndex << ", end " << section.startIndex + section.length)
 
 		validSectionIt++;
 	}
@@ -218,14 +224,14 @@ static ItemPayload::ItemType getItemType(const std::vector<Section>& sections, i
 
 ItemPayload::ItemType evalItemType(std::vector<int> values) {
 	if (values.size() < 50) {
-		printf("[SortingTest] there were less than 50 values. this can't be enough for a valid profile\n");
+		LOG("[SortingTest] there were less than 50 values. this can't be enough for a valid profile\n");
 		return ItemPayload::ITEM_TYPE_UNKNOWN;
 	}
 
 	// wow thats a shitty fix for the last section having only one belt value
 	for (int i = 0; i < 50; i++) {
-		values.insert(values.begin(), H_BAND);
-		values.push_back(H_BAND);
+		//values.insert(values.begin(), H_BAND);
+		//values.push_back(H_BAND);
 	}
 
 	/*
@@ -243,11 +249,11 @@ ItemPayload::ItemType evalItemType(std::vector<int> values) {
 
 	// at least belt - some height - belt
 	if (sections.size() < 3) {
-		printf("[SortingTest] got less than 3 sections\n");
+		LOG("[SortingTest] got less than 3 sections\n");
 		return ItemPayload::ITEM_TYPE_UNKNOWN;
 	}
 
-	printf("sections count %d\n", sections.size());
+	LOG("sections count " << sections.size());
 
-	return getItemType(sections, 3);
+	return getItemType(sections);
 }
