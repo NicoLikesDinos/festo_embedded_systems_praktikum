@@ -31,6 +31,7 @@ void SensingHeight::heightSensorSample(uint32_t val) {
        action->unregisterAtHS();
        action->registerAtMD();
        action->moveFast(data->m_itemId);
+       action->printHeightValues(data);
        LOG("SensingHeight::heightSensorSample val == Belt")
        leavingState();
        new(this) MovingToJunction;
