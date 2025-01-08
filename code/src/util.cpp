@@ -153,7 +153,7 @@ bool writeCalibrationData() {
 	LOG("[util] itemHeight: " << (int)g_calibrationValues.itemHeight)
 	LOG("[util] itemLength: " << (int)g_calibrationValues.itemLength)
 	LOG("[util] digitPerMillimeter: " << (int)g_calibrationValues.digitPerMillimeter)
-	LOG("[util] factor: " << (int)g_calibrationValues.factor)
+	LOG("[util] factor: " << g_calibrationValues.factor)
 
 	LOG("[util] minDistAtLb1: " << (int)g_calibrationValues.minDistAtLb1)
 	LOG("[util] maxDistAtLb1: " << (int)g_calibrationValues.maxDistAtLb1)
