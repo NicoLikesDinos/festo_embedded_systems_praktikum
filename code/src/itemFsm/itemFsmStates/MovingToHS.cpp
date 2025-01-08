@@ -12,7 +12,7 @@
 #define BELT_HEIGHT 6500
 
 void MovingToHS::entry() {
-    action->setPotentialDistanceTimer(data, g_calibrationValues.minDistAtHs);
+    action->setPotentialDistanceTimer(data, g_calibrationValues.maxDistAtHs);
     LOG("[MovingToHS]::entry")
 }
 void MovingToHS::exit() {
