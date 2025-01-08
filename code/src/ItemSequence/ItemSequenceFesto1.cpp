@@ -257,7 +257,7 @@ int ItemSequenceFesto1::evalSortingRequest(int itemData){//sort answ val: 0 muss
 				sortingAnswer = NOK;
 				ErrorPayload errorPayload;
 				errorPayload.position = ErrorPayload::Positions::LB4;
-				errorPayload.itemID = ((ItemPayload*)&itemData)->itemId;
+				errorPayload.itemID = g_invalidItemId;
 				this->m_itemSequenceHandler->sendEvent(ERROR_SORTING, *(int*)&errorPayload);
 				this->m_currentState = IT_SQ_ST_ERROR_SORTING_REQUEST;
 				break;
