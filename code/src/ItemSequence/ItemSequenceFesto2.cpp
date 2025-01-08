@@ -226,7 +226,6 @@ int ItemSequenceFesto2::evalSortingRequest(int itemData){
 			case ItemPayload::ItemType::ITEM_TYPE_BINARY_3:
 			case ItemPayload::ItemType::ITEM_TYPE_BINARY_5:
 			case ItemPayload::ItemType::ITEM_TYPE_BINARY_7:
-			case ItemPayload::ItemType::ITEM_TYPE_BINARY_ODD:
 				sortingAnswer = 0;
 				break;
 
