@@ -13,6 +13,7 @@
 
 void PauseMachine::entry(){
 	action->send(PAUSE);
+	LOG("[MachineFSM]: entered Pause")
 }
 
 void PauseMachine::resetLong(uint32_t val){

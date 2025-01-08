@@ -9,7 +9,9 @@
 #include "WaitingForConnectionEstMachine.h"
 #include "IdleMachine.h"
 
-void SubEstopMachine::entry() {}
+void SubEstopMachine::entry() {
+	LOG("[MachineFSM]: entered ESTOP")
+}
 
 void SubEstopMachine::enterByDefaultEntryPoint(){
 	entry();

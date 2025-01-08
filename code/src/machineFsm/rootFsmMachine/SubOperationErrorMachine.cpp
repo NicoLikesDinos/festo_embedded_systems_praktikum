@@ -11,7 +11,7 @@
 #include "SubEstopMachine.h"
 
 void SubOperationErrorMachine::entry(){
-
+	LOG("[MachineFSM]: entered OperationERROR")
 }
 
 void SubOperationErrorMachine::enterByDefaultEntryPoint(uint32_t val){
