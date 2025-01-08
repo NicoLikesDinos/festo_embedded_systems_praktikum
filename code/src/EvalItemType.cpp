@@ -7,10 +7,14 @@
 
 #include "EvalItemType.h"
 
+#include <math.h>
+#include <iostream>
+#include <vector>
 #include <map>
 #include <array>
 
 #include "Events.h"
+#include "util.h"
 
 #define min(a,b) ((a)<(b)?(a):(b))
 #define max(a,b) ((a)>(b)?(a):(b))

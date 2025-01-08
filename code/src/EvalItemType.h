@@ -8,6 +8,8 @@
 #ifndef SRC_EVALITEMTYPE_H_
 #define SRC_EVALITEMTYPE_H_
 
+#include "Events.h"
+
 ItemPayload::ItemType evalItemType(std::vector<int> values);
 
 #endif /* SRC_EVALITEMTYPE_H_ */
