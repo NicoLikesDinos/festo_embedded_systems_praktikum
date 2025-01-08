@@ -335,5 +335,6 @@ void ItemSequenceFesto1::sendSortingAnswer(int sortingAnswer, int value_ItemData
 	} else {
 		MsgSendPulse(itemcoid, -1, SORTING_ANSWER, sortingAnswer);
 		this->m_itemSequenceHandler->sendEvent(SORTER, sortingAnswer);
+		LOG("festo1 sent sorting answer " << sortingAnswer << " for itemtype: " << ((ItemPayload*)&value_ItemData)->itemType)
 	}
 }

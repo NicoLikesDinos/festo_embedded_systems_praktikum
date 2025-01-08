@@ -293,6 +293,7 @@ void ItemSequenceFesto2::sendSortingAnswer(int sortingAnswer){
 		if(coid != NOK){
 			MsgSendPulse(coid, -1, SORTING_ANSWER, sortingAnswer);
 			this->m_itemSequenceHandler->sendEvent(SORTER, sortingAnswer);
+			LOG("festo1 sent sorting answer " << sortingAnswer << " for itemtype: " << m_currentItemFesto2->itemType)
 
 		} else {
 			perror("tried sending sorting answer to uninitialized item");
