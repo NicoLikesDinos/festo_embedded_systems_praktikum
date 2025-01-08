@@ -253,14 +253,15 @@ int ItemSequenceFesto1::evalSortingRequest(int itemData){//sort answ val: 0 muss
 			case ItemPayload::ItemType::ITEM_TYPE_BINARY_0:
 			case ItemPayload::ItemType::ITEM_TYPE_BINARY_2:
 			case ItemPayload::ItemType::ITEM_TYPE_BINARY_4:
-			case ItemPayload::ItemType::ITEM_TYPE_BINARY_6:
+			case ItemPayload::ItemType::ITEM_TYPE_BINARY_6:{
 				sortingAnswer = NOK;
 				ErrorPayload errorPayload;
 				errorPayload.position = ErrorPayload::Positions::LB4;
 				errorPayload.itemID = g_invalidItemId;
 				this->m_itemSequenceHandler->sendEvent(ERROR_SORTING, *(int*)&errorPayload);
 				this->m_currentState = IT_SQ_ST_ERROR_SORTING_REQUEST;
-				break;
+				break;}
+
 			default:
 				sortingAnswer = 1;
 				break;

@@ -118,6 +118,7 @@ void ActionsItem::setInSensorTimer(ContextItemData *data){
 	int time = (data->m_startBeltCountInSensor+g_calibrationValues.itemLength) - m_motorContext->getBeltCount();
 	time = time * 12;
 	time = time / 10;
+	time = m_motorContext->beltCountToMSEstimate(time);
 	LOG("[ActionsItem] Time for inSensorTimer in ms: " << time);
 
 	if(time > 0){

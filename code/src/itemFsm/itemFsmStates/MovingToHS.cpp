@@ -33,7 +33,7 @@ void MovingToHS::heightSensorSample(uint32_t val) {
         } else {
         	LOG("MovingToHS::heightSensorSample Sample > beltHeight-300")
         	ErrorPayload payload;
-        	payload.itemID = data->m_itemId;
+        	payload.itemID = g_invalidItemId;
         	payload.position = ErrorPayload::HEIGHT_SENSOR;
             action->send(ERROR_UNEXPECTED_EVENT, payload);
             leavingState();
