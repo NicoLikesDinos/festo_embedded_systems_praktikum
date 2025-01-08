@@ -28,6 +28,8 @@ struct CalibrationValues {
 	uint32_t itemHeight = 2450;
 	uint32_t digitPerMillimeter = 0;
 
+	uint32_t minBeltCountF1NextItem = 350;
+
 	uint32_t itemLength = 50;		//Belt Count
 
 	uint32_t factor = 2; 			// Belt speed, fast is factor times faster than slow

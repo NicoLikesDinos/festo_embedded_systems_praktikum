@@ -53,11 +53,15 @@ void ActionsCalibration::calculateBeltCalibration(){
 			uint32_t beltCountSlow = m_data->festo1SlowStraight.lb3Detected - m_data->festo1SlowStraight.lb1Free;
 			LOG("[ActionsCalibration] beltCountFast" << beltCountFast)
 			g_calibrationValues.factor = (INITIAL_FACTOR_BELTCOUNT * beltCountSlow) / beltCountFast;
+			double actualfactor = (INITIAL_FACTOR_BELTCOUNT * beltCountSlow * 1.0) / beltCountFast;
+			LOG("[acutalFactor]: "<< actualfactor);
 		}else{
 			uint32_t beltCountFast = m_data->festo2FastStraight.lb3Detected - m_data->festo2FastStraight.lb1Free;
 			uint32_t beltCountSlow = m_data->festo2SlowStraight.lb3Detected - m_data->festo2SlowStraight.lb1Free;
 			LOG("[ActionsCalibration] beltCountFast: " << beltCountFast << "  lb3Free: " << m_data->festo2FastStraight.lb3Detected << "  lb1Free: " << m_data->festo2FastStraight.lb1Free)
 			g_calibrationValues.factor = (INITIAL_FACTOR_BELTCOUNT * beltCountSlow) / beltCountFast;
+			double actualfactor = (INITIAL_FACTOR_BELTCOUNT * beltCountSlow * 1.0) / beltCountFast;
+			LOG("[acutalFactor]: "<< actualfactor);
 		}
 	}
 
@@ -270,6 +274,19 @@ void ActionsCalibration::calculateBeltCalibration(){
 		g_calibrationValues.minDistLeaveLb4 -= g_calibrationValues.differenceRail;
 		g_calibrationValues.maxDistLeaveLb4 = (slowSorting <= fastSorting) ? fastSorting : slowSorting;
 
+	}
+
+	//minBeltcount for new Item:
+	{
+		uint32_t slowSorting;
+		uint32_t fastSorting;
+		uint32_t greater;
+
+		slowSorting = (m_data->sortingSlow.lb4Detected - m_data->sortingSlow.lb2Detected);
+		fastSorting = ((m_data->sortingFast.lb4Detected - m_data->sortingFast.lb2Detected) * g_calibrationValues.factor);
+		greater = (slowSorting <= fastSorting) ? fastSorting : slowSorting;
+
+		g_calibrationValues.minBeltCountF1NextItem = (greater <= g_calibrationValues.differenceRail) ? g_calibrationValues.differenceRail : greater;
 	}
 }
 
