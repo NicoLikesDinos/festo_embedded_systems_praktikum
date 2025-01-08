@@ -11,6 +11,7 @@
 #include "CalibrationMachine.h"
 #include "RunningMachine.h"
 #include "CalibrationErrorMachine.h"
+#include "../../context/LightContext.h"
 
 void IdleMachine::entry(){
 	action->send(PAUSE);

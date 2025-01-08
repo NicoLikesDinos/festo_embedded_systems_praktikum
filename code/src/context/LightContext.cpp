@@ -93,9 +93,9 @@ void LightContext::turnOffAllLights(){
     m_actors->lightRedOff();
 
     m_actors->lampQ1Off();
-    m_actors->lampQ2Off();
-    m_actors->lampResetOff;       NOT USED
-    m_actors->lampStartOff;       NOT USED
+    m_actors->lampQ2On();
+    m_actors->lampResetOn();       //NOT USED
+    m_actors->lampStartOff();       //NOT USED
 }
 
 void LightContext::toggleLamp(LightColor color, Action action) {

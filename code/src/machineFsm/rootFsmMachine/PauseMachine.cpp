@@ -10,6 +10,7 @@
 #include "SubEstopMachine.h"
 #include "IdleMachine.h"
 #include "RunningMachine.h"
+#include "../../context/LightContext.h"
 
 void PauseMachine::entry(){
 	action->send(PAUSE);
