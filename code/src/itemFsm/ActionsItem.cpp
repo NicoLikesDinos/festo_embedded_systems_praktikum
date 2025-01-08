@@ -142,3 +142,11 @@ bool ActionsItem::checkInSensorDistance(ContextItemData *data){
 		return true;
 	}
 }
+
+void ActionsItem::printHeightValues(ContextItemData *data) {
+	LOG("[ActionsItem] height values:")
+	for(int sample : data->m_heightSensorSamples) {
+		printf("%d;", sample);
+	}
+	printf("\n");
+}
