@@ -14,6 +14,7 @@
 #include <hw/inout.h>
 #include <sys/neutrino.h>
 
+
 Actors* g_actors;
 
 Actors::Actors() :
@@ -30,6 +31,8 @@ m_setSnapshotGPIO1 (0),	m_setSnapshotGPIO2 (0), m_clearSnapshotGPIO1 (0), m_clea
 		perror("[Actors] MAP_DEVICE_FAILED");
 		exit(EXIT_FAILURE);
 	}
+
+	out32((uintptr_t) (GPIO_PORT_2 + GPIO_OE), 0x0); /* gpio_bank_2 ist beim Start des Systems noch nicht auf output eingestellt */
 }
 
 Actors::~Actors() {
