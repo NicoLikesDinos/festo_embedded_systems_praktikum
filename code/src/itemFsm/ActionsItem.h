@@ -57,7 +57,7 @@ public:
     virtual void setInSensorTimer(ContextItemData *data);
     virtual void deleteInSensorTimer();
     virtual bool checkInSensorDistance(ContextItemData *data);
-    virtual void printHeightValues(ContextItemData *data);
+    //virtual void printHeightValues(ContextItemData *data);
 
 
 };    
