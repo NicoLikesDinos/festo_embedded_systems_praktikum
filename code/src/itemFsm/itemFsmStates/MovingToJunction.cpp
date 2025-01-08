@@ -29,7 +29,11 @@ void MovingToJunction::lightBarrier2(uint32_t val) {
             new(this) Sorting;
             enterByDefaultEntryPoint();
         } else {
-            action->send(ERROR_UNEXPECTED_EVENT, ErrorPayload::LB2);
+        	ErrorPayload payload;
+        	payload.itemID = g_invalidItemId;
+        	payload.position = ErrorPayload::LB2;
+    		action->send(ERROR_UNEXPECTED_EVENT, payload);
+
             leavingState();
             new(this) MovingToHS;
             enterByDefaultEntryPoint();
@@ -47,7 +51,7 @@ void MovingToJunction::metal(uint32_t val) {
             enterByDefaultEntryPoint();
         } else {
         	ErrorPayload payload;
-        	payload.itemID = data->m_itemId;
+        	payload.itemID = g_invalidItemId;
         	payload.position = ErrorPayload::HEIGHT_SENSOR;
             action->send(ERROR_UNEXPECTED_EVENT, payload);
         }

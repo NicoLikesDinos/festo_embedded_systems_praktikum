@@ -150,7 +150,7 @@ int ItemSequenceFesto2::evalSortingRequest(int itemData){
 		case ItemPayload::ItemType::ITEM_TYPE_BINARY_4:
 		case ItemPayload::ItemType::ITEM_TYPE_BINARY_6:
 		case ItemPayload::ItemType::ITEM_TYPE_MISMATCH_BINARY:
-		case ItemPayload::ItemType::ITEM_TYPE_MISMATCH_BINARY_EVEN:
+		case ItemPayload::ItemType::ITEM_TYPE_MISMATCH_BINARY_EVEN: {
 			sortingAnswer = 0;
 			ErrorPayload errorPayload;
 			errorPayload.position = ErrorPayload::Positions::LB2;
@@ -162,6 +162,7 @@ int ItemSequenceFesto2::evalSortingRequest(int itemData){
 
 			LOG("festo 2 calculated sorting answer: " << sortingAnswer << "for itemtype: " << currentItemItemType)
 			return sortingAnswer;
+		}
 		default:
 			break;
 	}
