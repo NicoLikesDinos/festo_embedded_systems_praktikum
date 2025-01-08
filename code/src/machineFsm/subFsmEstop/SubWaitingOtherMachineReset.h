@@ -13,6 +13,8 @@
 
 class SubWaitingOtherMachineReset: public SubBaseStateEstop {
 
+	void exit() override;
+
 	TriggerProcessingState extEstopReset(uint32_t val) override;
 
 	TriggerProcessingState intEstop(uint32_t val) override;
