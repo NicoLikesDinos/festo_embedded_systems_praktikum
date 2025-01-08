@@ -59,7 +59,7 @@ void MovingToJunction::metal(uint32_t val) {
 }
 void MovingToJunction::timerEvent(uint32_t val) {
     if(action->checkPotentialDistance(data, g_calibrationValues.maxDistAtLb2) == false) {
-        action->unregisterFromAll();
+        action->unregisterFromAll(data->m_itemId);
         ItemPayload payload =  ItemPayload(data->m_itemId, data->m_itemType, data->m_height);
         ErrorPayload errorPayload;
         errorPayload.itemID = data->m_itemId;

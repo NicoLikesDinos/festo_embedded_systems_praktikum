@@ -22,7 +22,7 @@ void InLightBarrier3::lightBarrier3(uint32_t val) {
         action->send(LEAVING_MSG, payload);
         action->unregisterAtMotor(data->m_itemId);
         leavingState();
-        action->unregisterFromAll();
+        action->unregisterFromAll(data->m_itemId);
         new(this) PseudoEndStateItem;
         enterByDefaultEntryPoint();
     }
