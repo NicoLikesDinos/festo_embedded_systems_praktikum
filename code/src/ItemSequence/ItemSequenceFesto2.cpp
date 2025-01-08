@@ -27,8 +27,10 @@ void ItemSequenceFesto2::processEvent(DispatcherClient::Event event){
 		case SLIDE_WARNIG:
 			if(payload){
 				m_warningPresent = true;
+				LOG("festo2 received warning")
 			} else {
 				m_warningPresent = false;
+				LOG("festo2 received warning_clear")
 			}
 			break;
 		case MESSAGE_INIT_ITEM:
@@ -238,7 +240,7 @@ int ItemSequenceFesto2::evalSortingRequest(int itemData){
 		//non binär nicht in sequenz: raus
 
 	}
-	LOG("festo 2 calculated sorting answer: " << sortingAnswer << "for itemtype: " << currentItemItemType)
+	LOG("festo 2 calculated sorting answer: " << sortingAnswer << " for itemtype: " << currentItemItemType)
 	return sortingAnswer;
 }
 
