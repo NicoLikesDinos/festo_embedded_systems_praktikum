@@ -80,7 +80,7 @@ void ActionsItem::deletePotentialDistanceTimer() {
 }
 bool ActionsItem::checkPotentialDistance(ContextItemData *data, uint32_t maxDistAtNextSensor){
 
-	if(m_motorContext->getBeltCount() - data->m_startBeltCount > maxDistAtNextSensor+50){
+	if(m_motorContext->getBeltCount() - data->m_startBeltCount > maxDistAtNextSensor){
 		LOG("ActionsItem::checkPotentialDistance: false")
 		return false;
 	}else {
@@ -94,7 +94,7 @@ void ActionsItem::addSample(ContextItemData *data, uint32_t val) {
 	data->m_heightSensorSamples.push_back(val);
 }
 bool ActionsItem::validateDistance(ContextItemData *data, uint32_t minDistAtNextSensor) {
-	if(m_motorContext->getBeltCount() - data->m_startBeltCount < minDistAtNextSensor){
+	if(m_motorContext->getBeltCount() - data->m_startBeltCount <= minDistAtNextSensor){
 		return false;
 	}else{
 		return true;
@@ -104,6 +104,7 @@ void ActionsItem::initItem(ContextItemData *data) {
 	data->m_startBeltCount = m_motorContext->getBeltCount();
 }
 void ActionsItem::unregisterFromAll(uint16_t itemID) {
+	LOG("[ActionsItem] unregisterFromAll ItemId: " << itemID)
 	unregisterAtMotor(itemID);
 	m_handler->unsubscribeAllContexts();
 }

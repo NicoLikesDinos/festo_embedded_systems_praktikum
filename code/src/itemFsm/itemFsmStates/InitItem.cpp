@@ -19,7 +19,6 @@ void InitItem::lightBarrier1(uint32_t val){
     if(val == 1){
             leavingState();
             action->setBeltCountInSensor(data);
-            action->initItem(data);
             action->moveFast(data->m_itemId);
             new(this) InLightBarrier1;
             enterByDefaultEntryPoint();
