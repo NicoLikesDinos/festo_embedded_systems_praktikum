@@ -14,6 +14,7 @@
 #define CONTEXT_NAME_LB2 "LB2"
 #define CONTEXT_NAME_LB3 "LB3"
 #define CONTEXT_NAME_LB4 "LB4"
+#define INVALID_ITEM_ID 65530
 // ... all context gns names here ... //
 
 enum InternalEvent {
@@ -142,6 +143,8 @@ struct ErrorPayload : public MessagePrototypePayload {
 		METAL_DETECTOR,
 		MAX_VAL_POSITIONS
 	};
+	ErrorPayload()
+	: itemID(INVALID_ITEM_ID), position(UNKNOWN) {}
 
 	uint16_t itemID;
 	Positions position;

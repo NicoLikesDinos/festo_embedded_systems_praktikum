@@ -14,6 +14,7 @@ class WaitingForAnswerItemHandoverFestoOne : public BaseStateItemHandoverFestoOn
 public:
 	void printState() override {LOG("[ItemHandoverFestoOne] WaitingForAnswer");};
     // Trigger
+	void entry() override;
     void estopClear(uint32_t val) override;
     void resetMachine(uint32_t val) override;
 

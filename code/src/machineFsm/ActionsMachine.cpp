@@ -29,7 +29,9 @@ void ActionsMachine::send(int event, int value){
 
 
 void ActionsMachine::deleteItem(ErrorPayload payload){
-	m_handler->sendEvent(DELETE_ITEM, payload.itemID);//send to delete Item
+	if(payload.itemID != g_invalidItemId){
+		m_handler->sendEvent(DELETE_ITEM, payload.itemID);//send to delete Item
+	}
 }
 
 void ActionsMachine::deleteAllItems(){
@@ -64,11 +66,12 @@ bool ActionsMachine::checkErrorSolved(ErrorPayload payload){
 
 bool ActionsMachine::allSensorsClear(){
 	bool result = true;
-	/*result &= m_references.lb1->checkIfClear();
+	result &= m_references.lb1->checkIfClear();
 	result &= m_references.lb2->checkIfClear();
+	result &= m_references.metalDetector->checkIfClear();
 	result &= m_references.lb3->checkIfClear();
 	result &= m_references.lb4->checkIfClear();
-	result &= m_references.heightSensor->checkIfClear();*/
+	result &= m_references.heightSensor->checkIfClear();
 	//TODO wieder reinnehmen
 	return result;
 }
@@ -147,6 +150,6 @@ void ActionsMachine::setLampsWaitingEstopReset(){
 }
 
 void ActionsMachine::lampsShowWaitingForFirstReset() {
-	// todo
+	m_handler->sendEvent(SET_LIGHT, LIGHT_WAITING_FIRST_RESET);
 }
 

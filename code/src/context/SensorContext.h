@@ -38,8 +38,6 @@ protected:
 
     virtual void onEvent(Event event);
     virtual void onErrorClr();
-
-private:
     bool m_errorState;
 };
 

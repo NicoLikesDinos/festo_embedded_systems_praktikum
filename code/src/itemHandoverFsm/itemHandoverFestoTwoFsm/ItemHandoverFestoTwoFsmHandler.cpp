@@ -21,7 +21,6 @@ void ItemHandoverFestoTwoFsmHandler::fsmRoutine(){
 		DispatcherClient::subscribe(pair.first);
 	}
 
-
 	ActionsItemHandoverFestoTwo *actions = new ActionsItemHandoverFestoTwo(this, m_motorContext);
 	ContextItemHandoverFestoTwo fsmItemHandoverFestoTwo(actions);
 	while(true){
@@ -30,9 +29,13 @@ void ItemHandoverFestoTwoFsmHandler::fsmRoutine(){
 		if(event.type == KILL_THREAD){
 			return;
 		}
-
+		auto ptr = m_eventsMap[event.type];
+		if(ptr == 0){
+			LOG("[ItemHandoverFestoTwoHandler] falsches Event")
+			continue;
+		}
 		//call events of map according to event types
-		(fsmItemHandoverFestoTwo.*(m_eventsMap[event.type]))(event.value);
+		(fsmItemHandoverFestoTwo.*(ptr))(event.value);
 	}
 }
 

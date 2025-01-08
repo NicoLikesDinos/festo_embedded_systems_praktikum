@@ -19,6 +19,7 @@ extern uint16_t g_itemSequenceFsmId;
 extern uint16_t g_machineFsmId;
 extern uint16_t g_calibrationFsmId;
 extern uint16_t g_motorContextId;
+extern uint16_t g_invalidItemId;
 
 extern uint16_t g_maxItemId;
 
@@ -27,9 +28,11 @@ struct CalibrationValues {
 	uint32_t itemHeight = 2450;
 	uint32_t digitPerMillimeter = 0;
 
+	uint32_t minBeltCountF1NextItem = 350;
+
 	uint32_t itemLength = 50;		//Belt Count
 
-	uint32_t factor = 2; 			// Belt speed, fast is factor times faster than slow
+	float factor = 2; 			// Belt speed, fast is factor times faster than slow
 
 	uint32_t minDistAtLb1 = 125;		//for festo2 only - relative to LB3 festo1
 	uint32_t maxDistAtLb1 = 150; 		//for festo2 only - relative to LB3 festo1

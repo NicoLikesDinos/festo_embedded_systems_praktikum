@@ -108,16 +108,21 @@ void SensorContext::forwardingEventRoutine() {
 
         if ((ERROR_EVENT_START < event.type && event.type < ERROR_EVENT_END)
         		|| event.type == E_STOP || event.type == EXT_ESTOP || event.type == CONNECTION_LOST || event.type == RUNNING || event.type == PAUSE) {
-        	if (m_errorState && (event.type == ERROR_CLR || event.type == RUNNING)) {
+        	if (event.type == ERROR_CLR || event.type == RUNNING) {
+        		if(m_errorState){
+        			LOG("[SensorContext] errorState set to: false ")
+					m_errorState = false;
+					//LOG("[SensorContext] errorState = false")
+					onErrorClr();
+        		}
         		// eigentlich war es so gedacht dass eine sensorContext klasse mehrere event typen verarbeiten kann. hier ist das momentan nicht möglich
 
         		//TODO: forwardEvent on errorCLR an subscriptions bzw. error wenn value ==1 und keine subscribed
         		//sendEvent(m_sensorEventIDs[0], m_sensorBlocked);
-        		m_errorState = false;
-        		//LOG("[SensorContext] errorState = false")
-        		onErrorClr();
+
         	}
         	else {
+        		LOG("[SensorContext] errorState set to: true ")
         		m_errorState = true;
         		//LOG("[SensorContext] errorState = true because event: "<< event.type)
         	}

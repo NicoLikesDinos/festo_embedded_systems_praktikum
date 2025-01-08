@@ -25,7 +25,7 @@ ItemSequenceFesto1::~ItemSequenceFesto1() {
 void ItemSequenceFesto1::processEvent(DispatcherClient::Event event){
 	int eventType = event.type;
 	int payload = event.value;
-
+	LOG("itemseqfesto1 received event: " << event.type << " with value: " << event.value)
 	//process self transitions that apply in every "state"
 	switch(eventType){
 		case SLIDE_WARNIG:
@@ -88,8 +88,10 @@ void ItemSequenceFesto1::processEventInRunning(int eventType, int value_ItemData
 		case SORTING_REQUEST: {
 			LOG("received sorting request")
 			int sortingAnswer = evalSortingRequest(value_ItemData);
-			sendSortingAnswer(sortingAnswer, value_ItemData);
-			this->m_nextSortingAnswerItemData = SORTING_ANSWER_CONSUMED;
+			if(sortingAnswer != NOK){
+				sendSortingAnswer(sortingAnswer, value_ItemData);
+				this->m_nextSortingAnswerItemData = SORTING_ANSWER_CONSUMED;
+			}
 			break;
 		}
 		default:
@@ -124,9 +126,13 @@ void ItemSequenceFesto1::processEventInErrorSortingRequest(int eventType, int va
 	switch(eventType){
 		case ERROR_CLR: {
 			int sortingAnswer = evalSortingRequest(m_nextSortingAnswerItemData);
-			sendSortingAnswer(sortingAnswer, value_ItemData);
-			this->m_nextSortingAnswerItemData = SORTING_ANSWER_CONSUMED;
-			this->m_currentState = IT_SQ_ST_RUNNING;
+			if(sortingAnswer != NOK){
+				sendSortingAnswer(sortingAnswer, value_ItemData);
+				this->m_nextSortingAnswerItemData = SORTING_ANSWER_CONSUMED;
+				this->m_currentState = IT_SQ_ST_RUNNING;
+			} else {
+				LOG("itemseqfesto1 slide NOT empty on ERR CLR")
+			}
 			break;
 		}
 		default:
@@ -247,15 +253,15 @@ int ItemSequenceFesto1::evalSortingRequest(int itemData){//sort answ val: 0 muss
 			case ItemPayload::ItemType::ITEM_TYPE_BINARY_0:
 			case ItemPayload::ItemType::ITEM_TYPE_BINARY_2:
 			case ItemPayload::ItemType::ITEM_TYPE_BINARY_4:
-			case ItemPayload::ItemType::ITEM_TYPE_BINARY_6:
-			case ItemPayload::ItemType::ITEM_TYPE_BINARY_EVEN:
-				sortingAnswer = 0;
+			case ItemPayload::ItemType::ITEM_TYPE_BINARY_6:{
+				sortingAnswer = NOK;
 				ErrorPayload errorPayload;
 				errorPayload.position = ErrorPayload::Positions::LB4;
-				errorPayload.itemID = ((ItemPayload*)&itemData)->itemId;
+				errorPayload.itemID = g_invalidItemId;
 				this->m_itemSequenceHandler->sendEvent(ERROR_SORTING, *(int*)&errorPayload);
 				this->m_currentState = IT_SQ_ST_ERROR_SORTING_REQUEST;
-				break;
+				break;}
+
 			default:
 				sortingAnswer = 1;
 				break;
@@ -272,7 +278,6 @@ int ItemSequenceFesto1::evalSortingRequest(int itemData){//sort answ val: 0 muss
 			case ItemPayload::ItemType::ITEM_TYPE_BINARY_3:
 			case ItemPayload::ItemType::ITEM_TYPE_BINARY_5:
 			case ItemPayload::ItemType::ITEM_TYPE_BINARY_7:
-			case ItemPayload::ItemType::ITEM_TYPE_BINARY_ODD:
 				sortingAnswer = 1;
 				break;
 			case ItemPayload::ItemType::ITEM_TYPE_HIGH_W_HOLE_W_METAL:
@@ -300,7 +305,7 @@ int ItemSequenceFesto1::evalSortingRequest(int itemData){//sort answ val: 0 muss
 		//non binär muss nicht raus -> nicht raus
 		//unbekannt -> raus
 	}
-	LOG("festo 1 calculated sorting answer: " << sortingAnswer << "for itemtype: " << currentItemItemType)
+	LOG("festo 1 calculated sorting answer: " << sortingAnswer << " for itemtype: " << currentItemItemType)
 	return sortingAnswer;
 }
 
@@ -331,5 +336,6 @@ void ItemSequenceFesto1::sendSortingAnswer(int sortingAnswer, int value_ItemData
 	} else {
 		MsgSendPulse(itemcoid, -1, SORTING_ANSWER, sortingAnswer);
 		this->m_itemSequenceHandler->sendEvent(SORTER, sortingAnswer);
+		LOG("festo1 sent sorting answer " << sortingAnswer << " for itemtype: " << ((ItemPayload*)&value_ItemData)->itemType)
 	}
 }

@@ -21,5 +21,5 @@ ContextItemData::ContextItemData(MotorContext *motorContext, uint16_t itemID)
 }
 
 ContextItemData::~ContextItemData() {
-	// TODO Auto-generated destructor stub
+
 }

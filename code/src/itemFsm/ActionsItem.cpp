@@ -6,7 +6,7 @@
  */
 
 #include "ActionsItem.h"
-
+//#include <string>
 
 ActionsItem::ActionsItem(ContextClient *handler, MotorContext *motorContext) {
     m_handler = handler;
@@ -79,6 +79,7 @@ void ActionsItem::deletePotentialDistanceTimer() {
 	m_potentialDistanceTimer->stop();
 }
 bool ActionsItem::checkPotentialDistance(ContextItemData *data, uint32_t maxDistAtNextSensor){
+
 	if(m_motorContext->getBeltCount() - data->m_startBeltCount > maxDistAtNextSensor){
 		LOG("ActionsItem::checkPotentialDistance: false")
 		return false;
@@ -93,7 +94,7 @@ void ActionsItem::addSample(ContextItemData *data, uint32_t val) {
 	data->m_heightSensorSamples.push_back(val);
 }
 bool ActionsItem::validateDistance(ContextItemData *data, uint32_t minDistAtNextSensor) {
-	if(m_motorContext->getBeltCount() - data->m_startBeltCount < minDistAtNextSensor){
+	if(m_motorContext->getBeltCount() - data->m_startBeltCount <= minDistAtNextSensor){
 		return false;
 	}else{
 		return true;
@@ -102,14 +103,21 @@ bool ActionsItem::validateDistance(ContextItemData *data, uint32_t minDistAtNext
 void ActionsItem::initItem(ContextItemData *data) {
 	data->m_startBeltCount = m_motorContext->getBeltCount();
 }
-void ActionsItem::unregisterFromAll() {
+void ActionsItem::unregisterFromAll(uint16_t itemID) {
+	LOG("[ActionsItem] unregisterFromAll ItemId: " << itemID)
+	unregisterAtMotor(itemID);
 	m_handler->unsubscribeAllContexts();
 }
 void ActionsItem::evalType(ContextItemData *data){
 	data->m_itemType = evalItemType(data->m_heightSensorSamples);
 }
 void ActionsItem::validatedType(ContextItemData *data){
+	if(g_isFesto1){
+		data->m_itemTypeValidated = data->m_itemType;
+		LOG("[AtcionsItem] validateType Type: " << data->m_itemTypeValidated);
+	} else {
 
+	}
 }
 void ActionsItem::setBeltCountInSensor(ContextItemData *data){
 	data->m_startBeltCountInSensor = m_motorContext->getBeltCount();
@@ -118,6 +126,7 @@ void ActionsItem::setInSensorTimer(ContextItemData *data){
 	int time = (data->m_startBeltCountInSensor+g_calibrationValues.itemLength) - m_motorContext->getBeltCount();
 	time = time * 12;
 	time = time / 10;
+	time = m_motorContext->beltCountToMSEstimate(time);
 	LOG("[ActionsItem] Time for inSensorTimer in ms: " << time);
 
 	if(time > 0){
@@ -138,3 +147,13 @@ bool ActionsItem::checkInSensorDistance(ContextItemData *data){
 		return true;
 	}
 }
+
+//void ActionsItem::printHeightValues(ContextItemData *data) {
+//	LOG("[ActionsItem] height values:")
+//	std::string samples = "";
+//	for(int sample : data->m_heightSensorSamples) {
+//		samples += std::to_string(sample) + ";";
+//	}
+//	LOG("Samples HS :\n" << samples)
+//	printf("\n");
+//}

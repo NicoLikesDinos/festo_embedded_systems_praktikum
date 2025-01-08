@@ -9,7 +9,8 @@
 #include "PseudoEndStateItem.h"
 
 void ExitingToSlide::entry() {
-    action->setPotentialDistanceTimer(data, g_calibrationValues.maxDistAtHs);
+	LOG("[ExitingToSlide]  entry()")
+    action->setPotentialDistanceTimer(data, g_calibrationValues.maxDistAtLb4);
 }
 void ExitingToSlide::exit() {
     action->deletePotentialDistanceTimer();
@@ -17,6 +18,7 @@ void ExitingToSlide::exit() {
 
 void ExitingToSlide::lightBarrier4(uint32_t val) {
     if(val == 1) {
+    	LOG("[ExitingToSlide]: LB4 val: 1   item registered entering lb4")
     	action->unregisterAtMD();
         action->unregisterAtLB4();
         action->unregisterAtMotor(data->m_itemId);
@@ -31,7 +33,7 @@ void ExitingToSlide::lightBarrier4(uint32_t val) {
 
 void ExitingToSlide::timerEvent(uint32_t val) {
     if(action->checkPotentialDistance(data, g_calibrationValues.maxDistAtLb4) == false) { //TODO: PotentialDistance not implemented yet
-        action->unregisterFromAll();
+        action->unregisterFromAll(data->m_itemId);
         ItemPayload itemPayload =  ItemPayload(data->m_itemId, data->m_itemType, data->m_height);
         ErrorPayload errorPayload;
         errorPayload.itemID = data->m_itemId;

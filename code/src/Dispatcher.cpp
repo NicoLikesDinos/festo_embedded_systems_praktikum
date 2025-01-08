@@ -132,7 +132,7 @@ void Dispatcher::dispatchRoutine() {
         if (EXTERNAL_EVENT_START < msg.code && msg.code < EXTERNAL_EVENT_END) {
         	continue;
         }
-
+        LOG("Event: " << (int)msg.code << " " << (int)msg.value.sival_int)
         dispatchEvent(msg.code, msg.value.sival_int);
 
 		//LOG("[Dispatcher] sent internal event " << (int)msg.code)

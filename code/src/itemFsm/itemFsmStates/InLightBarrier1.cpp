@@ -19,12 +19,11 @@ void InLightBarrier1::exit(){
 }
 void InLightBarrier1::lightBarrier1(uint32_t val) {
     if(val == 0) {
-        leavingState();
-
+        action->initItem(data);
         action->unregisterAtLB1();
         action->registerAtHS();
         action->send(NEW_ITEM);
-
+        leavingState();
         new(this) MovingToHS;
         enterByDefaultEntryPoint();
     }

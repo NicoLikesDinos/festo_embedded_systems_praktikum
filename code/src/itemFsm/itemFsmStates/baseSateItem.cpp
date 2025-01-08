@@ -13,6 +13,8 @@
 
 
 BaseStateItem::~BaseStateItem() {
+	action->unregisterFromAll(data->m_itemId);
+
 }
 
 

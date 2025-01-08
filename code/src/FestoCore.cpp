@@ -69,9 +69,6 @@ FestoCore::FestoCore() {
 	LOG("[FestoCore] sensorContextReferences created");
 	sleep(1);
 
-
-	m_machineFsmHandler = new MachineFsmHandler(*m_sensorContextReferences, m_motorContext);
-	LOG("[FestoCore] machineFsmHandler created");
 	//sleep(3);
 
 
@@ -96,6 +93,8 @@ FestoCore::FestoCore() {
 	}
 	//sleep(3);
 
+	m_machineFsmHandler = new MachineFsmHandler(*m_sensorContextReferences, m_motorContext);
+	LOG("[FestoCore] machineFsmHandler created");
 
 	m_connectionDeamonHandler = new ConnectionDaemonHandler();
 	LOG("[FestoCore] connectionDeamonHandler created");

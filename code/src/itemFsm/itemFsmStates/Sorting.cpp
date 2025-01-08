@@ -10,11 +10,14 @@
 #include "ExitingToSlide.h"
 
 void Sorting::entry() {
+	LOG("[Sorting] entry")
     ItemPayload itemPayload =  ItemPayload(data->m_itemId, data->m_itemType, data->m_height);
     action->send(SORTING_REQUEST, itemPayload);
 }
 
 void Sorting::sortingAnswer(uint32_t val) {
+	LOG("[Sorting] sortingAnswer val: " << val )
+
     if(val == 1) {
         action->registerAtLB3();
         leavingState();

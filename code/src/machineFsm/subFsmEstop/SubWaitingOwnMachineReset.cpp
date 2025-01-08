@@ -10,6 +10,10 @@
 #include "SubIntEstopInit.h"
 #include "SubExtEstopInit.h"
 
+void SubWaitingOwnMachineReset::entry(){
+	LOG("[ESTOP] [SubWaitingOwnMachineReset] entry")
+}
+
 TriggerProcessingState SubWaitingOwnMachineReset::resetShort(uint32_t val){
 	leavingState();
 	action->send(EXT_ESTOP_RESET);

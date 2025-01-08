@@ -10,6 +10,7 @@
 
 void WaitingForConnectionEstMachine::entry(){
 	action->lampsShowConnectionLost();
+	LOG("[MachineFSM]: entered ConnectionLost")
 }
 
 void WaitingForConnectionEstMachine::connectionEst(uint32_t val){

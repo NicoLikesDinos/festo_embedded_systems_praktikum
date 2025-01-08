@@ -32,7 +32,11 @@
 #define LOG_FILE_NAME "Height_Log_"
 
 HeightSensor::HeightSensor(MotorContext* motorContext)
-: m_height(0), m_beltHeightMeasurementCount(0), m_motorContext(motorContext), m_shouldSend(false), m_rawMode(false)
+: m_height(0),
+  m_beltHeightMeasurementCount(4),
+  m_motorContext(motorContext),
+  m_shouldSend(false),
+  m_rawMode(false)
 {
 	createLogFile();
 

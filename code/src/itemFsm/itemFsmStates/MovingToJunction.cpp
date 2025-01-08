@@ -13,7 +13,7 @@
 
 
 void MovingToJunction::entry() {
-    action->setPotentialDistanceTimer(data, g_calibrationValues.minDistAtLb2);
+    action->setPotentialDistanceTimer(data, g_calibrationValues.maxDistAtLb2);
     LOG("MovingToJunction::entry")
 }
 void MovingToJunction::exit() {
@@ -22,6 +22,7 @@ void MovingToJunction::exit() {
 }
 
 void MovingToJunction::lightBarrier2(uint32_t val) {
+	LOG("[MovingToJunction] lightBarrier2 val: " << val)
     if(val == 1) {
         if(action->validateDistance(data, g_calibrationValues.minDistAtLb2)) {
             leavingState();
@@ -29,7 +30,11 @@ void MovingToJunction::lightBarrier2(uint32_t val) {
             new(this) Sorting;
             enterByDefaultEntryPoint();
         } else {
-            action->send(ERROR_UNEXPECTED_EVENT, ErrorPayload::LB2);
+        	ErrorPayload payload;
+        	payload.itemID = g_invalidItemId;
+        	payload.position = ErrorPayload::LB2;
+    		action->send(ERROR_UNEXPECTED_EVENT, payload);
+
             leavingState();
             new(this) MovingToHS;
             enterByDefaultEntryPoint();
@@ -47,7 +52,7 @@ void MovingToJunction::metal(uint32_t val) {
             enterByDefaultEntryPoint();
         } else {
         	ErrorPayload payload;
-        	payload.itemID = data->m_itemId;
+        	payload.itemID = g_invalidItemId;
         	payload.position = ErrorPayload::HEIGHT_SENSOR;
             action->send(ERROR_UNEXPECTED_EVENT, payload);
         }
@@ -55,7 +60,9 @@ void MovingToJunction::metal(uint32_t val) {
 }
 void MovingToJunction::timerEvent(uint32_t val) {
     if(action->checkPotentialDistance(data, g_calibrationValues.maxDistAtLb2) == false) {
-        action->unregisterFromAll();
+    	LOG("Current BeltCount: " << data->m_motorContext->getBeltCount()-data->m_startBeltCount)
+    	LOG("maxDistAtLb2: " << g_calibrationValues.maxDistAtLb2)
+        action->unregisterFromAll(data->m_itemId);
         ItemPayload payload =  ItemPayload(data->m_itemId, data->m_itemType, data->m_height);
         ErrorPayload errorPayload;
         errorPayload.itemID = data->m_itemId;

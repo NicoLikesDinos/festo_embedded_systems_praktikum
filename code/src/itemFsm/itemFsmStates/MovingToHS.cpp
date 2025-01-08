@@ -12,7 +12,7 @@
 #define BELT_HEIGHT 6500
 
 void MovingToHS::entry() {
-    action->setPotentialDistanceTimer(data, g_calibrationValues.minDistAtHs);
+    action->setPotentialDistanceTimer(data, g_calibrationValues.maxDistAtHs);
     LOG("[MovingToHS]::entry")
 }
 void MovingToHS::exit() {
@@ -33,7 +33,7 @@ void MovingToHS::heightSensorSample(uint32_t val) {
         } else {
         	LOG("MovingToHS::heightSensorSample Sample > beltHeight-300")
         	ErrorPayload payload;
-        	payload.itemID = data->m_itemId;
+        	payload.itemID = g_invalidItemId;
         	payload.position = ErrorPayload::HEIGHT_SENSOR;
             action->send(ERROR_UNEXPECTED_EVENT, payload);
             leavingState();
@@ -45,10 +45,10 @@ void MovingToHS::heightSensorSample(uint32_t val) {
 void MovingToHS::timerEvent(uint32_t val) {
 	LOG("[MovingToHS::timerEvent]")
     if(action->checkPotentialDistance(data, g_calibrationValues.maxDistAtHs) == false) { //TODO: PotentialDistance not implemented yet
-        action->unregisterFromAll();
+        action->unregisterFromAll(data->m_itemId);
     	ErrorPayload payload;
         payload.itemID = data->m_itemId;
-        payload.position = ErrorPayload::HEIGHT_SENSOR;
+        payload.position = ErrorPayload::UNKNOWN;
         action->send(ERROR_ITEM_LOST, payload);
         ItemPayload itemPayload =  ItemPayload(data->m_itemId, data->m_itemType, data->m_height);
         action->send(LEAVING_MSG, itemPayload);

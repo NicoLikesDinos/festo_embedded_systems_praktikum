@@ -52,12 +52,12 @@ void ActionsCalibration::calculateBeltCalibration(){
 			uint32_t beltCountFast = m_data->festo1FastStraight.lb3Detected - m_data->festo1FastStraight.lb1Free;
 			uint32_t beltCountSlow = m_data->festo1SlowStraight.lb3Detected - m_data->festo1SlowStraight.lb1Free;
 			LOG("[ActionsCalibration] beltCountFast" << beltCountFast)
-			g_calibrationValues.factor = (INITIAL_FACTOR_BELTCOUNT * beltCountSlow) / beltCountFast;
+			g_calibrationValues.factor = (INITIAL_FACTOR_BELTCOUNT * beltCountSlow * 1.0) / beltCountFast;
 		}else{
 			uint32_t beltCountFast = m_data->festo2FastStraight.lb3Detected - m_data->festo2FastStraight.lb1Free;
 			uint32_t beltCountSlow = m_data->festo2SlowStraight.lb3Detected - m_data->festo2SlowStraight.lb1Free;
 			LOG("[ActionsCalibration] beltCountFast: " << beltCountFast << "  lb3Free: " << m_data->festo2FastStraight.lb3Detected << "  lb1Free: " << m_data->festo2FastStraight.lb1Free)
-			g_calibrationValues.factor = (INITIAL_FACTOR_BELTCOUNT * beltCountSlow) / beltCountFast;
+			g_calibrationValues.factor = (INITIAL_FACTOR_BELTCOUNT * beltCountSlow * 1.0) / beltCountFast;
 		}
 	}
 
@@ -77,13 +77,13 @@ void ActionsCalibration::calculateBeltCalibration(){
 		g_calibrationValues.maxDistLeaveLb1 = 0;
 	}else{
 		uint32_t slow = (m_data->festo2SlowStraight.lb1Detected - m_data->festo2SlowStraight.lb3F1Detected);
-		uint32_t fast = ((m_data->festo2FastStraight.lb1Detected - m_data->festo2FastStraight.lb3F1Detected) * g_calibrationValues.factor);
+		uint32_t fast = static_cast<int>(((m_data->festo2FastStraight.lb1Detected - m_data->festo2FastStraight.lb3F1Detected) * g_calibrationValues.factor));
 
 		g_calibrationValues.maxDistAtLb1 = (slow <= fast) ? fast : slow;
 		g_calibrationValues.minDistAtLb1 = (slow <= fast) ? slow : fast;
 
 		slow = (m_data->festo2SlowStraight.lb1Free - m_data->festo2SlowStraight.lb3F1Detected);
-		fast = ((m_data->festo2FastStraight.lb1Free - m_data->festo2FastStraight.lb3F1Detected) * g_calibrationValues.factor);
+		fast = static_cast<int>(((m_data->festo2FastStraight.lb1Free - m_data->festo2FastStraight.lb3F1Detected) * g_calibrationValues.factor));
 
 		g_calibrationValues.maxDistLeaveLb1 = (slow <= fast) ? fast : slow;
 		g_calibrationValues.minDistLeaveLb1 = (slow <= fast) ? slow : fast;
@@ -92,9 +92,9 @@ void ActionsCalibration::calculateBeltCalibration(){
 	//differenceRail
 	if(g_isFesto1){
 		uint32_t slowStraight = (m_data->festo1SlowStraight.lb2Detected - m_data->festo1SlowStraight.lb1Free);
-		uint32_t fastStraight = ((m_data->festo1FastStraight.lb2Detected - m_data->festo1FastStraight.lb1Free) * g_calibrationValues.factor);
+		uint32_t fastStraight = static_cast<int>(((m_data->festo1FastStraight.lb2Detected - m_data->festo1FastStraight.lb1Free) * g_calibrationValues.factor));
 		uint32_t slowSorting = (m_data->sortingSlow.lb2Detected - m_data->sortingSlow.lb1Free);
-		uint32_t fastSorting = ((m_data->sortingFast.lb2Detected - m_data->sortingFast.lb1Free) * g_calibrationValues.factor);
+		uint32_t fastSorting = static_cast<int>(((m_data->sortingFast.lb2Detected - m_data->sortingFast.lb1Free) * g_calibrationValues.factor));
 
 		uint32_t straight = (slowStraight <= fastStraight) ? slowStraight : fastStraight;
 		uint32_t sorting = (slowSorting <= fastSorting) ? fastSorting : slowSorting;
@@ -102,9 +102,9 @@ void ActionsCalibration::calculateBeltCalibration(){
 		g_calibrationValues.differenceRail = sorting - straight;
 	}else{
 		uint32_t slowStraight = (m_data->festo2SlowStraight.lb2Detected - m_data->festo2SlowStraight.lb1Free);
-		uint32_t fastStraight = ((m_data->festo2FastStraight.lb2Detected - m_data->festo2FastStraight.lb1Free) * g_calibrationValues.factor);
+		uint32_t fastStraight = static_cast<int>(((m_data->festo2FastStraight.lb2Detected - m_data->festo2FastStraight.lb1Free) * g_calibrationValues.factor));
 		uint32_t slowSorting = (m_data->sortingSlow.lb2Detected - m_data->sortingSlow.lb1Free);
-		uint32_t fastSorting = ((m_data->sortingFast.lb2Detected - m_data->sortingFast.lb1Free) * g_calibrationValues.factor);
+		uint32_t fastSorting = static_cast<int>(((m_data->sortingFast.lb2Detected - m_data->sortingFast.lb1Free) * g_calibrationValues.factor));
 
 		uint32_t straight = (slowStraight <= fastStraight) ? slowStraight : fastStraight;
 		uint32_t sorting = (slowSorting <= fastSorting) ? fastSorting : slowSorting;
@@ -121,28 +121,28 @@ void ActionsCalibration::calculateBeltCalibration(){
 
 		if(g_isFesto1){
 			slowStraight = (m_data->festo1SlowStraight.hsDetected - m_data->festo1SlowStraight.lb1Free);
-			fastStraight = ((m_data->festo1FastStraight.hsDetected - m_data->festo1FastStraight.lb1Free) * g_calibrationValues.factor);
+			fastStraight = static_cast<int>(((m_data->festo1FastStraight.hsDetected - m_data->festo1FastStraight.lb1Free) * g_calibrationValues.factor));
 			slowSorting = (m_data->sortingSlow.hsDetected - m_data->sortingSlow.lb1Free);
 			fastSorting = ((m_data->sortingFast.hsDetected - m_data->sortingFast.lb1Free) * g_calibrationValues.factor);
 		}else{
 			slowStraight = (m_data->festo2SlowStraight.hsDetected - m_data->festo2SlowStraight.lb1Free);
-			fastStraight = ((m_data->festo2FastStraight.hsDetected - m_data->festo2FastStraight.lb1Free) * g_calibrationValues.factor);
+			fastStraight = static_cast<int>(((m_data->festo2FastStraight.hsDetected - m_data->festo2FastStraight.lb1Free) * g_calibrationValues.factor));
 			slowSorting = (m_data->sortingSlow.hsDetected - m_data->sortingSlow.lb1Free);
-			fastSorting = ((m_data->sortingFast.hsDetected - m_data->sortingFast.lb1Free) * g_calibrationValues.factor);
+			fastSorting = static_cast<int>(((m_data->sortingFast.hsDetected - m_data->sortingFast.lb1Free) * g_calibrationValues.factor));
 		}
 		g_calibrationValues.minDistAtHs = (slowStraight <= fastStraight) ? slowStraight : fastStraight;
 		g_calibrationValues.maxDistAtHs = (slowSorting <= fastSorting) ? fastSorting : slowSorting;
 
 		if(g_isFesto1){
 			slowStraight = (m_data->festo1SlowStraight.hsFree - m_data->festo1SlowStraight.lb1Free);
-			fastStraight = ((m_data->festo1FastStraight.hsFree - m_data->festo1FastStraight.lb1Free) * g_calibrationValues.factor);
+			fastStraight = static_cast<int>(((m_data->festo1FastStraight.hsFree - m_data->festo1FastStraight.lb1Free) * g_calibrationValues.factor));
 			slowSorting = (m_data->sortingSlow.hsDetected - m_data->sortingSlow.lb1Free);
-			fastSorting = ((m_data->sortingFast.hsDetected - m_data->sortingFast.lb1Free) * g_calibrationValues.factor);
+			fastSorting = static_cast<int>(((m_data->sortingFast.hsDetected - m_data->sortingFast.lb1Free) * g_calibrationValues.factor));
 		}else{
 			slowStraight = (m_data->festo2SlowStraight.hsFree - m_data->festo2SlowStraight.lb1Free);
-			fastStraight = ((m_data->festo2FastStraight.hsFree - m_data->festo2FastStraight.lb1Free) * g_calibrationValues.factor);
+			fastStraight = static_cast<int>(((m_data->festo2FastStraight.hsFree - m_data->festo2FastStraight.lb1Free) * g_calibrationValues.factor));
 			slowSorting = (m_data->sortingSlow.hsDetected - m_data->sortingSlow.lb1Free);
-			fastSorting = ((m_data->sortingFast.hsDetected - m_data->sortingFast.lb1Free) * g_calibrationValues.factor);
+			fastSorting = static_cast<int>(((m_data->sortingFast.hsDetected - m_data->sortingFast.lb1Free) * g_calibrationValues.factor));
 		}
 		g_calibrationValues.minDistLeaveHs = (slowStraight <= fastStraight) ? slowStraight : fastStraight;
 		g_calibrationValues.maxDistLeaveHs = (slowSorting <= fastSorting) ? fastSorting : slowSorting;
@@ -158,28 +158,28 @@ void ActionsCalibration::calculateBeltCalibration(){
 
 		if(g_isFesto1){
 			slowStraight = (m_data->festo1SlowStraight.MetalDetected - m_data->festo1SlowStraight.lb1Free);
-			fastStraight = ((m_data->festo1FastStraight.MetalDetected - m_data->festo1FastStraight.lb1Free) * g_calibrationValues.factor);
+			fastStraight = static_cast<int>(((m_data->festo1FastStraight.MetalDetected - m_data->festo1FastStraight.lb1Free) * g_calibrationValues.factor));
 			slowSorting = (m_data->sortingSlow.MetalDetected - m_data->sortingSlow.lb1Free);
-			fastSorting = ((m_data->sortingFast.MetalDetected - m_data->sortingFast.lb1Free) * g_calibrationValues.factor);
+			fastSorting = static_cast<int>(((m_data->sortingFast.MetalDetected - m_data->sortingFast.lb1Free) * g_calibrationValues.factor));
 		}else{
 			slowStraight = (m_data->festo2SlowStraight.MetalDetected - m_data->festo2SlowStraight.lb1Free);
-			fastStraight = ((m_data->festo2FastStraight.MetalDetected - m_data->festo2FastStraight.lb1Free) * g_calibrationValues.factor);
+			fastStraight = static_cast<int>(((m_data->festo2FastStraight.MetalDetected - m_data->festo2FastStraight.lb1Free) * g_calibrationValues.factor));
 			slowSorting = (m_data->sortingSlow.MetalDetected - m_data->sortingSlow.lb1Free);
-			fastSorting = ((m_data->sortingFast.MetalDetected - m_data->sortingFast.lb1Free) * g_calibrationValues.factor);
+			fastSorting = static_cast<int>(((m_data->sortingFast.MetalDetected - m_data->sortingFast.lb1Free) * g_calibrationValues.factor));
 		}
 		g_calibrationValues.minDistAtMetal = (slowStraight <= fastStraight) ? slowStraight : fastStraight;
 		g_calibrationValues.maxDistAtMetal = (slowSorting <= fastSorting) ? fastSorting : slowSorting;
 
 		if(g_isFesto1){
 			slowStraight = (m_data->festo1SlowStraight.MetalFree - m_data->festo1SlowStraight.lb1Free);
-			fastStraight = ((m_data->festo1FastStraight.MetalFree - m_data->festo1FastStraight.lb1Free) * g_calibrationValues.factor);
+			fastStraight = static_cast<int>(((m_data->festo1FastStraight.MetalFree - m_data->festo1FastStraight.lb1Free) * g_calibrationValues.factor));
 			slowSorting = (m_data->sortingSlow.MetalFree - m_data->sortingSlow.lb1Free);
-			fastSorting = ((m_data->sortingFast.MetalFree - m_data->sortingFast.lb1Free) * g_calibrationValues.factor);
+			fastSorting = static_cast<int>(((m_data->sortingFast.MetalFree - m_data->sortingFast.lb1Free) * g_calibrationValues.factor));
 		}else{
 			slowStraight = (m_data->festo2SlowStraight.MetalFree - m_data->festo2SlowStraight.lb1Free);
-			fastStraight = ((m_data->festo2FastStraight.MetalFree - m_data->festo2FastStraight.lb1Free) * g_calibrationValues.factor);
+			fastStraight = static_cast<int>(((m_data->festo2FastStraight.MetalFree - m_data->festo2FastStraight.lb1Free) * g_calibrationValues.factor));
 			slowSorting = (m_data->sortingSlow.MetalFree - m_data->sortingSlow.lb1Free);
-			fastSorting = ((m_data->sortingFast.MetalFree - m_data->sortingFast.lb1Free) * g_calibrationValues.factor);
+			fastSorting = static_cast<int>(((m_data->sortingFast.MetalFree - m_data->sortingFast.lb1Free) * g_calibrationValues.factor));
 		}
 		g_calibrationValues.minDistLeaveMetal = (slowStraight <= fastStraight) ? slowStraight : fastStraight;
 		g_calibrationValues.maxDistLeaveMetal = (slowSorting <= fastSorting) ? fastSorting : slowSorting;
@@ -194,28 +194,28 @@ void ActionsCalibration::calculateBeltCalibration(){
 
 		if(g_isFesto1){
 			slowStraight = (m_data->festo1SlowStraight.lb2Detected - m_data->festo1SlowStraight.lb1Free);
-			fastStraight = ((m_data->festo1FastStraight.lb2Detected - m_data->festo1FastStraight.lb1Free) * g_calibrationValues.factor);
+			fastStraight = static_cast<int>(((m_data->festo1FastStraight.lb2Detected - m_data->festo1FastStraight.lb1Free) * g_calibrationValues.factor));
 			slowSorting = (m_data->sortingSlow.lb2Detected - m_data->sortingSlow.lb1Free);
-			fastSorting = ((m_data->sortingFast.lb2Detected - m_data->sortingFast.lb1Free) * g_calibrationValues.factor);
+			fastSorting = static_cast<int>(((m_data->sortingFast.lb2Detected - m_data->sortingFast.lb1Free) * g_calibrationValues.factor));
 		}else{
 			slowStraight = (m_data->festo2SlowStraight.lb2Detected - m_data->festo2SlowStraight.lb1Free);
-			fastStraight = ((m_data->festo2FastStraight.lb2Detected - m_data->festo2FastStraight.lb1Free) * g_calibrationValues.factor);
+			fastStraight = static_cast<int>(((m_data->festo2FastStraight.lb2Detected - m_data->festo2FastStraight.lb1Free) * g_calibrationValues.factor));
 			slowSorting = (m_data->sortingSlow.lb2Detected - m_data->sortingSlow.lb1Free);
-			fastSorting = ((m_data->sortingFast.lb2Detected - m_data->sortingFast.lb1Free) * g_calibrationValues.factor);
+			fastSorting = static_cast<int>(((m_data->sortingFast.lb2Detected - m_data->sortingFast.lb1Free) * g_calibrationValues.factor));
 		}
 		g_calibrationValues.minDistAtLb2 = (slowStraight <= fastStraight) ? slowStraight : fastStraight;
 		g_calibrationValues.maxDistAtLb2 = (slowSorting <= fastSorting) ? fastSorting : slowSorting;
 
 		if(g_isFesto1){
 			slowStraight = (m_data->festo1SlowStraight.lb2Free - m_data->festo1SlowStraight.lb1Free);
-			fastStraight = ((m_data->festo1FastStraight.lb2Free - m_data->festo1FastStraight.lb1Free) * g_calibrationValues.factor);
+			fastStraight = static_cast<int>(((m_data->festo1FastStraight.lb2Free - m_data->festo1FastStraight.lb1Free) * g_calibrationValues.factor));
 			slowSorting = (m_data->sortingSlow.lb2Free - m_data->sortingSlow.lb1Free);
-			fastSorting = ((m_data->sortingFast.lb2Free - m_data->sortingFast.lb1Free) * g_calibrationValues.factor);
+			fastSorting = static_cast<int>(((m_data->sortingFast.lb2Free - m_data->sortingFast.lb1Free) * g_calibrationValues.factor));
 		}else{
 			slowStraight = (m_data->festo2SlowStraight.lb2Free - m_data->festo2SlowStraight.lb1Free);
-			fastStraight = ((m_data->festo2FastStraight.lb2Free - m_data->festo2FastStraight.lb1Free) * g_calibrationValues.factor);
+			fastStraight = static_cast<int>(((m_data->festo2FastStraight.lb2Free - m_data->festo2FastStraight.lb1Free) * g_calibrationValues.factor));
 			slowSorting = (m_data->sortingSlow.lb2Free - m_data->sortingSlow.lb1Free);
-			fastSorting = ((m_data->sortingFast.lb2Free - m_data->sortingFast.lb1Free) * g_calibrationValues.factor);
+			fastSorting = static_cast<int>(((m_data->sortingFast.lb2Free - m_data->sortingFast.lb1Free) * g_calibrationValues.factor));
 		}
 		g_calibrationValues.minDistLeaveLb2 = (slowStraight <= fastStraight) ? slowStraight : fastStraight;
 		g_calibrationValues.maxDistLeaveLb2 = (slowSorting <= fastSorting) ? fastSorting : slowSorting;
@@ -228,10 +228,10 @@ void ActionsCalibration::calculateBeltCalibration(){
 
 		if(g_isFesto1){
 			slowStraight = (m_data->festo1SlowStraight.lb3Detected - m_data->festo1SlowStraight.lb1Free);
-			fastStraight = ((m_data->festo1FastStraight.lb3Detected - m_data->festo1FastStraight.lb1Free) * g_calibrationValues.factor);
+			fastStraight = static_cast<int>(((m_data->festo1FastStraight.lb3Detected - m_data->festo1FastStraight.lb1Free) * g_calibrationValues.factor));
 		}else{
 			slowStraight = (m_data->festo2SlowStraight.lb3Detected - m_data->festo2SlowStraight.lb1Free);
-			fastStraight = ((m_data->festo2FastStraight.lb3Detected - m_data->festo2FastStraight.lb1Free) * g_calibrationValues.factor);
+			fastStraight = static_cast<int>(((m_data->festo2FastStraight.lb3Detected - m_data->festo2FastStraight.lb1Free) * g_calibrationValues.factor));
 		}
 		g_calibrationValues.minDistAtLb3 = (slowStraight <= fastStraight) ? slowStraight : fastStraight;
 		g_calibrationValues.maxDistAtLb3 = (slowStraight <= fastStraight) ? fastStraight : slowStraight;
@@ -239,10 +239,10 @@ void ActionsCalibration::calculateBeltCalibration(){
 
 		if(g_isFesto1){
 			slowStraight = (m_data->festo1SlowStraight.lb3Free - m_data->festo1SlowStraight.lb1Free);
-			fastStraight = ((m_data->festo1FastStraight.lb3Free - m_data->festo1FastStraight.lb1Free) * g_calibrationValues.factor);
+			fastStraight = static_cast<int>(((m_data->festo1FastStraight.lb3Free - m_data->festo1FastStraight.lb1Free) * g_calibrationValues.factor));
 		}else{
 			slowStraight = ((m_data->festo2SlowStraight.lb3Detected + g_calibrationValues.itemLength) - m_data->festo2SlowStraight.lb1Free);
-			fastStraight = (((m_data->festo2FastStraight.lb3Detected + g_calibrationValues.itemLength) - m_data->festo2FastStraight.lb1Free) * g_calibrationValues.factor);
+			fastStraight = static_cast<int>((((m_data->festo2FastStraight.lb3Detected + g_calibrationValues.itemLength) - m_data->festo2FastStraight.lb1Free) * g_calibrationValues.factor));
 		}
 		g_calibrationValues.minDistLeaveLb3 = (slowStraight <= fastStraight) ? slowStraight : fastStraight;
 		g_calibrationValues.maxDistLeaveLb3 = (slowStraight <= fastStraight) ? fastStraight : slowStraight;
@@ -255,7 +255,7 @@ void ActionsCalibration::calculateBeltCalibration(){
 		uint32_t fastSorting;
 
 		slowSorting = (m_data->sortingSlow.lb4Detected - m_data->sortingSlow.lb1Free);
-		fastSorting = ((m_data->sortingFast.lb4Detected - m_data->sortingFast.lb1Free) * g_calibrationValues.factor);
+		fastSorting = static_cast<int>(((m_data->sortingFast.lb4Detected - m_data->sortingFast.lb1Free) * g_calibrationValues.factor));
 
 		g_calibrationValues.minDistAtLb4 = (slowSorting <= fastSorting) ? slowSorting : fastSorting;
 		g_calibrationValues.minDistAtLb4 -= g_calibrationValues.differenceRail;
@@ -264,12 +264,25 @@ void ActionsCalibration::calculateBeltCalibration(){
 
 
 		slowSorting = (m_data->sortingSlow.lb4Free - m_data->sortingSlow.lb1Free);
-		fastSorting = ((m_data->sortingFast.lb4Free - m_data->sortingFast.lb1Free) * g_calibrationValues.factor);
+		fastSorting = static_cast<int>(((m_data->sortingFast.lb4Free - m_data->sortingFast.lb1Free) * g_calibrationValues.factor));
 
 		g_calibrationValues.minDistLeaveLb4 = (slowSorting <= fastSorting) ? slowSorting : fastSorting;
 		g_calibrationValues.minDistLeaveLb4 -= g_calibrationValues.differenceRail;
 		g_calibrationValues.maxDistLeaveLb4 = (slowSorting <= fastSorting) ? fastSorting : slowSorting;
 
+	}
+
+	//minBeltcount for new Item:
+	{
+		uint32_t slowSorting;
+		uint32_t fastSorting;
+		uint32_t greater;
+
+		slowSorting = (m_data->sortingSlow.lb4Detected - m_data->sortingSlow.lb2Detected);
+		fastSorting = static_cast<int>(((m_data->sortingFast.lb4Detected - m_data->sortingFast.lb2Detected) * g_calibrationValues.factor));
+		greater = (slowSorting <= fastSorting) ? fastSorting : slowSorting;
+
+		g_calibrationValues.minBeltCountF1NextItem = (greater <= g_calibrationValues.differenceRail) ? g_calibrationValues.differenceRail : greater;
 	}
 }
 
@@ -337,7 +350,8 @@ void ActionsCalibration::calibrateHeightSensorBelt(){
 
 void ActionsCalibration::calibrateHeightSensorItem(){
 	g_calibrationValues.itemHeight = m_data->m_heightFlat;
-	LOG("[ActionsCalibration] calibrateHeightSensorBelt belt: " << g_calibrationValues.beltHeight << "  item: " << g_calibrationValues.itemHeight)
+	g_calibrationValues.digitPerMillimeter = (g_calibrationValues.beltHeight-g_calibrationValues.itemHeight)/21;
+	LOG("[ActionsCalibration] calibrateHeightSensorBelt belt: " << g_calibrationValues.beltHeight << "  item: " << g_calibrationValues.itemHeight << "digit/mm: "<< g_calibrationValues.digitPerMillimeter)
 }
 
 

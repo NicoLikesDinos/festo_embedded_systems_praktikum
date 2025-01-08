@@ -12,13 +12,14 @@
 
 #include <iostream>
 #include <chrono>
+#include <cmath>
 
 #define TICK_INTERVAL_MS 10
 #define TICK_PER_SEC 1000 / TICK_INTERVAL
 
 //#define OWN_REQUEST 0xAFFE //for E-STOP / Connection Lost
 
-MotorContext::MotorContext() : m_speed(BeltSpeedMessage::STOP), m_speedFast(0), m_speedSlow(0), m_distance(0), m_running(true) {
+MotorContext::MotorContext() : m_speed(BeltSpeedMessage::STOP), m_speedFastInt(0), m_speedSlow(0), m_distance(0), m_fractionDistance(0.0), m_running(true) {
 	m_motorHandlingThread = std::thread(&MotorContext::motorHandlingRoutine, this);
 	m_motorTickThread = std::thread(&MotorContext::motorTickRoutine, this);
 }
@@ -32,11 +33,12 @@ MotorContext::~MotorContext() {
 }
 
 uint32_t MotorContext::beltCountToMSEstimate(uint32_t beltCount) {
-	return beltCount * getCurrentSpeed() * TICK_INTERVAL_MS;
+	return (int)(beltCount * getCurrentSpeed() * TICK_INTERVAL_MS);
 }
 
-void MotorContext::setSpeedFast(uint32_t speedFast) {
-	m_speedFast = speedFast;
+void MotorContext::setSpeedFast(float speedFast) {
+	m_speedFastInt = static_cast<int>(speedFast);
+	m_speedFastFraction = fmod(speedFast, 1.0);
 }
 
 void MotorContext::setSpeedSlow(uint32_t speedSlow) {
@@ -48,12 +50,12 @@ uint32_t MotorContext::getBeltCount(){
 }
 
 uint32_t MotorContext::getSpeedFast() {
-	return m_speedFast;
+	return m_speedFastInt;
 }
 
-uint32_t MotorContext::getCurrentSpeed() {
+float MotorContext::getCurrentSpeed() {
 	if (m_speed == BeltSpeedMessage::FAST) {
-		return m_speedFast;
+		return m_speedFastFraction + m_speedFastInt;
 	}
 
 	if (m_speed == BeltSpeedMessage::SLOW) {
@@ -86,17 +88,19 @@ void MotorContext::registerItem(const BeltSpeedMessage& message) {
 }
 
 void MotorContext::setMotorSpeed() {
-    LOG("[MotorContext]::setMotorSpeed")
+
 
 	if (!m_requests[BeltSpeedMessage::STOP].empty()) {
 		m_speed = BeltSpeedMessage::STOP;
 		g_actors->driveStop();
 		sendEvent(MOTOR_SPEED_CHANGE, BeltSpeedMessage::STOP);
+		LOG("[MotorContext]::setMotorSpeed STOP")
 	}
 	else if (!m_requests[BeltSpeedMessage::SLOW].empty()) {
 		m_speed = BeltSpeedMessage::SLOW;
 		g_actors->driveForwardSlow();
 		sendEvent(MOTOR_SPEED_CHANGE, BeltSpeedMessage::SLOW);
+		LOG("[MotorContext]::setMotorSpeed SLOW")
 	}
 	else if (!m_requests[BeltSpeedMessage::FAST].empty()) {
 
@@ -104,11 +108,13 @@ void MotorContext::setMotorSpeed() {
 		m_speed = BeltSpeedMessage::FAST;
 		g_actors->driveForward();
 		sendEvent(MOTOR_SPEED_CHANGE, BeltSpeedMessage::FAST);
+		LOG("[MotorContext]::setMotorSpeed FAST")
 	}
 	else {
 		m_speed = BeltSpeedMessage::STOP;
 		g_actors->driveStop();
 		sendEvent(MOTOR_SPEED_CHANGE, BeltSpeedMessage::STOP);
+		LOG("[MotorContext]::setMotorSpeed STOP")
 	}
 }
 
@@ -119,6 +125,9 @@ void MotorContext::motorHandlingRoutine() {
 	subscribe(CONNECTION_LOST);
 	subscribe(RESET_MACHINE);
 	subscribe(E_STOP_CLR);
+	subscribe(PAUSE);
+	subscribe(RUNNING);
+	subscribe(CALIBRATION);
 
 	// subscribe to all errors
 	for(int i = ERROR_EVENT_START + 1; i < ERROR_EVENT_END; i++) {
@@ -134,6 +143,19 @@ void MotorContext::motorHandlingRoutine() {
 
 		if (event.type == E_STOP || event.type == EXT_ESTOP || event.type == CONNECTION_LOST){
 			estopConLost();
+			continue;
+		}
+
+		if(event.type == PAUSE){
+			BeltSpeedMessage speedMessage = { g_motorContextId, BeltSpeedMessage::STOP };
+			registerItem(speedMessage);
+			setMotorSpeed();
+			continue;
+		}
+
+		if(event.type == RUNNING){
+			unregisterItem(g_motorContextId);
+			setMotorSpeed();
 			continue;
 		}
 
@@ -157,7 +179,7 @@ void MotorContext::motorHandlingRoutine() {
 
 		if (event.type == REQUEST_BELT_SPEED) {
 			BeltSpeedMessage* message = (BeltSpeedMessage*)&event.value;
-			LOG("[MotorContext] got speed Request: " << message->speed)
+			LOG("[MotorContext] got speed Request: " << message->speed << " from: " << message->itemId)
 			if (message->speed == BeltSpeedMessage::UNREGISTER) {
 				unregisterItem(message->itemId);
 			}
@@ -165,6 +187,18 @@ void MotorContext::motorHandlingRoutine() {
 				registerItem(*message);
 			}
 			setMotorSpeed();
+		}
+
+		if(event.type == CALIBRATION){
+			if(event.value == 1){
+				unregisterItem(g_motorContextId);
+				setMotorSpeed();
+				continue;
+			}else{
+				BeltSpeedMessage speedMessage = { g_motorContextId, BeltSpeedMessage::STOP };
+				registerItem(speedMessage);
+				setMotorSpeed();
+			}
 		}
 	}
 }
@@ -176,9 +210,11 @@ void MotorContext::motorTickRoutine() {
 		auto stopTime = std::chrono::system_clock::now();
 		auto periode = std::chrono::duration_cast<std::chrono::milliseconds>(stopTime - startTime).count();
 		startTime = stopTime;
+		increaseBeltcount();
+		/*
 		switch (m_speed) {
 		case BeltSpeedMessage::SLOW:
-			m_distance += m_speedSlow; //* periode;
+			m_distance += m_speedSlow; // * periode;
 			//LOG("MotorContext::motorTickRoutine distance: " << m_distance)
 
 			break;
@@ -189,6 +225,7 @@ void MotorContext::motorTickRoutine() {
 		default:
 			break;
 		}
+		*/
 	}
 }
 
@@ -200,4 +237,25 @@ void MotorContext::estopConLost(){
 	m_requests[BeltSpeedMessage::SLOW].clear();
 	m_requests[BeltSpeedMessage::STOP].clear();
 	m_requests[BeltSpeedMessage::STOP].push_back(g_motorContextId);
+}
+
+void MotorContext::increaseBeltcount(){
+	switch (m_speed) {
+	case BeltSpeedMessage::SLOW:
+		m_distance += m_speedSlow; //* periode;
+		break;
+	case BeltSpeedMessage::FAST:
+		//increase Beltcout just by int values and keep internal the fractions
+		{
+			m_distance += m_speedFastInt;// * periode;
+			m_fractionDistance += m_speedFastFraction;
+			if(m_fractionDistance >= 1.0){
+				m_distance += 1;
+				m_fractionDistance -= 1;
+			}
+		}
+		break;
+	default:
+		break;
+	}
 }
