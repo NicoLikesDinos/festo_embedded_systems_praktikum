@@ -49,7 +49,7 @@ public:
     virtual void deletePotentialDistanceTimer();
     virtual bool checkPotentialDistance(ContextItemData *data, uint32_t maxDistAtNextSensor);
     virtual void enterMetalValue(ContextItemData *data);
-    virtual void unregisterFromAll();
+    virtual void unregisterFromAll(uint16_t itemID);
     virtual void addSample(ContextItemData *data, uint32_t);
     virtual void evalType(ContextItemData *data);
     virtual void validatedType(ContextItemData *data);

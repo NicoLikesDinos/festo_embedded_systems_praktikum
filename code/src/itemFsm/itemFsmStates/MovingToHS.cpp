@@ -45,7 +45,7 @@ void MovingToHS::heightSensorSample(uint32_t val) {
 void MovingToHS::timerEvent(uint32_t val) {
 	LOG("[MovingToHS::timerEvent]")
     if(action->checkPotentialDistance(data, g_calibrationValues.maxDistAtHs) == false) { //TODO: PotentialDistance not implemented yet
-        action->unregisterFromAll();
+        action->unregisterFromAll(data->m_itemId);
     	ErrorPayload payload;
         payload.itemID = data->m_itemId;
         payload.position = ErrorPayload::HEIGHT_SENSOR;

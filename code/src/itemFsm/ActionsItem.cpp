@@ -102,7 +102,8 @@ bool ActionsItem::validateDistance(ContextItemData *data, uint32_t minDistAtNext
 void ActionsItem::initItem(ContextItemData *data) {
 	data->m_startBeltCount = m_motorContext->getBeltCount();
 }
-void ActionsItem::unregisterFromAll() {
+void ActionsItem::unregisterFromAll(uint16_t itemID) {
+	unregisterAtMotor(itemID);
 	m_handler->unsubscribeAllContexts();
 }
 void ActionsItem::evalType(ContextItemData *data){

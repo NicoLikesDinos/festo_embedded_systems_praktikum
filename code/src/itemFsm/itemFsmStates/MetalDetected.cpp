@@ -37,7 +37,7 @@ void MetalDetected::lightBarrier2(uint32_t val) {
 
 void MetalDetected::timerEvent(uint32_t val) {
     if(action->checkPotentialDistance(data, g_calibrationValues.maxDistAtLb2) == false) { //TODO: PotentialDistance not implemented yet
-        action->unregisterFromAll();
+        action->unregisterFromAll(data->m_itemId);
         action->send(ERROR_ITEM_LOST);
         action->send(LEAVING_MSG);
         leavingState();

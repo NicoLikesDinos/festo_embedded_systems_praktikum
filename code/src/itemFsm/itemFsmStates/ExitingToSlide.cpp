@@ -33,7 +33,7 @@ void ExitingToSlide::lightBarrier4(uint32_t val) {
 
 void ExitingToSlide::timerEvent(uint32_t val) {
     if(action->checkPotentialDistance(data, g_calibrationValues.maxDistAtLb4) == false) { //TODO: PotentialDistance not implemented yet
-        action->unregisterFromAll();
+        action->unregisterFromAll(data->m_itemId);
         ItemPayload itemPayload =  ItemPayload(data->m_itemId, data->m_itemType, data->m_height);
         ErrorPayload errorPayload;
         errorPayload.itemID = data->m_itemId;
