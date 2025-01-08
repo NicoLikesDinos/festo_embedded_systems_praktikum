@@ -138,6 +138,7 @@ static void fill(std::vector<int>& data, int value, int start, int end) {
 static std::vector<Section> findSections(std::vector<int>& data, int sectionHeightThreashold, int minSectionLenght) {
 	std::vector<Section> sections;
 
+	LOG("data.size()" << data.size())
 	int startIndex = 0;
 	int i = 0;
 	for (; i < (int)data.size(); i++) {
@@ -150,9 +151,10 @@ static std::vector<Section> findSections(std::vector<int>& data, int sectionHeig
 			}
 			startIndex = i;
 		}
+		LOG("find sections loop")
 	}
 
-	printf("hi\n");
+	LOG("Find section done")
 	int sectionLength = i - startIndex;
 	if (sectionLength >= minSectionLenght) {
 		sections.push_back({startIndex, sectionLength, mean(data, startIndex, i - 1)});
@@ -222,6 +224,8 @@ static ItemPayload::ItemType getItemType(const std::vector<Section>& sections) {
 	return validItemType;
 }
 
+#include <string>
+
 ItemPayload::ItemType evalItemType(std::vector<int> values) {
 	if (values.size() < 50) {
 		LOG("[SortingTest] there were less than 50 values. this can't be enough for a valid profile\n");
@@ -234,15 +238,13 @@ ItemPayload::ItemType evalItemType(std::vector<int> values) {
 		//values.push_back(H_BAND);
 	}
 
-	/*
-	printf("all values\n");
-
+	std::string valuesstring = "";
 	for(int value : values) {
-		printf("%d;", value);
+		valuesstring += std::to_string(value) + ";";
 	}
 
-	printf("\n");
-	*/
+	LOG("[EvalItemType] values " << valuesstring)
+
 
 	medianFilter(values, 3);
 	std::vector<Section> sections = findSections(values, 75, 3);

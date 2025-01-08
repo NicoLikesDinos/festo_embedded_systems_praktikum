@@ -11,9 +11,11 @@
 #include "CalibrationMachine.h"
 #include "RunningMachine.h"
 #include "CalibrationErrorMachine.h"
+#include "../../context/LightContext.h"
 
 void IdleMachine::entry(){
 	action->send(PAUSE);
+	action->send(SET_LIGHT, LIGHT_IDLE);
 	LOG("[MachineFSM]: entered IDLE")
 
 }

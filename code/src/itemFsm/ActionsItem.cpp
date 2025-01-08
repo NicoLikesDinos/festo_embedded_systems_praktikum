@@ -110,6 +110,8 @@ void ActionsItem::unregisterFromAll(uint16_t itemID) {
 }
 void ActionsItem::evalType(ContextItemData *data){
 	data->m_itemType = evalItemType(data->m_heightSensorSamples);
+	LOG("[AtcionsItem] validateType Type: " << data->m_itemType);
+
 }
 void ActionsItem::validatedType(ContextItemData *data){
 	if(g_isFesto1){

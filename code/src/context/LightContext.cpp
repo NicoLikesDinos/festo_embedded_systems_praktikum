@@ -38,7 +38,9 @@ LightContext::LightContext(Actors *actors)
             &LightContext::lampsShowSlideFull,
 			&LightContext::lampsShowRunning,
             &LightContext::lampsShowCalibrationRunning,
-            &LightContext::lampsShowCalibrationSyncing
+            &LightContext::lampsShowCalibrationSyncing,
+            &LightContext::lampsShowIdle,
+            &LightContext::lampsShowStop
         }
 {
 	turnOffAllLights();
@@ -91,9 +93,9 @@ void LightContext::turnOffAllLights(){
     m_actors->lightRedOff();
 
     m_actors->lampQ1Off();
-    m_actors->lampQ2Off();
-    //m_actors->lampResetOff;       NOT USED
-    //m_actors->lampStartOff;       NOT USED
+    m_actors->lampQ2On();
+    m_actors->lampResetOn();       //NOT USED
+    m_actors->lampStartOff();       //NOT USED
 }
 
 void LightContext::toggleLamp(LightColor color, Action action) {
@@ -301,4 +303,21 @@ void LightContext::lampsShowCalibrationSyncing() {
 	turnOffAllLights();
 
     blinkTwoLamps(LightColor::RED, LightColor::YELLOW, MILLISECONDS_500);
+}
+
+void LightContext::lampsShowIdle(){
+	LOG("[LightContext] lampsShowIdle")
+	turnOffAllLights();
+
+	m_actors->lightGreenOn();
+    m_actors->lightYellowOn();
+    m_actors->lightRedOn();
+}
+
+void LightContext::lampsShowStop() {
+	LOG("[LightContext] lampsShowStop")
+	turnOffAllLights();
+
+	m_actors->lightGreenOn();
+    m_actors->lightRedOn();
 }

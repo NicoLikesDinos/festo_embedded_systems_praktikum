@@ -1,5 +1,6 @@
 {
     "files.associations": {
-        "test_interruptdecoder": "cpp"
+        "test_interruptdecoder": "cpp",
+        "vector": "cpp"
     }
 }
