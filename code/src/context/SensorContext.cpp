@@ -113,13 +113,13 @@ void SensorContext::forwardingEventRoutine() {
 
         		//TODO: forwardEvent on errorCLR an subscriptions bzw. error wenn value ==1 und keine subscribed
         		//sendEvent(m_sensorEventIDs[0], m_sensorBlocked);
-        		LOG("[SensorContext] errorState set to  ")
+        		LOG("[SensorContext] errorState set to: false ")
         		m_errorState = false;
         		//LOG("[SensorContext] errorState = false")
         		onErrorClr();
         	}
         	else {
-        		LOG("[SensorContext] errorState set to: " << false)
+        		LOG("[SensorContext] errorState set to: true ")
         		m_errorState = true;
         		//LOG("[SensorContext] errorState = true because event: "<< event.type)
         	}

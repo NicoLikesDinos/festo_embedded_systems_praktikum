@@ -88,17 +88,19 @@ void MotorContext::registerItem(const BeltSpeedMessage& message) {
 }
 
 void MotorContext::setMotorSpeed() {
-    LOG("[MotorContext]::setMotorSpeed")
+
 
 	if (!m_requests[BeltSpeedMessage::STOP].empty()) {
 		m_speed = BeltSpeedMessage::STOP;
 		g_actors->driveStop();
 		sendEvent(MOTOR_SPEED_CHANGE, BeltSpeedMessage::STOP);
+		LOG("[MotorContext]::setMotorSpeed STOP")
 	}
 	else if (!m_requests[BeltSpeedMessage::SLOW].empty()) {
 		m_speed = BeltSpeedMessage::SLOW;
 		g_actors->driveForwardSlow();
 		sendEvent(MOTOR_SPEED_CHANGE, BeltSpeedMessage::SLOW);
+		LOG("[MotorContext]::setMotorSpeed SLOW")
 	}
 	else if (!m_requests[BeltSpeedMessage::FAST].empty()) {
 
@@ -106,11 +108,13 @@ void MotorContext::setMotorSpeed() {
 		m_speed = BeltSpeedMessage::FAST;
 		g_actors->driveForward();
 		sendEvent(MOTOR_SPEED_CHANGE, BeltSpeedMessage::FAST);
+		LOG("[MotorContext]::setMotorSpeed FAST")
 	}
 	else {
 		m_speed = BeltSpeedMessage::STOP;
 		g_actors->driveStop();
 		sendEvent(MOTOR_SPEED_CHANGE, BeltSpeedMessage::STOP);
+		LOG("[MotorContext]::setMotorSpeed STOP")
 	}
 }
 
@@ -175,7 +179,7 @@ void MotorContext::motorHandlingRoutine() {
 
 		if (event.type == REQUEST_BELT_SPEED) {
 			BeltSpeedMessage* message = (BeltSpeedMessage*)&event.value;
-			LOG("[MotorContext] got speed Request: " << message->speed)
+			LOG("[MotorContext] got speed Request: " << message->speed << " from: " << message->itemId)
 			if (message->speed == BeltSpeedMessage::UNREGISTER) {
 				unregisterItem(message->itemId);
 			}
