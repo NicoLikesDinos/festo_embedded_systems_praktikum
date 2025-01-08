@@ -52,16 +52,12 @@ void ActionsCalibration::calculateBeltCalibration(){
 			uint32_t beltCountFast = m_data->festo1FastStraight.lb3Detected - m_data->festo1FastStraight.lb1Free;
 			uint32_t beltCountSlow = m_data->festo1SlowStraight.lb3Detected - m_data->festo1SlowStraight.lb1Free;
 			LOG("[ActionsCalibration] beltCountFast" << beltCountFast)
-			g_calibrationValues.factor = (INITIAL_FACTOR_BELTCOUNT * beltCountSlow) / beltCountFast;
-			double actualfactor = (INITIAL_FACTOR_BELTCOUNT * beltCountSlow * 1.0) / beltCountFast;
-			LOG("[acutalFactor]: "<< actualfactor);
+			g_calibrationValues.factor = (INITIAL_FACTOR_BELTCOUNT * beltCountSlow * 1.0) / beltCountFast;
 		}else{
 			uint32_t beltCountFast = m_data->festo2FastStraight.lb3Detected - m_data->festo2FastStraight.lb1Free;
 			uint32_t beltCountSlow = m_data->festo2SlowStraight.lb3Detected - m_data->festo2SlowStraight.lb1Free;
 			LOG("[ActionsCalibration] beltCountFast: " << beltCountFast << "  lb3Free: " << m_data->festo2FastStraight.lb3Detected << "  lb1Free: " << m_data->festo2FastStraight.lb1Free)
-			g_calibrationValues.factor = (INITIAL_FACTOR_BELTCOUNT * beltCountSlow) / beltCountFast;
-			double actualfactor = (INITIAL_FACTOR_BELTCOUNT * beltCountSlow * 1.0) / beltCountFast;
-			LOG("[acutalFactor]: "<< actualfactor);
+			g_calibrationValues.factor = (INITIAL_FACTOR_BELTCOUNT * beltCountSlow * 1.0) / beltCountFast;
 		}
 	}
 

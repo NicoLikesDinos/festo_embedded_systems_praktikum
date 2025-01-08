@@ -32,7 +32,7 @@ struct CalibrationValues {
 
 	uint32_t itemLength = 50;		//Belt Count
 
-	uint32_t factor = 2; 			// Belt speed, fast is factor times faster than slow
+	float factor = 2; 			// Belt speed, fast is factor times faster than slow
 
 	uint32_t minDistAtLb1 = 125;		//for festo2 only - relative to LB3 festo1
 	uint32_t maxDistAtLb1 = 150; 		//for festo2 only - relative to LB3 festo1
