@@ -112,7 +112,12 @@ void ActionsItem::evalType(ContextItemData *data){
 	//TODO implement
 }
 void ActionsItem::validatedType(ContextItemData *data){
+	if(g_isFesto1){
+		data->m_itemTypeValidated = data->m_itemType;
+		LOG("[AtcionsItem] validateType Type: " << data->m_itemTypeValidated);
+	} else {
 
+	}
 }
 void ActionsItem::setBeltCountInSensor(ContextItemData *data){
 	data->m_startBeltCountInSensor = m_motorContext->getBeltCount();
