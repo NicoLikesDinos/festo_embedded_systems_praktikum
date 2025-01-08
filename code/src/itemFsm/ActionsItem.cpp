@@ -6,7 +6,7 @@
  */
 
 #include "ActionsItem.h"
-#include <string>
+//#include <string>
 
 ActionsItem::ActionsItem(ContextClient *handler, MotorContext *motorContext) {
     m_handler = handler;
@@ -148,12 +148,12 @@ bool ActionsItem::checkInSensorDistance(ContextItemData *data){
 	}
 }
 
-void ActionsItem::printHeightValues(ContextItemData *data) {
-	LOG("[ActionsItem] height values:")
-	std::string samples = "";
-	for(int sample : data->m_heightSensorSamples) {
-		samples += std::to_string(sample) + ";";
-	}
-	LOG("Samples HS :\n" << samples)
-	printf("\n");
-}
+//void ActionsItem::printHeightValues(ContextItemData *data) {
+//	LOG("[ActionsItem] height values:")
+//	std::string samples = "";
+//	for(int sample : data->m_heightSensorSamples) {
+//		samples += std::to_string(sample) + ";";
+//	}
+//	LOG("Samples HS :\n" << samples)
+//	printf("\n");
+//}
