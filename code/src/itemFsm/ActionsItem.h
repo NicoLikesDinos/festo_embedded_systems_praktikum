@@ -15,6 +15,7 @@
 #include "../Timer.h"
 #include "../global.h"
 #include "../util.h"
+#include "../EvalItemType.h"
 #include "ContextItemData.h"
 
 
@@ -57,6 +58,7 @@ public:
     virtual void setInSensorTimer(ContextItemData *data);
     virtual void deleteInSensorTimer();
     virtual bool checkInSensorDistance(ContextItemData *data);
+    //virtual void printHeightValues(ContextItemData *data);
 
 
 };    

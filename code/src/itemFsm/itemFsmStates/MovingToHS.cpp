@@ -12,7 +12,7 @@
 #define BELT_HEIGHT 6500
 
 void MovingToHS::entry() {
-    action->setPotentialDistanceTimer(data, g_calibrationValues.minDistAtHs);
+    action->setPotentialDistanceTimer(data, g_calibrationValues.maxDistAtHs);
     LOG("[MovingToHS]::entry")
 }
 void MovingToHS::exit() {
@@ -48,7 +48,7 @@ void MovingToHS::timerEvent(uint32_t val) {
         action->unregisterFromAll(data->m_itemId);
     	ErrorPayload payload;
         payload.itemID = data->m_itemId;
-        payload.position = ErrorPayload::HEIGHT_SENSOR;
+        payload.position = ErrorPayload::UNKNOWN;
         action->send(ERROR_ITEM_LOST, payload);
         ItemPayload itemPayload =  ItemPayload(data->m_itemId, data->m_itemType, data->m_height);
         action->send(LEAVING_MSG, itemPayload);

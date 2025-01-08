@@ -2,6 +2,7 @@
 #include "../util.h"
 
 #include <iostream>
+#include "../global.h"
 
 SensorContext::SensorContext(std::vector<int> sensorEventIDs, const char* sensorContextGNSName, ErrorPayload::Positions sensorPosition)
 : m_sensorEventIDs(sensorEventIDs), m_sensorContextGNSName(sensorContextGNSName), m_sensorPosition(sensorPosition), m_sensorBlocked(false), m_errorState(false)
@@ -84,6 +85,7 @@ void SensorContext::forwardingEventRoutine() {
 	for (auto& eventType : m_sensorEventIDs) {
 		//std::cout << "[SensorContext] forwardingEventRoutine subscribing to event.type: " << eventType << std::endl;
 		subscribe(eventType);
+		LOG("[SensorContext]::forwardingEventRoutine subscribe on" << eventType)
 	}
 
 	for (int i = ERROR_EVENT_START + 1; i < ERROR_EVENT_END; i++) {
@@ -127,8 +129,20 @@ void SensorContext::forwardingEventRoutine() {
         		//LOG("[SensorContext] errorState = true because event: "<< event.type)
         	}
         }
-        else {
-        	m_sensorBlocked = event.value;
+        if(event.type == m_sensorEventIDs[0]) {
+        	if(m_sensorEventIDs[0] == HS_SAMPLE){
+        		if(isInToleranceAbs(event.value, (int)g_calibrationValues.beltHeight, 300, 300)){
+        			m_sensorBlocked = false;
+        			//LOG("[SensorContext] HS_SAMPLE sensorFree")
+        		}else{
+        			m_sensorBlocked = true;
+        			//LOG("[SensorContext] HS_SAMPLE sensorBlocked")
+        		}
+
+        	}else{
+        		m_sensorBlocked = event.value;
+        	}
+
     		//LOG("[SensorContext] m_errorState" << m_errorState)
 			onEvent(event);
         	if (!m_errorState) {
@@ -140,6 +154,7 @@ void SensorContext::forwardingEventRoutine() {
 }
 
 bool SensorContext::checkIfClear() {
+	LOG("[SensorContext]::checkIfClear return sensorBlocked: "<< m_sensorBlocked << " Id: " << m_sensorEventIDs[0])
 	return !m_sensorBlocked;
 }
 

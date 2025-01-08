@@ -22,8 +22,9 @@ void MovingToJunction::exit() {
 }
 
 void MovingToJunction::lightBarrier2(uint32_t val) {
+	LOG("[MovingToJunction] lightBarrier2 val: " << val)
     if(val == 1) {
-        if(action->validateDistance(data, g_calibrationValues.maxDistAtLb2)) {
+        if(action->validateDistance(data, g_calibrationValues.minDistAtLb2)) {
             leavingState();
             action->evalType(data);
             new(this) Sorting;

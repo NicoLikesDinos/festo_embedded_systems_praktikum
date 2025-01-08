@@ -13,6 +13,7 @@
 
 void PauseMachine::entry(){
 	action->send(PAUSE);
+	action->send(SET_LIGHT, LIGHT_STOP);
 	LOG("[MachineFSM]: entered Pause")
 }
 

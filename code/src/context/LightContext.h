@@ -31,7 +31,8 @@ enum LightSetting {
 	LIGHT_RUNNING,
 	LIGHT_CALIBRATION_RUNNING,
     LIGHT_CALIBRATION_SYNCING,
-
+    LIGHT_IDLE,
+    LIGHT_STOP,
 
     END
 };
@@ -98,6 +99,9 @@ private:
 
     void lampsShowCalibrationRunning(); 
     void lampsShowCalibrationSyncing();
+
+    void lampsShowIdle();
+    void lampsShowStop();
 
     void runFlashSequence(LightColor color, FlashSequence seq);
 

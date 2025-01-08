@@ -276,13 +276,14 @@ void InterruptDecoder::sendSensorEvents(int intrStatusReg, int newRegister) {
 
 void InterruptDecoder::handleInterrupt(void) {
 	unsigned int intrStatusReg = in32((uintptr_t)(m_port0BaseAddr + GPIO_IRQSTATUS_1));
+	unsigned int registerValue = in32(m_port0BaseAddr + GPIO_IN);
 
 	out32(uintptr_t(m_port0BaseAddr + GPIO_IRQSTATUS_1), 0xffffffff);	//clear all interrupts.
 	InterruptUnmask(INTR_GPIO_PORT_0, m_interruptID);					//unmask interrupt.
 
-	m_newRegister = (m_oldRegister ^ (uint32_t)intrStatusReg);
+	//m_newRegister = (m_oldRegister ^ (uint32_t)intrStatusReg);
 
-	sendSensorEvents(intrStatusReg, m_newRegister);
+	sendSensorEvents(intrStatusReg, registerValue);
 
-	m_oldRegister = m_newRegister;
+	//m_oldRegister = m_newRegister;
 }

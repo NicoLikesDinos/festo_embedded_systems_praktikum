@@ -14,6 +14,7 @@
 
 void IdleMachine::entry(){
 	action->send(PAUSE);
+	action->send(SET_LIGHT, LIGHT_IDLE);
 	LOG("[MachineFSM]: entered IDLE")
 
 }
