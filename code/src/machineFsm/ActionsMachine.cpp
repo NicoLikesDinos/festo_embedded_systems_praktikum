@@ -29,7 +29,9 @@ void ActionsMachine::send(int event, int value){
 
 
 void ActionsMachine::deleteItem(ErrorPayload payload){
-	m_handler->sendEvent(DELETE_ITEM, payload.itemID);//send to delete Item
+	if(payload.itemID != g_invalidItemId){
+		m_handler->sendEvent(DELETE_ITEM, payload.itemID);//send to delete Item
+	}
 }
 
 void ActionsMachine::deleteAllItems(){
