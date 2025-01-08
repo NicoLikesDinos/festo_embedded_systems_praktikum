@@ -59,6 +59,8 @@ void MovingToJunction::metal(uint32_t val) {
 }
 void MovingToJunction::timerEvent(uint32_t val) {
     if(action->checkPotentialDistance(data, g_calibrationValues.maxDistAtLb2) == false) {
+    	LOG("Current BeltCount: " << data->m_motorContext->getBeltCount()-data->m_startBeltCount)
+    	LOG("maxDistAtLb2: " << g_calibrationValues.maxDistAtLb2)
         action->unregisterFromAll(data->m_itemId);
         ItemPayload payload =  ItemPayload(data->m_itemId, data->m_itemType, data->m_height);
         ErrorPayload errorPayload;
