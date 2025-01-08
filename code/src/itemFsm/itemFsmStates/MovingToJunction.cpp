@@ -30,14 +30,15 @@ void MovingToJunction::lightBarrier2(uint32_t val) {
             new(this) Sorting;
             enterByDefaultEntryPoint();
         } else {
+        	LOG("[ItemFSM][MovingToJunction] Invalid Distance")
         	ErrorPayload payload;
         	payload.itemID = g_invalidItemId;
         	payload.position = ErrorPayload::LB2;
     		action->send(ERROR_UNEXPECTED_EVENT, payload);
-
             leavingState();
-            new(this) MovingToHS;
+            new(this) MovingToJunction;
             enterByDefaultEntryPoint();
+
         }
     
     }

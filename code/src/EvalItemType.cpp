@@ -234,8 +234,8 @@ ItemPayload::ItemType evalItemType(std::vector<int> values) {
 
 	// wow thats a shitty fix for the last section having only one belt value
 	for (int i = 0; i < 50; i++) {
-		//values.insert(values.begin(), H_BAND);
-		//values.push_back(H_BAND);
+		values.insert(values.begin(), H_BAND);
+		values.push_back(H_BAND);
 	}
 
 	std::string valuesstring = "";
