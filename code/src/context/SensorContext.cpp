@@ -117,10 +117,6 @@ void SensorContext::forwardingEventRoutine() {
 					//LOG("[SensorContext] errorState = false")
 					onErrorClr();
         		}
-        		// eigentlich war es so gedacht dass eine sensorContext klasse mehrere event typen verarbeiten kann. hier ist das momentan nicht möglich
-
-        		//TODO: forwardEvent on errorCLR an subscriptions bzw. error wenn value ==1 und keine subscribed
-        		//sendEvent(m_sensorEventIDs[0], m_sensorBlocked);
 
         	}
         	else {
@@ -148,6 +144,10 @@ void SensorContext::forwardingEventRoutine() {
         	if (!m_errorState) {
 				forwardEvent(event);
         	}
+        }
+        if(event.type == STD_TIMER_EXPIRED){
+        	//LB4 needs TIMER for onEvent to send warning
+        	onEvent(event);
         }
         //LOG("[SensorContext] got event: "<< event.type << " val: " << event.value)
     }

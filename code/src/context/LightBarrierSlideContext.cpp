@@ -23,6 +23,7 @@ void LightBarrierSlideContext::onEvent(Event event) {
 	LOG("[LightBarrierSlideContext] Event:" << event.type << " value: " << event.value << " slideFull: " << m_slideFull << " lightWasOn " << m_warningWasSent);
 
 	if (event.type == STD_TIMER_EXPIRED) {
+
 		m_slideFull = true;
 	}
 	else if (event.type == LB4) {
