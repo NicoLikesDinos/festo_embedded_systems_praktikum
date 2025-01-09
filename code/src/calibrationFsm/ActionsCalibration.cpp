@@ -457,12 +457,12 @@ void ActionsCalibration::handleBinarySensor(uint32_t val, uint32_t* pointerDetec
 
 
 void ActionsCalibration::handleHeightSensor(uint32_t val, uint32_t* pointerDetected, uint32_t* pointerFree){
-	if(isInToleranceAbs<uint32_t>(val, g_calibrationValues.beltHeight, 300, 300)){
+	if(isInToleranceAbs<uint32_t>(val, g_calibrationValues.beltHeight, 150, 150)){
 		if((*pointerDetected != 0) && (*pointerFree == 0)){
 			*pointerFree = m_motor->getBeltCount();
 			LOG("[ActionsCalibration::handleHeightSensor] free: beltcount "<< *pointerFree)
 		}
-	}else if(! isInToleranceAbs<uint32_t>(val, g_calibrationValues.beltHeight, 300, 300)){
+	}else if(! isInToleranceAbs<uint32_t>(val, g_calibrationValues.beltHeight, 150, 150)){
 		if(*pointerDetected == 0){
 			*pointerDetected = m_motor->getBeltCount();
 			LOG("[ActionsCalibration::handleHeightSensor] detected: beltcount "<< *pointerDetected)

@@ -143,14 +143,14 @@ int HeightSensor::getHeight() {
 void HeightSensor::sendHeight(int digitalValue) {
 	m_height = digitalValue;
 	m_filterFifo.push_front(digitalValue);
-	if(m_filterFifo.size() > 3){
+	if(m_filterFifo.size() > 5){
 		m_filterFifo.pop_back();
 	}
-	int sumFifo = 0;
+	std::vector<int> toFindMedian;
 	for(auto val : m_filterFifo){
-		sumFifo += val;
+		toFindMedian.push_back(val);
 	}
-	m_height = sumFifo / m_filterFifo.size();
+	m_height = toFindMedian[2];
 
 	if (m_logFile.is_open()) {
 		m_logFile << digitalValue << ",";

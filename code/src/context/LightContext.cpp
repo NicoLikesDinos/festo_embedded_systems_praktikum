@@ -341,14 +341,14 @@ void LightContext::lampsShowStop() {
 void LightContext::lampsShowNewItem(){
     LOG("[LightContext] lampsShowWaitNewItem")
 
-    m_actors->lampStartQ1On();
+    m_actors->lampQ1On();
     m_showNewItem = true;
 }
 
 void LightContext::lampsShowWaitNewItem(){
     LOG("[LightContext] lampsShowWaitNewItem")
 
-    m_actors->lampStartQ2off();
+    m_actors->lampQ1Off();
     m_showNewItem = false;
 }
 
