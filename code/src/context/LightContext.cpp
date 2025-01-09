@@ -77,7 +77,7 @@ void LightContext::eventHandlingRoutine() {
 		}
 
 		if (event.value == LightSetting::LIGHT_NEW_ITEM || event.value == LightSetting::LIGHT_WAIT_NEW_ITEM){
-			m_setLight[event.value];
+			m_setLight[event.value](this);
 			continue;
 		}
 
