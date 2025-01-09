@@ -15,6 +15,7 @@
 
 #include "Events.h"
 #include "util.h"
+#include "global.h"
 
 #define min(a,b) ((a)<(b)?(a):(b))
 #define max(a,b) ((a)>(b)?(a):(b))
@@ -22,9 +23,12 @@
 #define H_BAND 3640
 #define H_HIGH 2268
 #define H_MED 2600
-#define H_LOW 2000 // todo get correct height
+#define H_LOW 3000 // todo get correct height
 #define H_BIN1 H_MED
 #define H_BIN0 (H_HIGH + (H_BIN1 - H_HIGH) / 2)
+
+
+
 
 struct Profile {
 	int pattern[13];
@@ -138,23 +142,22 @@ static void fill(std::vector<int>& data, int value, int start, int end) {
 static std::vector<Section> findSections(std::vector<int>& data, int sectionHeightThreashold, int minSectionLenght) {
 	std::vector<Section> sections;
 
-	LOG("data.size()" << data.size())
+//	LOG("data.size()" << data.size())
 	int startIndex = 0;
 	int i = 0;
 	for (; i < (int)data.size(); i++) {
 		// check if a new section is starting by checking if the threshold is reached
 		if (fabs(data[i] - data[startIndex]) > 75) {
 			int sectionLength = i - startIndex;
-			printf("hello\n");
 			if (sectionLength >= minSectionLenght) {
 				sections.push_back({startIndex, sectionLength, mean(data, startIndex, i)});
 			}
 			startIndex = i;
 		}
-		LOG("find sections loop")
+
 	}
 
-	LOG("Find section done")
+
 	int sectionLength = i - startIndex;
 	if (sectionLength >= minSectionLenght) {
 		sections.push_back({startIndex, sectionLength, mean(data, startIndex, i - 1)});
@@ -215,11 +218,11 @@ static ItemPayload::ItemType getItemType(const std::vector<Section>& sections) {
 
 	// make sure only one profile is still valid. return ITEM_TYPE_UNKNOWN otherwise
 	if (validProfiles != 1) {
-		LOG("[SortingTest] valid profile count wasn't 1. it was " << validProfiles);
+		LOG("[EvalItemType] valid profile count wasn't 1. it was " << validProfiles);
 		return ItemPayload::ITEM_TYPE_UNKNOWN;
 	}
 
-	LOG("[SortingTest] valid profile found " << validItemType)
+	LOG("[EvalItemType] valid profile found " << validItemType)
 
 	return validItemType;
 }
@@ -228,7 +231,7 @@ static ItemPayload::ItemType getItemType(const std::vector<Section>& sections) {
 
 ItemPayload::ItemType evalItemType(std::vector<int> values) {
 	if (values.size() < 50) {
-		LOG("[SortingTest] there were less than 50 values. this can't be enough for a valid profile\n");
+		LOG("[EvalItemType] there were less than 50 values. this can't be enough for a valid profile\n");
 		return ItemPayload::ITEM_TYPE_UNKNOWN;
 	}
 
@@ -251,7 +254,7 @@ ItemPayload::ItemType evalItemType(std::vector<int> values) {
 
 	// at least belt - some height - belt
 	if (sections.size() < 3) {
-		LOG("[SortingTest] got less than 3 sections\n");
+		LOG("[EvalItemType] got less than 3 sections\n");
 		return ItemPayload::ITEM_TYPE_UNKNOWN;
 	}
 
