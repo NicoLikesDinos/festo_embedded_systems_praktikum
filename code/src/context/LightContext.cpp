@@ -44,7 +44,7 @@ LightContext::LightContext(Actors *actors)
             &LightContext::lampsShowNewItem,
             &LightContext::lampsShowWaitNewItem
         },
-        m_showNewItem(false)
+        m_showNewItem(true)
 {
 	turnOffAllLights();
 	m_eventHandlingThread = std::thread(&LightContext::eventHandlingRoutine, this);
@@ -76,7 +76,7 @@ void LightContext::eventHandlingRoutine() {
 			return;
 		}
 
-		if (LightSetting::LIGHT_NEW_ITEM || LightSetting::LIGHT_WAIT_NEW_ITEM){
+		if (event.value == LightSetting::LIGHT_NEW_ITEM || event.value == LightSetting::LIGHT_WAIT_NEW_ITEM){
 			m_setLight[event.value];
 			continue;
 		}
