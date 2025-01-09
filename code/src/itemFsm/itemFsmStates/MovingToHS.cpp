@@ -13,11 +13,11 @@
 
 void MovingToHS::entry() {
     action->setPotentialDistanceTimer(data, g_calibrationValues.maxDistAtHs);
-    LOG("[MovingToHS]::entry")
+    LOG("[ItemFSM][MovingToHS]::entry")
 }
 void MovingToHS::exit() {
     action->deletePotentialDistanceTimer();
-    LOG("[MovingToHS]::exit")
+    LOG("[ItemFSM][MovingToHS]::exit")
 }
 void MovingToHS::heightSensorSample(uint32_t val) {
 	LOG("MovingToHS::heightSensorSample Val: " << val)
@@ -31,7 +31,7 @@ void MovingToHS::heightSensorSample(uint32_t val) {
             new(this) SensingHeight;
             enterByDefaultEntryPoint();
         } else {
-        	LOG("MovingToHS::heightSensorSample Sample > beltHeight-300")
+        	LOG("[ItemFSM][MovingToHS]::heightSensorSample validateDistance failed")
         	ErrorPayload payload;
         	payload.itemID = g_invalidItemId;
         	payload.position = ErrorPayload::HEIGHT_SENSOR;
@@ -40,10 +40,12 @@ void MovingToHS::heightSensorSample(uint32_t val) {
             new(this) MovingToHS;
             enterByDefaultEntryPoint();
         }
+    }else{
+    	LOG("[ItemFSM]MovingToHS::heightSensorSample Sample > beltHeight-300")
     }
 }
 void MovingToHS::timerEvent(uint32_t val) {
-	LOG("[MovingToHS::timerEvent]")
+	LOG("[ItemFSM][MovingToHS::timerEvent]")
     if(action->checkPotentialDistance(data, g_calibrationValues.maxDistAtHs) == false) { //TODO: PotentialDistance not implemented yet
         action->unregisterFromAll(data->m_itemId);
     	ErrorPayload payload;
@@ -56,7 +58,7 @@ void MovingToHS::timerEvent(uint32_t val) {
         new(this) PseudoEndStateItem;//TODO: Question: is this needed?
         enterByDefaultEntryPoint();
     } else if (action->checkPotentialDistance(data, g_calibrationValues.maxDistAtHs)) {
-    	 	LOG("[MovingToHS::timerEvent] currentBeltCount: " << data->m_motorContext->getBeltCount())
+    	 	LOG("[ItemFSM][MovingToHS::timerEvent] currentBeltCount: " << data->m_motorContext->getBeltCount())
 
             leavingState();
             new(this) MovingToHS;

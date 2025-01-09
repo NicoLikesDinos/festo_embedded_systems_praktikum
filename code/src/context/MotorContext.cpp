@@ -9,6 +9,7 @@
 #include "../Events.h"
 #include "../global.h"
 #include "MotorContext.h"
+#include "../Timer.h"
 
 #include <iostream>
 #include <chrono>
@@ -16,12 +17,12 @@
 
 #define TICK_INTERVAL_MS 10
 #define TICK_PER_SEC 1000 / TICK_INTERVAL
-
+#define REPEATING_TIMER_TIME_MS 2
 //#define OWN_REQUEST 0xAFFE //for E-STOP / Connection Lost
 
 MotorContext::MotorContext() : m_speed(BeltSpeedMessage::STOP), m_speedFastInt(0), m_speedSlow(0), m_distance(0), m_fractionDistance(0.0), m_running(true) {
 	m_motorHandlingThread = std::thread(&MotorContext::motorHandlingRoutine, this);
-	m_motorTickThread = std::thread(&MotorContext::motorTickRoutine, this);
+	//m_motorTickThread = std::thread(&MotorContext::motorTickRoutine, this);
 }
 
 MotorContext::~MotorContext() {
@@ -33,7 +34,7 @@ MotorContext::~MotorContext() {
 }
 
 uint32_t MotorContext::beltCountToMSEstimate(uint32_t beltCount) {
-	return (int)(beltCount * getCurrentSpeed() * TICK_INTERVAL_MS);
+	return (int)(beltCount * getCurrentSpeed() * REPEATING_TIMER_TIME_MS);
 }
 
 void MotorContext::setSpeedFast(float speedFast) {
@@ -108,7 +109,7 @@ void MotorContext::setMotorSpeed() {
 		m_speed = BeltSpeedMessage::FAST;
 		g_actors->driveForward();
 		sendEvent(MOTOR_SPEED_CHANGE, BeltSpeedMessage::FAST);
-		LOG("[MotorContext]::setMotorSpeed FAST")
+		LOG("[MotorContext]::setMotorSpeed FAST m_requests[FAST][0]: " << m_requests[BeltSpeedMessage::FAST][0])
 	}
 	else {
 		m_speed = BeltSpeedMessage::STOP;
@@ -133,7 +134,8 @@ void MotorContext::motorHandlingRoutine() {
 	for(int i = ERROR_EVENT_START + 1; i < ERROR_EVENT_END; i++) {
 		subscribe(i);
 	}
-
+	Timer timer;
+	timer.set(DispatcherClient::m_coid, REPEATING_TIMER_TIME_MS, REPEATING_TIMER_TIME_MS, STD_TIMER_EXPIRED, 0);
 	while (m_running) {
 		DispatcherClient::Event event = listen();
 
@@ -175,6 +177,10 @@ void MotorContext::motorHandlingRoutine() {
 			}
 			setMotorSpeed();
 			continue;
+		}
+
+		if (event.type == STD_TIMER_EXPIRED){
+			increaseBeltcount();
 		}
 
 		if (event.type == REQUEST_BELT_SPEED) {

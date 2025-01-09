@@ -16,7 +16,7 @@ SensorContext::SensorContext(std::vector<int> sensorEventIDs, const char* sensor
 	m_subscriptionThread = std::thread(&SensorContext::subscriptionRoutine, this);
     m_dispatchThread = std::thread(&SensorContext::forwardingEventRoutine, this);
 
-    std::cout << "[SensorContext] Started..." << std::endl;
+    std::cout << "[SensorContext " << m_sensorContextGNSName << "] Started..." << std::endl;
 }
 
 SensorContext::~SensorContext() {
@@ -32,7 +32,7 @@ SensorContext::~SensorContext() {
     kill();
     m_dispatchThread.join();
 
-    std::cout << "[SensorContext] Destructor" << std::endl;
+    std::cout << "[SensorContext " << m_sensorContextGNSName << "] Destructor" << std::endl;
 }
 
 void SensorContext::registerPiece(int coid) {
@@ -50,13 +50,13 @@ void SensorContext::forwardEvent(Event event) {
     		ErrorPayload errorPayload;
 			errorPayload.position = m_sensorPosition;
 			sendEvent(ERROR_UNEXPECTED_EVENT, *(int*)&errorPayload);
-			LOG("[SensorContext] unexpected event at " << m_sensorContextGNSName)
+			LOG("[SensorContext " << m_sensorContextGNSName << "] unexpected event at " << m_sensorContextGNSName)
     	}
     }
     else
     {
     	MsgSendPulse(m_pieces.front(), -1, event.type, event.value);
-    	LOG("[SensorContext] forwarding event type: " << event.type << "  value: " << event.value)
+    	LOG("[SensorContext " << m_sensorContextGNSName << "] forwarding event type: " << event.type << "  value: " << event.value)
     }
 }
 
@@ -72,11 +72,11 @@ void SensorContext::subscriptionRoutine() {
         }
         else if (msg.code == SUBSCRIBE) {
             registerPiece(msg.value.sival_int);
-            LOG("[SensorContext] subscriptionRoutine: got subscription")
+            LOG("[SensorContext " << m_sensorContextGNSName << "] subscriptionRoutine: got subscription")
         }
         else if (msg.code == UNSUBSCRIBE) {
             unregisterPiece(msg.value.sival_int);
-            LOG("[SensorContext] subscriptionRoutine: got UN-subscription")
+            LOG("[SensorContext " << m_sensorContextGNSName << "] subscriptionRoutine: got UN-subscription")
         }
     }
 }
@@ -85,7 +85,7 @@ void SensorContext::forwardingEventRoutine() {
 	for (auto& eventType : m_sensorEventIDs) {
 		//std::cout << "[SensorContext] forwardingEventRoutine subscribing to event.type: " << eventType << std::endl;
 		subscribe(eventType);
-		LOG("[SensorContext]::forwardingEventRoutine subscribe on" << eventType)
+		LOG("[SensorContext " << m_sensorContextGNSName << "]::forwardingEventRoutine subscribe on" << eventType)
 	}
 
 	for (int i = ERROR_EVENT_START + 1; i < ERROR_EVENT_END; i++) {
@@ -112,7 +112,7 @@ void SensorContext::forwardingEventRoutine() {
         		|| event.type == E_STOP || event.type == EXT_ESTOP || event.type == CONNECTION_LOST || event.type == RUNNING || event.type == PAUSE) {
         	if (event.type == ERROR_CLR || event.type == RUNNING) {
         		if(m_errorState){
-        			LOG("[SensorContext] errorState set to: false ")
+        			LOG("[SensorContext " << m_sensorContextGNSName << "] errorState set to: false ")
 					m_errorState = false;
 					//LOG("[SensorContext] errorState = false")
 					onErrorClr();
@@ -124,7 +124,7 @@ void SensorContext::forwardingEventRoutine() {
 
         	}
         	else {
-        		LOG("[SensorContext] errorState set to: true ")
+        		LOG("[SensorContext " << m_sensorContextGNSName << "] errorState set to: true ")
         		m_errorState = true;
         		//LOG("[SensorContext] errorState = true because event: "<< event.type)
         	}
@@ -154,12 +154,29 @@ void SensorContext::forwardingEventRoutine() {
 }
 
 bool SensorContext::checkIfClear() {
-	LOG("[SensorContext]::checkIfClear return sensorBlocked: "<< m_sensorBlocked << " Id: " << m_sensorEventIDs[0])
+	LOG("[SensorContext " << m_sensorContextGNSName << "]::checkIfClear return sensorBlocked: "<< m_sensorBlocked << " Id: " << m_sensorEventIDs[0])
 	return !m_sensorBlocked;
 }
 
 
 void SensorContext::onErrorClr() {
+	Event onErrorClrEvent;
+	onErrorClrEvent.type = m_sensorEventIDs[0];
+
+	if((m_sensorEventIDs[0] == HS_SAMPLE) && (!m_pieces.empty())){
+		if(!m_sensorBlocked){
+			onErrorClrEvent.value = g_calibrationValues.beltHeight;
+		}else{
+			//HS_SAMPLE no need to repeat on errorCLR if not belt
+			return;
+		}
+	}else{
+		onErrorClrEvent.value = static_cast<int>(m_sensorBlocked);
+	}
+	forwardEvent(onErrorClrEvent);
+
+
+
 	// can be overwritten
 }
 

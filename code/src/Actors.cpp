@@ -32,7 +32,7 @@ m_setSnapshotGPIO1 (0),	m_setSnapshotGPIO2 (0), m_clearSnapshotGPIO1 (0), m_clea
 		exit(EXIT_FAILURE);
 	}
 
-	out32((uintptr_t) (GPIO_PORT_2 + GPIO_OE), 0x0); /* gpio_bank_2 ist beim Start des Systems noch nicht auf output eingestellt */
+	out32((uintptr_t) (m_mappedGPIO2 + GPIO_OE), 0x0); /* gpio_bank_2 ist beim Start des Systems noch nicht auf output eingestellt */
 }
 
 Actors::~Actors() {

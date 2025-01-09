@@ -10,14 +10,18 @@
 #include "ItemSequenceFesto2.h"
 #include "../global.h"
 #include "../Events.h"
+#include "../util.h"
 
 ItemSequenceHandler::ItemSequenceHandler(MotorContext *motorContext) {
 	if(g_isFesto1){
 		m_itemSequence = new ItemSequenceFesto1(this, motorContext);
+		LOG("[ITEM_SEQ] itemseqhandler festo1 created")
 	} else if(g_isFesto2){
 		m_itemSequence = new ItemSequenceFesto2(this, motorContext);
+		LOG("[ITEM_SEQ] itemseqhandler festo2 created")
 	} //else error
 	m_itemSequenceHandlerThread = std::thread(&ItemSequenceHandler::itemSequenceRoutine, this);
+
 }
 
 ItemSequenceHandler::~ItemSequenceHandler() {

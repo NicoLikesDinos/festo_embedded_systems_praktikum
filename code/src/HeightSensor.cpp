@@ -141,14 +141,6 @@ int HeightSensor::getHeight() {
 }
 
 void HeightSensor::sendHeight(int digitalValue) {
-	// only use measurement if belt count has changed
-	if (!m_rawMode && m_previousBeltCount == m_motorContext->getBeltCount()) {
-		m_previousBeltCount = m_motorContext->getBeltCount();
-		return;
-	}
-
-	m_previousBeltCount = m_motorContext->getBeltCount();
-
 	m_height = digitalValue;
 
 	if (m_logFile.is_open()) {
@@ -158,23 +150,23 @@ void HeightSensor::sendHeight(int digitalValue) {
 	// wenn der gemessende wert nicht der bandhöhe entspricht
 	if (!isInToleranceRel<int>(m_height, g_calibrationValues.beltHeight, 0.1f, 0.1f)) {
 		// dann setze shouldSent auf true
+		LOG("[HeightSensor] sending")
 		m_shouldSend = true;
 		m_beltHeightMeasurementCount = 0;
 	}
 	else {
 		// zähle wie oft der band wert gesendet wird
 		m_beltHeightMeasurementCount++;
-		// bei drei band werten schicke band ab
-		if (m_beltHeightMeasurementCount == 3) {
-			LOG("[HightSensor] sending band height after getting 3 band values")
-			m_shouldSend = true;
+		if (m_beltHeightMeasurementCount > 10) {
+			m_beltHeightMeasurementCount = 10;
 		}
-		else {
-			m_shouldSend = false;
-		}
+		m_shouldSend = false;
 	}
 
-	if (m_shouldSend || m_rawMode) {
+	if ((m_shouldSend && m_previousBeltCount != m_motorContext->getBeltCount()) || m_beltHeightMeasurementCount == 3 || m_rawMode) {
+		LOG("[HeightSensor] sending fr")
 		sendEvent(HS_SAMPLE, m_height);
 	}
+
+	m_previousBeltCount = m_motorContext->getBeltCount();
 }

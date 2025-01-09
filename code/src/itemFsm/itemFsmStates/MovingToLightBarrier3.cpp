@@ -41,7 +41,10 @@ void MovingToLightBarrier3::timerEvent(uint32_t val) {
     if(action->checkPotentialDistance(data, g_calibrationValues.maxDistAtLb3) == false) { //TODO: PotentialDistance not implemented yet
         action->unregisterFromAll(data->m_itemId);
         ItemPayload payload =  ItemPayload(data->m_itemId, data->m_itemType, data->m_height);
-        action->send(ERROR_ITEM_LOST, payload);
+        ErrorPayload errorPayload;
+     	errorPayload.itemID = g_invalidItemId;
+        errorPayload.position = ErrorPayload::UNKNOWN;
+        action->send(ERROR_ITEM_LOST, errorPayload);
         action->send(LEAVING_MSG, payload);
         leavingState();
         new(this) InLightBarrier3;

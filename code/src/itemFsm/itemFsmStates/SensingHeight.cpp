@@ -12,11 +12,11 @@
 #define BELT_HEIGHT 6500
 void SensingHeight::entry(){
 	action->setInSensorTimer(data);
-	LOG("[SensingHeight::entry")
+	LOG("[SensingHeight]::entry")
 }
 void SensingHeight::exit(){
 	action->deleteInSensorTimer();
-	LOG("[SensingHeight::entry")
+	LOG("[SensingHeight]::exit")
 
 }
 void SensingHeight::heightSensorSample(uint32_t val) {
