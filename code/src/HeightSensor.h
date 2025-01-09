@@ -10,6 +10,7 @@
 
 #include <thread>
 #include <fstream>
+#include <deque>
 #include "DispatcherClient.h"
 #include "Timer.h"
 
@@ -40,6 +41,7 @@ private:
 	uint32_t m_previousBeltCount;
 	bool m_shouldSend;
 	bool m_rawMode;
+	std::deque<int> m_filterFifo;
 
 	MotorContext* m_motorContext;
 	std::thread m_receivingThread;

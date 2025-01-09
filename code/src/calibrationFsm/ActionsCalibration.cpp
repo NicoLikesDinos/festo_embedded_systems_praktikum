@@ -147,6 +147,16 @@ void ActionsCalibration::calculateBeltCalibration(){
 		g_calibrationValues.minDistLeaveHs = (slowStraight <= fastStraight) ? slowStraight : fastStraight;
 		g_calibrationValues.maxDistLeaveHs = (slowSorting <= fastSorting) ? fastSorting : slowSorting;
 
+		if((g_calibrationValues.minDistLeaveHs - g_calibrationValues.minDistAtHs) < g_calibrationValues.itemLength ){
+			LOG("[Calibration FSM]::calculateBeltCali : HeightSensor have to change minDistLeaveHs bc minDistAt: "<< g_calibrationValues.minDistAtHs << " minDistLeave: " << g_calibrationValues.minDistLeaveHs)
+			g_calibrationValues.minDistLeaveHs = g_calibrationValues.minDistAtHs + g_calibrationValues.itemLength;
+		}
+
+		if((g_calibrationValues.maxDistLeaveHs - g_calibrationValues.maxDistAtHs) < g_calibrationValues.itemLength ){
+			LOG("[Calibration FSM]::calculateBeltCali : HeightSensor have to change maxDistLeaveHs bc maxDistAt: "<< g_calibrationValues.maxDistAtHs << " maxDistLeave: " << g_calibrationValues.maxDistLeaveHs)
+			g_calibrationValues.maxDistLeaveHs = g_calibrationValues.maxDistAtHs + g_calibrationValues.itemLength;
+		}
+
 	}
 
 	//MetalSensor:
@@ -206,19 +216,29 @@ void ActionsCalibration::calculateBeltCalibration(){
 		g_calibrationValues.minDistAtLb2 = (slowStraight <= fastStraight) ? slowStraight : fastStraight;
 		g_calibrationValues.maxDistAtLb2 = (slowSorting <= fastSorting) ? fastSorting : slowSorting;
 
+
+		//duration of sorting in BeltCount:
 		if(g_isFesto1){
-			slowStraight = (m_data->festo1SlowStraight.lb2Free - m_data->festo1SlowStraight.lb1Free);
-			fastStraight = static_cast<int>(((float)(m_data->festo1FastStraight.lb2Free - m_data->festo1FastStraight.lb1Free) * g_calibrationValues.factor));
-			slowSorting = (m_data->sortingSlow.lb2Free - m_data->sortingSlow.lb1Free);
-			fastSorting = static_cast<int>(((float)(m_data->sortingFast.lb2Free - m_data->sortingFast.lb1Free) * g_calibrationValues.factor));
+			slowStraight = (m_data->festo1SlowStraight.lb2Free - m_data->festo1SlowStraight.lb2Detected);
+			fastStraight = static_cast<int>(((float)(m_data->festo1FastStraight.lb2Free - m_data->festo1FastStraight.lb2Detected) * g_calibrationValues.factor));
+			slowSorting = (m_data->sortingSlow.lb2Free - m_data->sortingSlow.lb2Detected);
+			fastSorting = static_cast<int>(((float)(m_data->sortingFast.lb2Free - m_data->sortingFast.lb2Detected) * g_calibrationValues.factor));
 		}else{
-			slowStraight = (m_data->festo2SlowStraight.lb2Free - m_data->festo2SlowStraight.lb1Free);
-			fastStraight = static_cast<int>(((float)(m_data->festo2FastStraight.lb2Free - m_data->festo2FastStraight.lb1Free) * g_calibrationValues.factor));
-			slowSorting = (m_data->sortingSlow.lb2Free - m_data->sortingSlow.lb1Free);
-			fastSorting = static_cast<int>(((float)(m_data->sortingFast.lb2Free - m_data->sortingFast.lb1Free) * g_calibrationValues.factor));
+			slowStraight = (m_data->festo2SlowStraight.lb2Free - m_data->festo2SlowStraight.lb2Detected);
+			fastStraight = static_cast<int>(((float)(m_data->festo2FastStraight.lb2Free - m_data->festo2FastStraight.lb2Detected) * g_calibrationValues.factor));
+			slowSorting = (m_data->sortingSlow.lb2Free - m_data->sortingSlow.lb2Detected);
+			fastSorting = static_cast<int>(((float)(m_data->sortingFast.lb2Free - m_data->sortingFast.lb2Detected) * g_calibrationValues.factor));
 		}
-		g_calibrationValues.minDistLeaveLb2 = (slowStraight <= fastStraight) ? slowStraight : fastStraight;
-		g_calibrationValues.maxDistLeaveLb2 = (slowSorting <= fastSorting) ? fastSorting : slowSorting;
+		uint32_t min = (slowStraight <= fastStraight) ? slowStraight : fastStraight;
+		min = (min <= slowSorting) ? min : slowSorting;
+		min = (min <= fastSorting) ? min : fastSorting;
+
+		uint32_t max = (slowStraight <= fastStraight) ? fastStraight : slowStraight;
+		max = (max <= slowSorting) ? slowSorting : max;
+		max = (max <= fastSorting) ? fastSorting : max;
+
+		g_calibrationValues.minDistLeaveLb2 = g_calibrationValues.minDistAtLb2 + min;
+		g_calibrationValues.maxDistLeaveLb2 = g_calibrationValues.maxDistAtLb2 + max;
 	}
 
 	//LB3:

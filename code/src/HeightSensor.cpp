@@ -142,6 +142,15 @@ int HeightSensor::getHeight() {
 
 void HeightSensor::sendHeight(int digitalValue) {
 	m_height = digitalValue;
+	m_filterFifo.push_front(digitalValue);
+	if(m_filterFifo.size() > 3){
+		m_filterFifo.pop_back();
+	}
+	int sumFifo = 0;
+	for(auto val : m_filterFifo){
+		sumFifo += val;
+	}
+	m_height = sumFifo / m_filterFifo.size();
 
 	if (m_logFile.is_open()) {
 		m_logFile << digitalValue << ",";
