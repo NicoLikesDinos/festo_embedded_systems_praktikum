@@ -24,12 +24,12 @@
 #define H_MM (int)*(&g_calibrationValues.digitPerMillimeter)
 
 #define H_UNKNOWN -1
-#define H_BAND (int)*(&g_calibrationValues.beltHeight)
-#define H_HIGH (H_MED - H_MM * 3)
-#define H_MED (int)*(&g_calibrationValues.itemHeight)
-#define H_LOW (H_BAND - H_MM * 9)
-#define H_BIN1 (H_MED)
-#define H_BIN0 (H_MED + H_MM * 3)
+#define H_BAND 3640
+#define H_HIGH 2268
+#define H_MED 2600
+#define H_LOW 2000 // todo get correct height
+#define H_BIN1 H_MED
+#define H_BIN0 (H_HIGH + (H_BIN1 - H_HIGH) / 2)
 
 int idealizedHeights[] = {
 	H_UNKNOWN, H_BAND, H_HIGH, H_MED, H_LOW, H_BIN1, H_BIN0
@@ -229,6 +229,7 @@ static void fill(std::vector<int>& data, int value, int start, int end) {
 static std::vector<Section> findSections(std::vector<int>& data, int sectionHeightThreashold, int minSectionLenght) {
 	std::vector<Section> sections;
 
+	LOG("data.size()" << data.size())
 	int startIndex = 0;
 	int i = 0;
 	for (; i < (int)data.size(); i++) {
@@ -313,11 +314,11 @@ static ItemPayload::ItemType getItemType(const std::vector<Section>& sections) {
 
 	// make sure only one profile is still valid. return ITEM_TYPE_UNKNOWN otherwise
 	if (validProfiles != 1) {
-		LOG("[SortingTest] valid profile count wasn't 1. it was " << validProfiles);
+		LOG("[EvalItemType] valid profile count wasn't 1. it was " << validProfiles);
 		return ItemPayload::ITEM_TYPE_UNKNOWN;
 	}
 
-	LOG("[SortingTest] valid profile found " << validItemType)
+	LOG("[EvalItemType] valid profile found " << validItemType)
 
 	return validItemType;
 }

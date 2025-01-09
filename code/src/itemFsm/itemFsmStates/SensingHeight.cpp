@@ -20,7 +20,7 @@ void SensingHeight::exit(){
 
 }
 void SensingHeight::heightSensorSample(uint32_t val) {
-    if(val <  g_calibrationValues.beltHeight - 300) { // TODO: maximale SChwankung raus finden
+    if(val <  g_calibrationValues.beltHeight - 150) { // TODO: maximale SChwankung raus finden
        action->addSample(data, val);
        LOG("SensingHeight::heightSensorSample val != Belt")
        leavingState();

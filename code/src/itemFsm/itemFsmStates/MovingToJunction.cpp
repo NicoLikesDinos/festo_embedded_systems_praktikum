@@ -30,7 +30,7 @@ void MovingToJunction::lightBarrier2(uint32_t val) {
             new(this) Sorting;
             enterByDefaultEntryPoint();
         } else {
-        	LOG("[ItemFSM][MovingToJunction] LB2 Invalid Distance")
+        	LOG("[ItemFSM][MovingToJunction] LB2 Invalid Distance (too early")
         	ErrorPayload payload;
         	payload.itemID = g_invalidItemId;
         	payload.position = ErrorPayload::LB2;

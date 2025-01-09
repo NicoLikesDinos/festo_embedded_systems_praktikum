@@ -70,9 +70,14 @@ void ActionsItem::unregisterAtMotor(uint16_t itemID) {
 }
 void ActionsItem::setPotentialDistanceTimer(ContextItemData *data, uint32_t maxDistAtNextSensor) {
 	uint32_t currentPosition = m_motorContext->getBeltCount() - data->m_startBeltCount;
+	LOG("[ActionsItem::setPotentialDistanceTimer] currentPosition: " << currentPosition)
+
 	maxDistAtNextSensor = maxDistAtNextSensor + (g_calibrationValues.itemLength);
+	LOG("[ActionsItem::setPotentialDistanceTimer] maxDistAtNextSensor: " << maxDistAtNextSensor)
 	uint32_t beltCountToNextSensor = maxDistAtNextSensor - currentPosition;
-	int time = beltCountToNextSensor * m_motorContext->getSpeedFast();
+	LOG("[ActionsItem::setPotentialDistanceTimer] beltCountToNextSensor: " << beltCountToNextSensor)
+	int time = m_motorContext->beltCountToMSEstimate(beltCountToNextSensor);
+	LOG("[ActionsItem::setPotentialDistanceTimer] time for Sensor in MS: " << time)
 	m_potentialDistanceTimer->stop();
 	m_potentialDistanceTimer->set(m_handler->m_coid, time,-1, STD_TIMER_EXPIRED, 0);
 }

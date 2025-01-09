@@ -23,10 +23,11 @@ void InitItem::lightBarrier1(uint32_t val){
             new(this) InLightBarrier1;
             enterByDefaultEntryPoint();
 	}else{
-		ErrorPayload payload;
+	/*	ErrorPayload payload;
 		payload.itemID = g_invalidItemId;
 		payload.position = ErrorPayload::LB1;
 		action->send(ERROR_UNEXPECTED_EVENT, payload);
+		*/
 	}
     LOG("[InitItem]::lightBarrier1 got Event val: " << val)
 }
