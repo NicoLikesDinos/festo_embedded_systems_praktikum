@@ -358,7 +358,7 @@ std::vector<Section> idealizeSections(const std::vector<Section>& sections) {
 	return ret;
 }
 
-ItemPayload::ItemType evalItemType(std::vector<int> values) {
+ItemPayload::ItemType evalItemType(std::vector<int> values, bool isMetal) {
 	if (values.size() < 50) {
 		LOG("[EvalItemType] there were less than 50 values. this can't be enough for a valid profile\n");
 		return ItemPayload::ITEM_TYPE_UNKNOWN;
@@ -452,6 +452,10 @@ ItemPayload::ItemType evalItemType(std::vector<int> values) {
 		}
 
 		profile.isValid = true;
+	}
+
+	if (isMetal && validItemType == ItemPayload::ITEM_TYPE_HIGH_W_HOLE_NO_METAL) {
+		validItemType = ItemPayload::ITEM_TYPE_HIGH_W_HOLE_W_METAL;
 	}
 
 	return validItemType;//getItemType(sections);

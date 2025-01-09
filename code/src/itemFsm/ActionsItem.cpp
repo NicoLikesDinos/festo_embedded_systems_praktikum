@@ -116,7 +116,7 @@ void ActionsItem::unregisterFromAll(uint16_t itemID) {
 	m_handler->unsubscribeAllContexts();
 }
 void ActionsItem::evalType(ContextItemData *data){
-	data->m_itemType = evalItemType(data->m_heightSensorSamples);
+	data->m_itemType = evalItemType(data->m_heightSensorSamples, data->m_metalValue);
 	LOG("[AtcionsItem] validateType Type: " << data->m_itemType);
 
 }
