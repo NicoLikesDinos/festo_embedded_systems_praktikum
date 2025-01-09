@@ -44,7 +44,7 @@ LightContext::LightContext(Actors *actors)
             &LightContext::lampsShowNewItem,
             &LightContext::lampsShowWaitNewItem
         },
-        m_showNewItem(false)
+        m_showNewItem(true)
 {
 	turnOffAllLights();
 	m_eventHandlingThread = std::thread(&LightContext::eventHandlingRoutine, this);
@@ -341,15 +341,15 @@ void LightContext::lampsShowStop() {
 void LightContext::lampsShowNewItem(){
     LOG("[LightContext] lampsShowWaitNewItem")
 
-    m_actors->lampStartOff();
-    m_showNewItem = false;
+    m_actors->lampStartQ1On();
+    m_showNewItem = true;
 }
 
 void LightContext::lampsShowWaitNewItem(){
     LOG("[LightContext] lampsShowWaitNewItem")
 
-    m_actors->lampStartOn();
-    m_showNewItem = true;
+    m_actors->lampStartQ2off();
+    m_showNewItem = false;
 }
 
 void LightContext::toggleShowNewItem(){
