@@ -13,6 +13,7 @@
 
 
 void MovingToJunction::entry() {
+	action->evalType(data);
     action->setPotentialDistanceTimer(data, g_calibrationValues.maxDistAtLb2);
     LOG("MovingToJunction::entry")
 }

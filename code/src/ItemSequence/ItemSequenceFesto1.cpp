@@ -51,10 +51,10 @@ void ItemSequenceFesto1::processEvent(DispatcherClient::Event event){
 				perror("itemseqfesto1 got impossible timer event");
 			}
 			break;
-		case END_SLIDE_MSG:	//item deleted after reaching slide
-		case DELETE_ITEM:
 		case EXT_ERRASE_CURRENT_ITEM:
 			LOG("[ITEM_SEQ] festo1 deleting item after festo2 discarded it")
+		case END_SLIDE_MSG:	//item deleted after reaching slide
+		case DELETE_ITEM:
 			this->deleteItem(payload);
 			this->runItemSequence();
 			break;
@@ -122,7 +122,7 @@ void ItemSequenceFesto1::processEventInRunning(int eventType, int value_ItemData
 				} // else ignore
 
 			} else {
-				LOG("[ITEM_SEQ] festo1 got unexpected event in running: ev: " << eventType << " val: " << value_ItemData)
+				LOG("[ITEM_SEQ] festo1 got event in running (not reacting): ev: " << eventType << " val: " << value_ItemData)
 			}
 			break;
 	}

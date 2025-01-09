@@ -107,16 +107,46 @@ static std::map<ItemPayload::ItemType, Profile> heightProfiles = {
 };
 
 static std::vector<Profile2> heightProfiles2 = {
-	Profile2(
-		ItemPayload::ITEM_TYPE_BINARY_0,
-		{ H_BIN0, H_BIN0, H_BIN0, H_BIN0, H_BIN0, },
-		{ H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH }
-	),
-	Profile2(
-		ItemPayload::ITEM_TYPE_BINARY_2,
-		{ H_BIN0, H_BIN1, H_BIN0, H_BIN1, H_BIN0 },
-		{ H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH, }
-	),
+    Profile2(
+        ItemPayload::ITEM_TYPE_BINARY_0,
+        { H_BIN0, H_BIN0, H_BIN0, H_BIN0, H_BIN0 },
+        { H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH }
+    ),
+    Profile2(
+        ItemPayload::ITEM_TYPE_BINARY_1,
+        { H_BIN0, H_BIN0, H_BIN1, H_BIN0, H_BIN0 },
+        { H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH }
+    ),
+    Profile2(
+        ItemPayload::ITEM_TYPE_BINARY_2,
+        { H_BIN0, H_BIN1, H_BIN0, H_BIN1, H_BIN0 },
+        { H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH }
+    ),
+    Profile2(
+        ItemPayload::ITEM_TYPE_BINARY_3,
+        { H_BIN0, H_BIN1, H_BIN1, H_BIN1, H_BIN0 },
+        { H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH }
+    ),
+    Profile2(
+        ItemPayload::ITEM_TYPE_BINARY_4,
+        { H_BIN1, H_BIN0, H_BIN0, H_BIN0, H_BIN1 },
+        { H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH }
+    ),
+    Profile2(
+        ItemPayload::ITEM_TYPE_BINARY_5,
+        { H_BIN1, H_BIN0, H_BIN1, H_BIN0, H_BIN1 },
+        { H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH }
+    ),
+    Profile2(
+        ItemPayload::ITEM_TYPE_BINARY_6,
+        { H_BIN1, H_BIN1, H_BIN0, H_BIN1, H_BIN1 },
+        { H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH }
+    ),
+    Profile2(
+        ItemPayload::ITEM_TYPE_BINARY_7,
+        { H_BIN1, H_BIN1, H_BIN1, H_BIN1, H_BIN1 },
+        { H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH }
+    ),
 	Profile2(
 		ItemPayload::ITEM_TYPE_FLAT,
 		{ },
@@ -389,8 +419,8 @@ ItemPayload::ItemType evalItemType(std::vector<int> values, bool isMetal) {
 
 	}
 
-	std::vector<Section> maxima = findMaxima(sections, H_MM);
-	std::vector<Section> minima = findMinima(sections, H_MM);
+	std::vector<Section> maxima = findMaxima(sections, H_MM * 2);
+	std::vector<Section> minima = findMinima(sections, H_MM * 2);
 
 	maxima = idealizeSections(maxima);
 	minima = idealizeSections(minima);
