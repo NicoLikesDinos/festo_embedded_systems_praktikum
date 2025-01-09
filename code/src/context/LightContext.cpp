@@ -44,10 +44,9 @@ LightContext::LightContext(Actors *actors)
             &LightContext::lampsShowNewItem,
             &LightContext::lampsShowWaitNewItem
         },
-        m_showNewItem(true)
+        m_showNewItem(false)
 {
 	turnOffAllLights();
-	m_actors->lampStartOff();
 	m_eventHandlingThread = std::thread(&LightContext::eventHandlingRoutine, this);
 }
 
@@ -76,6 +75,12 @@ void LightContext::eventHandlingRoutine() {
 		if (event.type == KILL_THREAD) {
 			return;
 		}
+
+		if (LightSetting::LIGHT_NEW_ITEM || LightSetting::LIGHT_WAIT_NEW_ITEM){
+			m_setLight[event.value];
+			continue;
+		}
+
 		if (LightSetting::START < event.value && event.value < LightSetting::END) {
 			/*
             if (m_currentLightSetting != event.value) {
@@ -107,7 +112,7 @@ void LightContext::turnOffAllLights(){
     m_actors->lampQ1Off();
     m_actors->lampQ2Off();
     m_actors->lampResetOff();
-    // m_actors->lampStartOff();
+    m_actors->lampStartOff();
 }
 
 void LightContext::toggleLamp(LightColor color, Action action) {
