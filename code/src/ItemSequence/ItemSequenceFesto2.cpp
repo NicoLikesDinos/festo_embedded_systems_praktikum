@@ -11,7 +11,7 @@ ItemSequenceFesto2::ItemSequenceFesto2(DispatcherClient *itemSequenceHandler, Mo
 	: ItemSequenceBase(itemSequenceHandler, motorContext){
 	m_currentExpectedItemFesto2 = B0;
 	createNewItem();
-	LOG("itemseq.festo2 created")
+	LOG("[ITEM_SEQ] itemseq.festo2 created")
 }
 
 ItemSequenceFesto2::~ItemSequenceFesto2() {
@@ -21,16 +21,16 @@ ItemSequenceFesto2::~ItemSequenceFesto2() {
 void ItemSequenceFesto2::processEvent(DispatcherClient::Event event){
 	int eventType = event.type;
 	int payload = event.value;
-	LOG("itemseqfesto2 received event: " << event.type << " with value: " << event.value)
+	LOG("[ITEM_SEQ] itemseqfesto2 received event: " << event.type << " with value: " << event.value)
 	//process self transitions
 	switch(eventType){
 		case SLIDE_WARNIG:
 			if(payload){
 				m_warningPresent = true;
-				LOG("festo2 received warning")
+				LOG("[ITEM_SEQ] festo2 received warning")
 			} else {
 				m_warningPresent = false;
-				LOG("festo2 received warning_clear")
+				LOG("[ITEM_SEQ] festo2 received warning_clear")
 			}
 			break;
 		case MESSAGE_INIT_ITEM:
@@ -44,7 +44,7 @@ void ItemSequenceFesto2::processEvent(DispatcherClient::Event event){
 		case LEAVING_MSG:
 			if(m_currentItemFesto2->itemId != NOK){//in case item is already deleted, avoid sending msg to festo2
 
-				LOG("festo2 deleted item with id: " << m_currentItemFesto2->itemId)
+				LOG("[ITEM_SEQ] festo2 deleted item with id: " << m_currentItemFesto2->itemId)
 
 				delete m_currentItemFesto2;
 				createNewItem();
@@ -54,7 +54,7 @@ void ItemSequenceFesto2::processEvent(DispatcherClient::Event event){
 		case E_STOP_CLR:
 		case RESET_MACHINE:
 
-			LOG("festo2 reset and deleted item with id: " << m_currentItemFesto2->itemId)
+			LOG("[ITEM_SEQ] festo2 reset and deleted item with id: " << m_currentItemFesto2->itemId)
 
 			this->m_currentState = IT_SQ_ST_RUNNING;
 			m_currentExpectedItemFesto2 = B0;
@@ -86,7 +86,7 @@ void ItemSequenceFesto2::processEvent(DispatcherClient::Event event){
 void ItemSequenceFesto2::processEventInRunning(int eventType, int value_ItemData){
 	switch(eventType){
 		case SORTING_REQUEST: {
-			LOG("festo 2 received sorting request")
+			LOG("[ITEM_SEQ] festo 2 received sorting request")
 			int sortingAnswer = evalSortingRequest(value_ItemData);
 			if(sortingAnswer != NOK){
 				sendSortingAnswer(sortingAnswer);
@@ -107,7 +107,7 @@ void ItemSequenceFesto2::processEventInRunning(int eventType, int value_ItemData
 void ItemSequenceFesto2::processEventInError(int eventType, int value_ItemData){
 	switch(eventType){
 		case SORTING_REQUEST:
-			LOG("received sorting request in error")
+			LOG("[ITEM_SEQ] received sorting request in error")
 			this->m_currentState = IT_SQ_ST_ERROR_SORTING_REQUEST;
 			if(this->m_nextSortingAnswerItemData == SORTING_ANSWER_CONSUMED){
 				this->m_nextSortingAnswerItemData = value_ItemData;
@@ -130,7 +130,7 @@ void ItemSequenceFesto2::processEventInErrorSortingRequest(int eventType, int va
 				this->m_nextSortingAnswerItemData = SORTING_ANSWER_CONSUMED;
 				this->m_currentState = IT_SQ_ST_RUNNING;
 			} else {
-				LOG("itemseqfesto2 slide NOT empty on ERR CLR")
+				LOG("[ITEM_SEQ] itemseqfesto2 slide NOT empty on ERR CLR")
 			}
 			break;
 		}
@@ -162,7 +162,7 @@ int ItemSequenceFesto2::evalSortingRequest(int itemData){
 			createNewItem();
 			this->m_itemSequenceHandler->sendEvent(EXT_ERRASE_CURRENT_ITEM, itemData);
 
-			LOG("festo 2 calculated sorting answer: " << sortingAnswer << "for itemtype: " << currentItemItemType)
+			LOG("[ITEM_SEQ] festo 2 calculated sorting answer: " << sortingAnswer << "for itemtype: " << currentItemItemType)
 			return sortingAnswer;
 		}
 		default:
@@ -191,7 +191,7 @@ int ItemSequenceFesto2::evalSortingRequest(int itemData){
 			case ItemPayload::ItemType::ITEM_TYPE_BINARY_7:
 			case ItemPayload::ItemType::ITEM_TYPE_MISMATCH_BINARY_ODD:
 			default:
-				LOG("itemseqfesto2 ERROR SORTING")
+				LOG("[ITEM_SEQ] itemseqfesto2 ERROR SORTING")
 				sortingAnswer = NOK;
 				ErrorPayload errorPayload;
 				errorPayload.position = ErrorPayload::Positions::LB4;
@@ -239,7 +239,7 @@ int ItemSequenceFesto2::evalSortingRequest(int itemData){
 		//non binär nicht in sequenz: raus
 
 	}
-	LOG("festo 2 calculated sorting answer: " << sortingAnswer << " for itemtype: " << currentItemItemType)
+	LOG("[ITEM_SEQ] festo 2 calculated sorting answer: " << sortingAnswer << " for itemtype: " << currentItemItemType)
 	return sortingAnswer;
 }
 
@@ -271,7 +271,7 @@ void ItemSequenceFesto2::createNewItem() {
     item->itemType = ItemPayload::ItemType::ITEM_TYPE_UNKNOWN;
     m_currentItemFesto2 = item;
 
-    LOG("festo2 created item with id: " << NOK)
+    LOG("[ITEM_SEQ] festo2 created item with id: " << NOK)
 }
 
 
@@ -283,7 +283,7 @@ void ItemSequenceFesto2::initCurrentItem(int itemPayload){  //not checking for d
 		m_currentItemFesto2->itemType = ((ItemPayload*)&itemPayload)->itemType;
 		MsgSendPulse(m_currentItemFesto2->itemCoid, -1, MESSAGE_INIT_ITEM, itemPayload);
 
-		LOG("festo 2 initialized item with id: " << m_currentItemFesto2->itemId << " and type: " << m_currentItemFesto2->itemType)
+		LOG("[ITEM_SEQ] festo 2 initialized item with id: " << m_currentItemFesto2->itemId << " and type: " << m_currentItemFesto2->itemType)
 	} else {
 		perror("tried initializing item on festo2 that was nullptr");
 	}
@@ -295,7 +295,7 @@ void ItemSequenceFesto2::sendSortingAnswer(int sortingAnswer){
 		if(coid != NOK){
 			MsgSendPulse(coid, -1, SORTING_ANSWER, sortingAnswer);
 			this->m_itemSequenceHandler->sendEvent(SORTER, sortingAnswer);
-			LOG("festo2 sent sorting answer " << sortingAnswer << " for itemtype: " << m_currentItemFesto2->itemType)
+			LOG("[ITEM_SEQ] festo2 sent sorting answer " << sortingAnswer << " for itemtype: " << m_currentItemFesto2->itemType)
 
 		} else {
 			perror("tried sending sorting answer to uninitialized item");

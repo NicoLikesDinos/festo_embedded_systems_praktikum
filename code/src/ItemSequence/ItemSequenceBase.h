@@ -43,7 +43,6 @@ protected:
 	MotorContext *m_MotorContext;
 	bool m_warningPresent;
 
-	//TODO move declarations for actions like create new item here to avoid redundancy
 
 	//TODO move implementations of these to base.cpp because of redundancy
 	virtual void processEventInRunning(int type, int value) = 0;

@@ -15,7 +15,7 @@ ItemSequenceFesto1::ItemSequenceFesto1(DispatcherClient *itemSequenceHandler, Mo
 	m_expectedAtEndFesto2 = B0;
 	this->createNewItem();
 
-	LOG("itemseq.festo1 created")
+	LOG("[ITEM_SEQ] itemseq.festo1 created")
 }
 
 ItemSequenceFesto1::~ItemSequenceFesto1() {
@@ -25,16 +25,16 @@ ItemSequenceFesto1::~ItemSequenceFesto1() {
 void ItemSequenceFesto1::processEvent(DispatcherClient::Event event){
 	int eventType = event.type;
 	int payload = event.value;
-	LOG("itemseqfesto1 received event: " << event.type << " with value: " << event.value)
+	LOG("[ITEM_SEQ] itemseqfesto1 received event: " << event.type << " with value: " << event.value)
 	//process self transitions that apply in every "state"
 	switch(eventType){
 		case SLIDE_WARNIG:
 			if(payload){
 				m_warningPresent = true;
-				LOG("festo1 received warning")
+				LOG("[ITEM_SEQ] festo1 received warning")
 			} else {
 				m_warningPresent = false;
-				LOG("festo1 received warning_clear")
+				LOG("[ITEM_SEQ] festo1 received warning_clear")
 			}
 			break;
 		case END_SLIDE_MSG:	//item deleted after reaching slide
@@ -86,7 +86,7 @@ void ItemSequenceFesto1::processEvent(DispatcherClient::Event event){
 void ItemSequenceFesto1::processEventInRunning(int eventType, int value_ItemData){
 	switch(eventType){
 		case SORTING_REQUEST: {
-			LOG("received sorting request")
+			LOG("[ITEM_SEQ] received sorting request")
 			int sortingAnswer = evalSortingRequest(value_ItemData);
 			if(sortingAnswer != NOK){
 				sendSortingAnswer(sortingAnswer, value_ItemData);
@@ -108,7 +108,7 @@ void ItemSequenceFesto1::processEventInRunning(int eventType, int value_ItemData
 void ItemSequenceFesto1::processEventInError(int eventType, int value_ItemData){
 	switch(eventType){
 		case SORTING_REQUEST:
-			LOG("received sorting request in error")
+			LOG("[ITEM_SEQ] received sorting request in error")
 			this->m_currentState = IT_SQ_ST_ERROR_SORTING_REQUEST;
 			if(this->m_nextSortingAnswerItemData == SORTING_ANSWER_CONSUMED){
 				this->m_nextSortingAnswerItemData = value_ItemData;
@@ -131,7 +131,7 @@ void ItemSequenceFesto1::processEventInErrorSortingRequest(int eventType, int va
 				this->m_nextSortingAnswerItemData = SORTING_ANSWER_CONSUMED;
 				this->m_currentState = IT_SQ_ST_RUNNING;
 			} else {
-				LOG("itemseqfesto1 slide NOT empty on ERR CLR")
+				LOG("[ITEM_SEQ] itemseqfesto1 slide NOT empty on ERR CLR")
 			}
 			break;
 		}
@@ -152,7 +152,7 @@ void ItemSequenceFesto1::createNewItem() {
     if(nextItemID >= g_maxItemId){
     	nextItemID = 0;
     }
-    LOG("festo1 created item with id: " << item.itemId)
+    LOG("[ITEM_SEQ] festo1 created item with id: " << item.itemId)
 }
 
 
@@ -170,12 +170,12 @@ void ItemSequenceFesto1::deleteItem(int itemPayload) {
     } else {
         perror("tried deleting item on festo1 that is not known");
     }
-    LOG("festo1 deleted item with ID:" << itemId)
+    LOG("[ITEM_SEQ] festo1 deleted item with ID:" << itemId)
 }
 
 void ItemSequenceFesto1::deleteAllItems() {
 	presentItems.clear();
-	LOG("festo1 deleted all items")
+	LOG("[ITEM_SEQ] festo1 deleted all items")
 }
 
 void ItemSequenceFesto1::runItemSequence(){
@@ -305,7 +305,7 @@ int ItemSequenceFesto1::evalSortingRequest(int itemData){//sort answ val: 0 muss
 		//non binär muss nicht raus -> nicht raus
 		//unbekannt -> raus
 	}
-	LOG("festo 1 calculated sorting answer: " << sortingAnswer << " for itemtype: " << currentItemItemType)
+	LOG("[ITEM_SEQ] festo 1 calculated sorting answer: " << sortingAnswer << " for itemtype: " << currentItemItemType)
 	return sortingAnswer;
 }
 
@@ -336,6 +336,6 @@ void ItemSequenceFesto1::sendSortingAnswer(int sortingAnswer, int value_ItemData
 	} else {
 		MsgSendPulse(itemcoid, -1, SORTING_ANSWER, sortingAnswer);
 		this->m_itemSequenceHandler->sendEvent(SORTER, sortingAnswer);
-		LOG("festo1 sent sorting answer " << sortingAnswer << " for itemtype: " << ((ItemPayload*)&value_ItemData)->itemType)
+		LOG("[ITEM_SEQ] festo1 sent sorting answer " << sortingAnswer << " for itemtype: " << ((ItemPayload*)&value_ItemData)->itemType)
 	}
 }
