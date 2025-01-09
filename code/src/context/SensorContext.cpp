@@ -163,7 +163,7 @@ void SensorContext::onErrorClr() {
 	Event onErrorClrEvent;
 	onErrorClrEvent.type = m_sensorEventIDs[0];
 
-	if(m_sensorEventIDs[0] == HS_SAMPLE){
+	if((m_sensorEventIDs[0] == HS_SAMPLE) && (!m_pieces.empty())){
 		if(!m_sensorBlocked){
 			onErrorClrEvent.value = g_calibrationValues.beltHeight;
 		}else{
