@@ -50,13 +50,13 @@ void SensorContext::forwardEvent(Event event) {
     		ErrorPayload errorPayload;
 			errorPayload.position = m_sensorPosition;
 			sendEvent(ERROR_UNEXPECTED_EVENT, *(int*)&errorPayload);
-			LOG("[SensorContext " << m_sensorContextGNSName << "] unexpected event at " << m_sensorContextGNSName)
+		LOG("[SensorContext " << m_sensorContextGNSName << "] unexpected event at " << m_sensorContextGNSName)
     	}
     }
     else
     {
     	MsgSendPulse(m_pieces.front(), -1, event.type, event.value);
-    	LOG("[SensorContext " << m_sensorContextGNSName << "] forwarding event type: " << event.type << "  value: " << event.value)
+//    	LOG("[SensorContext " << m_sensorContextGNSName << "] forwarding event type: " << event.type << "  value: " << event.value)
     }
 }
 
@@ -72,11 +72,11 @@ void SensorContext::subscriptionRoutine() {
         }
         else if (msg.code == SUBSCRIBE) {
             registerPiece(msg.value.sival_int);
-            LOG("[SensorContext " << m_sensorContextGNSName << "] subscriptionRoutine: got subscription")
+//            LOG("[SensorContext " << m_sensorContextGNSName << "] subscriptionRoutine: got subscription")
         }
         else if (msg.code == UNSUBSCRIBE) {
             unregisterPiece(msg.value.sival_int);
-            LOG("[SensorContext " << m_sensorContextGNSName << "] subscriptionRoutine: got UN-subscription")
+//            LOG("[SensorContext " << m_sensorContextGNSName << "] subscriptionRoutine: got UN-subscription")
         }
     }
 }
@@ -154,7 +154,7 @@ void SensorContext::forwardingEventRoutine() {
 }
 
 bool SensorContext::checkIfClear() {
-	LOG("[SensorContext " << m_sensorContextGNSName << "]::checkIfClear return sensorBlocked: "<< m_sensorBlocked << " Id: " << m_sensorEventIDs[0])
+//	LOG("[SensorContext " << m_sensorContextGNSName << "]::checkIfClear return sensorBlocked: "<< m_sensorBlocked << " Id: " << m_sensorEventIDs[0])
 	return !m_sensorBlocked;
 }
 
