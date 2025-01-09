@@ -24,6 +24,7 @@ void MetalDetected::lightBarrier2(uint32_t val) {
             new(this) Sorting;
             enterByDefaultEntryPoint();
         } else {
+        	LOG("[ItemFSM][MetalDetected] Invalid Distance")
         	ErrorPayload payload;
         	payload.itemID = g_invalidItemId;
         	payload.position = ErrorPayload::UNKNOWN;

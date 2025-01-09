@@ -108,7 +108,7 @@ void MotorContext::setMotorSpeed() {
 		m_speed = BeltSpeedMessage::FAST;
 		g_actors->driveForward();
 		sendEvent(MOTOR_SPEED_CHANGE, BeltSpeedMessage::FAST);
-		LOG("[MotorContext]::setMotorSpeed FAST")
+		LOG("[MotorContext]::setMotorSpeed FAST m_requests[FAST][0]: " << m_requests[BeltSpeedMessage::FAST][0])
 	}
 	else {
 		m_speed = BeltSpeedMessage::STOP;

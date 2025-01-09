@@ -30,7 +30,7 @@ void MovingToJunction::lightBarrier2(uint32_t val) {
             new(this) Sorting;
             enterByDefaultEntryPoint();
         } else {
-        	LOG("[ItemFSM][MovingToJunction] Invalid Distance")
+        	LOG("[ItemFSM][MovingToJunction] LB2 Invalid Distance")
         	ErrorPayload payload;
         	payload.itemID = g_invalidItemId;
         	payload.position = ErrorPayload::LB2;
@@ -52,6 +52,7 @@ void MovingToJunction::metal(uint32_t val) {
             new(this) MetalDetected;
             enterByDefaultEntryPoint();
         } else {
+        	LOG("[ItemFSM][MovingToJunction] metal Invalid Distance")
         	ErrorPayload payload;
         	payload.itemID = g_invalidItemId;
         	payload.position = ErrorPayload::HEIGHT_SENSOR;
