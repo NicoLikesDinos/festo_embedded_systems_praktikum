@@ -10,6 +10,6 @@
 
 #include "Events.h"
 
-ItemPayload::ItemType evalItemType(std::vector<int> values);
+ItemPayload::ItemType evalItemType(std::vector<int> values, bool isMetal);
 
 #endif /* SRC_EVALITEMTYPE_H_ */
