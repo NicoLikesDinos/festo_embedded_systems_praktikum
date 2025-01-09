@@ -160,6 +160,23 @@ bool SensorContext::checkIfClear() {
 
 
 void SensorContext::onErrorClr() {
+	Event onErrorClrEvent;
+	onErrorClrEvent.type = m_sensorEventIDs[0];
+
+	if(m_sensorEventIDs[0] == HS_SAMPLE){
+		if(!m_sensorBlocked){
+			onErrorClrEvent.value = g_calibrationValues.beltHeight;
+		}else{
+			//HS_SAMPLE no need to repeat on errorCLR if not belt
+			return;
+		}
+	}else{
+		onErrorClrEvent.value = static_cast<int>(m_sensorBlocked);
+	}
+	forwardEvent(onErrorClrEvent);
+
+
+
 	// can be overwritten
 }
 
