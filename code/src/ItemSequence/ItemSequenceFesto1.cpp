@@ -8,24 +8,31 @@
 #include "ItemSequenceFesto1.h"
 #include "ItemSequenceBase.h"
 
-ItemSequenceFesto1::ItemSequenceFesto1(DispatcherClient *itemSequenceHandler, MotorContext *motorContext)
+ItemSequenceFesto1::ItemSequenceFesto1(DispatcherClient *itemSequenceHandler, MotorContext *motorContext, int handlerCoid)
 	: ItemSequenceBase(itemSequenceHandler, motorContext){
 	nextItemID = 0;
 	m_currentExpectedItemFesto1 = B0;
 	m_expectedAtEndFesto2 = B0;
 	this->createNewItem();
+	newItemAllowed = true;
+	m_nextItemAllowedCheckTimer = new Timer();
+	m_handlerCoid = handlerCoid;
+	beltCountLastNewItem = 0;
 
 	LOG("[ITEM_SEQ] itemseq.festo1 created")
 }
 
 ItemSequenceFesto1::~ItemSequenceFesto1() {
 	deleteAllItems();
+	delete m_nextItemAllowedCheckTimer;
 }
+
+
 
 void ItemSequenceFesto1::processEvent(DispatcherClient::Event event){
 	int eventType = event.type;
 	int payload = event.value;
-	LOG("[ITEM_SEQ] itemseqfesto1 received event: " << event.type << " with value: " << event.value)
+	//LOG("[ITEM_SEQ] itemseqfesto1 received event: " << event.type << " with value: " << event.value)
 	//process self transitions that apply in every "state"
 	switch(eventType){
 		case SLIDE_WARNIG:
@@ -37,28 +44,42 @@ void ItemSequenceFesto1::processEvent(DispatcherClient::Event event){
 				LOG("[ITEM_SEQ] festo1 received warning_clear")
 			}
 			break;
+		case STD_TIMER_EXPIRED:
+			if(!newItemAllowed){
+				handleNewItemDistanceCheck();
+			} else {
+				perror("itemseqfesto1 got impossible timer event");
+			}
+			break;
 		case END_SLIDE_MSG:	//item deleted after reaching slide
 		case DELETE_ITEM:
 		case EXT_ERRASE_CURRENT_ITEM:
+			LOG("[ITEM_SEQ] festo1 deleting item after festo2 discarded it")
 			this->deleteItem(payload);
 			this->runItemSequence();
 			break;
-		case NEW_ITEM:
-			this->createNewItem();
+		case NEW_ITEM:							// not new_item but actually new_item_leaving_LB1
+			newItemAllowed = false;
+			beltCountLastNewItem = m_MotorContext->getBeltCount();
+			setNextItemAllowedCheckTimer(m_MotorContext->beltCountToMSEstimate(g_calibrationValues.minBeltCountF1NextItem));
 			break;
 		case EXT_UPDATE_END:
+			LOG("[ITEM_SEQ] festo1 updating itemseq after festo2 had successful item processing")
 			this->deleteItem(payload);
 			this->updateItemSequence();
 			this->runItemSequence();
 			break;
 		case E_STOP_CLR:
 		case RESET_MACHINE:
+			m_nextItemAllowedCheckTimer->stop();
 			this->m_currentState = IT_SQ_ST_RUNNING;
 			m_currentExpectedItemFesto1 = B0;
 			m_expectedAtEndFesto2 = B0;
 			m_nextSortingAnswerItemData = SORTING_ANSWER_CONSUMED;
 			deleteAllItems();
 			nextItemID = 0;
+			beltCountLastNewItem = 0;
+			newItemAllowed = true;
 			createNewItem();
 			break;
 		default:
@@ -100,6 +121,8 @@ void ItemSequenceFesto1::processEventInRunning(int eventType, int value_ItemData
 					this->m_currentState = IT_SQ_ST_ERROR;
 				} // else ignore
 
+			} else {
+				LOG("[ITEM_SEQ] festo1 got unexpected event in running: ev: " << eventType << " val: " << value_ItemData)
 			}
 			break;
 	}
@@ -152,9 +175,9 @@ void ItemSequenceFesto1::createNewItem() {
     if(nextItemID >= g_maxItemId){
     	nextItemID = 0;
     }
+
     LOG("[ITEM_SEQ] festo1 created item with id: " << item.itemId)
 }
-
 
 void ItemSequenceFesto1::deleteItem(int itemPayload) {
 	int itemId = ((ItemPayload*)&itemPayload)->itemId;
@@ -337,5 +360,22 @@ void ItemSequenceFesto1::sendSortingAnswer(int sortingAnswer, int value_ItemData
 		MsgSendPulse(itemcoid, -1, SORTING_ANSWER, sortingAnswer);
 		this->m_itemSequenceHandler->sendEvent(SORTER, sortingAnswer);
 		LOG("[ITEM_SEQ] festo1 sent sorting answer " << sortingAnswer << " for itemtype: " << ((ItemPayload*)&value_ItemData)->itemType)
+	}
+}
+
+void ItemSequenceFesto1::setNextItemAllowedCheckTimer(int timeMS){
+	m_nextItemAllowedCheckTimer->set(m_handlerCoid, timeMS, -1, STD_TIMER_EXPIRED);
+}
+
+void ItemSequenceFesto1::handleNewItemDistanceCheck(){
+	uint32_t minDist = g_calibrationValues.minBeltCountF1NextItem;
+	uint32_t traveledDist = m_MotorContext->getBeltCount() - beltCountLastNewItem;
+	if(traveledDist < minDist){									//not traveled far enough yet
+		LOG("[ITEM_SEQ] festo1 not traveled far enough yet to create new item")
+		setNextItemAllowedCheckTimer(m_MotorContext->beltCountToMSEstimate(minDist - traveledDist));
+	} else {													//traveled further than minBeltCount -> new item ok
+		LOG("[ITEM_SEQ] festo1 creating new (ghost) item after last item crossed min distance")
+		newItemAllowed = true;
+		this->createNewItem();
 	}
 }

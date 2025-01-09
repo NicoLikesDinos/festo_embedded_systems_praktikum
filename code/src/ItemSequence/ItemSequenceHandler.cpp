@@ -14,7 +14,7 @@
 
 ItemSequenceHandler::ItemSequenceHandler(MotorContext *motorContext) {
 	if(g_isFesto1){
-		m_itemSequence = new ItemSequenceFesto1(this, motorContext);
+		m_itemSequence = new ItemSequenceFesto1(this, motorContext, this->m_coid);
 		LOG("[ITEM_SEQ] itemseqhandler festo1 created")
 	} else if(g_isFesto2){
 		m_itemSequence = new ItemSequenceFesto2(this, motorContext);
