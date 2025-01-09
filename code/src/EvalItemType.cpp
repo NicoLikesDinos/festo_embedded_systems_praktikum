@@ -19,12 +19,17 @@
 #define min(a,b) ((a)<(b)?(a):(b))
 #define max(a,b) ((a)>(b)?(a):(b))
 
+#define H_UNKNOWN -1
 #define H_BAND 3640
 #define H_HIGH 2268
 #define H_MED 2600
 #define H_LOW 2000 // todo get correct height
 #define H_BIN1 H_MED
 #define H_BIN0 (H_HIGH + (H_BIN1 - H_HIGH) / 2)
+
+int idealizedHeights[] = {
+	H_UNKNOWN, H_BAND, H_HIGH, H_MED, H_LOW, H_BIN1, H_BIN0
+};
 
 struct Profile {
 	int pattern[13];
@@ -145,16 +150,13 @@ static std::vector<Section> findSections(std::vector<int>& data, int sectionHeig
 		// check if a new section is starting by checking if the threshold is reached
 		if (fabs(data[i] - data[startIndex]) > 75) {
 			int sectionLength = i - startIndex;
-			printf("hello\n");
 			if (sectionLength >= minSectionLenght) {
 				sections.push_back({startIndex, sectionLength, mean(data, startIndex, i)});
 			}
 			startIndex = i;
 		}
-		LOG("find sections loop")
 	}
 
-	LOG("Find section done")
 	int sectionLength = i - startIndex;
 	if (sectionLength >= minSectionLenght) {
 		sections.push_back({startIndex, sectionLength, mean(data, startIndex, i - 1)});
@@ -181,19 +183,33 @@ static ItemPayload::ItemType getItemType(const std::vector<Section>& sections) {
 			}
 		}
 
-		for(auto& profile : heightProfiles) {
-			if (!profile.second.isValid) {
-				continue;
-			}
-
-			profile.second.isValid = isInToleranceAbs(section.height, profile.second.pattern[validSectionIt], 100, 100);
-
-			if (!profile.second.isValid) {
-				LOG("not valid anymore. it "<< validSectionIt << ", height " << section.height << ", expected "<< profile.second.pattern[validSectionIt]);
+		// find the closest known value that is also in tolerance
+		int closestDistance = INT_MAX;
+		int closestIdealizedHeight = H_UNKNOWN;
+		for (auto idealizedHeight : idealizedHeights) {
+			int dist = abs(idealizedHeight - section.height);
+			if (dist <  closestDistance && dist < 100) {
+				closestIdealizedHeight = idealizedHeight;
 			}
 		}
 
-		LOG("section.height " << ", section.start " << section.startIndex << ", end " << section.startIndex + section.length)
+		int profileIt = 0;
+		for(auto& profile : heightProfiles) {
+			if (!profile.second.isValid) {
+				profileIt++;
+				continue;
+			}
+
+			profile.second.isValid = closestIdealizedHeight == profile.second.pattern[validSectionIt];
+
+			if (!profile.second.isValid) {
+				LOG("number " << profileIt << " not valid anymore. it "<< validSectionIt << ", closestIdealizedHeight " << closestIdealizedHeight << ", expected "<< profile.second.pattern[validSectionIt]);
+			}
+
+			profileIt++;
+		}
+
+		LOG("section.height " << section.height << ", section.start " << section.startIndex << ", end " << section.startIndex + section.length)
 
 		validSectionIt++;
 	}
@@ -203,14 +219,17 @@ static ItemPayload::ItemType getItemType(const std::vector<Section>& sections) {
 	// also reset the isValid variable for the next function call
 	ItemPayload::ItemType validItemType = ItemPayload::ITEM_TYPE_UNKNOWN;
 	int validProfiles = 0;
+	int i = 0;
 	for (auto& profile : heightProfiles) {
 		if (profile.second.isValid) {
 			validItemType = profile.first;
 			validProfiles++;
+			LOG("[GetItemType] number " << i << " is valid")
 		}
 
 		// reset for next use
 		profile.second.isValid = true;
+		i++;
 	}
 
 	// make sure only one profile is still valid. return ITEM_TYPE_UNKNOWN otherwise
