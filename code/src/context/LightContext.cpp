@@ -272,7 +272,7 @@ void LightContext::lampsShowErrorClr() {
     turnOffAllLights();
 
     m_actors->lightGreenOn();
-    toggleShowNewItem()
+    toggleShowNewItem();
 }
 
 void LightContext::lampsShowConnectionLost() {
@@ -294,7 +294,7 @@ void LightContext::lampsShowSlideFull() {
 	turnOffAllLights();
 
 	m_actors->lightGreenOn();
-    toggleShowNewItem()
+    toggleShowNewItem();
 	blinkLamp(LightColor::YELLOW, MILLISECONDS_1000);
 }
 
@@ -304,7 +304,7 @@ void LightContext::lampsShowRunning() {
     turnOffAllLights();
 
     m_actors->lightGreenOn();
-    toggleShowNewItem()
+    toggleShowNewItem();
 }
 
 void LightContext::lampsShowCalibrationRunning(){
