@@ -35,7 +35,15 @@ MotorContext::~MotorContext() {
 }
 
 uint32_t MotorContext::beltCountToMSEstimate(uint32_t beltCount) {
-	return static_cast<int>(((beltCount / getCurrentSpeed()) * REPEATING_TIMER_TIME_MS));
+	int currentSpeed = getCurrentSpeed();
+	LOG("[MotorContext::beltCountToMSEstimate] Beltcount: " << beltCount << " getCurrentSpeed: " << currentSpeed << " REPEATING_TIMER_TIME_MS" << REPEATING_TIMER_TIME_MS)
+
+
+	if(currentSpeed == 0){
+		return static_cast<uint32_t>(((beltCount / 1) * REPEATING_TIMER_TIME_MS));
+	} else {
+		return static_cast<uint32_t>(((beltCount / getCurrentSpeed()) * REPEATING_TIMER_TIME_MS));
+	}
 }
 
 void MotorContext::setSpeedFast(float speedFast) {
@@ -57,10 +65,13 @@ uint32_t MotorContext::getSpeedFast() {
 
 float MotorContext::getCurrentSpeed() {
 	if (m_speed == BeltSpeedMessage::FAST) {
+		LOG("m_speedFastFraction: " << m_speedFastFraction)
+		LOG("m_speedFastInt: "<< m_speedFastInt)
 		return m_speedFastFraction + m_speedFastInt;
 	}
 
 	if (m_speed == BeltSpeedMessage::SLOW) {
+		LOG("m_speedSlow: "<< m_speedSlow)
 		return m_speedSlow;
 	}
 
