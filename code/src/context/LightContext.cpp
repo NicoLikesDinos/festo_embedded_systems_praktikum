@@ -78,8 +78,8 @@ void LightContext::eventHandlingRoutine() {
 				if (m_lightHandlingThread.joinable()) {
 					m_lightHandlingThread.join();
 				}
+                m_runningLightHandlingRoutine = true;
 				m_lightHandlingThread = std::thread(m_setLight[event.value], this);
-				m_runningLightHandlingRoutine = true;
 			}
 		}else {
             perror("LightContext: Invalid light setting");
@@ -236,6 +236,7 @@ void LightContext::lampsShowSolvedNoReset() {
 	LOG("[LightContext] lampsShowSolvedNoReset")
     turnOffAllLights();
 
+    m_actors->lampQ1On();   
     blinkLamp(LightColor::RED, MILLISECONDS_2000);
 }
 
@@ -243,6 +244,7 @@ void LightContext::lampsShowWaitingErrorSolved() {
 	LOG("[LightContext] lampsShowWaitingErrorSolved")
     turnOffAllLights();
 
+    m_actors->lampQ1On(); 
     m_actors->lightRedOn();
 }
 
