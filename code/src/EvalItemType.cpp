@@ -409,7 +409,7 @@ ItemPayload::ItemType evalItemType(std::vector<int> values, bool isMetal) {
 
 	printAllSection();
 
-	medianFilter(values, 3);
+	//medianFilter(values, 3);
 	std::vector<Section> sections = findSections(values, 75, 2);
 
 	// at least belt - some height - belt
