@@ -33,6 +33,8 @@ enum LightSetting {
     LIGHT_CALIBRATION_SYNCING,
     LIGHT_IDLE,
     LIGHT_STOP,
+    LIGHT_NEW_ITEM,
+    LIGHT_WAIT_NEW_ITEM,
 
     END
 };
@@ -77,6 +79,8 @@ private:
     std::thread m_eventHandlingThread;
     std::thread m_lightHandlingThread;
 
+    bool m_showNewItem;
+
     void turnOffAllLights();
     void toggleLamp(LightColor color, Action action);
 
@@ -102,6 +106,11 @@ private:
 
     void lampsShowIdle();
     void lampsShowStop();
+
+    void lampsShowNewItem();
+    void lampsShowWaitNewItem();
+
+    void toggleShowNewItem();
 
     void runFlashSequence(LightColor color, FlashSequence seq);
 
