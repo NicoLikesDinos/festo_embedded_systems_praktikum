@@ -12,6 +12,7 @@
 #include <vector>
 #include <map>
 #include <array>
+#include <string>
 
 #include "Events.h"
 #include "util.h"
@@ -20,16 +21,22 @@
 #define min(a,b) ((a)<(b)?(a):(b))
 #define max(a,b) ((a)>(b)?(a):(b))
 
+#define H_MM (int)*(&g_calibrationValues.digitPerMillimeter)
+
 #define H_UNKNOWN -1
-#define H_BAND 3640
-#define H_HIGH 2268
-#define H_MED 2600
-#define H_LOW 3000 // todo get correct height
-#define H_BIN1 H_MED
-#define H_BIN0 (H_HIGH + (H_BIN1 - H_HIGH) / 2)
+#define H_BAND (int)*(&g_calibrationValues.beltHeight)
+#define H_HIGH (H_MED - H_MM * 3)
+#define H_MED (int)*(&g_calibrationValues.itemHeight)
+#define H_LOW (H_BAND - H_MM * 9)
+#define H_BIN1 (H_MED)
+#define H_BIN0 (H_MED + H_MM * 3)
 
 int idealizedHeights[] = {
 	H_UNKNOWN, H_BAND, H_HIGH, H_MED, H_LOW, H_BIN1, H_BIN0
+};
+
+const char* idealizedHeightStrings[] = {
+	"H_UNKNOWN", "H_BAND", "H_HIGH", "H_MED", "H_LOW", "H_BIN1", "H_BIN0"
 };
 
 struct Profile {
@@ -42,11 +49,27 @@ struct Profile {
     }
 };
 
+struct Profile2 {
+	std::vector<int> minima;
+	std::vector<int> maxima;
+	ItemPayload::ItemType type;
+
+	bool isValid;
+
+    Profile2(ItemPayload::ItemType itemType, std::vector<int> maxima, std::vector<int> minima) {
+    	type = itemType;
+    	this->maxima = maxima;
+    	this->minima = minima;
+    	isValid = true;
+    }
+};
+
 struct Section {
     int startIndex;
     int length;
     int height;
 };
+
 
 static std::map<ItemPayload::ItemType, Profile> heightProfiles = {
     {
@@ -82,6 +105,68 @@ static std::map<ItemPayload::ItemType, Profile> heightProfiles = {
         Profile{ { H_BAND, H_HIGH, H_BIN1, H_HIGH, H_BIN1, H_HIGH, H_BIN1, H_HIGH, H_BIN1, H_HIGH, H_BIN1, H_HIGH, H_BAND } }
     }
 };
+
+static std::vector<Profile2> heightProfiles2 = {
+	Profile2(
+		ItemPayload::ITEM_TYPE_BINARY_0,
+		{ H_BIN0, H_BIN0, H_BIN0, H_BIN0, H_BIN0, },
+		{ H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH }
+	),
+	Profile2(
+		ItemPayload::ITEM_TYPE_BINARY_2,
+		{ H_BIN0, H_BIN1, H_BIN0, H_BIN1, H_BIN0 },
+		{ H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH, }
+	),
+	Profile2(
+		ItemPayload::ITEM_TYPE_FLAT,
+		{ },
+		{ H_MED }
+	),
+	Profile2(
+		ItemPayload::ITEM_TYPE_HIGH_W_HOLE_NO_METAL,
+		{ H_LOW },
+		{ H_HIGH, H_HIGH }
+	),
+	Profile2(
+		ItemPayload::ITEM_TYPE_HIGH_NO_HOLE_NO_METAL,
+		{ },
+		{ H_HIGH }
+	),
+};
+
+const char* printAllSection() {
+	for(int i = 0; i < 7; i++) {
+		LOG("[EvalItemType] Section " << idealizedHeightStrings[i] << ": " << idealizedHeights[i])
+	}
+}
+
+const char* getSectionName(int height) {
+	int closestDistance = INT_MAX;
+	const char* closestName = "H_UNKNOWN";
+	for (int i = 0; i < 7; i++) {
+		int dist = abs(idealizedHeights[i] - height);
+		if (dist <  closestDistance && dist < H_MM * 2) {
+			closestName = idealizedHeightStrings[i];
+			closestDistance = idealizedHeights[i];
+		}
+	}
+
+	return closestName;
+}
+
+static int idealizeSection(int height) {
+	int closestDistance = INT_MAX;
+	int currentBest = H_UNKNOWN;
+	for (int i = 0; i < 7; i++) {
+		int dist = abs(idealizedHeights[i] - height);
+		if (dist <  closestDistance && dist < H_MM * 2) {
+			currentBest = idealizedHeights[i];
+			closestDistance = idealizedHeights[i];
+		}
+	}
+
+	return currentBest;
+}
 
 static void medianFilter(std::vector<int>& data, int kernelSize) {
     if (kernelSize % 2 == 0 || kernelSize <= 0) {
@@ -144,7 +229,6 @@ static void fill(std::vector<int>& data, int value, int start, int end) {
 static std::vector<Section> findSections(std::vector<int>& data, int sectionHeightThreashold, int minSectionLenght) {
 	std::vector<Section> sections;
 
-//	LOG("data.size()" << data.size())
 	int startIndex = 0;
 	int i = 0;
 	for (; i < (int)data.size(); i++) {
@@ -170,13 +254,13 @@ static ItemPayload::ItemType getItemType(const std::vector<Section>& sections) {
 	// loop sections and see if their height matches the the height of any profile
 	// invalidate profiles that don't match
 	int validSectionIt = 0;
-	for (int i = 0; i < sections.size(); i++) {
+	for (int i = 0; i < (int)sections.size(); i++) {
 		auto& section = sections[i];
 		//if (section.length < minSectionLength) {
 		//	continue;
 		//}
 
-		if (i != 0 && i != sections.size() - 1) {
+		if (i != 0 && i != (int)sections.size() - 1) {
 			if ((sections[i - 1].height < section.height && section.height < sections[i + 1].height) ||
 				(sections[i - 1].height > section.height && section.height > sections[i + 1].height)) {
 				LOG("found settle\n");
@@ -184,15 +268,9 @@ static ItemPayload::ItemType getItemType(const std::vector<Section>& sections) {
 			}
 		}
 
-		// find the closest known value that is also in tolerance
-		int closestDistance = INT_MAX;
-		int closestIdealizedHeight = H_UNKNOWN;
-		for (auto idealizedHeight : idealizedHeights) {
-			int dist = abs(idealizedHeight - section.height);
-			if (dist <  closestDistance && dist < 100) {
-				closestIdealizedHeight = idealizedHeight;
-			}
-		}
+		int idealizedHeight = idealizeSection(section.height);
+
+		LOG("section " << validSectionIt << " with height " << section.height << " idealized as " << idealizedHeight << "/" << getSectionName(section.height))
 
 		int profileIt = 0;
 		for(auto& profile : heightProfiles) {
@@ -201,10 +279,10 @@ static ItemPayload::ItemType getItemType(const std::vector<Section>& sections) {
 				continue;
 			}
 
-			profile.second.isValid = closestIdealizedHeight == profile.second.pattern[validSectionIt];
+			profile.second.isValid = idealizedHeight == profile.second.pattern[validSectionIt];
 
 			if (!profile.second.isValid) {
-				LOG("number " << profileIt << " not valid anymore. it "<< validSectionIt << ", closestIdealizedHeight " << closestIdealizedHeight << ", expected "<< profile.second.pattern[validSectionIt]);
+				LOG("number " << profileIt << " not valid anymore. it "<< validSectionIt << ", closestIdealizedHeight " << idealizedHeight << "/" << getSectionName(idealizedHeight) << ", expected " << profile.second.pattern[validSectionIt] << "/" << getSectionName(profile.second.pattern[validSectionIt]))
 			}
 
 			profileIt++;
@@ -235,16 +313,50 @@ static ItemPayload::ItemType getItemType(const std::vector<Section>& sections) {
 
 	// make sure only one profile is still valid. return ITEM_TYPE_UNKNOWN otherwise
 	if (validProfiles != 1) {
-		LOG("[EvalItemType] valid profile count wasn't 1. it was " << validProfiles);
+		LOG("[SortingTest] valid profile count wasn't 1. it was " << validProfiles);
 		return ItemPayload::ITEM_TYPE_UNKNOWN;
 	}
 
-	LOG("[EvalItemType] valid profile found " << validItemType)
+	LOG("[SortingTest] valid profile found " << validItemType)
 
 	return validItemType;
 }
 
-#include <string>
+std::vector<Section> findMaxima(const std::vector<Section>& sections, int minPresidence) {
+	std::vector<Section> ret;
+
+	for (int i = 1; i < (int)sections.size() - 1; i++) {
+		auto& currentSection = sections[i];
+		if (sections[i - 1].height < currentSection.height - minPresidence && currentSection.height - minPresidence > sections[i - 1].height) {
+			ret.push_back(currentSection);
+		}
+	}
+
+	return ret;
+}
+
+std::vector<Section> findMinima(const std::vector<Section>& sections, int minPresidence) {
+	std::vector<Section> ret;
+
+	for (int i = 1; i < (int)sections.size() - 1; i++) {
+		auto& currentSection = sections[i];
+		if (sections[i - 1].height > currentSection.height + minPresidence && currentSection.height + minPresidence < sections[i - 1].height) {
+			ret.push_back(currentSection);
+		}
+	}
+
+	return ret;
+}
+
+std::vector<Section> idealizeSections(const std::vector<Section>& sections) {
+	std::vector<Section> ret = sections;
+
+	for (auto& section : ret) {
+		section.height = idealizeSection(section.height);
+	}
+
+	return ret;
+}
 
 ItemPayload::ItemType evalItemType(std::vector<int> values) {
 	if (values.size() < 50) {
@@ -265,17 +377,82 @@ ItemPayload::ItemType evalItemType(std::vector<int> values) {
 
 	LOG("[EvalItemType] values " << valuesstring)
 
+	printAllSection();
 
 	medianFilter(values, 3);
-	std::vector<Section> sections = findSections(values, 75, 3);
+	std::vector<Section> sections = findSections(values, 75, 2);
 
 	// at least belt - some height - belt
 	if (sections.size() < 3) {
 		LOG("[EvalItemType] got less than 3 sections\n");
 		return ItemPayload::ITEM_TYPE_UNKNOWN;
+
 	}
 
-	LOG("sections count " << sections.size());
+	std::vector<Section> maxima = findMaxima(sections, H_MM);
+	std::vector<Section> minima = findMinima(sections, H_MM);
 
-	return getItemType(sections);
+	maxima = idealizeSections(maxima);
+	minima = idealizeSections(minima);
+
+	for (auto& profile : heightProfiles2) {
+		if (profile.maxima.size() != maxima.size()) {
+			LOG("[EvalItemType] Profile " << profile.type << " has " << profile.maxima.size() << " maxima while maxima.size() is " << maxima.size())
+			profile.isValid = false;
+			continue;
+		}
+
+		for(int i = 0; i < (int)profile.maxima.size(); i++) {
+			if (profile.maxima[i] != maxima[i].height) {
+				LOG("[EvalItemType] Profile " << profile.type <<
+					" invalid at " << i <<
+					" profile.maxima[i] " << profile.maxima[i] <<
+					"/" << getSectionName(profile.maxima[i]) <<
+					" != maxima[i].height " << maxima[i].height <<
+					"/" << getSectionName(maxima[i].height)
+				)
+				profile.isValid = false;
+				break;
+			}
+		}
+	}
+
+	for (auto& profile : heightProfiles2) {
+		if (!profile.isValid) {
+			continue;
+		}
+
+		if (profile.minima.size() != minima.size()) {
+			LOG("[EvalItemType] Profile " << profile.type << " has " << profile.minima.size() << " minima while minima.size() is " << minima.size())
+			profile.isValid = false;
+			continue;
+		}
+
+		for(int i = 0; i < (int)profile.minima.size(); i++) {
+			if (profile.minima[i] != minima[i].height) {
+				LOG("[EvalItemType] Profile " << profile.type <<
+					" invalid at " << i <<
+					" profile.minima[i] " << profile.minima[i] <<
+					"/" << getSectionName(profile.minima[i]) <<
+					" != minima[i].height " << minima[i].height <<
+					"/" << getSectionName(minima[i].height)
+				)
+				profile.isValid = false;
+				break;
+			}
+		}
+	}
+
+	ItemPayload::ItemType validItemType = ItemPayload::ITEM_TYPE_UNKNOWN;
+	int validProfileCount = 0;
+	for (auto& profile : heightProfiles2) {
+		if (profile.isValid) {
+			LOG("[EvalItemType] Profile " << profile.type << " valid")
+			validProfileCount++;
+		}
+
+		profile.isValid = true;
+	}
+
+	return validItemType;//getItemType(sections);
 }

@@ -25,8 +25,8 @@ extern uint16_t g_maxItemId;
 
 struct CalibrationValues {
 	uint32_t beltHeight = 3640;
-	uint32_t itemHeight = 2450;
-	uint32_t digitPerMillimeter = 0;
+	uint32_t itemHeight = 2422;
+	uint32_t digitPerMillimeter = 58;
 
 	uint32_t minBeltCountF1NextItem = 350;
 
