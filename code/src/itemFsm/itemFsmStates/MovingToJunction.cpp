@@ -55,7 +55,7 @@ void MovingToJunction::metal(uint32_t val) {
         	LOG("[ItemFSM][MovingToJunction] metal Invalid Distance")
         	ErrorPayload payload;
         	payload.itemID = g_invalidItemId;
-        	payload.position = ErrorPayload::HEIGHT_SENSOR;
+        	payload.position = ErrorPayload::UNKNOWN;
             action->send(ERROR_UNEXPECTED_EVENT, payload);
         }
     }
@@ -68,7 +68,7 @@ void MovingToJunction::timerEvent(uint32_t val) {
         ItemPayload payload =  ItemPayload(data->m_itemId, data->m_itemType, data->m_height);
         ErrorPayload errorPayload;
         errorPayload.itemID = data->m_itemId;
-        errorPayload.position = ErrorPayload::HEIGHT_SENSOR;
+        errorPayload.position = ErrorPayload::UNKNOWN;
         action->send(ERROR_ITEM_LOST, errorPayload);
         action->send(LEAVING_MSG, payload);
         leavingState();

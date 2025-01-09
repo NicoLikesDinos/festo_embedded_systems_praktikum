@@ -18,7 +18,6 @@
 #define TICK_INTERVAL_MS 10
 #define TICK_PER_SEC 1000 / TICK_INTERVAL
 #define REPEATING_TIMER_TIME_MS 2
-
 //#define OWN_REQUEST 0xAFFE //for E-STOP / Connection Lost
 
 MotorContext::MotorContext() : m_speed(BeltSpeedMessage::STOP), m_speedFastInt(0), m_speedSlow(0), m_distance(0), m_fractionDistance(0.0), m_running(true) {
@@ -35,7 +34,7 @@ MotorContext::~MotorContext() {
 }
 
 uint32_t MotorContext::beltCountToMSEstimate(uint32_t beltCount) {
-	return (int)(beltCount * getCurrentSpeed() * TICK_INTERVAL_MS);
+	return (int)(beltCount * getCurrentSpeed() * REPEATING_TIMER_TIME_MS);
 }
 
 void MotorContext::setSpeedFast(float speedFast) {

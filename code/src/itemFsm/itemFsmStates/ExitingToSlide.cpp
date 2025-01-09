@@ -37,7 +37,7 @@ void ExitingToSlide::timerEvent(uint32_t val) {
         ItemPayload itemPayload =  ItemPayload(data->m_itemId, data->m_itemType, data->m_height);
         ErrorPayload errorPayload;
         errorPayload.itemID = data->m_itemId;
-        errorPayload.position = ErrorPayload::LB4;
+        errorPayload.position = ErrorPayload::UNKNOWN;
         action->send(ERROR_ITEM_LOST, errorPayload);
         action->send(LEAVING_MSG, itemPayload);
         leavingState();
