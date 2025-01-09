@@ -45,6 +45,7 @@ private:
 	void sendSortingAnswer(int sortingAnswer, int value_ItemData);
 	void setNextItemAllowedCheckTimer(int timeMS);
 	void handleNewItemDistanceCheck();
+	void setNewItemAllowed(bool newItemShouldBeAllowed);
 };
 
 #endif /* SRC_ITEMSEQUENCE_ITEMSEQUENCEFESTO1_H_ */

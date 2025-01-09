@@ -7,6 +7,7 @@
 
 #include "ItemSequenceFesto1.h"
 #include "ItemSequenceBase.h"
+#include "../context/LightContext.h"
 
 ItemSequenceFesto1::ItemSequenceFesto1(DispatcherClient *itemSequenceHandler, MotorContext *motorContext, int handlerCoid)
 	: ItemSequenceBase(itemSequenceHandler, motorContext){
@@ -15,6 +16,7 @@ ItemSequenceFesto1::ItemSequenceFesto1(DispatcherClient *itemSequenceHandler, Mo
 	m_expectedAtEndFesto2 = B0;
 	this->createNewItem();
 	newItemAllowed = true;
+	setNewItemAllowed(true);
 	m_nextItemAllowedCheckTimer = new Timer();
 	m_handlerCoid = handlerCoid;
 	beltCountLastNewItem = 0;
@@ -59,7 +61,7 @@ void ItemSequenceFesto1::processEvent(DispatcherClient::Event event){
 			this->runItemSequence();
 			break;
 		case NEW_ITEM:							// not new_item but actually new_item_leaving_LB1
-			newItemAllowed = false;
+			setNewItemAllowed(false);
 			beltCountLastNewItem = m_MotorContext->getBeltCount();
 			setNextItemAllowedCheckTimer(m_MotorContext->beltCountToMSEstimate(g_calibrationValues.minBeltCountF1NextItem));
 			break;
@@ -79,7 +81,7 @@ void ItemSequenceFesto1::processEvent(DispatcherClient::Event event){
 			deleteAllItems();
 			nextItemID = 0;
 			beltCountLastNewItem = 0;
-			newItemAllowed = true;
+			setNewItemAllowed(true);
 			createNewItem();
 			break;
 		default:
@@ -375,7 +377,19 @@ void ItemSequenceFesto1::handleNewItemDistanceCheck(){
 		setNextItemAllowedCheckTimer(m_MotorContext->beltCountToMSEstimate(minDist - traveledDist));
 	} else {													//traveled further than minBeltCount -> new item ok
 		LOG("[ITEM_SEQ] festo1 creating new (ghost) item after last item crossed min distance")
-		newItemAllowed = true;
+		setNewItemAllowed(true);
 		this->createNewItem();
+	}
+}
+
+void ItemSequenceFesto1::setNewItemAllowed(bool newItemShouldBeAllowed){
+	if(newItemShouldBeAllowed){
+		LOG("[ITEM_SEQ] new item ALLOWED")
+		newItemAllowed = true;
+		this->m_itemSequenceHandler->sendEvent(SET_LIGHT, LIGHT_NEW_ITEM);
+	} else {
+		LOG("[ITEM_SEQ] new item  NOT ALLOWED")
+		newItemAllowed = false;
+		this->m_itemSequenceHandler->sendEvent(SET_LIGHT, LIGHT_WAIT_NEW_ITEM);
 	}
 }
