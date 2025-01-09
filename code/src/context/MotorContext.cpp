@@ -17,7 +17,7 @@
 
 #define TICK_INTERVAL_MS 10
 #define TICK_PER_SEC 1000 / TICK_INTERVAL
-#define REPEATING_TIMER_TIME_MS 10
+#define REPEATING_TIMER_TIME_MS 2
 
 //#define OWN_REQUEST 0xAFFE //for E-STOP / Connection Lost
 
