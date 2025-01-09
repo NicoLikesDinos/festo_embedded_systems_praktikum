@@ -64,7 +64,7 @@ bool receiveAppPulse(int chid, void* pulse, int pulseSize, struct _msg_info* msg
 		int rcvid = MsgReceive(chid, msg, pulseSize, msgInfo);
 
 		if (rcvid == -1) {
-			printf("[util:recieveAppPulse] Server: MsgReceived failed.\n");
+			//printf("[util:recieveAppPulse] Server: MsgReceived failed.\n");
 			break;
 		}
 		if(rcvid == 0){
