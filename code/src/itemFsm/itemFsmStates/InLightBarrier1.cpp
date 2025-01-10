@@ -44,6 +44,8 @@ void InLightBarrier1::inSensorTimer(uint32_t val) {
     } else {
         LOG("[InLightBarrier1] inSensorTimer distance NOK")
 
+		action->send(NEW_ITEM, 0);
+        LOG("[InLightBarrier1]::inSensorTimer NEW_ITEM sent")
     	ErrorPayload payload;
 		payload.itemID = data->m_itemId;
 		payload.position = ErrorPayload::LB1;

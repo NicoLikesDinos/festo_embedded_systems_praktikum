@@ -152,7 +152,8 @@ void ActionsItem::setBeltCountInSensor(ContextItemData *data){
 	data->m_startBeltCountInSensor = m_motorContext->getBeltCount();
 }
 void ActionsItem::setInSensorTimer(ContextItemData *data){
-	int time = (data->m_startBeltCountInSensor+g_calibrationValues.itemLength) - m_motorContext->getBeltCount();
+	LOG("")
+	int time = (data->m_startBeltCountInSensor+(g_calibrationValues.itemLength*2)) - m_motorContext->getBeltCount();
 	time = time * 12;
 	time = time / 10;
 	time = m_motorContext->beltCountToMSEstimate(time);
@@ -170,7 +171,7 @@ bool ActionsItem::checkInSensorDistance(ContextItemData *data){
 	LOG("[ActionsItem] checkInSensorDistance BeltCount: " << m_motorContext->getBeltCount());
 	LOG("[ActionsItem] checkInSensorDistance StartBeltCount + ItemLenght: " <<data->m_startBeltCountInSensor + g_calibrationValues.itemLength);
 
-	if(m_motorContext->getBeltCount() >  data->m_startBeltCountInSensor + g_calibrationValues.itemLength){
+	if(m_motorContext->getBeltCount() >  data->m_startBeltCountInSensor + (g_calibrationValues.itemLength)*2){
 		return false;
 	} else {
 		return true;
