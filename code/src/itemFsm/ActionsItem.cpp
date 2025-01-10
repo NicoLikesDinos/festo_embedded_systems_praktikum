@@ -123,6 +123,11 @@ void ActionsItem::unregisterFromAll(uint16_t itemID) {
 }
 void ActionsItem::evalType(ContextItemData *data){
 	data->m_itemType = evalItemType(data->m_heightSensorSamples, data->m_metalValue);
+	uint32_t avereageHight = 0;
+	for(auto val : data->m_heightSensorSamples){
+		avereageHight += val-g_calibrationValues.beltHeight;
+	}
+	data->m_height = (uint8_t)((avereageHight / data->m_heightSensorSamples.size()) / g_calibrationValues.digitPerMillimeter);
 	LOG("[AtcionsItem] validateType Type: " << data->m_itemType);
 
 }
