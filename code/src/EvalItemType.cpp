@@ -29,7 +29,7 @@
 #define H_MED (int)*(&g_calibrationValues.itemHeight)
 #define H_LOW (H_BAND - H_MM * 9)
 #define H_BIN1 (H_MED)
-#define H_BIN0 (H_MED + H_MM * 3)
+#define H_BIN0 (H_MED + H_MM * 2)
 
 int idealizedHeights[] = {
 	H_UNKNOWN, H_BAND, H_HIGH, H_MED, H_LOW, H_BIN1, H_BIN0
@@ -37,16 +37,6 @@ int idealizedHeights[] = {
 
 const char* idealizedHeightStrings[] = {
 	"H_UNKNOWN", "H_BAND", "H_HIGH", "H_MED", "H_LOW", "H_BIN1", "H_BIN0"
-};
-
-struct Profile {
-	int pattern[13];
-	bool isValid = true;
-
-    Profile(std::initializer_list<int> init) {
-        std::copy(init.begin(), init.end(), pattern);
-        isValid = true;
-    }
 };
 
 struct Profile2 {
@@ -70,43 +60,7 @@ struct Section {
     int height;
 };
 
-
-static std::map<ItemPayload::ItemType, Profile> heightProfiles = {
-    {
-        ItemPayload::ITEM_TYPE_BINARY_0,
-        Profile{ { H_BAND, H_HIGH, H_BIN0, H_HIGH, H_BIN0, H_HIGH, H_BIN0, H_HIGH, H_BIN0, H_HIGH, H_BIN0, H_HIGH, H_BAND } }
-    },
-    {
-        ItemPayload::ITEM_TYPE_BINARY_1,
-        Profile{ { H_BAND, H_HIGH, H_BIN0, H_HIGH, H_BIN0, H_HIGH, H_BIN1, H_HIGH, H_BIN0, H_HIGH, H_BIN0, H_HIGH, H_BAND } }
-    },
-    {
-        ItemPayload::ITEM_TYPE_BINARY_2,
-        Profile{ { H_BAND, H_HIGH, H_BIN0, H_HIGH, H_BIN1, H_HIGH, H_BIN0, H_HIGH, H_BIN1, H_HIGH, H_BIN0, H_HIGH, H_BAND } }
-    },
-    {
-        ItemPayload::ITEM_TYPE_BINARY_3,
-        Profile{ { H_BAND, H_HIGH, H_BIN0, H_HIGH, H_BIN1, H_HIGH, H_BIN1, H_HIGH, H_BIN1, H_HIGH, H_BIN0, H_HIGH, H_BAND } }
-    },
-    {
-        ItemPayload::ITEM_TYPE_BINARY_4,
-        Profile{ { H_BAND, H_HIGH, H_BIN1, H_HIGH, H_BIN0, H_HIGH, H_BIN0, H_HIGH, H_BIN0, H_HIGH, H_BIN1, H_HIGH, H_BAND } }
-    },
-    {
-        ItemPayload::ITEM_TYPE_BINARY_5,
-        Profile{ { H_BAND, H_HIGH, H_BIN1, H_HIGH, H_BIN0, H_HIGH, H_BIN1, H_HIGH, H_BIN0, H_HIGH, H_BIN1, H_HIGH, H_BAND } }
-    },
-    {
-        ItemPayload::ITEM_TYPE_BINARY_6,
-        Profile{ { H_BAND, H_HIGH, H_BIN1, H_HIGH, H_BIN1, H_HIGH, H_BIN0, H_HIGH, H_BIN1, H_HIGH, H_BIN1, H_HIGH, H_BAND } }
-    },
-    {
-        ItemPayload::ITEM_TYPE_BINARY_7,
-        Profile{ { H_BAND, H_HIGH, H_BIN1, H_HIGH, H_BIN1, H_HIGH, H_BIN1, H_HIGH, H_BIN1, H_HIGH, H_BIN1, H_HIGH, H_BAND } }
-    }
-};
-
-const char* printAllSection() {
+void printAllSection() {
 	for(int i = 0; i < 7; i++) {
 		LOG("[EvalItemType] Section " << idealizedHeightStrings[i] << ": " << idealizedHeights[i])
 	}
@@ -166,6 +120,28 @@ static void medianFilter(std::vector<int>& data, int kernelSize) {
     data = filteredData;
 }
 
+static void smoothingFilter(std::vector<int>& data, int kernelSize) {
+    if (kernelSize % 2 == 0 || kernelSize <= 0) {
+        printf("error kernel must be odd and positive\n");
+        exit(EXIT_FAILURE);
+    }
+
+    int halfWindow = kernelSize / 2;
+    std::vector<int> filteredData(data.size());
+
+    // cutting away some data but im filling it with band anyways
+    for (size_t i = 0; i < data.size() - kernelSize; ++i) {
+    	int sum = 0;
+        for (int j = 0; j < kernelSize; j++) {
+        	sum += data[j + i];
+        }
+
+        filteredData[i] = sum / kernelSize;
+    }
+
+    data = filteredData;
+}
+
 static int mean(const std::vector<int>& data, int start, int end) {
 	if (start < 0 || end >= (int)data.size()) {
         printf("error mean start or end out of range\n");
@@ -185,17 +161,6 @@ static int mean(const std::vector<int>& data, int start, int end) {
     }
 
 	return output / count;
-}
-
-static void fill(std::vector<int>& data, int value, int start, int end) {
-	if (start < 0 || end >= (int)data.size()) {
-		LOG("error fill start or end out of range");
-		exit(EXIT_FAILURE);
-	}
-
-	for (int i = start; i < end; ++i) {
-		data[i] = value;
-	}
 }
 
 static std::vector<Section> findSections(std::vector<int>& data, int sectionHeightThreashold, int minSectionLenght) {
@@ -222,76 +187,122 @@ static std::vector<Section> findSections(std::vector<int>& data, int sectionHeig
 	return sections;
 }
 
-static ItemPayload::ItemType getItemType(const std::vector<Section>& sections) {
-	// loop sections and see if their height matches the the height of any profile
-	// invalidate profiles that don't match
-	int validSectionIt = 0;
-	for (int i = 0; i < (int)sections.size(); i++) {
-		auto& section = sections[i];
-		//if (section.length < minSectionLength) {
-		//	continue;
-		//}
+int findClosestDifferentValue(const std::vector<int>& values, int start, int direction, int minDiff = 1) {
+	int startValue = values[start];
 
-		if (i != 0 && i != (int)sections.size() - 1) {
-			if ((sections[i - 1].height < section.height && section.height < sections[i + 1].height) ||
-				(sections[i - 1].height > section.height && section.height > sections[i + 1].height)) {
-				LOG("found settle\n");
+	for (int i = start + direction; i < values.size(); i += direction) {
+		if (abs(startValue - values[i]) >= minDiff) {
+			return i;
+		}
+	}
+
+	return start;
+}
+
+void setValues(std::vector<int>& values, int value, int from, int to) {
+	if (from == to) {
+		values[from] = value;
+		return;
+	}
+
+	for(int i = max(from, 0); i < min(to, values.size()); i++) {
+		values[i] = value;
+	}
+}
+
+std::vector<int> removeSattles(std::vector<int> values) {
+	bool sattleFound;
+
+	LOG("Starting sattle search")
+
+	int iterations = 0;
+	do {
+		iterations++;
+		sattleFound = false;
+		for (int i = 1; i < values.size() - 1; i++) {
+			int leftIndex = findClosestDifferentValue(values, i, -1);
+			int rightIndex = findClosestDifferentValue(values, i, +1);
+
+			if (leftIndex == i || rightIndex == i) {
 				continue;
 			}
-		}
 
-		int idealizedHeight = idealizeSection(section.height);
+			auto& current = values[i];
+			auto& left = values[leftIndex];
+			auto& right = values[rightIndex];
 
-		LOG("section " << validSectionIt << " with height " << section.height << " idealized as " << idealizedHeight << "/" << getSectionName(section.height))
+			int distToLeft = abs(left - current);
+			int distToRight = abs(right - current);
 
-		int profileIt = 0;
-		for(auto& profile : heightProfiles) {
-			if (!profile.second.isValid) {
-				profileIt++;
-				continue;
+			if (left <  current && current < right) {
+				setValues(values, distToLeft < distToRight ? left : right, leftIndex + 1, rightIndex - 1);
+				LOG("Removing " << leftIndex << " " << rightIndex)
+				sattleFound = true;
 			}
-
-			profile.second.isValid = idealizedHeight == profile.second.pattern[validSectionIt];
-
-			if (!profile.second.isValid) {
-				LOG("number " << profileIt << " not valid anymore. it "<< validSectionIt << ", closestIdealizedHeight " << idealizedHeight << "/" << getSectionName(idealizedHeight) << ", expected " << profile.second.pattern[validSectionIt] << "/" << getSectionName(profile.second.pattern[validSectionIt]))
+			else if (left > current && current > right) {
+				setValues(values, distToRight < distToLeft ? right : left, leftIndex + 1, rightIndex - 1);
+				LOG("Removing " << leftIndex << " " << rightIndex)
+				sattleFound = true;
 			}
-
-			profileIt++;
 		}
+	} while (sattleFound);
 
-		LOG("section.height " << section.height << ", section.start " << section.startIndex << ", end " << section.startIndex + section.length)
+	LOG("Iterations " << iterations)
 
-		validSectionIt++;
-	}
+	return values;
+}
 
-	// loop the profiles again and count the profiles that are still valid.
-	// only one valid profile is expected
-	// also reset the isValid variable for the next function call
-	ItemPayload::ItemType validItemType = ItemPayload::ITEM_TYPE_UNKNOWN;
-	int validProfiles = 0;
-	int i = 0;
-	for (auto& profile : heightProfiles) {
-		if (profile.second.isValid) {
-			validItemType = profile.first;
-			validProfiles++;
-			LOG("[GetItemType] number " << i << " is valid")
+std::vector<int> findCentersOfConcurrentValues(const std::vector<int>& xValues) {
+	std::vector<int> centers;
+
+	int size = (int)xValues.size();
+	int startValue = xValues[0];
+	int length = 1;
+
+	for (int i = 1; i < (int)xValues.size(); i++) {
+		if (xValues[i] != startValue + length) {
+			centers.push_back(startValue + length / 2);
+			startValue = xValues[i];
+			length = 0;
 		}
-
-		// reset for next use
-		profile.second.isValid = true;
-		i++;
+		length++;
 	}
 
-	// make sure only one profile is still valid. return ITEM_TYPE_UNKNOWN otherwise
-	if (validProfiles != 1) {
-		LOG("[SortingTest] valid profile count wasn't 1. it was " << validProfiles);
-		return ItemPayload::ITEM_TYPE_UNKNOWN;
+	centers.push_back(startValue + length / 2);
+
+	return centers;
+}
+
+std::vector<int> findMaxima(const std::vector<int>& values) {
+	std::vector<int> maxima;
+
+	for (int i = 1; i < (int)values.size() - 1; i++) {
+		auto& current = values[i];
+		auto& left = values[findClosestDifferentValue(values, i, -1)];
+		auto& right = values[findClosestDifferentValue(values, i, +1)];
+
+		if (left < current && current > right) {
+			maxima.push_back(i);
+		}
 	}
 
-	LOG("[SortingTest] valid profile found " << validItemType)
+	return findCentersOfConcurrentValues(maxima);
+}
 
-	return validItemType;
+std::vector<int> findMinima(const std::vector<int>& values) {
+	std::vector<int> minima;
+
+	for (int i = 1; i < (int)values.size() - 1; i++) {
+		auto& current = values[i];
+		auto& left = values[findClosestDifferentValue(values, i, -1)];
+		auto& right = values[findClosestDifferentValue(values, i, +1)];
+
+		if (left > current && current < right) {
+			minima.push_back(i);
+		}
+	}
+
+	return findCentersOfConcurrentValues(minima);
 }
 
 std::vector<Section> findMaxima(const std::vector<Section>& sections, int minPresidence) {
@@ -308,62 +319,6 @@ std::vector<Section> findMaxima(const std::vector<Section>& sections, int minPre
 	}
 
 	return ret;
-}
-
-std::vector<int> removeSattles(std::vector<int> sections) {
-
-	bool sattleFound;
-
-	do {
-		sattleFound = false;
-		for (int i = 1; i < sections.size() - 1; i++) {
-			auto& current = sections[i];
-			auto& left = sections[i - 1];
-			auto& right = sections[i + 1];
-
-			int distToLeft = abs(left - current);
-			int distToRight = abs(right - current);
-
-			if (left <  current && current < right) {
-				current= distToLeft < distToRight ? left : right;
-				sattleFound = true;
-			}
-			else if (left > current && current > right) {
-				current = distToRight < distToLeft ? right : left;
-				sattleFound = true;
-			}
-		}
-	} while (sattleFound);
-
-	return sections;
-}
-
-std::vector<Section> removeSattles(std::vector<Section> sections) {
-
-	bool sattleFound;
-
-	do {
-		sattleFound = false;
-		for (int i = 1; i < sections.size() - 1; i++) {
-			auto& current = sections[i];
-			auto& left = sections[i - 1];
-			auto& right = sections[i + 1];
-
-			int distToLeft = abs(left.height - current.height);
-			int distToRight = abs(right.height - current.height);
-
-			if (left.height <  current.height && current.height < right.height) {
-				current.height = distToLeft < distToRight ? left.height : right.height;
-				sattleFound = true;
-			}
-			else if (left.height > current.height && current.height > right.height) {
-				current.height = distToRight < distToLeft ? right.height : left.height;
-				sattleFound = true;
-			}
-		}
-	} while (sattleFound);
-
-	return sections;
 }
 
 std::vector<Section> findMinima(const std::vector<Section>& sections, int minPresidence) {
@@ -389,47 +344,55 @@ std::vector<Section> idealizeSections(const std::vector<Section>& sections) {
 	return ret;
 }
 
+std::vector<int> idealizeValues(std::vector<int> values) {
+	for(auto& value : values) {
+		value = idealizeSection(value);
+	}
+
+	return values;
+}
+
 ItemPayload::ItemType evalItemType(std::vector<int> values, bool isMetal) {
 	std::vector<Profile2> heightProfiles2 = {
 	    Profile2(
 	        ItemPayload::ITEM_TYPE_BINARY_0,
-	        { H_BIN0, H_BIN0, H_BIN0, H_BIN0, H_BIN0 },
-	        { H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH }
+	        { H_UNKNOWN, H_BIN0, H_BIN0, H_BIN0, H_BIN0 },
+	        { H_UNKNOWN, H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH }
 	    ),
 	    Profile2(
 	        ItemPayload::ITEM_TYPE_BINARY_1,
-	        { H_BIN0, H_BIN0, H_BIN1, H_BIN0, H_BIN0 },
-	        { H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH }
+	        { H_UNKNOWN, H_BIN0, H_BIN1, H_BIN0, H_BIN0 },
+	        { H_UNKNOWN, H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH }
 	    ),
 	    Profile2(
 	        ItemPayload::ITEM_TYPE_BINARY_2,
-	        { H_BIN0, H_BIN1, H_BIN0, H_BIN1, H_BIN0 },
-	        { H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH }
+	        { H_UNKNOWN, H_BIN1, H_BIN0, H_BIN1, H_BIN0 },
+	        { H_UNKNOWN, H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH }
 	    ),
 	    Profile2(
 	        ItemPayload::ITEM_TYPE_BINARY_3,
-	        { H_BIN0, H_BIN1, H_BIN1, H_BIN1, H_BIN0 },
-	        { H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH }
+	        { H_UNKNOWN, H_BIN1, H_BIN1, H_BIN1, H_BIN0 },
+	        { H_UNKNOWN, H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH }
 	    ),
 	    Profile2(
 	        ItemPayload::ITEM_TYPE_BINARY_4,
-	        { H_BIN1, H_BIN0, H_BIN0, H_BIN0, H_BIN1 },
-	        { H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH }
+	        { H_UNKNOWN, H_BIN0, H_BIN0, H_BIN0, H_BIN1 },
+	        { H_UNKNOWN, H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH }
 	    ),
 	    Profile2(
 	        ItemPayload::ITEM_TYPE_BINARY_5,
-	        { H_BIN1, H_BIN0, H_BIN1, H_BIN0, H_BIN1 },
-	        { H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH }
+	        { H_UNKNOWN, H_BIN0, H_BIN1, H_BIN0, H_BIN1 },
+	        { H_UNKNOWN, H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH }
 	    ),
 	    Profile2(
 	        ItemPayload::ITEM_TYPE_BINARY_6,
-	        { H_BIN1, H_BIN1, H_BIN0, H_BIN1, H_BIN1 },
-	        { H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH }
+	        { H_UNKNOWN, H_BIN1, H_BIN0, H_BIN1, H_BIN1 },
+	        { H_UNKNOWN, H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH }
 	    ),
 	    Profile2(
 	        ItemPayload::ITEM_TYPE_BINARY_7,
-	        { H_BIN1, H_BIN1, H_BIN1, H_BIN1, H_BIN1 },
-	        { H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH }
+	        { H_UNKNOWN, H_BIN1, H_BIN1, H_BIN1, H_BIN1 },
+	        { H_UNKNOWN, H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH }
 	    ),
 		Profile2(
 			ItemPayload::ITEM_TYPE_FLAT,
@@ -470,6 +433,13 @@ ItemPayload::ItemType evalItemType(std::vector<int> values, bool isMetal) {
 
 	medianFilter(values, 3);
 
+	valuesstring = "";
+	for(int value : values) {
+		valuesstring += std::to_string(value) + ";";
+	}
+
+	LOG("[EvalItemType] values after med " << valuesstring)
+
 	values = removeSattles(values);
 
 	valuesstring = "";
@@ -477,25 +447,29 @@ ItemPayload::ItemType evalItemType(std::vector<int> values, bool isMetal) {
 		valuesstring += std::to_string(value) + ";";
 	}
 
-	LOG("[EvalItemType] values after median and sattles " << valuesstring)
+	LOG("[EvalItemType] values after sattle " << valuesstring)
 
-	std::vector<Section> sections = findSections(values, H_MM * 2, 1);
+	values = idealizeValues(values);
 
-	// at least belt - some height - belt
-	if (sections.size() < 3) {
-		LOG("[EvalItemType] got less than 3 sections\n");
-		return ItemPayload::ITEM_TYPE_UNKNOWN;
+	values = removeSattles(values);
+
+	valuesstring = "";
+	for(int value : values) {
+		valuesstring += std::to_string(value) + ";";
 	}
 
-	std::vector<Section> maxima = findMaxima(sections, H_MM * 2);
-	std::vector<Section> minima = findMinima(sections, H_MM * 2);
+	LOG("[EvalItemType] values after ideal " << valuesstring)
 
-	for (auto section : maxima) {
-		LOG("maximum from " << section.startIndex << " to " << section.startIndex + section.length << " height " << section.height)
+	std::vector<int> minima = findMinima(values);
+	std::vector<int> maxima = findMaxima(values);
+
+	for (auto& maximum : maxima) {
+		LOG("[EvalItemType] maximum " << maximum << " height " << values[maximum])
 	}
 
-	maxima = idealizeSections(maxima);
-	minima = idealizeSections(minima);
+	for (auto& minimum : minima) {
+		LOG("[EvalItemType] minimum " << minimum << " height " << values[minimum])
+	}
 
 	for (auto& profile : heightProfiles2) {
 		if (profile.maxima.size() != maxima.size()) {
@@ -505,13 +479,13 @@ ItemPayload::ItemType evalItemType(std::vector<int> values, bool isMetal) {
 		}
 
 		for(int i = 0; i < (int)profile.maxima.size(); i++) {
-			if (profile.maxima[i] != maxima[i].height) {
+			if (profile.maxima[i] != H_UNKNOWN && profile.maxima[i] != values[maxima[i]]) {
 				LOG("[EvalItemType] Profile " << profile.type <<
 					" invalid at " << i <<
 					" profile.maxima[i] " << profile.maxima[i] <<
 					"/" << getSectionName(profile.maxima[i]) <<
-					" != maxima[i].height " << maxima[i].height <<
-					"/" << getSectionName(maxima[i].height)
+					" != values[maxima[i]] " << values[maxima[i]] <<
+					"/" << getSectionName(values[maxima[i]])
 				)
 				profile.isValid = false;
 				break;
@@ -531,13 +505,13 @@ ItemPayload::ItemType evalItemType(std::vector<int> values, bool isMetal) {
 		}
 
 		for(int i = 0; i < (int)profile.minima.size(); i++) {
-			if (profile.minima[i] != minima[i].height) {
+			if (profile.minima[i] != H_UNKNOWN && profile.minima[i] != values[minima[i]]) {
 				LOG("[EvalItemType] Profile " << profile.type <<
 					" invalid at " << i <<
 					" profile.minima[i] " << profile.minima[i] <<
 					"/" << getSectionName(profile.minima[i]) <<
-					" != minima[i].height " << minima[i].height <<
-					"/" << getSectionName(minima[i].height)
+					" != values[minima[i]] " << values[minima[i]] <<
+					"/" << getSectionName(values[minima[i]])
 				)
 				profile.isValid = false;
 				break;
@@ -561,4 +535,6 @@ ItemPayload::ItemType evalItemType(std::vector<int> values, bool isMetal) {
 	}
 
 	return validItemType;//getItemType(sections);
+
+	return ItemPayload::ITEM_TYPE_BINARY_0;
 }
