@@ -40,8 +40,11 @@ LightContext::LightContext(Actors *actors)
             &LightContext::lampsShowCalibrationRunning,
             &LightContext::lampsShowCalibrationSyncing,
             &LightContext::lampsShowIdle,
-            &LightContext::lampsShowStop
-        }
+            &LightContext::lampsShowStop,
+            &LightContext::lampsShowNewItem,
+            &LightContext::lampsShowWaitNewItem
+        },
+        m_showNewItem(true)
 {
 	turnOffAllLights();
 	m_eventHandlingThread = std::thread(&LightContext::eventHandlingRoutine, this);
@@ -72,6 +75,12 @@ void LightContext::eventHandlingRoutine() {
 		if (event.type == KILL_THREAD) {
 			return;
 		}
+
+		if (event.value == LightSetting::LIGHT_NEW_ITEM || event.value == LightSetting::LIGHT_WAIT_NEW_ITEM){
+			m_setLight[event.value](this);
+			continue;
+		}
+
 		if (LightSetting::START < event.value && event.value < LightSetting::END) {
 			/*
             if (m_currentLightSetting != event.value) {
@@ -102,8 +111,8 @@ void LightContext::turnOffAllLights(){
 
     m_actors->lampQ1Off();
     m_actors->lampQ2Off();
-    m_actors->lampResetOff();       //NOT USED
-    m_actors->lampStartOff();       //NOT USED
+    m_actors->lampResetOff();
+    m_actors->lampStartOff();
 }
 
 void LightContext::toggleLamp(LightColor color, Action action) {
@@ -269,6 +278,7 @@ void LightContext::lampsShowErrorClr() {
     turnOffAllLights();
 
     m_actors->lightGreenOn();
+    toggleShowNewItem();
 }
 
 void LightContext::lampsShowConnectionLost() {
@@ -290,6 +300,7 @@ void LightContext::lampsShowSlideFull() {
 	turnOffAllLights();
 
 	m_actors->lightGreenOn();
+    toggleShowNewItem();
 	blinkLamp(LightColor::YELLOW, MILLISECONDS_1000);
 }
 
@@ -299,6 +310,7 @@ void LightContext::lampsShowRunning() {
     turnOffAllLights();
 
     m_actors->lightGreenOn();
+    toggleShowNewItem();
 }
 
 void LightContext::lampsShowCalibrationRunning(){
@@ -330,4 +342,22 @@ void LightContext::lampsShowStop() {
 
 	m_actors->lightGreenOn();
     m_actors->lightRedOn();
+}
+
+void LightContext::lampsShowNewItem(){
+    LOG("[LightContext] lampsShowWaitNewItem")
+
+    m_actors->lampStartOn();
+    m_showNewItem = true;
+}
+
+void LightContext::lampsShowWaitNewItem(){
+    LOG("[LightContext] lampsShowWaitNewItem")
+
+    m_actors->lampStartOff();
+    m_showNewItem = false;
+}
+
+void LightContext::toggleShowNewItem(){
+    m_showNewItem ? lampsShowNewItem() : lampsShowWaitNewItem();
 }

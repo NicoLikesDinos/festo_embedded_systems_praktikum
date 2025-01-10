@@ -154,13 +154,14 @@ bool writeCalibrationData() {
 	LOG("[util] itemLength: " << (int)g_calibrationValues.itemLength)
 	LOG("[util] digitPerMillimeter: " << (int)g_calibrationValues.digitPerMillimeter)
 	LOG("[util] factor: " << g_calibrationValues.factor)
+	LOG("[util] differenceRail: " << (int)g_calibrationValues.differenceRail)
+	LOG("[util] minBeltCountF1NextItem: " << (int)g_calibrationValues.minBeltCountF1NextItem)
+
 
 	LOG("[util] minDistAtLb1: " << (int)g_calibrationValues.minDistAtLb1)
 	LOG("[util] maxDistAtLb1: " << (int)g_calibrationValues.maxDistAtLb1)
 	LOG("[util] minDistLeaveLb1: " << (int)g_calibrationValues.minDistLeaveLb1)
 	LOG("[util] maxDistLeaveLb1: " << (int)g_calibrationValues.maxDistLeaveLb1)
-
-	LOG("[util] differenceRail: " << (int)g_calibrationValues.differenceRail)
 
 	LOG("[util] minDistAtHs: " << (int)g_calibrationValues.minDistAtHs)
 	LOG("[util] maxDistAtHs: " << (int)g_calibrationValues.maxDistAtHs)

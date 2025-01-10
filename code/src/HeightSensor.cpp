@@ -143,14 +143,14 @@ int HeightSensor::getHeight() {
 void HeightSensor::sendHeight(int digitalValue) {
 	m_height = digitalValue;
 	m_filterFifo.push_front(digitalValue);
-	if(m_filterFifo.size() > 3){
+	if(m_filterFifo.size() > 5){
 		m_filterFifo.pop_back();
 	}
-	int sumFifo = 0;
+	std::vector<int> toFindMedian;
 	for(auto val : m_filterFifo){
-		sumFifo += val;
+		toFindMedian.push_back(val);
 	}
-	m_height = sumFifo / m_filterFifo.size();
+	m_height = toFindMedian[2];
 
 	if (m_logFile.is_open()) {
 		m_logFile << digitalValue << ",";
@@ -159,7 +159,6 @@ void HeightSensor::sendHeight(int digitalValue) {
 	// wenn der gemessende wert nicht der bandhöhe entspricht
 	if (!isInToleranceRel<int>(m_height, g_calibrationValues.beltHeight, 0.1f, 0.1f)) {
 		// dann setze shouldSent auf true
-		LOG("[HeightSensor] sending")
 		m_shouldSend = true;
 		m_beltHeightMeasurementCount = 0;
 	}
@@ -173,7 +172,6 @@ void HeightSensor::sendHeight(int digitalValue) {
 	}
 
 	if ((m_shouldSend && m_previousBeltCount != m_motorContext->getBeltCount()) || m_beltHeightMeasurementCount == 3 || m_rawMode) {
-		LOG("[HeightSensor] sending fr")
 		sendEvent(HS_SAMPLE, m_height);
 	}
 
