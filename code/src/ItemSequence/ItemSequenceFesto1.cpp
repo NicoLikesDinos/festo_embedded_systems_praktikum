@@ -47,11 +47,18 @@ void ItemSequenceFesto1::processEvent(DispatcherClient::Event event){
 			}
 			break;
 		case STD_TIMER_EXPIRED:
-			if(!newItemAllowed){
+			{
+			int size = presentItems.size();
+			LOG("[ITEM_SEQ] STD_TIMER_EXPIRED itemsPresent: "<< size)
+			if(size == 0){
+				LOG("[ITEM_SEQ] STD_TIMER_EXPIRED itemPresent received warning_clear")
+				setNewItemAllowed(false);
+				this->createNewItem();
+			}else if(!newItemAllowed ){
 				handleNewItemDistanceCheck();
 			} else {
 				perror("itemseqfesto1 got impossible timer event");
-			}
+			}}
 			break;
 		case EXT_ERRASE_CURRENT_ITEM:
 			LOG("[ITEM_SEQ] festo1 deleting item after festo2 discarded it")
@@ -60,10 +67,15 @@ void ItemSequenceFesto1::processEvent(DispatcherClient::Event event){
 			this->deleteItem(payload);
 			this->runItemSequence();
 			break;
-		case NEW_ITEM:							// not new_item but actually new_item_leaving_LB1
+		case NEW_ITEM: 							// not new_item but actually new_item_leaving_LB1
+			{
 			setNewItemAllowed(false);
 			beltCountLastNewItem = m_MotorContext->getBeltCount();
-			setNextItemAllowedCheckTimer(m_MotorContext->beltCountToMSEstimate(g_calibrationValues.minBeltCountF1NextItem));
+			int timeInMS = m_MotorContext->beltCountToMSEstimate(g_calibrationValues.minBeltCountF1NextItem);
+			setNextItemAllowedCheckTimer(timeInMS);
+			LOG("[ITEM_SEQ] NEW_ITEM timeInMS: " << timeInMS)
+			}
+
 			break;
 		case EXT_UPDATE_END:
 			LOG("[ITEM_SEQ] festo1 updating itemseq after festo2 had successful item processing")
@@ -375,7 +387,7 @@ void ItemSequenceFesto1::handleNewItemDistanceCheck(){
 	if(traveledDist < minDist){									//not traveled far enough yet
 		LOG("[ITEM_SEQ] festo1 not traveled far enough yet to create new item")
 		setNextItemAllowedCheckTimer(m_MotorContext->beltCountToMSEstimate(minDist - traveledDist));
-	} else {													//traveled further than minBeltCount -> new item ok
+	} else {													//traveled further than minBeltCount -> new item o
 		LOG("[ITEM_SEQ] festo1 creating new (ghost) item after last item crossed min distance")
 		setNewItemAllowed(true);
 		this->createNewItem();
