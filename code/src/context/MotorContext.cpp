@@ -41,7 +41,7 @@ uint32_t MotorContext::beltCountToMSEstimate(uint32_t beltCount) {
 	if(currentSpeed == 0){
 		return static_cast<uint32_t>((((float) beltCount / g_calibrationValues.factor) * REPEATING_TIMER_TIME_MS));
 	} else {
-		return static_cast<uint32_t>((((float) beltCount / getCurrentSpeed()) * REPEATING_TIMER_TIME_MS));
+		return static_cast<uint32_t>((((float) beltCount / currentSpeed) * REPEATING_TIMER_TIME_MS));
 	}
 
 }
