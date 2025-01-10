@@ -8,13 +8,20 @@
 #include "WaitingForItemGoneToAnswerItemHandoverFestoTwo.h"
 #include "WaitingErrorAndItemToAnswerItemHandoverFestoTwo.h"
 #include "WaitingForItemItemHandoverFestoTwo.h"
+#include "WaitingForMachineRunningItemHandoverFestoTwo.h"
 
 void WaitingForItemGoneToAnswerItemHandoverFestoTwo::leavingMsg(uint32_t val){
+	/*
 	leavingState();
 	action->send(EXT_ITEM_ACK);
 	action->setStartBeltCount();
 	action->send(MESSAGE_INIT_ITEM, data->itemPayload);
 	new(this) WaitingForItemItemHandoverFestoTwo;
+	enterByDefaultEntryPoint();
+	*/
+
+	leavingState();
+	new(this) WaitingForMachineRunningItemHandoverFestoTwo;
 	enterByDefaultEntryPoint();
 }
 

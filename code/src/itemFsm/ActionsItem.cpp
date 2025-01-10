@@ -123,6 +123,11 @@ void ActionsItem::unregisterFromAll(uint16_t itemID) {
 }
 void ActionsItem::evalType(ContextItemData *data){
 	data->m_itemType = evalItemType(data->m_heightSensorSamples, data->m_metalValue);
+	uint32_t avereageHight = 0;
+	for(auto val : data->m_heightSensorSamples){
+		avereageHight += val-g_calibrationValues.beltHeight;
+	}
+	data->m_height = (uint8_t)((avereageHight / data->m_heightSensorSamples.size()) / g_calibrationValues.digitPerMillimeter);
 	LOG("[AtcionsItem] validateType Type: " << data->m_itemType);
 
 }
@@ -130,8 +135,17 @@ void ActionsItem::validatedType(ContextItemData *data){
 	if(g_isFesto1){
 		data->m_itemTypeValidated = data->m_itemType;
 		LOG("[AtcionsItem] validateType Type: " << data->m_itemTypeValidated);
-	} else {
 
+	} else {
+		if(data->m_itemType==data->m_itemTypeFestoOne){
+			data->m_itemTypeValidated = data->m_itemType;
+		} else {
+			if(data->m_itemType <= 7){
+				data->m_itemTypeValidated = (data->m_itemType % 2 == 0 ? ItemPayload::ITEM_TYPE_MISMATCH_BINARY_EVEN : ItemPayload::ITEM_TYPE_MISMATCH_BINARY_ODD);
+			} else {
+				data->m_itemTypeValidated = ItemPayload::ITEM_TYPE_MISMATCH;
+			}
+		}
 	}
 }
 void ActionsItem::setBeltCountInSensor(ContextItemData *data){

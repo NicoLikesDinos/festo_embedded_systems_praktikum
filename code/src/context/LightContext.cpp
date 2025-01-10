@@ -77,7 +77,7 @@ void LightContext::eventHandlingRoutine() {
 		}
 
 		if (event.value == LightSetting::LIGHT_NEW_ITEM || event.value == LightSetting::LIGHT_WAIT_NEW_ITEM){
-			m_setLight[event.value](this);
+			(this->*m_setLight[event.value])();
 			continue;
 		}
 
@@ -214,6 +214,7 @@ void LightContext::runFlashSequence(LightColor color, FlashSequence seq) {
 void LightContext::lampsShowEstop() {
 	LOG("[LightContext] lampsShowEstop")
     turnOffAllLights();
+	m_showNewItem = false;
 
 	FlashSequence seq = {200, 100, 500, 0};
 	runFlashSequence(LightColor::RED, seq);
@@ -261,7 +262,7 @@ void LightContext::lampsShowWaitingErrorSolved() {
 	LOG("[LightContext] lampsShowWaitingErrorSolved")
     turnOffAllLights();
 
-    m_actors->lampQ1On(); 
+    //m_actors->lampQ1On();
     m_actors->lightRedOn();
 }
 
@@ -284,6 +285,7 @@ void LightContext::lampsShowErrorClr() {
 void LightContext::lampsShowConnectionLost() {
 	LOG("[LightContext] lampsShowConnectionLost")
     turnOffAllLights();
+	m_showNewItem = false;
 
     blinkTwoLampsAlternating(LightColor::RED, LightColor::YELLOW, MILLISECONDS_500);
 }
@@ -330,6 +332,7 @@ void LightContext::lampsShowCalibrationSyncing() {
 void LightContext::lampsShowIdle(){
 	LOG("[LightContext] lampsShowIdle")
 	turnOffAllLights();
+	m_showNewItem = true;
 
 	m_actors->lightGreenOn();
     m_actors->lightYellowOn();

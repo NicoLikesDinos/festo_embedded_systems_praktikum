@@ -11,6 +11,7 @@
 #include "SubExtEstopInit.h"
 
 void SubWaitingOtherMachineReset::entry(){
+	action->setLampsWaitingOtherMachineReset();
 	LOG("[ESTOP] [SubWaitingOtherMachineReset] entry")
 }
 

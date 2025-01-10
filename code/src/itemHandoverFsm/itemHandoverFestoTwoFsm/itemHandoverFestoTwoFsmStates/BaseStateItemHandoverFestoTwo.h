@@ -38,6 +38,8 @@ public:
     // same behavior for all states
     virtual void estopClear(uint32_t val);
     virtual void resetMachine(uint32_t val);
+    virtual void running(uint32_t val);
+    virtual void pause(uint32_t val);
 
     // entry/exit-actions
     virtual void entry(){};

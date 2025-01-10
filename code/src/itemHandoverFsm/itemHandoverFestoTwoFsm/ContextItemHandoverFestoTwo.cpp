@@ -82,3 +82,11 @@ void ContextItemHandoverFestoTwo::errorStuckItem(uint32_t val){
 void ContextItemHandoverFestoTwo::errorTooHigh(uint32_t val){
     state->errorTooHigh(val);
 }
+
+void ContextItemHandoverFestoTwo::running(uint32_t val){
+    state->running(val);
+}
+
+void ContextItemHandoverFestoTwo::pause(uint32_t val){
+    state->pause(val);
+}

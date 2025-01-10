@@ -20,6 +20,7 @@ public:
 	ErrorPayload errorPayload;
 	BeltSpeedMessage::BeltSpeed presentFestoOneBeltSpeed = BeltSpeedMessage::STOP;
 	ItemPayload itemPayload = {0, ItemPayload::ITEM_TYPE_UNKNOWN, 0};
+	bool running = false;
 };
 
 #endif /* SRC_ITEMHANDOVERFSM_ITEMHANDOVERFESTOTWOFSM_CONTEXTITEMHANDOVERDATAFESTOTWO_H_ */
