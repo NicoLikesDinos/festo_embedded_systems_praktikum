@@ -47,6 +47,7 @@ public:
     virtual bool allSensorsClear();
     virtual bool checkCalibrationData();
     virtual void setBeltFactor();
+    virtual void setLampsWaitingOtherMachineReset();
 };
 
 #endif /* SRC_MACHINEFSM_ACTIONSMACHINE_H_ */

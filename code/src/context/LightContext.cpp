@@ -77,7 +77,7 @@ void LightContext::eventHandlingRoutine() {
 		}
 
 		if (event.value == LightSetting::LIGHT_NEW_ITEM || event.value == LightSetting::LIGHT_WAIT_NEW_ITEM){
-			m_setLight[event.value](this);
+			m_setLight[event.value];
 			continue;
 		}
 
@@ -261,7 +261,7 @@ void LightContext::lampsShowWaitingErrorSolved() {
 	LOG("[LightContext] lampsShowWaitingErrorSolved")
     turnOffAllLights();
 
-    m_actors->lampQ1On(); 
+    //m_actors->lampQ1On();
     m_actors->lightRedOn();
 }
 
