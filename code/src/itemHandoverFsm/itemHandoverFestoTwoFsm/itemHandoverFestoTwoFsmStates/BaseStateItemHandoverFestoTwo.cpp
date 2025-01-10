@@ -28,12 +28,22 @@ void BaseStateItemHandoverFestoTwo::enterViaPseudoStart(){
 
 void BaseStateItemHandoverFestoTwo::estopClear(uint32_t val){
     leavingState();
+    data->running = false;
     new(this) IdleItemHandoverFestoTwo;
     enterByDefaultEntryPoint(); 
 }
 
 void BaseStateItemHandoverFestoTwo::resetMachine(uint32_t val){
     leavingState();
+    data->running = false;
     new(this) IdleItemHandoverFestoTwo;
     enterByDefaultEntryPoint(); 
+}
+
+void BaseStateItemHandoverFestoTwo::running(uint32_t val){
+    data->running = true;
+}
+
+void BaseStateItemHandoverFestoTwo::pause(uint32_t val){
+    data->running = false;
 }
