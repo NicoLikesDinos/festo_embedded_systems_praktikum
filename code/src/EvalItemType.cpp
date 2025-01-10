@@ -106,64 +106,6 @@ static std::map<ItemPayload::ItemType, Profile> heightProfiles = {
     }
 };
 
-static std::vector<Profile2> heightProfiles2 = {
-    Profile2(
-        ItemPayload::ITEM_TYPE_BINARY_0,
-        { H_BIN0, H_BIN0, H_BIN0, H_BIN0, H_BIN0 },
-        { H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH }
-    ),
-    Profile2(
-        ItemPayload::ITEM_TYPE_BINARY_1,
-        { H_BIN0, H_BIN0, H_BIN1, H_BIN0, H_BIN0 },
-        { H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH }
-    ),
-    Profile2(
-        ItemPayload::ITEM_TYPE_BINARY_2,
-        { H_BIN0, H_BIN1, H_BIN0, H_BIN1, H_BIN0 },
-        { H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH }
-    ),
-    Profile2(
-        ItemPayload::ITEM_TYPE_BINARY_3,
-        { H_BIN0, H_BIN1, H_BIN1, H_BIN1, H_BIN0 },
-        { H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH }
-    ),
-    Profile2(
-        ItemPayload::ITEM_TYPE_BINARY_4,
-        { H_BIN1, H_BIN0, H_BIN0, H_BIN0, H_BIN1 },
-        { H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH }
-    ),
-    Profile2(
-        ItemPayload::ITEM_TYPE_BINARY_5,
-        { H_BIN1, H_BIN0, H_BIN1, H_BIN0, H_BIN1 },
-        { H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH }
-    ),
-    Profile2(
-        ItemPayload::ITEM_TYPE_BINARY_6,
-        { H_BIN1, H_BIN1, H_BIN0, H_BIN1, H_BIN1 },
-        { H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH }
-    ),
-    Profile2(
-        ItemPayload::ITEM_TYPE_BINARY_7,
-        { H_BIN1, H_BIN1, H_BIN1, H_BIN1, H_BIN1 },
-        { H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH }
-    ),
-	Profile2(
-		ItemPayload::ITEM_TYPE_FLAT,
-		{ },
-		{ H_MED }
-	),
-	Profile2(
-		ItemPayload::ITEM_TYPE_HIGH_W_HOLE_NO_METAL,
-		{ H_LOW },
-		{ H_HIGH, H_HIGH }
-	),
-	Profile2(
-		ItemPayload::ITEM_TYPE_HIGH_NO_HOLE_NO_METAL,
-		{ },
-		{ H_HIGH }
-	),
-};
-
 const char* printAllSection() {
 	for(int i = 0; i < 7; i++) {
 		LOG("[EvalItemType] Section " << idealizedHeightStrings[i] << ": " << idealizedHeights[i])
@@ -448,6 +390,64 @@ std::vector<Section> idealizeSections(const std::vector<Section>& sections) {
 }
 
 ItemPayload::ItemType evalItemType(std::vector<int> values, bool isMetal) {
+	std::vector<Profile2> heightProfiles2 = {
+	    Profile2(
+	        ItemPayload::ITEM_TYPE_BINARY_0,
+	        { H_BIN0, H_BIN0, H_BIN0, H_BIN0, H_BIN0 },
+	        { H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH }
+	    ),
+	    Profile2(
+	        ItemPayload::ITEM_TYPE_BINARY_1,
+	        { H_BIN0, H_BIN0, H_BIN1, H_BIN0, H_BIN0 },
+	        { H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH }
+	    ),
+	    Profile2(
+	        ItemPayload::ITEM_TYPE_BINARY_2,
+	        { H_BIN0, H_BIN1, H_BIN0, H_BIN1, H_BIN0 },
+	        { H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH }
+	    ),
+	    Profile2(
+	        ItemPayload::ITEM_TYPE_BINARY_3,
+	        { H_BIN0, H_BIN1, H_BIN1, H_BIN1, H_BIN0 },
+	        { H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH }
+	    ),
+	    Profile2(
+	        ItemPayload::ITEM_TYPE_BINARY_4,
+	        { H_BIN1, H_BIN0, H_BIN0, H_BIN0, H_BIN1 },
+	        { H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH }
+	    ),
+	    Profile2(
+	        ItemPayload::ITEM_TYPE_BINARY_5,
+	        { H_BIN1, H_BIN0, H_BIN1, H_BIN0, H_BIN1 },
+	        { H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH }
+	    ),
+	    Profile2(
+	        ItemPayload::ITEM_TYPE_BINARY_6,
+	        { H_BIN1, H_BIN1, H_BIN0, H_BIN1, H_BIN1 },
+	        { H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH }
+	    ),
+	    Profile2(
+	        ItemPayload::ITEM_TYPE_BINARY_7,
+	        { H_BIN1, H_BIN1, H_BIN1, H_BIN1, H_BIN1 },
+	        { H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH }
+	    ),
+		Profile2(
+			ItemPayload::ITEM_TYPE_FLAT,
+			{ },
+			{ H_MED }
+		),
+		Profile2(
+			ItemPayload::ITEM_TYPE_HIGH_W_HOLE_NO_METAL,
+			{ H_LOW },
+			{ H_HIGH, H_HIGH }
+		),
+		Profile2(
+			ItemPayload::ITEM_TYPE_HIGH_NO_HOLE_NO_METAL,
+			{ },
+			{ H_HIGH }
+		),
+	};
+
 	if (values.size() < 50) {
 		LOG("[EvalItemType] there were less than 50 values. this can't be enough for a valid profile\n");
 		return ItemPayload::ITEM_TYPE_UNKNOWN;
