@@ -29,7 +29,7 @@
 #define H_MED (int)*(&g_calibrationValues.itemHeight)
 #define H_LOW (H_BAND - H_MM * 9)
 #define H_BIN1 (H_MED)
-#define H_BIN0 (H_MED + H_MM * 2)
+#define H_BIN0 (H_MED + H_MM * 3)
 
 int idealizedHeights[] = {
 	H_UNKNOWN, H_BAND, H_HIGH, H_MED, H_LOW, H_BIN1, H_BIN0
@@ -252,7 +252,7 @@ std::vector<int> removeSattles(std::vector<int> values) {
 	return values;
 }
 
-std::vector<int> findCentersOfConcurrentValues(const std::vector<int>& xValues) {
+std::vector<int> findCentersOfConcurrentValues(const std::vector<int>& xValues, int minLenght) {
 	std::vector<int> centers;
 
 	int size = (int)xValues.size();
@@ -261,19 +261,19 @@ std::vector<int> findCentersOfConcurrentValues(const std::vector<int>& xValues) 
 
 	for (int i = 1; i < (int)xValues.size(); i++) {
 		if (xValues[i] != startValue + length) {
-			centers.push_back(startValue + length / 2);
+			if (length >= minLenght) centers.push_back(startValue + length / 2);
 			startValue = xValues[i];
 			length = 0;
 		}
 		length++;
 	}
 
-	centers.push_back(startValue + length / 2);
+	if (length > 1) centers.push_back(startValue + length / 2);
 
 	return centers;
 }
 
-std::vector<int> findMaxima(const std::vector<int>& values) {
+std::vector<int> findMaxima(const std::vector<int>& values, int minLenght) {
 	std::vector<int> maxima;
 
 	for (int i = 1; i < (int)values.size() - 1; i++) {
@@ -286,10 +286,10 @@ std::vector<int> findMaxima(const std::vector<int>& values) {
 		}
 	}
 
-	return findCentersOfConcurrentValues(maxima);
+	return findCentersOfConcurrentValues(maxima, minLenght);
 }
 
-std::vector<int> findMinima(const std::vector<int>& values) {
+std::vector<int> findMinima(const std::vector<int>& values, int minLenght) {
 	std::vector<int> minima;
 
 	for (int i = 1; i < (int)values.size() - 1; i++) {
@@ -302,7 +302,7 @@ std::vector<int> findMinima(const std::vector<int>& values) {
 		}
 	}
 
-	return findCentersOfConcurrentValues(minima);
+	return findCentersOfConcurrentValues(minima, minLenght);
 }
 
 std::vector<Section> findMaxima(const std::vector<Section>& sections, int minPresidence) {
@@ -460,15 +460,15 @@ ItemPayload::ItemType evalItemType(std::vector<int> values, bool isMetal) {
 
 	LOG("[EvalItemType] values after ideal " << valuesstring)
 
-	std::vector<int> minima = findMinima(values);
-	std::vector<int> maxima = findMaxima(values);
+	std::vector<int> minima = findMinima(values, 2);
+	std::vector<int> maxima = findMaxima(values, 2);
 
-	for (auto& maximum : maxima) {
-		LOG("[EvalItemType] maximum " << maximum << " height " << values[maximum])
+	for (int i = maxima.size(); i--; ) {
+		LOG("[EvalItemType] maximum " << maxima[i] << " height " << values[maxima[i]])
 	}
 
-	for (auto& minimum : minima) {
-		LOG("[EvalItemType] minimum " << minimum << " height " << values[minimum])
+	for (int i = minima.size(); i--; ) {
+		LOG("[EvalItemType] minimum " << minima[i] << " height " << values[minima[i]])
 	}
 
 	for (auto& profile : heightProfiles2) {
