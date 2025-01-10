@@ -106,64 +106,6 @@ static std::map<ItemPayload::ItemType, Profile> heightProfiles = {
     }
 };
 
-static std::vector<Profile2> heightProfiles2 = {
-    Profile2(
-        ItemPayload::ITEM_TYPE_BINARY_0,
-        { H_BIN0, H_BIN0, H_BIN0, H_BIN0, H_BIN0 },
-        { H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH }
-    ),
-    Profile2(
-        ItemPayload::ITEM_TYPE_BINARY_1,
-        { H_BIN0, H_BIN0, H_BIN1, H_BIN0, H_BIN0 },
-        { H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH }
-    ),
-    Profile2(
-        ItemPayload::ITEM_TYPE_BINARY_2,
-        { H_BIN0, H_BIN1, H_BIN0, H_BIN1, H_BIN0 },
-        { H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH }
-    ),
-    Profile2(
-        ItemPayload::ITEM_TYPE_BINARY_3,
-        { H_BIN0, H_BIN1, H_BIN1, H_BIN1, H_BIN0 },
-        { H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH }
-    ),
-    Profile2(
-        ItemPayload::ITEM_TYPE_BINARY_4,
-        { H_BIN1, H_BIN0, H_BIN0, H_BIN0, H_BIN1 },
-        { H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH }
-    ),
-    Profile2(
-        ItemPayload::ITEM_TYPE_BINARY_5,
-        { H_BIN1, H_BIN0, H_BIN1, H_BIN0, H_BIN1 },
-        { H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH }
-    ),
-    Profile2(
-        ItemPayload::ITEM_TYPE_BINARY_6,
-        { H_BIN1, H_BIN1, H_BIN0, H_BIN1, H_BIN1 },
-        { H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH }
-    ),
-    Profile2(
-        ItemPayload::ITEM_TYPE_BINARY_7,
-        { H_BIN1, H_BIN1, H_BIN1, H_BIN1, H_BIN1 },
-        { H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH }
-    ),
-	Profile2(
-		ItemPayload::ITEM_TYPE_FLAT,
-		{ },
-		{ H_MED }
-	),
-	Profile2(
-		ItemPayload::ITEM_TYPE_HIGH_W_HOLE_NO_METAL,
-		{ H_LOW },
-		{ H_HIGH, H_HIGH }
-	),
-	Profile2(
-		ItemPayload::ITEM_TYPE_HIGH_NO_HOLE_NO_METAL,
-		{ },
-		{ H_HIGH }
-	),
-};
-
 const char* printAllSection() {
 	for(int i = 0; i < 7; i++) {
 		LOG("[EvalItemType] Section " << idealizedHeightStrings[i] << ": " << idealizedHeights[i])
@@ -263,7 +205,7 @@ static std::vector<Section> findSections(std::vector<int>& data, int sectionHeig
 	int i = 0;
 	for (; i < (int)data.size(); i++) {
 		// check if a new section is starting by checking if the threshold is reached
-		if (fabs(data[i] - data[startIndex]) > 75) {
+		if (fabs(data[i] - data[startIndex]) > sectionHeightThreashold) {
 			int sectionLength = i - startIndex;
 			if (sectionLength >= minSectionLenght) {
 				sections.push_back({startIndex, sectionLength, mean(data, startIndex, i)});
@@ -356,13 +298,72 @@ std::vector<Section> findMaxima(const std::vector<Section>& sections, int minPre
 	std::vector<Section> ret;
 
 	for (int i = 1; i < (int)sections.size() - 1; i++) {
-		auto& currentSection = sections[i];
-		if (sections[i - 1].height < currentSection.height - minPresidence && currentSection.height - minPresidence > sections[i - 1].height) {
-			ret.push_back(currentSection);
+		auto& current = sections[i];
+		auto& left = sections[i - 1];
+		auto& right = sections[i + 1];
+
+		if (left.height < current.height - minPresidence && current.height - minPresidence > right.height) {
+			ret.push_back(current);
 		}
 	}
 
 	return ret;
+}
+
+std::vector<int> removeSattles(std::vector<int> sections) {
+
+	bool sattleFound;
+
+	do {
+		sattleFound = false;
+		for (int i = 1; i < sections.size() - 1; i++) {
+			auto& current = sections[i];
+			auto& left = sections[i - 1];
+			auto& right = sections[i + 1];
+
+			int distToLeft = abs(left - current);
+			int distToRight = abs(right - current);
+
+			if (left <  current && current < right) {
+				current= distToLeft < distToRight ? left : right;
+				sattleFound = true;
+			}
+			else if (left > current && current > right) {
+				current = distToRight < distToLeft ? right : left;
+				sattleFound = true;
+			}
+		}
+	} while (sattleFound);
+
+	return sections;
+}
+
+std::vector<Section> removeSattles(std::vector<Section> sections) {
+
+	bool sattleFound;
+
+	do {
+		sattleFound = false;
+		for (int i = 1; i < sections.size() - 1; i++) {
+			auto& current = sections[i];
+			auto& left = sections[i - 1];
+			auto& right = sections[i + 1];
+
+			int distToLeft = abs(left.height - current.height);
+			int distToRight = abs(right.height - current.height);
+
+			if (left.height <  current.height && current.height < right.height) {
+				current.height = distToLeft < distToRight ? left.height : right.height;
+				sattleFound = true;
+			}
+			else if (left.height > current.height && current.height > right.height) {
+				current.height = distToRight < distToLeft ? right.height : left.height;
+				sattleFound = true;
+			}
+		}
+	} while (sattleFound);
+
+	return sections;
 }
 
 std::vector<Section> findMinima(const std::vector<Section>& sections, int minPresidence) {
@@ -389,6 +390,64 @@ std::vector<Section> idealizeSections(const std::vector<Section>& sections) {
 }
 
 ItemPayload::ItemType evalItemType(std::vector<int> values, bool isMetal) {
+	std::vector<Profile2> heightProfiles2 = {
+	    Profile2(
+	        ItemPayload::ITEM_TYPE_BINARY_0,
+	        { H_BIN0, H_BIN0, H_BIN0, H_BIN0, H_BIN0 },
+	        { H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH }
+	    ),
+	    Profile2(
+	        ItemPayload::ITEM_TYPE_BINARY_1,
+	        { H_BIN0, H_BIN0, H_BIN1, H_BIN0, H_BIN0 },
+	        { H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH }
+	    ),
+	    Profile2(
+	        ItemPayload::ITEM_TYPE_BINARY_2,
+	        { H_BIN0, H_BIN1, H_BIN0, H_BIN1, H_BIN0 },
+	        { H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH }
+	    ),
+	    Profile2(
+	        ItemPayload::ITEM_TYPE_BINARY_3,
+	        { H_BIN0, H_BIN1, H_BIN1, H_BIN1, H_BIN0 },
+	        { H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH }
+	    ),
+	    Profile2(
+	        ItemPayload::ITEM_TYPE_BINARY_4,
+	        { H_BIN1, H_BIN0, H_BIN0, H_BIN0, H_BIN1 },
+	        { H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH }
+	    ),
+	    Profile2(
+	        ItemPayload::ITEM_TYPE_BINARY_5,
+	        { H_BIN1, H_BIN0, H_BIN1, H_BIN0, H_BIN1 },
+	        { H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH }
+	    ),
+	    Profile2(
+	        ItemPayload::ITEM_TYPE_BINARY_6,
+	        { H_BIN1, H_BIN1, H_BIN0, H_BIN1, H_BIN1 },
+	        { H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH }
+	    ),
+	    Profile2(
+	        ItemPayload::ITEM_TYPE_BINARY_7,
+	        { H_BIN1, H_BIN1, H_BIN1, H_BIN1, H_BIN1 },
+	        { H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH, H_HIGH }
+	    ),
+		Profile2(
+			ItemPayload::ITEM_TYPE_FLAT,
+			{ },
+			{ H_MED }
+		),
+		Profile2(
+			ItemPayload::ITEM_TYPE_HIGH_W_HOLE_NO_METAL,
+			{ H_LOW },
+			{ H_HIGH, H_HIGH }
+		),
+		Profile2(
+			ItemPayload::ITEM_TYPE_HIGH_NO_HOLE_NO_METAL,
+			{ },
+			{ H_HIGH }
+		),
+	};
+
 	if (values.size() < 50) {
 		LOG("[EvalItemType] there were less than 50 values. this can't be enough for a valid profile\n");
 		return ItemPayload::ITEM_TYPE_UNKNOWN;
@@ -409,18 +468,31 @@ ItemPayload::ItemType evalItemType(std::vector<int> values, bool isMetal) {
 
 	printAllSection();
 
-	//medianFilter(values, 3);
-	std::vector<Section> sections = findSections(values, 75, 2);
+	medianFilter(values, 3);
+
+	values = removeSattles(values);
+
+	valuesstring = "";
+	for(int value : values) {
+		valuesstring += std::to_string(value) + ";";
+	}
+
+	LOG("[EvalItemType] values after median and sattles " << valuesstring)
+
+	std::vector<Section> sections = findSections(values, H_MM * 2, 1);
 
 	// at least belt - some height - belt
 	if (sections.size() < 3) {
 		LOG("[EvalItemType] got less than 3 sections\n");
 		return ItemPayload::ITEM_TYPE_UNKNOWN;
-
 	}
 
 	std::vector<Section> maxima = findMaxima(sections, H_MM * 2);
 	std::vector<Section> minima = findMinima(sections, H_MM * 2);
+
+	for (auto section : maxima) {
+		LOG("maximum from " << section.startIndex << " to " << section.startIndex + section.length << " height " << section.height)
+	}
 
 	maxima = idealizeSections(maxima);
 	minima = idealizeSections(minima);
