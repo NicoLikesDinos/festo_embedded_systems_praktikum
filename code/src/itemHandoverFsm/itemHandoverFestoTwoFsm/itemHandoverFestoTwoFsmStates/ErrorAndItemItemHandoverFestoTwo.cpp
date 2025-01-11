@@ -7,6 +7,13 @@
 
 #include "ErrorAndItemItemHandoverFestoTwo.h"
 #include "WaitingErrorAndItemToAnswerItemHandoverFestoTwo.h"
+#include "ErrorItemHandoverFestoTwo.h"
+
+void ErrorAndItemItemHandoverFestoTwo::leavingMsg(uint32_t val) {
+	leavingState();
+	new(this) ErrorItemHandoverFestoTwo;
+	enterByDefaultEntryPoint();
+}
 
 void ErrorAndItemItemHandoverFestoTwo::extItemData(uint32_t val) {
 	leavingState();
