@@ -38,7 +38,9 @@ private:
 				{ERROR_SWITCHED_ITEM,  &ContextItemHandoverFestoTwo::errorSwitchedItem},
 				{ERROR_SORTING,  &ContextItemHandoverFestoTwo::errorSorting},
 				{ERROR_STUCK_ITEM,  &ContextItemHandoverFestoTwo::errorStuckItem},
-				{ERROR_TOO_HIGH,  &ContextItemHandoverFestoTwo::errorTooHigh}
+				{ERROR_TOO_HIGH,  &ContextItemHandoverFestoTwo::errorTooHigh},
+				{RUNNING,  &ContextItemHandoverFestoTwo::running},
+				{PAUSE,  &ContextItemHandoverFestoTwo::pause}
 		};
 
 	std::thread m_fsmHandlingThread;

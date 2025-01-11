@@ -10,6 +10,7 @@
 
 
 void InitItem::entry(){
+    LOG("[InitItem]::entry")
 	if(g_isFesto1){
     action->registerAtLB1();
 	}

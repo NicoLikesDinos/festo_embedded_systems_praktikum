@@ -28,6 +28,8 @@ public:
     void resetMachine(uint32_t val);
     void leavingMsg(uint32_t val);
     void lb1(uint32_t val);
+    void running(uint32_t val);
+    void pause(uint32_t val);
 
     // External Triggers
     void extMtrSpdChange(uint32_t val);

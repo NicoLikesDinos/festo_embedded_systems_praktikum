@@ -8,14 +8,22 @@
 #include "IdleItemHandoverFestoTwo.h"
 #include "WaitingForItemItemHandoverFestoTwo.h"
 #include "ErrorItemHandoverFestoTwo.h"
+#include "WaitingForMachineRunningItemHandoverFestoTwo.h"
 
 void IdleItemHandoverFestoTwo::extItemData(uint32_t val){
+	/*
 	leavingState();
 	data->itemPayload = *(ItemPayload*) &val;
 	action->send(EXT_ITEM_ACK);
 	action->setStartBeltCount();
 	action->send(MESSAGE_INIT_ITEM, data->itemPayload);
 	new(this) WaitingForItemItemHandoverFestoTwo;
+	enterByDefaultEntryPoint();
+	*/
+
+	leavingState();
+	data->itemPayload = *(ItemPayload*) &val;
+	new(this) WaitingForMachineRunningItemHandoverFestoTwo;
 	enterByDefaultEntryPoint();
 }
 

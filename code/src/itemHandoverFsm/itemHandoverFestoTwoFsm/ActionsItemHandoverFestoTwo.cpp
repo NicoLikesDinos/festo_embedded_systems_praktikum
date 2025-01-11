@@ -46,10 +46,10 @@ void ActionsItemHandoverFestoTwo::stopSyncBelt() {
 
 void ActionsItemHandoverFestoTwo::setPotentialDistanceTimer() {
 	LOG("[ActionsItemHandoverFestoTwo] Action - setPotentialDistanceTimer")
-	uint32_t ticksRemaining = g_calibrationValues.maxDistAtLb1 - (m_motorContext->getBeltCount() - m_startBeltCount);
-	uint32_t timeTillNextTimeEvent = m_motorContext->beltCountToMSEstimate(ticksRemaining);
-	int coidHandler = m_fsmHandler->m_coid;
+	int32_t ticksRemaining = g_calibrationValues.maxDistAtLb1 - (m_motorContext->getBeltCount() - m_startBeltCount);
 	if (ticksRemaining >= 0){
+		uint32_t timeTillNextTimeEvent = m_motorContext->beltCountToMSEstimate(ticksRemaining);
+		int coidHandler = m_fsmHandler->m_coid;
 		m_timer->set(coidHandler, timeTillNextTimeEvent, -1);
 	}else{
 		perror("ActionsItemHandoverFestoTwo::setPotentialDistanceTimer: Item lost");

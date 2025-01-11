@@ -33,6 +33,7 @@ void SensingHeight::heightSensorSample(uint32_t val) {
        action->moveFast(data->m_itemId);
        //action->printHeightValues(data);
        LOG("SensingHeight::heightSensorSample val == Belt")
+
        leavingState();
        new(this) MovingToJunction;
        enterByDefaultEntryPoint();
@@ -46,10 +47,19 @@ void SensingHeight::inSensorTimer(uint32_t val){
 		new(this) SensingHeight;
 		enterByDefaultEntryPoint();
 	} else {
-		LOG("SensingHeight::inSensorTimer checkInSensorDistance NOK")
+        LOG("[InLightBarrier1] inSensorTimer distance NOK")
+        		/*
+    	ErrorPayload payload;
+		payload.itemID = data->m_itemId;
+		payload.position = ErrorPayload::HEIGHT_SENSOR;
+		action->send(ERROR_ITEM_LOST, payload);
+		ItemPayload itemPayload =  ItemPayload(data->m_itemId, data->m_itemType, data->m_height);
+		action->send(LEAVING_MSG, itemPayload);
+
 		leavingState();
 		new(this) PseudoEndStateItem;
 		enterByDefaultEntryPoint();
+		*/
 	}
 }
 

@@ -137,15 +137,25 @@ void ActionsItem::validatedType(ContextItemData *data){
 	if(g_isFesto1){
 		data->m_itemTypeValidated = data->m_itemType;
 		LOG("[AtcionsItem] validateType Type: " << data->m_itemTypeValidated);
-	} else {
 
+	} else {
+		if(data->m_itemType==data->m_itemTypeFestoOne){
+			data->m_itemTypeValidated = data->m_itemType;
+		} else {
+			if(data->m_itemType <= 7){
+				data->m_itemTypeValidated = (data->m_itemType % 2 == 0 ? ItemPayload::ITEM_TYPE_MISMATCH_BINARY_EVEN : ItemPayload::ITEM_TYPE_MISMATCH_BINARY_ODD);
+			} else {
+				data->m_itemTypeValidated = ItemPayload::ITEM_TYPE_MISMATCH;
+			}
+		}
 	}
 }
 void ActionsItem::setBeltCountInSensor(ContextItemData *data){
 	data->m_startBeltCountInSensor = m_motorContext->getBeltCount();
 }
 void ActionsItem::setInSensorTimer(ContextItemData *data){
-	int time = (data->m_startBeltCountInSensor+g_calibrationValues.itemLength) - m_motorContext->getBeltCount();
+	LOG("")
+	int time = (data->m_startBeltCountInSensor+(g_calibrationValues.itemLength*2)) - m_motorContext->getBeltCount();
 	time = time * 12;
 	time = time / 10;
 	time = m_motorContext->beltCountToMSEstimate(time);
@@ -163,7 +173,7 @@ bool ActionsItem::checkInSensorDistance(ContextItemData *data){
 	LOG("[ActionsItem] checkInSensorDistance BeltCount: " << m_motorContext->getBeltCount());
 	LOG("[ActionsItem] checkInSensorDistance StartBeltCount + ItemLenght: " <<data->m_startBeltCountInSensor + g_calibrationValues.itemLength);
 
-	if(m_motorContext->getBeltCount() >  data->m_startBeltCountInSensor + g_calibrationValues.itemLength){
+	if(m_motorContext->getBeltCount() >  data->m_startBeltCountInSensor + (g_calibrationValues.itemLength)*2){
 		return false;
 	} else {
 		return true;
