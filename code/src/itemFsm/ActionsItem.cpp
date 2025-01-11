@@ -180,6 +180,18 @@ bool ActionsItem::checkInSensorDistance(ContextItemData *data){
 	}
 }
 
+bool ActionsItem::checkTooHigh(DispatcherClient::Event event, ContextItemData *data){
+	if((event.value / g_calibrationValues.digitPerMillimeter)> 30){
+		ErrorPayload error;
+		error.itemID = data->m_itemId;
+		error.position = ErrorPayload::HEIGHT_SENSOR;
+		send(ERROR_TOO_HIGH, error);
+		return true;
+	}else{
+		return false;
+	}
+}
+
 //void ActionsItem::printHeightValues(ContextItemData *data) {
 //	LOG("[ActionsItem] height values:")
 //	std::string samples = "";

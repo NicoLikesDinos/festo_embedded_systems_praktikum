@@ -127,14 +127,7 @@ void SensorContext::forwardingEventRoutine() {
         }
         if(event.type == m_sensorEventIDs[0]) {
         	if(m_sensorEventIDs[0] == HS_SAMPLE){
-        		if(isInToleranceAbs(event.value, (int)g_calibrationValues.beltHeight, 300, 300)){
-        			m_sensorBlocked = false;
-        			//LOG("[SensorContext] HS_SAMPLE sensorFree")
-        		}else{
-        			m_sensorBlocked = true;
-        			//LOG("[SensorContext] HS_SAMPLE sensorBlocked")
-        		}
-
+        		setSensorBlockedHeightSample(event);
         	}else{
         		m_sensorBlocked = event.value;
         	}
@@ -183,3 +176,14 @@ void SensorContext::onErrorClr() {
 void SensorContext::onEvent(Event event) {
 	// can be overwritten
 }
+
+void SensorContext::setSensorBlockedHeightSample(Event event){
+	if(isInToleranceAbs(event.value, (int)g_calibrationValues.beltHeight, g_calibrationValues.digitPerMillimeter, g_calibrationValues.digitPerMillimeter)){
+		m_sensorBlocked = false;
+		//LOG("[SensorContext] HS_SAMPLE sensorFree")
+	}else{
+		m_sensorBlocked = true;
+		//LOG("[SensorContext] HS_SAMPLE sensorBlocked")
+	}
+}
+
