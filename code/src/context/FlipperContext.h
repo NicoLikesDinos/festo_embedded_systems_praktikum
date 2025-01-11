@@ -24,6 +24,7 @@ private:
 	MotorContext* m_motorContext;
 
 	Timer m_timer;
+	Timer m_killTimer;
 	int m_timerSetBeltCount;
 
 	bool m_isPusher;
