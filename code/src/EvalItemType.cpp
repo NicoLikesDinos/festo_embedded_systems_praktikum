@@ -468,7 +468,7 @@ ItemPayload::ItemType evalItemType(std::vector<int> values, bool isMetal) {
 
 	printAllSection();
 
-	medianFilter(values, 3);
+	//medianFilter(values, 3);
 
 	values = removeSattles(values);
 

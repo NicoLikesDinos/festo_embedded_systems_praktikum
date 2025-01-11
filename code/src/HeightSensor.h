@@ -11,6 +11,7 @@
 #include <thread>
 #include <fstream>
 #include <deque>
+#include <vector>
 #include "DispatcherClient.h"
 #include "Timer.h"
 
@@ -42,6 +43,7 @@ private:
 	bool m_shouldSend;
 	bool m_rawMode;
 	std::deque<int> m_filterFifo;
+	std::vector<int> toFindMedian;
 
 	MotorContext* m_motorContext;
 	std::thread m_receivingThread;

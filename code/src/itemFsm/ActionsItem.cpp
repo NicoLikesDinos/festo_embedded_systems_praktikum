@@ -6,6 +6,7 @@
  */
 
 #include "ActionsItem.h"
+#include <math.h>
 //#include <string>
 
 ActionsItem::ActionsItem(ContextClient *handler, MotorContext *motorContext) {
@@ -125,10 +126,11 @@ void ActionsItem::evalType(ContextItemData *data){
 	data->m_itemType = evalItemType(data->m_heightSensorSamples, data->m_metalValue);
 	uint32_t avereageHight = 0;
 	for(auto val : data->m_heightSensorSamples){
-		avereageHight += val-g_calibrationValues.beltHeight;
+		avereageHight += abs(g_calibrationValues.beltHeight - val);
 	}
 	data->m_height = (uint8_t)((avereageHight / data->m_heightSensorSamples.size()) / g_calibrationValues.digitPerMillimeter);
 	LOG("[AtcionsItem] validateType Type: " << data->m_itemType);
+	LOG("[AtcionsItem] avgHeight: " << (int)data->m_height);
 
 }
 void ActionsItem::validatedType(ContextItemData *data){
