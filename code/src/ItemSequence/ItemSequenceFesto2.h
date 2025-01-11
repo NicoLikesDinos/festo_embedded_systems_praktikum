@@ -29,6 +29,7 @@ private:
 	void createNewItem();
 	void initCurrentItem(int itemPayload);
 	void sendSortingAnswer(int sortingAnswer);
+	int getNokSortingAnswerAndSendErrorSortingLB4();
 
 };
 
