@@ -303,9 +303,17 @@ void ActionsCalibration::calculateBeltCalibration(){
 		greater = (slowSorting <= fastSorting) ? fastSorting : slowSorting;
 
 		g_calibrationValues.minBeltCountF1NextItem = (greater <= g_calibrationValues.differenceRail) ? g_calibrationValues.differenceRail : greater;
-		if(g_calibrationValues.minBeltCountF1NextItem > g_calibrationValues.minDistAtLb4){
-			g_calibrationValues.minBeltCountF1NextItem = g_calibrationValues.minDistAtLb4;
+
+		uint32_t slowStraight;
+		uint32_t fastStraight;
+		if(g_isFesto1){
+			slowStraight = m_data->festo1SlowStraight.lb1F2Free - m_data->festo1SlowStraight.lb3Detected;
+			fastStraight = static_cast<int>(((float)(m_data->festo1FastStraight.lb1F2Free - m_data->festo1FastStraight.lb3Detected) * g_calibrationValues.factor));
+			greater = (slowStraight <= fastStraight) ? fastStraight : slowStraight;
+			g_calibrationValues.minBeltCountF1NextItem = (greater <= g_calibrationValues.minBeltCountF1NextItem) ? g_calibrationValues.minBeltCountF1NextItem : greater;
 		}
+
+
 	}
 }
 
