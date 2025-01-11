@@ -126,6 +126,8 @@ void ItemSequenceFesto1::processEventInRunning(int eventType, int value_ItemData
 			if(sortingAnswer != NOK){
 				sendSortingAnswer(sortingAnswer, value_ItemData);
 				this->m_nextSortingAnswerItemData = SORTING_ANSWER_CONSUMED;
+			} else {
+				this->m_nextSortingAnswerItemData = value_ItemData;
 			}
 			break;
 		}
@@ -164,7 +166,7 @@ void ItemSequenceFesto1::processEventInErrorSortingRequest(int eventType, int va
 		case ERROR_CLR: {
 			int sortingAnswer = evalSortingRequest(m_nextSortingAnswerItemData);
 			if(sortingAnswer != NOK){
-				sendSortingAnswer(sortingAnswer, value_ItemData);
+				sendSortingAnswer(sortingAnswer, m_nextSortingAnswerItemData);
 				this->m_nextSortingAnswerItemData = SORTING_ANSWER_CONSUMED;
 				this->m_currentState = IT_SQ_ST_RUNNING;
 			} else {
@@ -352,6 +354,7 @@ void ItemSequenceFesto1::setItemType(int itemData){
 	for (size_t i = 0; i < presentItems.size(); ++i) {
 		if (presentItems[i].itemId == specificItemId) {
 			presentItems[i].itemType = specificItemType;
+			LOG("[ITEM_SEQ] set itemtype for itemid: " << specificItemId << " type: " << specificItemType)
 		}
 	}
 }
@@ -363,6 +366,7 @@ int ItemSequenceFesto1::getItemCoid(const std::vector<ItemHyperContext>& present
             return presentItems[i].itemCoid;
         }
     }
+    LOG("[ITEM_SEQ] could not find item with id: " << itemId)
     return NOK;
 }
 
