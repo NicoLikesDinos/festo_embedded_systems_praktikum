@@ -22,11 +22,12 @@ void MovingToHS::exit() {
 void MovingToHS::heightSensorSample(uint32_t val) {
 	LOG("MovingToHS::heightSensorSample Val: " << val)
 
-	if(val < g_calibrationValues.beltHeight-300) { // TODO: Um wie viel schwankt ADC wert maximal?
+	if(val < g_calibrationValues.beltHeight-150) { // TODO: Um wie viel schwankt ADC wert maximal?
         if(action->validateDistance(data, g_calibrationValues.minDistAtHs)) { //TODO: validateDistance not implemented yet
             action->moveSlow(data->m_itemId);
             data->m_heightSensorSamples.push_back(val);//first height sensor sample
             action->setBeltCountInSensor(data);
+            LOG("[MovingToHS]:: heightSensorSample startBEltcountInSensor: "<< data->m_startBeltCountInSensor)
             leavingState();
             new(this) SensingHeight;
             enterByDefaultEntryPoint();

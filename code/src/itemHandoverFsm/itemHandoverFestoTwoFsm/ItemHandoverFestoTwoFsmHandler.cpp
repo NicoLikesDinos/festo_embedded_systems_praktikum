@@ -31,7 +31,7 @@ void ItemHandoverFestoTwoFsmHandler::fsmRoutine(){
 		}
 		auto ptr = m_eventsMap[event.type];
 		if(ptr == 0){
-			LOG("[ItemHandoverFestoTwoHandler] falsches Event")
+			LOG("[ItemHandoverFestoTwoHandler] falsches Event: ")
 			continue;
 		}
 		//call events of map according to event types

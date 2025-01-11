@@ -29,8 +29,24 @@ void InLightBarrier3::lightBarrier3(uint32_t val) {
 }
 
 void InLightBarrier3::inSensorTimer(uint32_t val) {
-	leavingState();
-	new(this) InLightBarrier3;
-	enterByDefaultEntryPoint();
+	if(action->checkInSensorDistance(data)){
+		leavingState();
+		new(this) InLightBarrier3;
+		enterByDefaultEntryPoint();
+	} else{
+		LOG("[SensingHeight] inSensorTimer distance NOK")
 
+		action->send(NEW_ITEM, 0);
+		LOG("[SensingHeight]::inSensorTimer NEW_ITEM sent")
+		ErrorPayload payload;
+		payload.itemID = data->m_itemId;
+		payload.position = ErrorPayload::LB1;
+		action->send(ERROR_ITEM_LOST, payload);
+		ItemPayload itemPayload =  ItemPayload(data->m_itemId, data->m_itemType, data->m_height);
+		action->send(LEAVING_MSG, itemPayload);
+
+		leavingState();
+		new(this) PseudoEndStateItem;
+		enterByDefaultEntryPoint();
+	}
 }

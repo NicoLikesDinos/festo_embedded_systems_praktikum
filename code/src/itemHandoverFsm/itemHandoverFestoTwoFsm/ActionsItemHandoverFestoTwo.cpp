@@ -46,7 +46,8 @@ void ActionsItemHandoverFestoTwo::stopSyncBelt() {
 
 void ActionsItemHandoverFestoTwo::setPotentialDistanceTimer() {
 	LOG("[ActionsItemHandoverFestoTwo] Action - setPotentialDistanceTimer")
-	int32_t ticksRemaining = g_calibrationValues.maxDistAtLb1 - (m_motorContext->getBeltCount() - m_startBeltCount);
+	int32_t ticksRemaining = g_calibrationValues.maxDistAtLb1 - (m_motorContext->getBeltCount() - m_startBeltCount)+ (g_calibrationValues.itemLength / 2);
+	LOG("[ActionsItemHandoverFestoTwo] Action - setPotentialDistanceTimer - ticksRemaining: " << ticksRemaining)
 	if (ticksRemaining >= 0){
 		uint32_t timeTillNextTimeEvent = m_motorContext->beltCountToMSEstimate(ticksRemaining);
 		int coidHandler = m_fsmHandler->m_coid;

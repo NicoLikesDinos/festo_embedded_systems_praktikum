@@ -27,7 +27,7 @@ void MovingToJunction::lightBarrier2(uint32_t val) {
     if(val == 1) {
         if(action->validateDistance(data, g_calibrationValues.minDistAtLb2)) {
             leavingState();
-            action->evalType(data);
+            //action->evalType(data);
             new(this) Sorting;
             enterByDefaultEntryPoint();
         } else {

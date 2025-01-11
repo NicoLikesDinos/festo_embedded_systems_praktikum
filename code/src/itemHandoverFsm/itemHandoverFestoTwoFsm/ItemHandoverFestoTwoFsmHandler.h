@@ -40,7 +40,8 @@ private:
 				{ERROR_STUCK_ITEM,  &ContextItemHandoverFestoTwo::errorStuckItem},
 				{ERROR_TOO_HIGH,  &ContextItemHandoverFestoTwo::errorTooHigh},
 				{RUNNING,  &ContextItemHandoverFestoTwo::running},
-				{PAUSE,  &ContextItemHandoverFestoTwo::pause}
+				{PAUSE,  &ContextItemHandoverFestoTwo::pause},
+				{STD_TIMER_EXPIRED, &ContextItemHandoverFestoTwo::timerEvent}
 		};
 
 	std::thread m_fsmHandlingThread;
