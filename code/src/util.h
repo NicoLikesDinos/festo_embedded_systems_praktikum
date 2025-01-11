@@ -26,6 +26,10 @@ extern std::mutex g_logMutex;
 #define LOG_L(msg, level) \
 	if (level >= LOG_LEVEL) LOG(msg);
 
+// example: LOG("Hallo das ist mein test log. i = " << i)
+#define GUI_OUTPUT(msg) \
+	g_logMutex.lock(); std::cerr << msg << std::endl; g_logMutex.unlock();
+
 /**
  * @brief This function checks if value is within tolerance of the expected value
  */
