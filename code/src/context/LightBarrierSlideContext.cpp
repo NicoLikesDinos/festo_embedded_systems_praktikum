@@ -29,6 +29,7 @@ void LightBarrierSlideContext::onEvent(Event event) {
 	else if (event.type == LB4) {
 		if (event.value == 1) {
 			LOG("[LightBarrierSlideContext] m_blockedTimer.set(m_coid, 2000, -1);");
+
 			m_blockedTimer.set(m_coid, 2000, -1);
 		}
 		else {
@@ -50,6 +51,12 @@ void LightBarrierSlideContext::onEvent(Event event) {
 			sendEvent(SLIDE_WARNIG, 0);
 			sendEvent(SET_LIGHT, LIGHT_ERROR_CLR);
 			m_warningWasSent = false;
+		}
+	}else{
+		if (m_slideFull) {
+			sendEvent(SLIDE_WARNIG, 1);
+		}else if (m_warningWasSent) {
+			sendEvent(SLIDE_WARNIG, 0);
 		}
 	}
 }
