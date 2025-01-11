@@ -334,6 +334,7 @@ int ItemSequenceFesto1::evalSortingRequest(int itemData){//sort answ val: 0 muss
 				}
 				break;
 			default:
+				LOG("[ITEM_SEQ] calculated sorting answer 0 by default")
 				sortingAnswer = 0;
 				break;
 		}

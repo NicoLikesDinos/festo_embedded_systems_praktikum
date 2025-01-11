@@ -175,14 +175,14 @@ int ItemSequenceFesto2::evalSortingRequest(int itemData){
 				if(m_currentExpectedItemFesto2 == B0 || m_currentExpectedItemFesto2 == B2){
 					sortingAnswer = 1;
 				} else {
-					sortingAnswer = 0;
+					sortingAnswer = getNokSortingAnswerAndSendErrorSortingLB4();
 				}
 				break;
 			case ItemPayload::ItemType::ITEM_TYPE_HIGH_W_HOLE_NO_METAL:
 				if(m_currentExpectedItemFesto2 == C1){
 					sortingAnswer = 1;
 				} else {
-					sortingAnswer = 0;
+					sortingAnswer = getNokSortingAnswerAndSendErrorSortingLB4();
 				}
 				break;
 			case ItemPayload::ItemType::ITEM_TYPE_BINARY_1:
@@ -191,13 +191,7 @@ int ItemSequenceFesto2::evalSortingRequest(int itemData){
 			case ItemPayload::ItemType::ITEM_TYPE_BINARY_7:
 			case ItemPayload::ItemType::ITEM_TYPE_MISMATCH_BINARY_ODD:
 			default:
-				LOG("[ITEM_SEQ] itemseqfesto2 ERROR SORTING")
-				sortingAnswer = NOK;
-				ErrorPayload errorPayload;
-				errorPayload.position = ErrorPayload::Positions::LB4;
-				errorPayload.itemID = g_invalidItemId;
-				this->m_itemSequenceHandler->sendEvent(ERROR_SORTING, *(int*)&errorPayload);
-				this->m_currentState = IT_SQ_ST_ERROR_SORTING_REQUEST;
+				sortingAnswer = getNokSortingAnswerAndSendErrorSortingLB4();
 
 				break;
 		}
@@ -230,6 +224,7 @@ int ItemSequenceFesto2::evalSortingRequest(int itemData){
 				break;
 
 			default:
+				LOG("[ITEM_SEQ] calculated sorting answer 0 by default")
 				sortingAnswer = 0;
 				break;
 		}
@@ -303,4 +298,14 @@ void ItemSequenceFesto2::sendSortingAnswer(int sortingAnswer){
 	} else {
 		perror("tried sending sorting answer to item on festo2 that was nullptr");
 	}
+}
+
+int ItemSequenceFesto2::getNokSortingAnswerAndSendErrorSortingLB4(){
+	LOG("[ITEM_SEQ] itemseqfesto2 ERROR SORTING")
+	ErrorPayload errorPayload;
+	errorPayload.position = ErrorPayload::Positions::LB4;
+	errorPayload.itemID = g_invalidItemId;
+	this->m_itemSequenceHandler->sendEvent(ERROR_SORTING, *(int*)&errorPayload);
+	this->m_currentState = IT_SQ_ST_ERROR_SORTING_REQUEST;
+	return NOK;
 }
