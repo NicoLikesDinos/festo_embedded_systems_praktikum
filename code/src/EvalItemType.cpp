@@ -21,19 +21,16 @@
 #define min(a,b) ((a)<(b)?(a):(b))
 #define max(a,b) ((a)>(b)?(a):(b))
 
-#define H_MM (int)*(&g_calibrationValues.digitPerMillimeter)
+#define H_MM *(int*)(&g_calibrationValues.digitPerMillimeter)
+#define H_CALI *(int*)(&g_calibrationValues.itemHeight)
 
 #define H_UNKNOWN -1
-#define H_BAND ((int)*(&g_calibrationValues.beltHeight) + 5000)
-#define H_MED (int)*(&g_calibrationValues.itemHeight)
-#define H_HIGH (H_MED - H_MM * 4)
-#define H_LOW (H_MED + H_MM * 12)
-#define H_BIN1 (H_MED)
-#define H_BIN0 (H_MED + H_MM * 3)
-
-int idealizedHeights[] = {
-	H_UNKNOWN, H_BAND, H_HIGH, H_MED, H_LOW, H_BIN1, H_BIN0
-};
+#define H_BAND (*(int*)(&g_calibrationValues.beltHeight) + 5000)
+#define H_HIGH (H_CALI - H_MM * 4)
+#define H_MED (H_CALI - H_MM)
+#define H_LOW (H_CALI + H_MM * 12)
+#define H_BIN1 (H_CALI - H_MM)
+#define H_BIN0 (H_HIGH + H_MM * 6)
 
 const char* idealizedHeightStrings[] = {
 	"H_UNKNOWN", "H_BAND", "H_HIGH", "H_MED", "H_LOW", "H_BIN1", "H_BIN0"
@@ -71,12 +68,20 @@ struct Section {
 };
 
 void printAllSection() {
+	int idealizedHeights[] = {
+		H_UNKNOWN, H_BAND, H_HIGH, H_MED, H_LOW, H_BIN1, H_BIN0
+	};
+
 	for(int i = 0; i < 7; i++) {
 		LOG("[EvalItemType] Section " << idealizedHeightStrings[i] << ": " << idealizedHeights[i])
 	}
 }
 
 const char* getSectionName(int height) {
+	int idealizedHeights[] = {
+		H_UNKNOWN, H_BAND, H_HIGH, H_MED, H_LOW, H_BIN1, H_BIN0
+	};
+
 	int closestDistance = INT_MAX;
 	const char* closestName = "H_UNKNOWN";
 	for (int i = 0; i < 7; i++) {
@@ -91,6 +96,10 @@ const char* getSectionName(int height) {
 }
 
 static int idealizeSection(int height) {
+	int idealizedHeights[] = {
+		H_UNKNOWN, H_BAND, H_HIGH, H_MED, H_LOW, H_BIN1, H_BIN0
+	};
+
 	int closestDistance = INT_MAX;
 	int currentBest = H_UNKNOWN;
 	for (int i = 0; i < 7; i++) {
@@ -354,8 +363,8 @@ std::vector<Section> idealizeSections(const std::vector<Section>& sections) {
 }
 
 std::vector<int> idealizeValues(std::vector<int> values) {
-	for(auto& value : values) {
-		value = idealizeSection(value);
+	for(int i = 0; i < values.size(); i++) {
+		values[i] = idealizeSection(values[i]);
 	}
 
 	return values;
@@ -393,7 +402,7 @@ std::vector<int> heightFinder(const std::vector<int>& vals){
 }
 
 ItemPayload::ItemType evalItemType(std::vector<int> values, bool isMetal) {
-	static std::map<ItemPayload::ItemType, Profile> heightProfiles = {
+	std::map<ItemPayload::ItemType, Profile> heightProfiles = {
 	    {
 	        ItemPayload::ITEM_TYPE_BINARY_0,
 	        Profile{ { H_BAND, H_HIGH, H_UNKNOWN, H_HIGH, H_BIN0, H_HIGH, H_BIN0, H_HIGH, H_BIN0, H_HIGH, H_BIN0, H_HIGH } }
@@ -428,15 +437,15 @@ ItemPayload::ItemType evalItemType(std::vector<int> values, bool isMetal) {
 	    },
 		{
 			ItemPayload::ITEM_TYPE_FLAT,
-			Profile{ { H_MED } }
+			Profile{ { H_BAND, H_MED } }
 		},
 		{
 			ItemPayload::ITEM_TYPE_HIGH_W_HOLE_NO_METAL,
-			Profile{ { H_HIGH, H_LOW, H_HIGH } }
+			Profile{ { H_BAND, H_HIGH, H_LOW, H_HIGH } }
 		},
 		{
 			ItemPayload::ITEM_TYPE_HIGH_NO_HOLE_NO_METAL,
-			Profile{ { H_HIGH } }
+			Profile{ { H_BAND, H_HIGH } }
 		},
 	};
 
@@ -480,6 +489,10 @@ ItemPayload::ItemType evalItemType(std::vector<int> values, bool isMetal) {
 
 	std::vector<int> heightFinderResult;
 	heightFinderResult = heightFinder(values);
+
+	for(auto value : heightFinderResult) {
+		LOG("[EvalItemType] heightfinder result " << value << "/" << getSectionName(value))
+	}
 	heightFinderResult = idealizeValues(heightFinderResult);
 
 	for(auto value : heightFinderResult) {
@@ -495,7 +508,7 @@ ItemPayload::ItemType evalItemType(std::vector<int> values, bool isMetal) {
 		}
 
 		for(int i = 0; i < (int)pair.second.pattern.size(); i++) {
-			if (pair.second.pattern[i] != H_UNKNOWN && pair.second.pattern[i] != heightFinderResult[i]) {
+			if (pair.second.pattern[i] != H_UNKNOWN && abs(pair.second.pattern[i] - heightFinderResult[i]) > 5) {
 				LOG("[EvalItemType] Profile " << pair.first <<
 					" invalid at " << i <<
 					" pair.second.pattern.[i] " << pair.second.pattern[i] <<
@@ -515,6 +528,7 @@ ItemPayload::ItemType evalItemType(std::vector<int> values, bool isMetal) {
 	for (auto& pair : heightProfiles) {
 		if (pair.second.isValid) {
 			LOG("[EvalItemType] Profile " << pair.first << " valid")
+			validItemType = pair.first;
 			validProfileCount++;
 		}
 	}
