@@ -12,8 +12,6 @@
 
 #include <iostream>
 
-#define TICKS_PER_SEC 10
-
 FlipperContext::FlipperContext(MotorContext* motorContext) : m_motorContext(motorContext),m_timerSetBeltCount(0), m_isPusher(false) {
 	m_flipperHandlingThread = std::thread(&FlipperContext::flipperHandlingRoutine, this);
 }
@@ -28,6 +26,7 @@ void FlipperContext::removeItemPusher() {
 	g_actors->update();
 
 	m_timer.set(m_coid, 200, -1); //TODO: Anpassen auf sinnvoll niedrigen wert
+	m_killTimer.set(m_coid, 4 * 60 * 1000);
 	m_timerSetBeltCount = m_motorContext->getBeltCount();
 }
 
@@ -36,7 +35,8 @@ void FlipperContext::passItemFlipper() {
 	g_actors->update();
 	LOG("[FlipperContext] passItemFlipper")
 
-	m_timer.set(m_coid, g_calibrationValues.itemLength * 2 * TICKS_PER_SEC /*kalibrierung muss hierfür fertig sein*/, -1);
+	m_timer.set(m_coid, m_motorContext->beltCountToMSEstimate(g_calibrationValues.itemLength * 2), -1);
+	m_killTimer.set(m_coid, 4 * 60 * 1000);
 	m_timerSetBeltCount = m_motorContext->getBeltCount();
 }
 
@@ -58,6 +58,7 @@ void FlipperContext::deactivate(bool force) {
 	g_actors->update();
 
 	m_timer.stop();
+	m_killTimer.stop();
 }
 
 void FlipperContext::removeItem() {
@@ -134,6 +135,10 @@ void FlipperContext::flipperHandlingRoutine() {
 		else if (event.type == STD_TIMER_EXPIRED) {
 			deactivate(m_isPusher);
 			LOG("[FlipperContext] timer expired")
+		}
+		else if (event.type == TIMER_EVENT_FLIPPER_KILL_TIMER) {
+			deactivate(true);
+			LOG("[FlipperContext] kill timer expired")
 		}
 		else {
 			std::cout << "[FlipperContext] Got disallowed message: " << event.type << std::endl;
