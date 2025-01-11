@@ -37,12 +37,14 @@ const char* idealizedHeightStrings[] = {
 };
 
 struct Profile {
+	ItemPayload::ItemType type;
 	std::vector<int> pattern;
-	bool isValid = true;
+	int errorCount;
 
-    Profile(std::initializer_list<int> init) {
+    Profile(ItemPayload::ItemType type, std::vector<int> init) {
+    	this->type = type;
         pattern = init;
-        isValid = true;
+        errorCount = 0;
     }
 };
 
@@ -231,8 +233,6 @@ void setValues(std::vector<int>& values, int value, int from, int to) {
 std::vector<int> removeSattles(std::vector<int> values) {
 	bool sattleFound;
 
-	LOG("Starting sattle search")
-
 	int iterations = 0;
 	do {
 		iterations++;
@@ -254,18 +254,14 @@ std::vector<int> removeSattles(std::vector<int> values) {
 
 			if (left <  current && current < right) {
 				setValues(values, distToLeft < distToRight ? left : right, leftIndex + 1, rightIndex - 1);
-				LOG("Removing " << leftIndex << " " << rightIndex)
 				sattleFound = true;
 			}
 			else if (left > current && current > right) {
 				setValues(values, distToRight < distToLeft ? right : left, leftIndex + 1, rightIndex - 1);
-				LOG("Removing " << leftIndex << " " << rightIndex)
 				sattleFound = true;
 			}
 		}
 	} while (sattleFound);
-
-	LOG("Iterations " << iterations)
 
 	return values;
 }
@@ -402,50 +398,103 @@ std::vector<int> heightFinder(const std::vector<int>& vals){
 }
 
 ItemPayload::ItemType evalItemType(std::vector<int> values, bool isMetal) {
-	std::map<ItemPayload::ItemType, Profile> heightProfiles = {
+	std::vector<Profile> heightProfiles = {
 	    {
 	        ItemPayload::ITEM_TYPE_BINARY_0,
-	        Profile{ { H_BAND, H_HIGH, H_UNKNOWN, H_HIGH, H_BIN0, H_HIGH, H_BIN0, H_HIGH, H_BIN0, H_HIGH, H_BIN0, H_HIGH } }
+	        { H_BAND, H_HIGH, H_UNKNOWN, H_HIGH, H_BIN0, H_HIGH, H_BIN0, H_HIGH, H_BIN0, H_HIGH, H_BIN0, H_HIGH }
 	    },
+			// alternative
+			{
+				ItemPayload::ITEM_TYPE_BINARY_0,
+				{ H_BAND, H_HIGH, H_BIN0, H_HIGH, H_BIN0, H_HIGH, H_BIN0, H_HIGH, H_BIN0, H_HIGH }
+			},
 	    {
 	        ItemPayload::ITEM_TYPE_BINARY_1,
-	        Profile{ { H_BAND, H_HIGH, H_UNKNOWN, H_HIGH, H_BIN0, H_HIGH, H_BIN1, H_HIGH, H_BIN0, H_HIGH, H_BIN0, H_HIGH } }
+	        { H_BAND, H_HIGH, H_UNKNOWN, H_HIGH, H_BIN0, H_HIGH, H_BIN1, H_HIGH, H_BIN0, H_HIGH, H_BIN0, H_HIGH }
 	    },
+			// alternative
+			{
+				ItemPayload::ITEM_TYPE_BINARY_1,
+				{ H_BAND, H_HIGH, H_BIN0, H_HIGH, H_BIN1, H_HIGH, H_BIN0, H_HIGH, H_BIN0, H_HIGH }
+			},
 	    {
 	        ItemPayload::ITEM_TYPE_BINARY_2,
-	        Profile{ { H_BAND, H_HIGH, H_UNKNOWN, H_HIGH, H_BIN1, H_HIGH, H_BIN0, H_HIGH, H_BIN1, H_HIGH, H_BIN0, H_HIGH } }
+	        { H_BAND, H_HIGH, H_UNKNOWN, H_HIGH, H_BIN1, H_HIGH, H_BIN0, H_HIGH, H_BIN1, H_HIGH, H_BIN0, H_HIGH }
 	    },
+			// alternative
+			{
+				ItemPayload::ITEM_TYPE_BINARY_2,
+				{ H_BAND, H_HIGH, H_BIN1, H_HIGH, H_BIN0, H_HIGH, H_BIN1, H_HIGH, H_BIN0, H_HIGH }
+			},
 	    {
 	        ItemPayload::ITEM_TYPE_BINARY_3,
-	        Profile{ { H_BAND, H_HIGH, H_UNKNOWN, H_HIGH, H_BIN1, H_HIGH, H_BIN1, H_HIGH, H_BIN1, H_HIGH, H_BIN0, H_HIGH } }
+	        { H_BAND, H_HIGH, H_UNKNOWN, H_HIGH, H_BIN1, H_HIGH, H_BIN1, H_HIGH, H_BIN1, H_HIGH, H_BIN0, H_HIGH }
 	    },
+			// alternative
+			{
+				ItemPayload::ITEM_TYPE_BINARY_3,
+				{ H_BAND, H_HIGH, H_BIN1, H_HIGH, H_BIN1, H_HIGH, H_BIN1, H_HIGH, H_BIN0, H_HIGH }
+			},
 	    {
 	        ItemPayload::ITEM_TYPE_BINARY_4,
-	        Profile{ { H_BAND, H_HIGH, H_UNKNOWN, H_HIGH, H_BIN0, H_HIGH, H_BIN0, H_HIGH, H_BIN0, H_HIGH, H_BIN1, H_HIGH } }
+	        { H_BAND, H_HIGH, H_UNKNOWN, H_HIGH, H_BIN0, H_HIGH, H_BIN0, H_HIGH, H_BIN0, H_HIGH, H_BIN1, H_HIGH }
 	    },
+			// alternative
+			{
+				ItemPayload::ITEM_TYPE_BINARY_4,
+				{ H_BAND, H_HIGH, H_BIN0, H_HIGH, H_BIN0, H_HIGH, H_BIN0, H_HIGH, H_BIN1, H_HIGH }
+			},
 	    {
 	        ItemPayload::ITEM_TYPE_BINARY_5,
-	        Profile{ { H_BAND, H_HIGH, H_UNKNOWN, H_HIGH, H_BIN0, H_HIGH, H_BIN1, H_HIGH, H_BIN0, H_HIGH, H_BIN1, H_HIGH } }
+	        { H_BAND, H_HIGH, H_UNKNOWN, H_HIGH, H_BIN0, H_HIGH, H_BIN1, H_HIGH, H_BIN0, H_HIGH, H_BIN1, H_HIGH }
 	    },
+			// alternative
+			{
+				ItemPayload::ITEM_TYPE_BINARY_5,
+				{ H_BAND, H_HIGH, H_BIN0, H_HIGH, H_BIN1, H_HIGH, H_BIN0, H_HIGH, H_BIN1, H_HIGH }
+			},
 	    {
 	        ItemPayload::ITEM_TYPE_BINARY_6,
-	        Profile{ { H_BAND, H_HIGH, H_UNKNOWN, H_HIGH, H_BIN1, H_HIGH, H_BIN0, H_HIGH, H_BIN1, H_HIGH, H_BIN1, H_HIGH } }
+	        { H_BAND, H_HIGH, H_UNKNOWN, H_HIGH, H_BIN1, H_HIGH, H_BIN0, H_HIGH, H_BIN1, H_HIGH, H_BIN1, H_HIGH }
 	    },
+			// alternative
+			{
+				ItemPayload::ITEM_TYPE_BINARY_6,
+				{ H_BAND, H_HIGH, H_BIN1, H_HIGH, H_BIN0, H_HIGH, H_BIN1, H_HIGH, H_BIN1, H_HIGH }
+			},
 	    {
 	        ItemPayload::ITEM_TYPE_BINARY_7,
-	        Profile{ { H_BAND, H_HIGH, H_UNKNOWN, H_HIGH, H_BIN1, H_HIGH, H_BIN1, H_HIGH, H_BIN1, H_HIGH, H_BIN1, H_HIGH } }
+	        { H_BAND, H_HIGH, H_UNKNOWN, H_HIGH, H_BIN1, H_HIGH, H_BIN1, H_HIGH, H_BIN1, H_HIGH, H_BIN1, H_HIGH }
 	    },
+			// alternative
+			{
+				ItemPayload::ITEM_TYPE_BINARY_7,
+				{ H_BAND, H_HIGH, H_BIN1, H_HIGH, H_BIN1, H_HIGH, H_BIN1, H_HIGH, H_BIN1, H_HIGH }
+			},
 		{
 			ItemPayload::ITEM_TYPE_FLAT,
-			Profile{ { H_BAND, H_MED } }
+			{ H_BAND, H_MED }
 		},
 		{
 			ItemPayload::ITEM_TYPE_HIGH_W_HOLE_NO_METAL,
-			Profile{ { H_BAND, H_HIGH, H_LOW, H_HIGH } }
+			{ H_BAND, H_HIGH, H_LOW, H_HIGH }
 		},
+			// alternativen
+			{
+				ItemPayload::ITEM_TYPE_HIGH_W_HOLE_NO_METAL,
+				{ H_BAND, /*>*/H_HIGH, H_UNKNOWN,/*<*/ H_HIGH, H_LOW, H_HIGH }
+			},
+			{
+				ItemPayload::ITEM_TYPE_HIGH_W_HOLE_NO_METAL,
+				{ H_BAND, H_HIGH, H_LOW, H_HIGH, /*>*/H_UNKNOWN, H_HIGH/*<*/ }
+			},
+			{
+				ItemPayload::ITEM_TYPE_HIGH_W_HOLE_NO_METAL,
+				{ H_BAND, /*>*/H_HIGH, H_UNKNOWN,/*<*/ H_HIGH, H_LOW, H_HIGH, /*>*/H_UNKNOWN, H_HIGH/*<*/ }
+			},
 		{
 			ItemPayload::ITEM_TYPE_HIGH_NO_HOLE_NO_METAL,
-			Profile{ { H_BAND, H_HIGH } }
+			{ H_BAND, H_HIGH }
 		},
 	};
 
@@ -493,6 +542,7 @@ ItemPayload::ItemType evalItemType(std::vector<int> values, bool isMetal) {
 	for(auto value : heightFinderResult) {
 		LOG("[EvalItemType] heightfinder result " << value << "/" << getSectionName(value))
 	}
+
 	heightFinderResult = idealizeValues(heightFinderResult);
 
 	for(auto value : heightFinderResult) {
@@ -500,24 +550,27 @@ ItemPayload::ItemType evalItemType(std::vector<int> values, bool isMetal) {
 	}
 
 	// loop all profiles and invalidate them if the heights dont match
-	for (auto& pair : heightProfiles) {
-		if (pair.second.pattern.size() != heightFinderResult.size()) {
-			LOG("[EvalItemType] Profile " << pair.first << " has " << pair.second.pattern.size() << " heights while heightFinderResult.size() is " << heightFinderResult.size())
-			pair.second.isValid = false;
-			continue;
+	for (auto& profile : heightProfiles) {
+		if (profile.pattern.size() != heightFinderResult.size()) {
+			LOG("[EvalItemType] Profile " << profile.type << " has " << profile.pattern.size() << " heights while heightFinderResult.size() is " << heightFinderResult.size())
+			profile.errorCount = abs(profile.pattern.size() - heightFinderResult.size());
+			//continue;
 		}
 
-		for(int i = 0; i < (int)pair.second.pattern.size(); i++) {
-			if (pair.second.pattern[i] != H_UNKNOWN && abs(pair.second.pattern[i] - heightFinderResult[i]) > 5) {
-				LOG("[EvalItemType] Profile " << pair.first <<
+		for(int i = 0; i < (int)profile.pattern.size(); i++) {
+			if (profile.pattern[i] != H_UNKNOWN && profile.pattern[i] != heightFinderResult[i]) {
+				LOG("[EvalItemType] Profile " << profile.type <<
 					" invalid at " << i <<
-					" pair.second.pattern.[i] " << pair.second.pattern[i] <<
-					"/" << getSectionName(pair.second.pattern[i]) <<
+					" profile.pattern.[i] " << profile.pattern[i] <<
+					"/" << getSectionName(profile.pattern[i]) <<
 					" != values[maxima[i]] " << heightFinderResult[i] <<
 					"/" << getSectionName(heightFinderResult[i])
 				)
-				pair.second.isValid = false;
-				break;
+
+				profile.errorCount++;
+				if (profile.errorCount > 4) {
+					break;
+				}
 			}
 		}
 	}
@@ -525,19 +578,29 @@ ItemPayload::ItemType evalItemType(std::vector<int> values, bool isMetal) {
 	// count how many profiles are valid
 	ItemPayload::ItemType validItemType = ItemPayload::ITEM_TYPE_UNKNOWN;
 	int validProfileCount = 0;
-	for (auto& pair : heightProfiles) {
-		if (pair.second.isValid) {
-			LOG("[EvalItemType] Profile " << pair.first << " valid")
-			validItemType = pair.first;
+	int lowestErrorCount = 1; //INT_MAX;
+	for (auto& profile : heightProfiles) {
+		if (profile.errorCount < lowestErrorCount) {
+			lowestErrorCount = profile.errorCount;
+			validItemType = profile.type;
+			validProfileCount = 1;
+		}
+		else if (profile.errorCount == lowestErrorCount) {
+			validItemType = ItemPayload::ITEM_TYPE_UNKNOWN;
 			validProfileCount++;
 		}
 	}
+
+	LOG("[EvalItemType] validProfileCount " << validProfileCount)
+	LOG("[EvalItemType] lowestErrorCount " << lowestErrorCount)
 
 	// make sure only one profile is valid
 	if (validProfileCount != 1) {
 		LOG("[EvalItemType] validProfileCount is not 1")
 		return ItemPayload::ITEM_TYPE_UNKNOWN;
 	}
+
+	LOG("[EvalItemType] Profile " << validItemType << " valid")
 
 	// change the item type if the item has metal
 	if (isMetal) {
