@@ -460,7 +460,7 @@ ItemPayload::ItemType evalItemType(std::vector<int> values, bool isMetal) {
 
 	printAllSection();
 
-	medianFilter(values, 3);
+	//medianFilter(values, 3);
 
 	valuesstring = "";
 	for(int value : values) {

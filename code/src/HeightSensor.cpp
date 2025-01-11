@@ -43,6 +43,12 @@ HeightSensor::HeightSensor(MotorContext* motorContext)
 	m_tsc = new TSCADC();
 	m_adc = new ADC(*m_tsc);
 
+	m_filterFifo.push_front(3600);
+	m_filterFifo.push_front(3600);
+	m_filterFifo.push_front(3600);
+
+
+
 	startMeasurement();
 }
 
@@ -143,14 +149,15 @@ int HeightSensor::getHeight() {
 void HeightSensor::sendHeight(int digitalValue) {
 	m_height = digitalValue;
 	m_filterFifo.push_front(digitalValue);
-	if(m_filterFifo.size() > 5){
+	if(m_filterFifo.size() > 3){
 		m_filterFifo.pop_back();
 	}
-	std::vector<int> toFindMedian;
 	for(auto val : m_filterFifo){
 		toFindMedian.push_back(val);
 	}
-	m_height = toFindMedian[2];
+	std::sort(toFindMedian.begin(), toFindMedian.end());
+	m_height = toFindMedian[1];
+	toFindMedian.clear();
 
 	if (m_logFile.is_open()) {
 		m_logFile << digitalValue << ",";

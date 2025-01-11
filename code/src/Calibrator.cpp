@@ -14,6 +14,7 @@
 
 #include <unistd.h>
 #include <stdint.h>
+#include <vector>
 
 #define FACTOR_BELTCOUNT 2
 //#define ID_FOR_MOTOR 0xAAAA
@@ -559,4 +560,31 @@ void Calibrator::evalCalibrationData(){
 	m_motorContext->setSpeedFast(g_calibrationValues.factor);
 	writeCalibrationData();
 }
+/*
+void heightFinder(vector<int> resu, vector<int> vals){
+	int dmin = g_calibrationValues.digitPerMillimeter * 2;
+	bool lastMax = true;
+	int pmax = vals[1];
+	int pmin = vals[1];
 
+	for(int val : &vals){
+		if(lastMax){
+			if(val > pmax){
+				pmax = val;
+			}else if(val + dmin < pmax){
+				resu.pushback(pmax);
+				pmin = val;
+				lastMax = false;
+			}
+		}else{
+			if(val < pmin){
+				pmin = val;
+			}else if(val - dmin > pmin){
+				resu.pushback(pmin);
+				pmax = val;
+				lastMax = true;
+			}
+		}
+	}
+}
+*/

@@ -303,6 +303,9 @@ void ActionsCalibration::calculateBeltCalibration(){
 		greater = (slowSorting <= fastSorting) ? fastSorting : slowSorting;
 
 		g_calibrationValues.minBeltCountF1NextItem = (greater <= g_calibrationValues.differenceRail) ? g_calibrationValues.differenceRail : greater;
+		if(g_calibrationValues.minBeltCountF1NextItem > g_calibrationValues.minDistAtLb4){
+			g_calibrationValues.minBeltCountF1NextItem = g_calibrationValues.minDistAtLb4;
+		}
 	}
 }
 
