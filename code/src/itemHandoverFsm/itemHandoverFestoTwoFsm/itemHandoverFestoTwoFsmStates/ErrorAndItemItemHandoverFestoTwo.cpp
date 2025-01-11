@@ -8,6 +8,7 @@
 #include "ErrorAndItemItemHandoverFestoTwo.h"
 #include "WaitingErrorAndItemToAnswerItemHandoverFestoTwo.h"
 #include "ErrorItemHandoverFestoTwo.h"
+#include "ItemPresentItemHandoverFestoTwo.h"
 
 void ErrorAndItemItemHandoverFestoTwo::leavingMsg(uint32_t val) {
 	leavingState();
@@ -19,5 +20,11 @@ void ErrorAndItemItemHandoverFestoTwo::extItemData(uint32_t val) {
 	leavingState();
 	data->itemPayload = *(ItemPayload*) &val;
 	new(this) WaitingErrorAndItemToAnswerItemHandoverFestoTwo;
+	enterByDefaultEntryPoint();
+}
+
+void ErrorAndItemItemHandoverFestoTwo::errorClr(uint32_t val) {
+	leavingState();
+	new(this) ItemPresentItemHandoverFestoTwo;
 	enterByDefaultEntryPoint();
 }
