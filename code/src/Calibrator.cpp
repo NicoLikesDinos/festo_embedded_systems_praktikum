@@ -560,7 +560,7 @@ void Calibrator::evalCalibrationData(){
 	m_motorContext->setSpeedFast(g_calibrationValues.factor);
 	writeCalibrationData();
 }
-
+/*
 void heightFinder(vector<int> resu, vector<int> vals){
 	int dmin = g_calibrationValues.digitPerMillimeter * 2;
 	bool lastMax = true;
@@ -587,3 +587,4 @@ void heightFinder(vector<int> resu, vector<int> vals){
 		}
 	}
 }
+*/
