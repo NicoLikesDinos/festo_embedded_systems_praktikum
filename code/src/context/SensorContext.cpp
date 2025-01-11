@@ -178,7 +178,7 @@ void SensorContext::onEvent(Event event) {
 }
 
 void SensorContext::setSensorBlockedHeightSample(Event event){
-	if(isInToleranceAbs(event.value, (int)g_calibrationValues.beltHeight, g_calibrationValues.digitPerMillimeter, g_calibrationValues.digitPerMillimeter)){
+	if(isInToleranceAbs<int>(event.value, (int)g_calibrationValues.beltHeight, g_calibrationValues.digitPerMillimeter, g_calibrationValues.digitPerMillimeter)){
 		m_sensorBlocked = false;
 		//LOG("[SensorContext] HS_SAMPLE sensorFree")
 	}else{
