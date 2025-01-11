@@ -112,7 +112,7 @@ void SensorContext::forwardingEventRoutine() {
         		|| event.type == E_STOP || event.type == EXT_ESTOP || event.type == CONNECTION_LOST || event.type == RUNNING || event.type == PAUSE) {
         	if (event.type == ERROR_CLR || event.type == RUNNING) {
         		if(m_errorState){
-        			LOG("[SensorContext " << m_sensorContextGNSName << "] errorState set to: false ")
+        			//LOG("[SensorContext " << m_sensorContextGNSName << "] errorState set to: false ")
 					m_errorState = false;
 					//LOG("[SensorContext] errorState = false")
 					onErrorClr();
