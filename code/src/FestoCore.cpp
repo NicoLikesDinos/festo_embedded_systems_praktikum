@@ -27,13 +27,13 @@ FestoCore::FestoCore() {
 	//sleep(3);
 
 
-	m_lightBarrierSlideContext = new LightBarrierSlideContext();
-	LOG("[FestoCore] LightBarrierSlideContext created");
+	m_motorContext = new MotorContext();
+	LOG("[FestoCore] motorContext created");
 	//sleep(3);
 
 
-	m_motorContext = new MotorContext();
-	LOG("[FestoCore] motorContext created");
+	m_lightBarrierSlideContext = new LightBarrierSlideContext(m_motorContext);
+	LOG("[FestoCore] LightBarrierSlideContext created");
 	//sleep(3);
 
 
