@@ -180,8 +180,8 @@ bool ActionsItem::checkInSensorDistance(ContextItemData *data){
 	}
 }
 
-bool ActionsItem::checkTooHigh(DispatcherClient::Event event, ContextItemData *data){
-	if((event.value / g_calibrationValues.digitPerMillimeter)> 30){
+bool ActionsItem::checkTooHigh(uint32_t value, ContextItemData *data){
+	if((value / g_calibrationValues.digitPerMillimeter)> 30){
 		ErrorPayload error;
 		error.itemID = data->m_itemId;
 		error.position = ErrorPayload::HEIGHT_SENSOR;

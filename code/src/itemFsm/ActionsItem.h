@@ -59,7 +59,7 @@ public:
     virtual void setInSensorTimer(ContextItemData *data);
     virtual void deleteInSensorTimer();
     virtual bool checkInSensorDistance(ContextItemData *data);
-    virtual bool checkTooHigh(DispatcherClient::Event event, ContextItemData *data);
+    virtual bool checkTooHigh(uint32_t value, ContextItemData *data);
     //virtual void printHeightValues(ContextItemData *data);
 
 
