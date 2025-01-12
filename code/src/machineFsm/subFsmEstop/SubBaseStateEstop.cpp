@@ -10,7 +10,8 @@
 #include "SubExtEstopInit.h"
 #include "SubCheckSensorsClear.h"
 
-SubBaseStateEstop::SubBaseStateEstop(){
+SubBaseStateEstop::SubBaseStateEstop()
+: data(nullptr), action(nullptr){
 }
 
 SubBaseStateEstop::~SubBaseStateEstop() {

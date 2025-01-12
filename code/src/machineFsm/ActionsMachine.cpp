@@ -72,12 +72,10 @@ bool ActionsMachine::allSensorsClear(){
 	result &= m_references.lb3->checkIfClear();
 	result &= m_references.lb4->checkIfClear();
 	result &= m_references.heightSensor->checkIfClear();
-	//TODO wieder reinnehmen
 	return result;
 }
 
 bool ActionsMachine::checkCalibrationData(){
-	//return true; //TODO wieder reinnehmen nur für test auf return true
 	return readCalibrationData();
 }
 

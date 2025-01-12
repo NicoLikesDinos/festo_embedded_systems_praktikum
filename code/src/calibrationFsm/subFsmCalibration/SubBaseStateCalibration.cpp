@@ -8,7 +8,8 @@
 #include "SubBaseStateCalibration.h"
 #include "InitSubCali.h"
 
-SubBaseStateCalibration::SubBaseStateCalibration() {
+SubBaseStateCalibration::SubBaseStateCalibration()
+: data(nullptr), action(nullptr){
 }
 
 SubBaseStateCalibration::~SubBaseStateCalibration() {
