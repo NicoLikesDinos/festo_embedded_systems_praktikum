@@ -59,7 +59,7 @@ LightContext::~LightContext() {
         m_lightHandlingThread.join();
     }
 
-	unsubscribe(KILL_THREAD);
+	//unsubscribe(KILL_THREAD);
 	m_runningEventHandlingRoutine = false;
 	if (m_eventHandlingThread.joinable()) {
         m_eventHandlingThread.join();
@@ -68,7 +68,7 @@ LightContext::~LightContext() {
 
 void LightContext::eventHandlingRoutine() {
 	subscribe(SET_LIGHT);
-	subscribe(KILL_THREAD);
+	//subscribe(KILL_THREAD);
 	while (m_runningEventHandlingRoutine) {
 		Event event = listen();
 
