@@ -36,8 +36,6 @@ void InLightBarrier3::inSensorTimer(uint32_t val) {
 	} else{
 		LOG("[SensingHeight] inSensorTimer distance NOK")
 
-		action->send(NEW_ITEM, 0);
-		LOG("[SensingHeight]::inSensorTimer NEW_ITEM sent")
 		ErrorPayload payload;
 		payload.itemID = data->m_itemId;
 		payload.position = ErrorPayload::LB1;

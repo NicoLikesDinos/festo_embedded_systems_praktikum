@@ -1,5 +1,4 @@
 #include "FestoCore.h"
-#include "gtest/gtest.h"
 #include "../tests/test_itemFsm.cpp"
 
 #include "EvalItemType.h"
