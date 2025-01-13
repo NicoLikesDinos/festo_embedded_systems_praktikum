@@ -68,7 +68,7 @@ LightContext::~LightContext() {
 
 void LightContext::eventHandlingRoutine() {
 	subscribe(SET_LIGHT);
-	subscribe(KILL_THREAD);
+	//subscribe(KILL_THREAD);
 	while (m_runningEventHandlingRoutine) {
 		Event event = listen();
 
