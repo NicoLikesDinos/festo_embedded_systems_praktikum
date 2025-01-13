@@ -9,7 +9,7 @@
 void handleMainArguments(int argc, char** argv) {
 	if (argc < 2) {
 		printf(USAGE);
-		 exit(EXIT_FAILURE);
+		exit(EXIT_FAILURE);
 	}
 	else if (strcmp(argv[1], "-festo1") == 0) {
 		g_isFesto1 = true;
