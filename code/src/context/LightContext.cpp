@@ -80,15 +80,14 @@ void LightContext::eventHandlingRoutine() {
         */
 
 		if (event.type == KILL_THREAD) {
+			m_runningEventHandlingRoutine = false;
 			return;
 		}
 
 		if (event.value == LightSetting::LIGHT_NEW_ITEM || event.value == LightSetting::LIGHT_WAIT_NEW_ITEM){
 			(this->*m_setLight[event.value])();
 			continue;
-		}
-
-		if (LightSetting::START < event.value && event.value < LightSetting::END) {
+		}else if (LightSetting::START < event.value && event.value < LightSetting::END) {
 			/*
             if (m_currentLightSetting != event.value) {
 				m_currentLightSetting = event.value;
