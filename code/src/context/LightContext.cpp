@@ -44,7 +44,9 @@ LightContext::LightContext(Actors *actors)
             &LightContext::lampsShowNewItem,
             &LightContext::lampsShowWaitNewItem
         },
-        m_showNewItem(true)
+        m_showNewItem(false),
+		m_errorPresent(false),
+		m_idle(false)
 {
 	turnOffAllLights();
 	m_eventHandlingThread = std::thread(&LightContext::eventHandlingRoutine, this);
@@ -227,6 +229,7 @@ void LightContext::runFlashSequence(LightColor color, FlashSequence seq) {
 void LightContext::lampsShowEstop() {
 	LOG("[LightContext] lampsShowEstop")
     turnOffAllLights();
+	m_errorPresent = true;
 	m_showNewItem = false;
 
 	FlashSequence seq = {200, 100, 500, 0};
@@ -251,7 +254,8 @@ void LightContext::setLampsWaitingEstopReset() {
 void LightContext::setLampsEstopCleared() {
 	LOG("[LightContext] setLampsEstopCleared")
     turnOffAllLights();
-
+	m_errorPresent = false;
+	m_showNewItem = false;
     m_actors->lightGreenOn();
 }
 
@@ -290,7 +294,7 @@ void LightContext::lampsShowWaitingResetContinue() {
 void LightContext::lampsShowErrorClr() {
 	LOG("[LightContext] lampsShowErrorClr")
     turnOffAllLights();
-
+	m_errorPresent = false;
     m_actors->lightGreenOn();
     toggleShowNewItem();
 }
@@ -299,6 +303,7 @@ void LightContext::lampsShowConnectionLost() {
 	LOG("[LightContext] lampsShowConnectionLost")
     turnOffAllLights();
 	m_showNewItem = false;
+	m_errorPresent = true;
 
     blinkTwoLampsAlternating(LightColor::RED, LightColor::YELLOW, MILLISECONDS_500);
 }
@@ -323,6 +328,8 @@ void LightContext::lampsShowSlideFull() {
 void LightContext::lampsShowRunning() {
 	LOG("[LightContext] lampsShowRunning")
     turnOffAllLights();
+	m_errorPresent = false;
+	m_idle = false;
 
     m_actors->lightGreenOn();
     toggleShowNewItem();
@@ -345,7 +352,9 @@ void LightContext::lampsShowCalibrationSyncing() {
 void LightContext::lampsShowIdle(){
 	LOG("[LightContext] lampsShowIdle")
 	turnOffAllLights();
-	m_showNewItem = true;
+	//m_showNewItem = true;
+	m_errorPresent = false;
+	m_idle = true;
 
 	m_actors->lightGreenOn();
     m_actors->lightYellowOn();
@@ -361,17 +370,18 @@ void LightContext::lampsShowStop() {
 }
 
 void LightContext::lampsShowNewItem(){
-    LOG("[LightContext] lampsShowWaitNewItem")
-
+    LOG("[LightContext] lampsShowNewItem")
+	m_showNewItem = true;
+    if (m_errorPresent || m_idle) return;
     m_actors->lampStartOn();
-    m_showNewItem = true;
+
 }
 
 void LightContext::lampsShowWaitNewItem(){
     LOG("[LightContext] lampsShowWaitNewItem")
-
+	m_showNewItem = false;
+    if (m_errorPresent || m_idle) return;
     m_actors->lampStartOff();
-    m_showNewItem = false;
 }
 
 void LightContext::toggleShowNewItem(){

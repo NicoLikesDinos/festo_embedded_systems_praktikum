@@ -80,6 +80,8 @@ private:
     std::thread m_lightHandlingThread;
 
     bool m_showNewItem;
+    bool m_errorPresent;
+    bool m_idle;
 
     void turnOffAllLights();
     void toggleLamp(LightColor color, Action action);
