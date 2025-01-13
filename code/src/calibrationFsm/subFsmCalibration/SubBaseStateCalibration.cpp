@@ -9,7 +9,7 @@
 #include "InitSubCali.h"
 
 SubBaseStateCalibration::SubBaseStateCalibration()
-: data(nullptr), action(nullptr){
+{
 }
 
 SubBaseStateCalibration::~SubBaseStateCalibration() {
