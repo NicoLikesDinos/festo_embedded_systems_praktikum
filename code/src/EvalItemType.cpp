@@ -21,11 +21,11 @@
 #define min(a,b) ((a)<(b)?(a):(b))
 #define max(a,b) ((a)>(b)?(a):(b))
 
-#define H_MM *(int*)(&g_calibrationValues.digitPerMillimeter)
-#define H_CALI *(int*)(&g_calibrationValues.itemHeight)
+#define H_MM (int)(g_calibrationValues.digitPerMillimeter)
+#define H_CALI (int)(g_calibrationValues.itemHeight)
 
 #define H_UNKNOWN -1
-#define H_BAND (*(int*)(&g_calibrationValues.beltHeight) + 5000)
+#define H_BAND ((int)(g_calibrationValues.beltHeight) + 5000)
 #define H_HIGH (H_CALI - H_MM * 4)
 #define H_MED (H_CALI - H_MM)
 #define H_LOW (H_CALI + H_MM * 12)
@@ -526,7 +526,7 @@ ItemPayload::ItemType evalItemType(std::vector<int> values, bool isMetal) {
 
 	LOG("[EvalItemType] values " << valuesstring)
 
-	printAllSection();
+	//printAllSection();
 
 	//medianFilter(values, 3);
 
@@ -548,34 +548,29 @@ ItemPayload::ItemType evalItemType(std::vector<int> values, bool isMetal) {
 
 	std::vector<int> heightFinderResult;
 	heightFinderResult = heightFinder(values);
-
-	for(auto value : heightFinderResult) {
-		LOG("[EvalItemType] heightfinder result " << value << "/" << getSectionName(value))
-	}
-
 	heightFinderResult = idealizeValues(heightFinderResult);
 
-	for(auto value : heightFinderResult) {
-		LOG("[EvalItemType] heightfinder result " << value << "/" << getSectionName(value))
-	}
+//	for(auto value : heightFinderResult) {
+//		LOG("[EvalItemType] heightfinder result " << value << "/" << getSectionName(value))
+//	}
 
 	// loop all profiles and invalidate them if the heights dont match
 	for (auto& profile : heightProfiles) {
 		if (profile.pattern.size() != heightFinderResult.size()) {
-			LOG("[EvalItemType] Profile " << profile.type << " has " << profile.pattern.size() << " heights while heightFinderResult.size() is " << heightFinderResult.size())
+			//LOG("[EvalItemType] Profile " << profile.type << " has " << profile.pattern.size() << " heights while heightFinderResult.size() is " << heightFinderResult.size())
 			profile.errorCount = abs(profile.pattern.size() - heightFinderResult.size());
 			//continue;
 		}
 
 		for(int i = 0; i < (int)profile.pattern.size(); i++) {
 			if (profile.pattern[i] != H_UNKNOWN && profile.pattern[i] != heightFinderResult[i]) {
-				LOG("[EvalItemType] Profile " << profile.type <<
-					" invalid at " << i <<
-					" profile.pattern.[i] " << profile.pattern[i] <<
-					"/" << getSectionName(profile.pattern[i]) <<
-					" != values[maxima[i]] " << heightFinderResult[i] <<
-					"/" << getSectionName(heightFinderResult[i])
-				)
+//				LOG("[EvalItemType] Profile " << profile.type <<
+//					" invalid at " << i <<
+//					" profile.pattern.[i] " << profile.pattern[i] <<
+//					"/" << getSectionName(profile.pattern[i]) <<
+//					" != values[maxima[i]] " << heightFinderResult[i] <<
+//					"/" << getSectionName(heightFinderResult[i])
+//				)
 
 				profile.errorCount++;
 				if (profile.errorCount > 4) {
@@ -601,8 +596,8 @@ ItemPayload::ItemType evalItemType(std::vector<int> values, bool isMetal) {
 		}
 	}
 
-	LOG("[EvalItemType] validProfileCount " << validProfileCount)
-	LOG("[EvalItemType] lowestErrorCount " << lowestErrorCount)
+//	LOG("[EvalItemType] validProfileCount " << validProfileCount)
+//	LOG("[EvalItemType] lowestErrorCount " << lowestErrorCount)
 
 	// make sure only one profile is valid
 	if (validProfileCount != 1) {
