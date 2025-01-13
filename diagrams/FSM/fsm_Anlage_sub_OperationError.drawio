@@ -1,6 +1,6 @@
 <mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/25.0.2 Chrome/128.0.6613.186 Electron/32.2.5 Safari/537.36" version="25.0.2">
   <diagram name="Page-1" id="0Sy_dFANfY8i77GZ0EFy">
-    <mxGraphModel dx="814" dy="-477" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+    <mxGraphModel dx="860" dy="-755" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -46,7 +46,7 @@
         <mxCell id="HM9wHx6Gb5rldggYTLUe-205" value="" style="html=1;align=left;spacing=0;spacingLeft=10;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;fontSize=11;" parent="HM9wHx6Gb5rldggYTLUe-202" vertex="1">
           <mxGeometry y="28" width="200" height="10" as="geometry" />
         </mxCell>
-        <mxCell id="HM9wHx6Gb5rldggYTLUe-206" value="entry&amp;nbsp;/ &lt;span style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;lampsShowWaitingFirstReset()&lt;/span&gt;&lt;div&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;&lt;span style=&quot;white-space: pre;&quot;&gt;&#x9;&lt;/span&gt;&amp;nbsp; &amp;nbsp;startRepeatingTimer()&lt;br&gt;&lt;/span&gt;&lt;/div&gt;" style="html=1;align=left;spacing=0;spacingLeft=10;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;fontSize=11;" parent="HM9wHx6Gb5rldggYTLUe-202" vertex="1">
+        <mxCell id="HM9wHx6Gb5rldggYTLUe-206" value="entry&amp;nbsp;/ &lt;span style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;lampsShowWaitingFirstReset()&lt;/span&gt;&lt;div&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;&lt;span style=&quot;white-space: pre;&quot;&gt;&#x9;&lt;/span&gt;&amp;nbsp; &amp;nbsp;startRepeatingTimer()&lt;br&gt;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;white-space: pre;&quot;&gt;&#x9;&lt;/span&gt;&amp;nbsp; &amp;nbsp;deleteItem()&lt;span style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;&lt;br&gt;&lt;/span&gt;&lt;/div&gt;" style="html=1;align=left;spacing=0;spacingLeft=10;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;fontSize=11;" parent="HM9wHx6Gb5rldggYTLUe-202" vertex="1">
           <mxGeometry y="38" width="200" height="30" as="geometry" />
         </mxCell>
         <mxCell id="HM9wHx6Gb5rldggYTLUe-207" value="do &lt;span style=&quot;white-space: pre; font-size: 11px;&quot;&gt;&#x9;&lt;/span&gt;&amp;nbsp;/ --" style="html=1;align=left;spacing=0;spacingLeft=10;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;fontSize=11;" parent="HM9wHx6Gb5rldggYTLUe-202" vertex="1">
@@ -70,7 +70,7 @@
         <mxCell id="HM9wHx6Gb5rldggYTLUe-214" value="" style="html=1;align=left;spacing=0;spacingLeft=10;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;fontSize=11;" parent="HM9wHx6Gb5rldggYTLUe-211" vertex="1">
           <mxGeometry y="28" width="200" height="10" as="geometry" />
         </mxCell>
-        <mxCell id="HM9wHx6Gb5rldggYTLUe-215" value="entry&amp;nbsp;/&amp;nbsp;&lt;span style=&quot;background-color: initial;&quot;&gt;deleteItem()&lt;/span&gt;" style="html=1;align=left;spacing=0;spacingLeft=10;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;fontSize=11;" parent="HM9wHx6Gb5rldggYTLUe-211" vertex="1">
+        <mxCell id="HM9wHx6Gb5rldggYTLUe-215" value="entry&amp;nbsp;/ --" style="html=1;align=left;spacing=0;spacingLeft=10;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;fontSize=11;" parent="HM9wHx6Gb5rldggYTLUe-211" vertex="1">
           <mxGeometry y="38" width="200" height="32" as="geometry" />
         </mxCell>
         <mxCell id="HM9wHx6Gb5rldggYTLUe-216" value="do &lt;span style=&quot;white-space: pre; font-size: 11px;&quot;&gt;&#x9;&lt;/span&gt;&amp;nbsp;/ --" style="html=1;align=left;spacing=0;spacingLeft=10;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;fontSize=11;" parent="HM9wHx6Gb5rldggYTLUe-211" vertex="1">
@@ -148,7 +148,7 @@
         <mxCell id="HM9wHx6Gb5rldggYTLUe-238" value="" style="html=1;align=left;spacing=0;spacingLeft=10;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;fontSize=11;" parent="HM9wHx6Gb5rldggYTLUe-235" vertex="1">
           <mxGeometry y="28" width="200" height="10" as="geometry" />
         </mxCell>
-        <mxCell id="HM9wHx6Gb5rldggYTLUe-239" value="entry&amp;nbsp;/&amp;nbsp;&lt;span style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;lampsShowWaitingFirstReset()&lt;/span&gt;&lt;div&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;&lt;br&gt;&lt;/span&gt;&lt;/div&gt;" style="html=1;align=left;spacing=0;spacingLeft=10;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;fontSize=11;" parent="HM9wHx6Gb5rldggYTLUe-235" vertex="1">
+        <mxCell id="HM9wHx6Gb5rldggYTLUe-239" value="entry&amp;nbsp;/&amp;nbsp;&lt;span style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;lampsShowWaitingFirstReset()&lt;/span&gt;&lt;div&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;&lt;span style=&quot;white-space: pre;&quot;&gt;&#x9;&lt;/span&gt;&amp;nbsp; &amp;nbsp;&lt;/span&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;deleteItem()&lt;/span&gt;&lt;/div&gt;" style="html=1;align=left;spacing=0;spacingLeft=10;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;fontSize=11;" parent="HM9wHx6Gb5rldggYTLUe-235" vertex="1">
           <mxGeometry y="38" width="200" height="32" as="geometry" />
         </mxCell>
         <mxCell id="HM9wHx6Gb5rldggYTLUe-240" value="do &lt;span style=&quot;white-space: pre; font-size: 11px;&quot;&gt;&#x9;&lt;/span&gt;&amp;nbsp;/ --" style="html=1;align=left;spacing=0;spacingLeft=10;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;fontSize=11;" parent="HM9wHx6Gb5rldggYTLUe-235" vertex="1">
@@ -172,7 +172,7 @@
         <mxCell id="HM9wHx6Gb5rldggYTLUe-246" value="" style="html=1;align=left;spacing=0;spacingLeft=10;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;fontSize=11;" parent="HM9wHx6Gb5rldggYTLUe-243" vertex="1">
           <mxGeometry y="28" width="220" height="10" as="geometry" />
         </mxCell>
-        <mxCell id="HM9wHx6Gb5rldggYTLUe-247" value="entry&amp;nbsp;/&amp;nbsp;&lt;span style=&quot;text-wrap-mode: nowrap; background-color: rgb(255, 255, 255);&quot;&gt;lampsShowWaitingResetContinue()&lt;/span&gt;&lt;div&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;&lt;span style=&quot;white-space: pre;&quot;&gt;&#x9;&lt;/span&gt;&amp;nbsp; &amp;nbsp;deleteItem()&lt;/span&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;&lt;br&gt;&lt;/span&gt;&lt;/div&gt;" style="html=1;align=left;spacing=0;spacingLeft=10;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;fontSize=11;" parent="HM9wHx6Gb5rldggYTLUe-243" vertex="1">
+        <mxCell id="HM9wHx6Gb5rldggYTLUe-247" value="entry&amp;nbsp;/&amp;nbsp;&lt;span style=&quot;text-wrap-mode: nowrap; background-color: rgb(255, 255, 255);&quot;&gt;lampsShowWaitingResetContinue()&lt;/span&gt;" style="html=1;align=left;spacing=0;spacingLeft=10;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;fontSize=11;" parent="HM9wHx6Gb5rldggYTLUe-243" vertex="1">
           <mxGeometry y="38" width="220" height="32" as="geometry" />
         </mxCell>
         <mxCell id="HM9wHx6Gb5rldggYTLUe-248" value="do &lt;span style=&quot;white-space: pre; font-size: 11px;&quot;&gt;&#x9;&lt;/span&gt;&amp;nbsp;/ --" style="html=1;align=left;spacing=0;spacingLeft=10;verticalAlign=middle;strokeColor=none;fillColor=none;whiteSpace=wrap;fontSize=11;" parent="HM9wHx6Gb5rldggYTLUe-243" vertex="1">
