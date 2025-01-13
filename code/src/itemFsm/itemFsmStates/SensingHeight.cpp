@@ -20,17 +20,25 @@ void SensingHeight::exit(){
 
 }
 void SensingHeight::heightSensorSample(uint32_t val) {
-    if(val <  g_calibrationValues.beltHeight - 150) { // TODO: maximale SChwankung raus finden
-       action->addSample(data, val);
+
+    if(!isInToleranceAbs<int>(val, g_calibrationValues.beltHeight, g_calibrationValues.digitPerMillimeter * 2, g_calibrationValues.digitPerMillimeter *2)) { // TODO: maximale SChwankung raus finden
+    	if(action->checkTooHigh(val, data)){
+    	     leavingState();
+    	     new(this) PseudoEndStateItem;
+    	     enterByDefaultEntryPoint();
+    	}
+    	action->addSample(data, val);
 //       LOG("SensingHeight::heightSensorSample val != Belt")
        leavingState();
        new(this) SensingHeight;
        enterByDefaultEntryPoint();
 
     } else {
+
        action->unregisterAtHS();
        action->registerAtMD();
        action->moveFast(data->m_itemId);
+       action->evalType(data);
        //action->printHeightValues(data);
        LOG("SensingHeight::heightSensorSample val == Belt")
 

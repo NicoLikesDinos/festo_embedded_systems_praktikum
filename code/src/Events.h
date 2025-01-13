@@ -145,7 +145,9 @@ struct ErrorPayload : public MessagePrototypePayload {
 	};
 	ErrorPayload()
 	: itemID(INVALID_ITEM_ID), position(UNKNOWN) {}
-
+	ErrorPayload(uint32_t val){
+		*this = *(ErrorPayload*)(&val);
+	}
 	uint16_t itemID;
 	Positions position;
 };

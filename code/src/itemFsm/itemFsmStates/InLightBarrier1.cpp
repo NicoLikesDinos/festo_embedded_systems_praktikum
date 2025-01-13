@@ -12,11 +12,11 @@
 
 void InLightBarrier1::entry() {
     action->setInSensorTimer(data);
-    LOG("[InLightBarrier1] entry")
+    //LOG("[InLightBarrier1] entry")
 }
 void InLightBarrier1::exit(){
 	action->deleteInSensorTimer();
-    LOG("[InLightBarrier1] exit")
+    //LOG("[InLightBarrier1] exit")
 }
 void InLightBarrier1::lightBarrier1(uint32_t val) {
     if(val == 0) {
@@ -35,7 +35,7 @@ void InLightBarrier1::initItemMsg(uint32_t val){
     data->m_height = ((ItemPayload*)&val)->height;
 }
 void InLightBarrier1::inSensorTimer(uint32_t val) {
-    LOG("[InLightBarrier1] inSensorTimer")
+    //LOG("[InLightBarrier1] inSensorTimer")
     if(action->checkInSensorDistance(data)){
 
 		leavingState();

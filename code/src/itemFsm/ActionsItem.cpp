@@ -98,7 +98,7 @@ void ActionsItem::deletePotentialDistanceTimer() {
 	m_potentialDistanceTimer->stop();
 }
 bool ActionsItem::checkPotentialDistance(ContextItemData *data, uint32_t maxDistAtNextSensor){
-	maxDistAtNextSensor = maxDistAtNextSensor + (g_calibrationValues.itemLength /2);
+	maxDistAtNextSensor = maxDistAtNextSensor + (g_calibrationValues.itemLength );
 	if(m_motorContext->getBeltCount() - data->m_startBeltCount > maxDistAtNextSensor){
 		LOG("[ActionsItem]::checkPotentialDistance: false")
 		return false;
@@ -197,7 +197,8 @@ bool ActionsItem::checkInSensorDistance(ContextItemData *data){
 }
 
 bool ActionsItem::checkTooHigh(uint32_t value, ContextItemData *data){
-	if((value / g_calibrationValues.digitPerMillimeter)> 30){
+	if(((g_calibrationValues.beltHeight - value) / g_calibrationValues.digitPerMillimeter) > 40){
+		LOG("Item height in mm: " << (g_calibrationValues.beltHeight - value) / g_calibrationValues.digitPerMillimeter);
 		ErrorPayload error;
 		error.itemID = data->m_itemId;
 		error.position = ErrorPayload::HEIGHT_SENSOR;

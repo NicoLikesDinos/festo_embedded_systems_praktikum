@@ -30,6 +30,11 @@ void ExitingToSlide::lightBarrier4(uint32_t val) {
         enterByDefaultEntryPoint();
     }
 }
+void ExitingToSlide::lightBarrier2(uint32_t val){
+	if(val == 0){
+		action->unregisterAtMD();
+	}
+}
 
 void ExitingToSlide::timerEvent(uint32_t val) {
     if(action->checkPotentialDistance(data, g_calibrationValues.maxDistAtLb4) == false) { //TODO: PotentialDistance not implemented yet

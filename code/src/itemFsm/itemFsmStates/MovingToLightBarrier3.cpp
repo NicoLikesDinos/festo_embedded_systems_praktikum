@@ -38,7 +38,9 @@ void MovingToLightBarrier3::lightBarrier3(uint32_t val) {
 }
 
 void MovingToLightBarrier3::lightBarrier2(uint32_t val){
-	action->unregisterAtMD();
+	if(val == 0){
+		action->unregisterAtMD();
+	}
 }
 
 void MovingToLightBarrier3::timerEvent(uint32_t val) {
