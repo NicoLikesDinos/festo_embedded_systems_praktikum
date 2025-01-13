@@ -93,11 +93,11 @@ void LightContext::eventHandlingRoutine() {
 			}
             */
             if (m_lightHandlingThread.joinable()) {
-					m_lightHandlingThread.join();
-                    m_runningLightHandlingRoutine = false;
+            	 m_runningLightHandlingRoutine = false;
+            	 m_lightHandlingThread.join();
 			}
-            m_lightHandlingThread = std::thread(m_setLight[event.value], this);
             m_runningLightHandlingRoutine = true;
+            m_lightHandlingThread = std::thread(m_setLight[event.value], this);
 		}else {
             perror("LightContext: Invalid light setting");
         }
