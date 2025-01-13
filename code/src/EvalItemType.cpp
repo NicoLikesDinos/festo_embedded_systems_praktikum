@@ -384,6 +384,21 @@ std::vector<int> heightFinder(const std::vector<int>& vals){
 	return resu;
 }
 
+std::vector<int>& removeConcurrentDuplicats(std::vector<int>& input) {
+	int prevValue = -2;
+
+	for(int i = input.size(); i--; ) {
+		if (input[i] == prevValue) {
+			input.erase(input.begin() + i);
+			LOG("[EvalItemType] removed duplicate")
+		}
+
+		prevValue = input[i];
+	}
+
+	return input;
+}
+
 ItemPayload::ItemType evalItemType(std::vector<int> values, bool isMetal) {
 	std::vector<Profile> heightProfiles = {
 	    {
@@ -525,9 +540,11 @@ ItemPayload::ItemType evalItemType(std::vector<int> values, bool isMetal) {
 	heightFinderResult = heightFinder(values);
 	heightFinderResult = idealizeValues(heightFinderResult);
 
-//	for(auto value : heightFinderResult) {
-//		LOG("[EvalItemType] heightfinder result " << value << "/" << getSectionName(value))
-//	}
+	heightFinderResult = removeConcurrentDuplicats(heightFinderResult);
+
+	for(auto value : heightFinderResult) {
+		LOG("[EvalItemType] heightfinder result " << value << "/" << getSectionName(value))
+	}
 
 	// loop all profiles and invalidate them if the heights dont match
 	for (auto& profile : heightProfiles) {
