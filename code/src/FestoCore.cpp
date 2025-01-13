@@ -71,7 +71,6 @@ FestoCore::FestoCore() {
 
 	//sleep(3);
 
-
 	m_calibrationHandler = new CalibrationHandler(m_motorContext);
 	LOG("[FestoCore] calibrationHandler created");
 	//sleep(3);

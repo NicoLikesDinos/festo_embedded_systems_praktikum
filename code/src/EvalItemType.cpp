@@ -48,36 +48,11 @@ struct Profile {
     }
 };
 
-struct Profile2 {
-	std::vector<int> minima;
-	std::vector<int> maxima;
-	ItemPayload::ItemType type;
-
-	bool isValid;
-
-    Profile2(ItemPayload::ItemType itemType, std::vector<int> maxima, std::vector<int> minima) {
-    	type = itemType;
-    	this->maxima = maxima;
-    	this->minima = minima;
-    	isValid = true;
-    }
-};
-
 struct Section {
     int startIndex;
     int length;
     int height;
 };
-
-void printAllSection() {
-	int idealizedHeights[] = {
-		H_UNKNOWN, H_BAND, H_HIGH, H_MED, H_LOW, H_BIN1, H_BIN0
-	};
-
-	for(int i = 0; i < 7; i++) {
-		LOG("[EvalItemType] Section " << idealizedHeightStrings[i] << ": " << idealizedHeights[i])
-	}
-}
 
 const char* getSectionName(int height) {
 	int idealizedHeights[] = {
@@ -279,7 +254,6 @@ std::vector<int> removeSattles(std::vector<int> values) {
 std::vector<int> findCentersOfConcurrentValues(const std::vector<int>& xValues, int minLenght) {
 	std::vector<int> centers;
 
-	//int size = (int)xValues.size();
 	int startValue = xValues[0];
 	int length = 1;
 
@@ -526,8 +500,6 @@ ItemPayload::ItemType evalItemType(std::vector<int> values, bool isMetal) {
 
 	LOG("[EvalItemType] values " << valuesstring)
 
-	//printAllSection();
-
 	//medianFilter(values, 3);
 
 	valuesstring = "";
@@ -573,6 +545,7 @@ ItemPayload::ItemType evalItemType(std::vector<int> values, bool isMetal) {
 //				)
 
 				profile.errorCount++;
+
 				if (profile.errorCount > 4) {
 					break;
 				}
@@ -584,6 +557,7 @@ ItemPayload::ItemType evalItemType(std::vector<int> values, bool isMetal) {
 	ItemPayload::ItemType validItemType = ItemPayload::ITEM_TYPE_UNKNOWN;
 	int validProfileCount = 0;
 	int lowestErrorCount = 1; //INT_MAX;
+
 	for (auto& profile : heightProfiles) {
 		if (profile.errorCount < lowestErrorCount) {
 			lowestErrorCount = profile.errorCount;
@@ -595,9 +569,6 @@ ItemPayload::ItemType evalItemType(std::vector<int> values, bool isMetal) {
 			validProfileCount++;
 		}
 	}
-
-//	LOG("[EvalItemType] validProfileCount " << validProfileCount)
-//	LOG("[EvalItemType] lowestErrorCount " << lowestErrorCount)
 
 	// make sure only one profile is valid
 	if (validProfileCount != 1) {
