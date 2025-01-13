@@ -7,12 +7,14 @@
 
 #include "SubBaseStateCalibration.h"
 #include "InitSubCali.h"
+#include "../../util.h"
 
-SubBaseStateCalibration::SubBaseStateCalibration()
-{
+SubBaseStateCalibration::SubBaseStateCalibration(){
+	LOG("[SubBaseStateCalibration] constructor called")
 }
 
 SubBaseStateCalibration::~SubBaseStateCalibration() {
+	LOG("[SubBaseStateCalibration] destructor called")
 }
 
 void SubBaseStateCalibration::enterViaPseudoStart(){

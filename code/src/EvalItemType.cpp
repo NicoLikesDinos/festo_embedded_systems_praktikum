@@ -243,10 +243,13 @@ std::vector<int> removeSattles(std::vector<int> values) {
 			}
 			else if (left > current && current > right) {
 				setValues(values, distToRight < distToLeft ? right : left, leftIndex + 1, rightIndex - 1);
+				LOG("Removing " << leftIndex << " " << rightIndex)
 				sattleFound = true;
 			}
 		}
 	} while (sattleFound);
+
+	LOG("Iterations " << iterations)
 
 	return values;
 }

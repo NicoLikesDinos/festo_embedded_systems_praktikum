@@ -138,7 +138,7 @@ void Dispatcher::dispatchRoutine() {
 		//LOG("[Dispatcher] sent internal event " << (int)msg.code)
     }
 }
-
+//von innen nach außen MSG
 void Dispatcher::extDispatchRoutine() {
 	while (true) {
 		_pulse msg;
@@ -157,11 +157,12 @@ void Dispatcher::extDispatchRoutine() {
         }
 	}
 }
-
+//von außen nach innen MSG
 void Dispatcher::extReceivingRoutine() {
     while (true) {
     	_pulse msg;
-        if (!receiveAppPulse(m_extDispatchChannelIn->chid, &msg, sizeof(_pulse), nullptr)) {
+
+        if (!receiveAppPulse(m_extDispatchChannelIn->chid, &msg, sizeof(_pulse), nullptr, 1000)) {
         	continue;
         }
 

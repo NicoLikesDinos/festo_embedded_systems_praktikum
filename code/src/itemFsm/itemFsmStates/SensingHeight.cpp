@@ -41,7 +41,7 @@ void SensingHeight::heightSensorSample(uint32_t val) {
 }
 
 void SensingHeight::inSensorTimer(uint32_t val){
-	if(action->checkInSensorDistance(data)){
+	if(action->checkInSensorDistance(data) == true){
 		LOG("SensingHeight::inSensorTimer checkInSensorDistance OK")
 		leavingState();
 		new(this) SensingHeight;
@@ -49,8 +49,6 @@ void SensingHeight::inSensorTimer(uint32_t val){
 	} else {
 		LOG("[SensingHeight] inSensorTimer distance NOK")
 
-		action->send(NEW_ITEM, 0);
-		LOG("[SensingHeight]::inSensorTimer NEW_ITEM sent")
 		ErrorPayload payload;
 		payload.itemID = data->m_itemId;
 		payload.position = ErrorPayload::LB1;
