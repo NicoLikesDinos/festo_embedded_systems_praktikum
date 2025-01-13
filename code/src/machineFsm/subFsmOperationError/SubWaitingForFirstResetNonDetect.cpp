@@ -11,6 +11,7 @@
 
 void SubWaitingForFirstResetNonDetect::entry() {
 	action->lampsShowWaitingForFirstReset();
+	action->deleteItem(data->errorPayload);
 }
 
 TriggerProcessingState SubWaitingForFirstResetNonDetect::resetShort(uint32_t val) {

@@ -13,11 +13,11 @@
 
 void MovingToHS::entry() {
     action->setPotentialDistanceTimer(data, g_calibrationValues.maxDistAtHs);
-    LOG("[ItemFSM][MovingToHS]::entry")
+//    LOG("[ItemFSM][MovingToHS]::entry")
 }
 void MovingToHS::exit() {
     action->deletePotentialDistanceTimer();
-    LOG("[ItemFSM][MovingToHS]::exit")
+//    LOG("[ItemFSM][MovingToHS]::exit")
 }
 void MovingToHS::heightSensorSample(uint32_t val) {
 	LOG("MovingToHS::heightSensorSample Val: " << val)
@@ -46,7 +46,7 @@ void MovingToHS::heightSensorSample(uint32_t val) {
     }
 }
 void MovingToHS::timerEvent(uint32_t val) {
-	LOG("[ItemFSM][MovingToHS::timerEvent]")
+//	LOG("[ItemFSM][MovingToHS::timerEvent]")
     if(action->checkPotentialDistance(data, g_calibrationValues.maxDistAtHs) == false) { //TODO: PotentialDistance not implemented yet
         action->unregisterFromAll(data->m_itemId);
     	ErrorPayload payload;

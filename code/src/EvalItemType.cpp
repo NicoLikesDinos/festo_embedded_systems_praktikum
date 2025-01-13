@@ -29,8 +29,8 @@
 #define H_HIGH (H_CALI - H_MM * 4)
 #define H_MED (H_CALI - H_MM)
 #define H_LOW (H_CALI + H_MM * 12)
-#define H_BIN1 (H_CALI - H_MM)
-#define H_BIN0 (H_HIGH + H_MM * 6)
+#define H_BIN1 (H_HIGH + H_MM * 6)
+#define H_BIN0 (H_CALI - H_MM)
 
 const char* idealizedHeightStrings[] = {
 	"H_UNKNOWN", "H_BAND", "H_HIGH", "H_MED", "H_LOW", "H_BIN1", "H_BIN0"

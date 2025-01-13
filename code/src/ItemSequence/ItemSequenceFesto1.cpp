@@ -49,7 +49,7 @@ void ItemSequenceFesto1::processEvent(DispatcherClient::Event event){
 		case STD_TIMER_EXPIRED:
 			{
 			int size = presentItems.size();
-			LOG("[ITEM_SEQ] STD_TIMER_EXPIRED itemsPresent: "<< size)
+//			LOG("[ITEM_SEQ] STD_TIMER_EXPIRED itemsPresent: "<< size)
 			if(size == 0){
 				LOG("[ITEM_SEQ] STD_TIMER_EXPIRED itemPresent received createNewItem")
 				setNewItemAllowed(false);
@@ -378,6 +378,7 @@ void ItemSequenceFesto1::sendSortingAnswer(int sortingAnswer, int value_ItemData
 		this->m_itemSequenceHandler->sendEvent(SORTER, sortingAnswer);
 		LOG("[ITEM_SEQ] festo1 sent sorting answer " << sortingAnswer << " for itemtype: " << ((ItemPayload*)&value_ItemData)->itemType)
 	}
+	this->runItemSequence();
 }
 
 void ItemSequenceFesto1::setNextItemAllowedCheckTimer(int timeMS){
@@ -388,7 +389,7 @@ void ItemSequenceFesto1::handleNewItemDistanceCheck(){
 	uint32_t minDist = g_calibrationValues.minBeltCountF1NextItem;
 	uint32_t traveledDist = m_MotorContext->getBeltCount() - beltCountLastNewItem;
 	if(traveledDist < minDist){									//not traveled far enough yet
-		LOG("[ITEM_SEQ] festo1 not traveled far enough yet to create new item   traveledDistOfItem: " << traveledDist << " minDistForNewItem: " << minDist)
+//		LOG("[ITEM_SEQ] festo1 not traveled far enough yet to create new item   traveledDistOfItem: " << traveledDist << " minDistForNewItem: " << minDist)
 		setNextItemAllowedCheckTimer(m_MotorContext->beltCountToMSEstimate(minDist - traveledDist));
 	} else {													//traveled further than minBeltCount -> new item o
 		LOG("[ITEM_SEQ] festo1 creating new (ghost) item after last item crossed min distance")

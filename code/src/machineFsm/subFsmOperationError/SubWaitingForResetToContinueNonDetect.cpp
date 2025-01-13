@@ -11,7 +11,6 @@
 
 void SubWaitingForResetToContinueNonDetect::entry() {
 	action->lampsShowWaitingResetConinue();
-	action->deleteItem(data->errorPayload);
 	}
 
 TriggerProcessingState SubWaitingForResetToContinueNonDetect::resetShort(uint32_t val) {

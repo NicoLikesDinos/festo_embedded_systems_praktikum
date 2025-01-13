@@ -12,17 +12,17 @@
 #define BELT_HEIGHT 6500
 void SensingHeight::entry(){
 	action->setInSensorTimer(data);
-	LOG("[SensingHeight]::entry")
+//	LOG("[SensingHeight]::entry")
 }
 void SensingHeight::exit(){
 	action->deleteInSensorTimer();
-	LOG("[SensingHeight]::exit")
+//	LOG("[SensingHeight]::exit")
 
 }
 void SensingHeight::heightSensorSample(uint32_t val) {
     if(val <  g_calibrationValues.beltHeight - 150) { // TODO: maximale SChwankung raus finden
        action->addSample(data, val);
-       LOG("SensingHeight::heightSensorSample val != Belt")
+//       LOG("SensingHeight::heightSensorSample val != Belt")
        leavingState();
        new(this) SensingHeight;
        enterByDefaultEntryPoint();
@@ -42,12 +42,12 @@ void SensingHeight::heightSensorSample(uint32_t val) {
 
 void SensingHeight::inSensorTimer(uint32_t val){
 	if(action->checkInSensorDistance(data) == true){
-		LOG("SensingHeight::inSensorTimer checkInSensorDistance OK")
+//		LOG("SensingHeight::inSensorTimer checkInSensorDistance OK")
 		leavingState();
 		new(this) SensingHeight;
 		enterByDefaultEntryPoint();
 	} else {
-		LOG("[SensingHeight] inSensorTimer distance NOK")
+//		LOG("[SensingHeight] inSensorTimer distance NOK")
 
 		ErrorPayload payload;
 		payload.itemID = data->m_itemId;

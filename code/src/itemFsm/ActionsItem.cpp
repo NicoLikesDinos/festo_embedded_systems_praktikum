@@ -108,6 +108,8 @@ bool ActionsItem::checkPotentialDistance(ContextItemData *data, uint32_t maxDist
 }
 void ActionsItem::enterMetalValue(ContextItemData *data) {
 	data->m_metalValue = true;
+	data->m_itemType = evalItemType(data->m_heightSensorSamples, data->m_metalValue);
+	LOG("[ActionsItem] enterMetalValue Type now: "<< data->m_itemType)
 }
 void ActionsItem::addSample(ContextItemData *data, uint32_t val) {
 	data->m_heightSensorSamples.push_back(val);
@@ -164,7 +166,7 @@ void ActionsItem::setBeltCountInSensor(ContextItemData *data){
 	data->m_startBeltCountInSensor = m_motorContext->getBeltCount();
 }
 void ActionsItem::setInSensorTimer(ContextItemData *data){
-	LOG("")
+
 	int time = (data->m_startBeltCountInSensor+(g_calibrationValues.itemLength*2)) - m_motorContext->getBeltCount();
 	time = time * 12;
 	time = time / 10;
