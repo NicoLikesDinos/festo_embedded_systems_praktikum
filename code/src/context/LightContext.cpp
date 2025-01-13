@@ -51,7 +51,7 @@ LightContext::LightContext(Actors *actors)
 }
 
 LightContext::~LightContext() {
-	kill();
+	//kill();
 	unsubscribe(SET_LIGHT);
 
 	m_runningLightHandlingRoutine = false;
@@ -59,7 +59,7 @@ LightContext::~LightContext() {
         m_lightHandlingThread.join();
     }
 
-	unsubscribe(KILL_THREAD);
+	//unsubscribe(KILL_THREAD);
 	m_runningEventHandlingRoutine = false;
 	if (m_eventHandlingThread.joinable()) {
         m_eventHandlingThread.join();
