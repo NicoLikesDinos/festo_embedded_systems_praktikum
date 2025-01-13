@@ -13,6 +13,7 @@
 void SubWaitingForFirstResetDetectable::entry() {
 	action->lampsShowWaitingForFirstReset();
 	action->setRepeatingTimer();
+	action->deleteItem(data->errorPayload);
 }
 
 TriggerProcessingState SubWaitingForFirstResetDetectable::resetShort(uint32_t val) {

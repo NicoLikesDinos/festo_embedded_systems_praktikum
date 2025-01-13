@@ -20,7 +20,7 @@ void InLightBarrier3::lightBarrier3(uint32_t val) {
     if(val == 0) {
         ItemPayload payload =  ItemPayload(data->m_itemId, data->m_itemType, data->m_height);
         action->send(LEAVING_MSG, payload);
-        action->unregisterAtMotor(data->m_itemId);
+
         leavingState();
         action->unregisterFromAll(data->m_itemId);
         new(this) PseudoEndStateItem;

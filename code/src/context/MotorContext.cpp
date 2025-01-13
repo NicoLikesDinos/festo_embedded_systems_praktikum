@@ -37,7 +37,7 @@ MotorContext::~MotorContext() {
 uint32_t MotorContext::beltCountToMSEstimate(uint32_t beltCount) {
 	//int currentSpeed = getCurrentSpeed();
 	//LOG("[MotorContext::beltCountToMSEstimate] Beltcount: " << beltCount << " getCurrentSpeed: " << currentSpeed << " REPEATING_TIMER_TIME_MS" << REPEATING_TIMER_TIME_MS)
-	LOG("[MotorContext::beltCountToMSEstimate] Beltcount: " << beltCount << " factor: " << g_calibrationValues.factor << " REPEATING_TIMER_TIME_MS" << REPEATING_TIMER_TIME_MS)
+//	LOG("[MotorContext::beltCountToMSEstimate] Beltcount: " << beltCount << " factor: " << g_calibrationValues.factor << " REPEATING_TIMER_TIME_MS" << REPEATING_TIMER_TIME_MS)
 	uint32_t calculatedTime = static_cast<uint32_t>((((float) beltCount / g_calibrationValues.factor) * REPEATING_TIMER_TIME_MS));
 	if(calculatedTime < 3){
 		calculatedTime = 3;

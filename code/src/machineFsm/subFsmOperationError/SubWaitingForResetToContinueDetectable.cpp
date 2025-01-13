@@ -9,7 +9,7 @@
 #include "SubPseudoEndStateOperationError.h"
 
 void SubWaitingForResetToContinueDetectable::entry() {
-	action->deleteItem(data->errorPayload);
+
 	}
 
 TriggerProcessingState SubWaitingForResetToContinueDetectable::resetShort(uint32_t val) {

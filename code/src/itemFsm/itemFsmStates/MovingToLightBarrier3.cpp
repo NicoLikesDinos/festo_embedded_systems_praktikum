@@ -24,6 +24,7 @@ void MovingToLightBarrier3::lightBarrier3(uint32_t val) {
             ItemPayload payload =  ItemPayload(data->m_itemId, data->m_itemType, data->m_height);
             action->send(END_BELT_MSG, payload);
             action->setBeltCountInSensor(data);
+            action->unregisterAtMotor(data->m_itemId);
             new(this) InLightBarrier3;
             enterByDefaultEntryPoint();
         } else {
@@ -41,7 +42,7 @@ void MovingToLightBarrier3::lightBarrier2(uint32_t val){
 }
 
 void MovingToLightBarrier3::timerEvent(uint32_t val) {
-	LOG("[ MovingToLightBarrier]")
+//	LOG("[ MovingToLightBarrier]")
     if(action->checkPotentialDistance(data, g_calibrationValues.maxDistAtLb3) == false) {
     	LOG("[ MovingToLightBarrier]::timerEvent checkPotentialDistance NOK ")
 
