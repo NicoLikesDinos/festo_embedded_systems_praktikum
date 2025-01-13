@@ -57,7 +57,7 @@ void LightBarrierSlideContext::onEvent(Event event) {
 	}else{
 		if (m_slideFull) {
 			sendEvent(SLIDE_WARNIG, 1);
-		}else if (m_warningWasSent) {
+		}else{
 			sendEvent(SLIDE_WARNIG, 0);
 		}
 	}
