@@ -161,7 +161,7 @@ void Dispatcher::extDispatchRoutine() {
 void Dispatcher::extReceivingRoutine() {
     while (true) {
     	_pulse msg;
-        if (!receiveAppPulse(m_extDispatchChannelIn->chid, &msg, sizeof(_pulse), nullptr)) {
+        if (!receiveAppPulse(m_extDispatchChannelIn->chid, &msg, sizeof(_pulse), nullptr, 1000)) {
         	continue;
         }
 

@@ -11,6 +11,7 @@
 #include <sys/dispatch.h>
 #include <iostream>
 #include <map>
+#include <thread>
 
 // für dateien
 #include <sys/stat.h>
@@ -56,7 +57,7 @@ void handleQnxIoMsg(_pulse hdr, int rcvid){
 	MsgError( rcvid, ENOSYS );
 }
 
-bool receiveAppPulse(int chid, void* pulse, int pulseSize, struct _msg_info* msgInfo) {
+bool receiveAppPulse(int chid, void* pulse, int pulseSize, struct _msg_info* msgInfo, int sleepTime) {
 	_pulse* msg = (_pulse*)pulse;
 
 	bool gotAppPulse = false;
@@ -64,6 +65,9 @@ bool receiveAppPulse(int chid, void* pulse, int pulseSize, struct _msg_info* msg
 		int rcvid = MsgReceive(chid, msg, pulseSize, msgInfo);
 
 		if (rcvid == -1) {
+			if (sleepTime) {
+				usleep(1000 * sleepTime);
+			}
 			//printf("[util:recieveAppPulse] Server: MsgReceived failed.\n");
 			break;
 		}

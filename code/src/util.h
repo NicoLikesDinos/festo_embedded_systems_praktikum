@@ -50,7 +50,7 @@ bool isInToleranceRel(T value, T expected, float positiveTolerancePercentage, fl
 /**
  * @brief This function wraps MsgReceivePulse and reacts to system messages internally. Application messages are returned in void* pulse.
  */
-bool receiveAppPulse(int chid, void* pulse, int pulseSize, struct _msg_info* msgInfo);
+bool receiveAppPulse(int chid, void* pulse, int pulseSize, struct _msg_info* msgInfo, int sleepTime = 0);
 
 const char* sysPulseCodeToString(int code);
 
