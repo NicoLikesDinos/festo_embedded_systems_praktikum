@@ -21,7 +21,7 @@
 
 //#define OWN_REQUEST 0xAFFE //for E-STOP / Connection Lost
 
-MotorContext::MotorContext() : m_speed(BeltSpeedMessage::STOP), m_speedFastInt(0), m_speedSlow(0), m_distance(0), m_fractionDistance(0.0), m_running(true) {
+MotorContext::MotorContext() : m_speed(BeltSpeedMessage::STOP), m_speedFastInt(0), m_speedFastFraction(0.0f), m_speedSlow(0), m_distance(0), m_fractionDistance(0.0f), m_running(true) {
 	m_motorHandlingThread = std::thread(&MotorContext::motorHandlingRoutine, this);
 	//m_motorTickThread = std::thread(&MotorContext::motorTickRoutine, this);
 }
@@ -35,14 +35,16 @@ MotorContext::~MotorContext() {
 }
 
 uint32_t MotorContext::beltCountToMSEstimate(uint32_t beltCount) {
-	int currentSpeed = getCurrentSpeed();
-	LOG("[MotorContext::beltCountToMSEstimate] Beltcount: " << beltCount << " getCurrentSpeed: " << currentSpeed << " REPEATING_TIMER_TIME_MS" << REPEATING_TIMER_TIME_MS)
+	//int currentSpeed = getCurrentSpeed();
+	//LOG("[MotorContext::beltCountToMSEstimate] Beltcount: " << beltCount << " getCurrentSpeed: " << currentSpeed << " REPEATING_TIMER_TIME_MS" << REPEATING_TIMER_TIME_MS)
+	LOG("[MotorContext::beltCountToMSEstimate] Beltcount: " << beltCount << " factor: " << g_calibrationValues.factor << " REPEATING_TIMER_TIME_MS" << REPEATING_TIMER_TIME_MS)
+	return static_cast<uint32_t>((((float) beltCount / g_calibrationValues.factor) * REPEATING_TIMER_TIME_MS));
 
-	if(currentSpeed == 0){
+	/*if(currentSpeed == 0){
 		return static_cast<uint32_t>((((float) beltCount / g_calibrationValues.factor) * REPEATING_TIMER_TIME_MS));
 	} else {
 		return static_cast<uint32_t>((((float) beltCount / currentSpeed) * REPEATING_TIMER_TIME_MS));
-	}
+	}*/
 
 }
 
@@ -226,7 +228,7 @@ void MotorContext::motorTickRoutine() {
 	while (m_running) {
 		usleep(1000*TICK_INTERVAL_MS);
 		auto stopTime = std::chrono::system_clock::now();
-		auto periode = std::chrono::duration_cast<std::chrono::milliseconds>(stopTime - startTime).count();
+		//auto periode = std::chrono::duration_cast<std::chrono::milliseconds>(stopTime - startTime).count();
 		startTime = stopTime;
 		increaseBeltcount();
 		/*

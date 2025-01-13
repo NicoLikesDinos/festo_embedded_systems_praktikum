@@ -17,6 +17,7 @@
 #include "../util.h"
 #include "../EvalItemType.h"
 #include "ContextItemData.h"
+#include "../Events.h"
 
 
 class ActionsItem {
@@ -58,6 +59,7 @@ public:
     virtual void setInSensorTimer(ContextItemData *data);
     virtual void deleteInSensorTimer();
     virtual bool checkInSensorDistance(ContextItemData *data);
+    virtual bool checkTooHigh(uint32_t value, ContextItemData *data);
     //virtual void printHeightValues(ContextItemData *data);
 
 

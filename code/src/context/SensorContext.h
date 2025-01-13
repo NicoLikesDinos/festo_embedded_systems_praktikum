@@ -39,6 +39,7 @@ protected:
     virtual void onEvent(Event event);
     virtual void onErrorClr();
     bool m_errorState;
+    void setSensorBlockedHeightSample(Event event);
 };
 
 struct SensorContextReferences{

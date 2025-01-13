@@ -16,6 +16,7 @@ public:
 	// External Triggers
 	void leavingMsg(uint32_t val) override;
 	void extItemData(uint32_t val) override;
+	void errorClr(uint32_t val) override;
 };
 
 #endif /* SRC_ITEMHANDOVERFSM_ITEMHANDOVERFESTOTWOFSM_ITEMHANDOVERFESTOTWOFSMSTATES_ERRORANDITEMITEMHANDOVERFESTOTWO_H_ */

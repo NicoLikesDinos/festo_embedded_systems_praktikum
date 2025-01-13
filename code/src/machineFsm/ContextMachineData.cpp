@@ -8,11 +8,9 @@
 #include "ContextMachineData.h"
 
 ContextMachineData::ContextMachineData() {
-	// TODO Auto-generated constructor stub
 
 }
 
 ContextMachineData::~ContextMachineData() {
-	// TODO Auto-generated destructor stub
 }
 

@@ -9,9 +9,11 @@
 #include "LightContext.h"
 #include "../Events.h"
 #include "../util.h"
+#include "../global.h"
 
-LightBarrierSlideContext::LightBarrierSlideContext()
-: m_slideFull(false), m_warningWasSent(false), m_blockedTimer(), SensorContext({LB4}, CONTEXT_NAME_LB4, ErrorPayload::LB4) {
+
+LightBarrierSlideContext::LightBarrierSlideContext(MotorContext * motorContext)
+: SensorContext({LB4}, CONTEXT_NAME_LB4, ErrorPayload::LB4), m_slideFull(false), m_warningWasSent(false), m_motorContext(motorContext), m_blockedTimer() {
 
 }
 
@@ -28,9 +30,9 @@ void LightBarrierSlideContext::onEvent(Event event) {
 	}
 	else if (event.type == LB4) {
 		if (event.value == 1) {
-			LOG("[LightBarrierSlideContext] m_blockedTimer.set(m_coid, 2000, -1);");
-
-			m_blockedTimer.set(m_coid, 2000, -1);
+			uint32_t warningTime = m_motorContext->beltCountToMSEstimate( (g_calibrationValues.minBeltCountF1NextItem - (g_calibrationValues.itemLength/2)) );
+			LOG("[LightBarrierSlideContext] m_blockedTimer.set(m_coid, warningTime, -1); warningTimeMS: " << warningTime);
+			m_blockedTimer.set(m_coid, warningTime, -1);
 		}
 		else {
 			m_slideFull = false;

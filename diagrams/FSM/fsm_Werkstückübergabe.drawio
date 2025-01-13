@@ -1,6 +1,6 @@
 <mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 Edg/131.0.0.0" version="26.0.2">
   <diagram name="Seite-1" id="WiZP0lj6tp84KoDmZ-5B">
-    <mxGraphModel dx="1970" dy="2924" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="0" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+    <mxGraphModel dx="1730" dy="2924" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="0" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -586,6 +586,21 @@
           <mxGeometry relative="1" as="geometry">
             <mxPoint x="1290" y="-960" as="targetPoint" />
             <mxPoint x="1200" y="-960" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="2tSXnZCfJhIoNyx8lMO7-48" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0;exitDx=0;exitDy=0;entryX=0.75;entryY=1;entryDx=0;entryDy=0;endArrow=open;endFill=0;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="9" target="bnFcRfPJd7BWDbQG2fv5-13">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="895" y="-970" as="sourcePoint" />
+            <mxPoint x="995" y="-920" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="1040" y="-970" />
+              <mxPoint x="983" y="-970" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="2tSXnZCfJhIoNyx8lMO7-49" value="&lt;span style=&quot;text-align: left;&quot;&gt;ERROR_CLR&lt;/span&gt;" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Helvetica;fontSize=11;fontColor=default;labelBackgroundColor=default;" connectable="0" vertex="1" parent="2tSXnZCfJhIoNyx8lMO7-48">
+          <mxGeometry x="-0.2361" y="2" relative="1" as="geometry">
+            <mxPoint x="-1" y="11" as="offset" />
           </mxGeometry>
         </mxCell>
       </root>

@@ -87,7 +87,7 @@ void ItemSequenceFesto2::processEventInRunning(int eventType, int value_ItemData
 	switch(eventType){
 		case SORTING_REQUEST: {
 			LOG("[ITEM_SEQ] festo 2 received sorting request")
-			int sortingAnswer = evalSortingRequest(value_ItemData);
+			int sortingAnswer = evalSortingRequest(m_nextSortingAnswerItemData);
 			if(sortingAnswer != NOK){
 				sendSortingAnswer(sortingAnswer);
 				this->m_nextSortingAnswerItemData = SORTING_ANSWER_CONSUMED;

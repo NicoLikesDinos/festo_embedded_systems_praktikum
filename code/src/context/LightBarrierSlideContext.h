@@ -10,15 +10,17 @@
 
 #include "SensorContext.h"
 #include "../Timer.h"
+#include "MotorContext.h"
 
 class LightBarrierSlideContext : public SensorContext {
 public:
-	LightBarrierSlideContext();
+	LightBarrierSlideContext(MotorContext * motorContext);
 	virtual ~LightBarrierSlideContext();
 
 private:
 	bool m_slideFull;
 	bool m_warningWasSent;
+	MotorContext *m_motorContext;
 
 	Timer m_blockedTimer;
 

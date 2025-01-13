@@ -114,7 +114,8 @@ static int idealizeSection(int height) {
 
 	return currentBest;
 }
-
+/*
+ * NOT USED
 static void medianFilter(std::vector<int>& data, int kernelSize) {
     if (kernelSize % 2 == 0 || kernelSize <= 0) {
         printf("error kernel must be odd and positive\n");
@@ -140,7 +141,10 @@ static void medianFilter(std::vector<int>& data, int kernelSize) {
 
     data = filteredData;
 }
+*/
 
+/*
+ * NOT USED
 static void smoothingFilter(std::vector<int>& data, int kernelSize) {
     if (kernelSize % 2 == 0 || kernelSize <= 0) {
         printf("error kernel must be odd and positive\n");
@@ -161,7 +165,9 @@ static void smoothingFilter(std::vector<int>& data, int kernelSize) {
 
     data = filteredData;
 }
-
+*/
+/*
+ * NOT USED
 static int mean(const std::vector<int>& data, int start, int end) {
 	if (start < 0 || end >= (int)data.size()) {
         printf("error mean start or end out of range\n");
@@ -182,7 +188,10 @@ static int mean(const std::vector<int>& data, int start, int end) {
 
 	return output / count;
 }
+*/
 
+/*
+ * NOT USED
 static std::vector<Section> findSections(std::vector<int>& data, int sectionHeightThreashold, int minSectionLenght) {
 	std::vector<Section> sections;
 
@@ -206,6 +215,7 @@ static std::vector<Section> findSections(std::vector<int>& data, int sectionHeig
 
 	return sections;
 }
+*/
 
 int findClosestDifferentValue(const std::vector<int>& values, int start, int direction, int minDiff = 1) {
 	int startValue = values[start];
@@ -269,7 +279,7 @@ std::vector<int> removeSattles(std::vector<int> values) {
 std::vector<int> findCentersOfConcurrentValues(const std::vector<int>& xValues, int minLenght) {
 	std::vector<int> centers;
 
-	int size = (int)xValues.size();
+	//int size = (int)xValues.size();
 	int startValue = xValues[0];
 	int length = 1;
 
@@ -359,7 +369,7 @@ std::vector<Section> idealizeSections(const std::vector<Section>& sections) {
 }
 
 std::vector<int> idealizeValues(std::vector<int> values) {
-	for(int i = 0; i < values.size(); i++) {
+	for(uint32_t i = 0; i < values.size(); i++) {
 		values[i] = idealizeSection(values[i]);
 	}
 

@@ -53,10 +53,13 @@ LightContext::LightContext(Actors *actors)
 LightContext::~LightContext() {
 	kill();
 	unsubscribe(SET_LIGHT);
+
 	m_runningLightHandlingRoutine = false;
 	if (m_lightHandlingThread.joinable()) {
         m_lightHandlingThread.join();
     }
+
+	unsubscribe(KILL_THREAD);
 	m_runningEventHandlingRoutine = false;
 	if (m_eventHandlingThread.joinable()) {
         m_eventHandlingThread.join();
@@ -65,23 +68,26 @@ LightContext::~LightContext() {
 
 void LightContext::eventHandlingRoutine() {
 	subscribe(SET_LIGHT);
+	subscribe(KILL_THREAD);
 	while (m_runningEventHandlingRoutine) {
 		Event event = listen();
 
+		/*
         if (m_runningLightHandlingRoutine) {
             m_runningLightHandlingRoutine = false;
             m_lightHandlingThread.join();
         }
+        */
+
 		if (event.type == KILL_THREAD) {
+			m_runningEventHandlingRoutine = false;
 			return;
 		}
 
 		if (event.value == LightSetting::LIGHT_NEW_ITEM || event.value == LightSetting::LIGHT_WAIT_NEW_ITEM){
 			(this->*m_setLight[event.value])();
 			continue;
-		}
-
-		if (LightSetting::START < event.value && event.value < LightSetting::END) {
+		}else if (LightSetting::START < event.value && event.value < LightSetting::END) {
 			/*
             if (m_currentLightSetting != event.value) {
 				m_currentLightSetting = event.value;
@@ -92,12 +98,19 @@ void LightContext::eventHandlingRoutine() {
                 m_runningLightHandlingRoutine = true;
 			}
             */
-            if (m_lightHandlingThread.joinable()) {
-					m_lightHandlingThread.join();
-                    m_runningLightHandlingRoutine = false;
+			if (m_runningLightHandlingRoutine || m_lightHandlingThread.joinable()) {
+				m_runningLightHandlingRoutine = false;
+				m_lightHandlingThread.join();
 			}
-            m_lightHandlingThread = std::thread(m_setLight[event.value], this);
+
+			/*
+            if (m_lightHandlingThread.joinable()) {
+            	 m_runningLightHandlingRoutine = false;
+            	 m_lightHandlingThread.join();
+			}
+			*/
             m_runningLightHandlingRoutine = true;
+            m_lightHandlingThread = std::thread(m_setLight[event.value], this);
 		}else {
             perror("LightContext: Invalid light setting");
         }

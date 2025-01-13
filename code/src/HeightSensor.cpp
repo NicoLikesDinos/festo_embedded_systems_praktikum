@@ -34,9 +34,11 @@
 HeightSensor::HeightSensor(MotorContext* motorContext)
 : m_height(0),
   m_beltHeightMeasurementCount(4),
-  m_motorContext(motorContext),
+  m_previousBeltCount (0),
   m_shouldSend(false),
-  m_rawMode(false)
+  m_rawMode(false),
+  m_motorContext(motorContext)
+
 {
 	createLogFile();
 
@@ -67,8 +69,8 @@ void HeightSensor::createLogFile() {
 
 	mkdir(LOG_FOLDER_NAME, 0777);
 
-	std::time_t now = std::time(nullptr);
-	std::tm* localTime = std::localtime(&now);
+	//std::time_t now = std::time(nullptr);
+	//std::tm* localTime = std::localtime(&now);
 
 	static int count = 0;
 
