@@ -51,7 +51,7 @@ LightContext::LightContext(Actors *actors)
 }
 
 LightContext::~LightContext() {
-	//kill();
+	kill();
 	unsubscribe(SET_LIGHT);
 
 	m_runningLightHandlingRoutine = false;
