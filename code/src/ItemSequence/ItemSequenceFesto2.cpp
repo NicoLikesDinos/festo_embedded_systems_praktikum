@@ -44,7 +44,7 @@ void ItemSequenceFesto2::processEvent(DispatcherClient::Event event){
 		case DELETE_ITEM:
 		case LEAVING_MSG:
 			if(m_currentItemFesto2->itemId != NOK){//in case item is already deleted, avoid sending msg to festo2
-				uint16_t itemToDelte_id = ((ItemPayload*)&itemData)->itemId;
+				uint16_t itemToDelte_id = ((ItemPayload*)&payload)->itemId;
 				if(m_currentItemFesto2->itemId == itemToDelte_id){
 					LOG("[ITEM_SEQ] festo2 deleted item with id: " << m_currentItemFesto2->itemId)
 
