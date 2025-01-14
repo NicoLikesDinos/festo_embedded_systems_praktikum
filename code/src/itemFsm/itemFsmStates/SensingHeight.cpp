@@ -59,7 +59,7 @@ void SensingHeight::inSensorTimer(uint32_t val){
 
 		ErrorPayload payload;
 		payload.itemID = data->m_itemId;
-		payload.position = ErrorPayload::LB1;
+		payload.position = ErrorPayload::HEIGHT_SENSOR;
 		action->send(ERROR_ITEM_LOST, payload);
 		ItemPayload itemPayload =  ItemPayload(data->m_itemId, data->m_itemType, data->m_height);
 		action->send(LEAVING_MSG, itemPayload);

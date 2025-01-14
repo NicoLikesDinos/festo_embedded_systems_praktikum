@@ -40,7 +40,7 @@ void MetalDetected::timerEvent(uint32_t val) {
     if(action->checkPotentialDistance(data, g_calibrationValues.maxDistAtLb2) == false) { //TODO: PotentialDistance not implemented yet
         action->unregisterFromAll(data->m_itemId);
     	ErrorPayload payload;
-    	payload.itemID = g_invalidItemId;
+    	payload.itemID = data->m_itemId;
     	payload.position = ErrorPayload::UNKNOWN;
         action->send(ERROR_ITEM_LOST);
         action->send(LEAVING_MSG);

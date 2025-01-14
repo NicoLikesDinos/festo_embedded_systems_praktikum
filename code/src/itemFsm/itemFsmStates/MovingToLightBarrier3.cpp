@@ -51,7 +51,7 @@ void MovingToLightBarrier3::timerEvent(uint32_t val) {
         action->unregisterFromAll(data->m_itemId);
         ItemPayload payload =  ItemPayload(data->m_itemId, data->m_itemType, data->m_height);
         ErrorPayload errorPayload;
-     	errorPayload.itemID = g_invalidItemId;
+     	errorPayload.itemID = data->m_itemId;
         errorPayload.position = ErrorPayload::UNKNOWN;
         action->send(ERROR_ITEM_LOST, errorPayload);
         action->send(LEAVING_MSG, payload);
