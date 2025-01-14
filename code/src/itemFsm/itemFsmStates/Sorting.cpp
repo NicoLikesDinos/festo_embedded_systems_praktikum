@@ -8,6 +8,7 @@
 #include "Sorting.h"
 #include "MovingToLightBarrier3.h"
 #include "ExitingToSlide.h"
+#include "PseudoEndStateItem.h"
 
 void Sorting::entry() {
 	LOG("[Sorting] entry")
@@ -23,6 +24,14 @@ void Sorting::sortingAnswer(uint32_t val) {
         leavingState();
         new(this) MovingToLightBarrier3;
         enterByDefaultEntryPoint();
+    } else if(val == 2 ){
+    	action->unregisterAtMD();
+    	action->unregisterAtMotor(data->m_itemId);
+		ItemPayload payload =  ItemPayload(data->m_itemId, data->m_itemType, data->m_height);
+		action->send(LEAVING_MSG, payload);
+		leavingState();
+		new(this) PseudoEndStateItem;
+		enterByDefaultEntryPoint();
     } else {
         action->registerAtLB4();
         leavingState();
