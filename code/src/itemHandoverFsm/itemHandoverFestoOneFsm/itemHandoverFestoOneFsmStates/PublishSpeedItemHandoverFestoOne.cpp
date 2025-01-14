@@ -46,7 +46,8 @@ void PublishSpeedItemHandoverFestoOne::extSyncBeltStop(uint32_t val){
 
 void PublishSpeedItemHandoverFestoOne::extTransferLost(uint32_t val){
 	leavingState();
-    action->send(ERROR_ITEM_LOST);
+	ErrorPayload itemLostPayload(val);
+    action->send(ERROR_ITEM_LOST, itemLostPayload);
     action->send(REQUEST_BELT_SPEED, BeltSpeedMessage(g_itemHandoverFsmId, BeltSpeedMessage::UNREGISTER));
 	new(this) IdleItemHandoverFestoOne;
 	enterByDefaultEntryPoint();
