@@ -163,8 +163,6 @@ int ItemSequenceFesto2::evalSortingRequest(int itemData){
 			errorPayload.itemID = g_invalidItemId;
 			this->m_itemSequenceHandler->sendEvent(ERROR_SORTING, *(int*)&errorPayload);
 			delete m_currentItemFesto2;
-			createNewItem();
-			this->m_itemSequenceHandler->sendEvent(EXT_ERRASE_CURRENT_ITEM, itemData);
 
 			LOG("[ITEM_SEQ] festo 2 calculated sorting answer: " << sortingAnswer << "for itemtype: " << currentItemItemType << " which is a wrong binary")
 			return sortingAnswer;
