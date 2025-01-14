@@ -189,7 +189,7 @@ void ItemSequenceFesto1::createNewItem() {
     if(nextItemID >= g_maxItemId){
     	nextItemID = 0;
     }
-
+    setNewItemAllowed(true);
     LOG("[ITEM_SEQ] festo1 created item with id: " << item.itemId)
 }
 
