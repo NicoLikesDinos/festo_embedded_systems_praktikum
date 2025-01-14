@@ -205,7 +205,7 @@ void ItemSequenceFesto1::deleteItem(int itemPayload) {
     if (indexToRemove != -1) {
         presentItems.erase(presentItems.begin() + indexToRemove);
     } else {
-        perror("tried deleting item on festo1 that is not known");
+        LOG("[ITEM_SEQ] tried deleting item on festo1 that is not known");
     }
     LOG("[ITEM_SEQ] festo1 deleted item with ID:" << itemId)
 }
@@ -400,7 +400,7 @@ void ItemSequenceFesto1::handleNewItemDistanceCheck(){
 
 void ItemSequenceFesto1::setNewItemAllowed(bool newItemShouldBeAllowed){
 	if(newItemShouldBeAllowed){
-		LOG("[ITEM_SEQ] new item ALLOWED")
+		LOG("[ITEM_SEQ] new item ALLOWED   next expected item-type: " << m_currentExpectedItemFesto1)
 		newItemAllowed = true;
 		this->m_itemSequenceHandler->sendEvent(SET_LIGHT, LIGHT_NEW_ITEM);
 	} else {
