@@ -50,6 +50,10 @@ void InLightBarrier1ItemHandoverFestoTwo::errorTooHigh(uint32_t val) {
 	transitionToErrorWhileInLightBarrier1ItemHandoverFestoTwo(val);
 }
 
+void InLightBarrier1ItemHandoverFestoTwo::pause(uint32_t val) {
+	transitionToErrorWhileInLightBarrier1ItemHandoverFestoTwo(val);
+}
+
 void InLightBarrier1ItemHandoverFestoTwo::transitionToErrorWhileInLightBarrier1ItemHandoverFestoTwo(uint32_t val) {
 	leavingState();
 	action->send(EXT_SYNC_BELT_STOP);

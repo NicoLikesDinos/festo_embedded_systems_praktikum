@@ -18,6 +18,8 @@ public:
 
 	void leavingMsg(uint32_t val) override;
 
+	void running(uint32_t val) override;
+
 	void errorClr(uint32_t val) override;
 };
 
