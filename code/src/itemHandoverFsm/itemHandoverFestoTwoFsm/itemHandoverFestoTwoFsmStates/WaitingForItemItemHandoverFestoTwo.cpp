@@ -24,8 +24,10 @@ void WaitingForItemItemHandoverFestoTwo::timerEvent(uint32_t val) {
 		new(this) WaitingForItemItemHandoverFestoTwo;
 		enterByDefaultEntryPoint();
 	}else{
-		action->send(ERROR_ITEM_LOST);
-		action->send(EXT_TRANSFER_LOST);
+		ErrorPayload itemLostPayload;
+		itemLostPayload.itemID = data->itemPayload.itemId;
+		action->send(ERROR_ITEM_LOST, itemLostPayload);
+		action->send(EXT_TRANSFER_LOST, itemLostPayload);
 		action->stopSyncBelt();
 		new(this) IdleItemHandoverFestoTwo;
 		enterByDefaultEntryPoint();
