@@ -246,6 +246,7 @@ void LightContext::setLampsCheckSensorsClr() {
 void LightContext::setLampsWaitingEstopReset() {
 //	LOG("[LightContext] setLampsWaitingEstopReset")
     turnOffAllLights();
+    m_errorPresent = true;
 
     m_actors->lightRedOn();
     m_actors->lampQ1On();
@@ -262,6 +263,7 @@ void LightContext::setLampsEstopCleared() {
 void LightContext::lampsShowWaitingFirstReset() {
 //	LOG("[LightContext] lampsShowWaitingFirstReset")
     turnOffAllLights();
+    m_errorPresent = true;
 
     m_actors->lampQ2On();
     blinkLamp(LightColor::RED, MILLISECONDS_1000);
@@ -270,6 +272,7 @@ void LightContext::lampsShowWaitingFirstReset() {
 void LightContext::lampsShowSolvedNoReset() {
 //	LOG("[LightContext] lampsShowSolvedNoReset")
     turnOffAllLights();
+    m_errorPresent = true;
 
     m_actors->lampQ1On();   
     blinkLamp(LightColor::RED, MILLISECONDS_2000);
@@ -278,6 +281,7 @@ void LightContext::lampsShowSolvedNoReset() {
 void LightContext::lampsShowWaitingErrorSolved() {
 //	LOG("[LightContext] lampsShowWaitingErrorSolved")
     turnOffAllLights();
+    m_errorPresent = true;
 
     //m_actors->lampQ1On();
     m_actors->lightRedOn();
@@ -286,6 +290,7 @@ void LightContext::lampsShowWaitingErrorSolved() {
 void LightContext::lampsShowWaitingResetContinue() {
 //	LOG("[LightContext] lampsShowWaitingResetContinue")
     turnOffAllLights();
+    m_errorPresent = true;
 
     m_actors->lightRedOn();
     m_actors->lampQ1On();
