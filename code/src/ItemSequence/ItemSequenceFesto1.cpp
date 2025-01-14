@@ -204,10 +204,10 @@ void ItemSequenceFesto1::deleteItem(int itemPayload) {
     }
     if (indexToRemove != -1) {
         presentItems.erase(presentItems.begin() + indexToRemove);
+        LOG("[ITEM_SEQ] festo1 deleted item with ID:" << itemId)
     } else {
-        LOG("[ITEM_SEQ] tried deleting item on festo1 that is not known");
+        LOG("[ITEM_SEQ] tried deleting item on festo1 that is not known (ID: " << itemId <<" )");
     }
-    LOG("[ITEM_SEQ] festo1 deleted item with ID:" << itemId)
 }
 
 void ItemSequenceFesto1::deleteAllItems() {
