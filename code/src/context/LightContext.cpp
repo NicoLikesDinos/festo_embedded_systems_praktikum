@@ -42,7 +42,8 @@ LightContext::LightContext(Actors *actors)
             &LightContext::lampsShowIdle,
             &LightContext::lampsShowStop,
             &LightContext::lampsShowNewItem,
-            &LightContext::lampsShowWaitNewItem
+            &LightContext::lampsShowWaitNewItem,
+            &LightContext::lampsShowWaitingExternalReset,
         },
         m_showNewItem(false),
 		m_errorPresent(false),
@@ -176,6 +177,25 @@ void LightContext::blinkTwoLamps(LightColor color_1, LightColor color_2, int fre
         if (diff > frequency) {
             toggleLamp(color_1, next_action);
             toggleLamp(color_2, next_action);
+            next_action = (next_action == Action::TURN_OFF) ? Action::TURN_ON : Action::TURN_OFF;
+            start = now;
+        }
+        usleep(MILLI_TO_MICROSECONDS(100));
+    }
+}
+
+void LightContext::blinkThreeLamps(LightColor color_1, LightColor color_2, LightColor color_3, int frequency) {
+    Action next_action = Action::TURN_OFF;
+    auto start = std::chrono::steady_clock::now();
+
+    while (m_runningLightHandlingRoutine) {
+        auto now = std::chrono::steady_clock::now();
+        auto diff = std::chrono::duration_cast<std::chrono::milliseconds>(now - start).count();
+
+        if (diff > frequency) {
+            toggleLamp(color_1, next_action);
+            toggleLamp(color_2, next_action);
+            toggleLamp(color_3, next_action);
             next_action = (next_action == Action::TURN_OFF) ? Action::TURN_ON : Action::TURN_OFF;
             start = now;
         }
@@ -372,6 +392,13 @@ void LightContext::lampsShowStop() {
 
 	m_actors->lightGreenOn();
     m_actors->lightRedOn();
+}
+
+void LightContext::lampsShowWaitingExternalReset() {
+//	LOG("[LightContext] lampsShowStop")
+	turnOffAllLights();
+
+	blinkTwoLamps(LightColor::RED, LightColor::YELLOW, LightColor::GREEN, MILLISECONDS_500);
 }
 
 void LightContext::lampsShowNewItem(){
