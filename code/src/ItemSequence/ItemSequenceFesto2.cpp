@@ -6,6 +6,7 @@
  */
 
 #include "ItemSequenceFesto2.h"
+#define KILL_ITEM 2
 
 ItemSequenceFesto2::ItemSequenceFesto2(DispatcherClient *itemSequenceHandler, MotorContext *motorContext)
 	: ItemSequenceBase(itemSequenceHandler, motorContext){
@@ -82,7 +83,6 @@ void ItemSequenceFesto2::processEvent(DispatcherClient::Event event){
 	}
 }
 
-
 void ItemSequenceFesto2::processEventInRunning(int eventType, int value_ItemData){
 	switch(eventType){
 		case SORTING_REQUEST: {
@@ -128,7 +128,9 @@ void ItemSequenceFesto2::processEventInErrorSortingRequest(int eventType, int va
 			if(sortingAnswer != NOK){
 				sendSortingAnswer(sortingAnswer);
 				this->m_nextSortingAnswerItemData = SORTING_ANSWER_CONSUMED;
-				this->m_currentState = IT_SQ_ST_RUNNING;
+				if(sortingAnswer != KILL_ITEM){
+					this->m_currentState = IT_SQ_ST_RUNNING;
+				}
 			} else {
 				LOG("[ITEM_SEQ] itemseqfesto2 slide NOT empty on ERR CLR")
 			}
@@ -153,7 +155,7 @@ int ItemSequenceFesto2::evalSortingRequest(int itemData){
 		case ItemPayload::ItemType::ITEM_TYPE_BINARY_6:
 		case ItemPayload::ItemType::ITEM_TYPE_MISMATCH_BINARY:
 		case ItemPayload::ItemType::ITEM_TYPE_MISMATCH_BINARY_EVEN: {
-			sortingAnswer = 0;
+			sortingAnswer = KILL_ITEM;
 			ErrorPayload errorPayload;
 			errorPayload.position = ErrorPayload::Positions::LB2;
 			errorPayload.itemID = ((ItemPayload*)&itemData)->itemId;
@@ -257,7 +259,6 @@ void ItemSequenceFesto2::updateItemSequence(){
 	}
 }
 
-
 void ItemSequenceFesto2::createNewItem() {
     ItemHyperContext *item = new ItemHyperContext();		//TODO change to smart pointer
     item->itemFsmHandler.reset(new ItemFsmHandler(this->m_MotorContext, NOK)); // smart pointer
@@ -268,7 +269,6 @@ void ItemSequenceFesto2::createNewItem() {
 
     LOG("[ITEM_SEQ] festo2 created item with id: " << NOK)
 }
-
 
 void ItemSequenceFesto2::initCurrentItem(int itemPayload){  //not checking for double init
 	if(m_currentItemFesto2 != nullptr){
@@ -289,7 +289,9 @@ void ItemSequenceFesto2::sendSortingAnswer(int sortingAnswer){
 		int coid = m_currentItemFesto2->itemCoid;
 		if(coid != NOK){
 			MsgSendPulse(coid, -1, SORTING_ANSWER, sortingAnswer);
-			this->m_itemSequenceHandler->sendEvent(SORTER, sortingAnswer);
+			if(sortingAnswer != KILL_ITEM){
+				this->m_itemSequenceHandler->sendEvent(SORTER, sortingAnswer);
+			}
 			LOG("[ITEM_SEQ] festo2 sent sorting answer " << sortingAnswer << " for itemtype: " << m_currentItemFesto2->itemType)
 
 		} else {
