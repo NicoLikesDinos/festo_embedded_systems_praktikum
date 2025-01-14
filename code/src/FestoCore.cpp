@@ -12,6 +12,22 @@
 #define SAFE_DELETE(x)if (x != NULL) {LOG("[FestoCore] Deleting " << x); delete x;}
 
 FestoCore::FestoCore() {
+
+	g_actors = new Actors();
+	g_actors->deactivateJunction();
+	g_actors->driveStop();
+	g_actors->lampQ1Off();
+	g_actors->lampQ2Off();
+	g_actors->lampResetOff();
+	g_actors->lampStartOff();
+	g_actors->lightGreenOff();
+	g_actors->lightYellowOff();
+	g_actors->lightRedOff();
+	g_actors->update();
+	LOG("[FestoCore] Actors created");
+	sleep(1);
+
+
 	m_dispatcher = new Dispatcher();
 	LOG("[FestoCore] dispatcher created");
 	//sleep(3);
@@ -19,11 +35,6 @@ FestoCore::FestoCore() {
 
 	m_decoder = new InterruptDecoder();
 	LOG("[FestoCore] decoder created");
-	//sleep(3);
-
-
-	g_actors = new Actors();
-	LOG("[FestoCore] Actors created");
 	//sleep(3);
 
 
