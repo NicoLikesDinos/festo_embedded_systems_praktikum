@@ -32,7 +32,7 @@ void ExitingToSlide::lightBarrier4(uint32_t val) {
 }
 void ExitingToSlide::lightBarrier2(uint32_t val){
 	if(val == 0){
-		action->unregisterAtMD();
+		//action->unregisterAtMD();
 	}
 }
 
