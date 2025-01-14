@@ -227,7 +227,7 @@ void LightContext::runFlashSequence(LightColor color, FlashSequence seq) {
 
 
 void LightContext::lampsShowEstop() {
-	LOG("[LightContext] lampsShowEstop")
+//	LOG("[LightContext] lampsShowEstop")
     turnOffAllLights();
 	m_errorPresent = true;
 	m_showNewItem = false;
@@ -237,14 +237,14 @@ void LightContext::lampsShowEstop() {
 }
 
 void LightContext::setLampsCheckSensorsClr() {
-	LOG("[LightContext] setLampsCheckSensorsClr")
+//	LOG("[LightContext] setLampsCheckSensorsClr")
     turnOffAllLights();
 
     m_actors->lightRedOn();
 }
 
 void LightContext::setLampsWaitingEstopReset() {
-	LOG("[LightContext] setLampsWaitingEstopReset")
+//	LOG("[LightContext] setLampsWaitingEstopReset")
     turnOffAllLights();
 
     m_actors->lightRedOn();
@@ -252,7 +252,7 @@ void LightContext::setLampsWaitingEstopReset() {
 }
 
 void LightContext::setLampsEstopCleared() {
-	LOG("[LightContext] setLampsEstopCleared")
+//	LOG("[LightContext] setLampsEstopCleared")
     turnOffAllLights();
 	m_errorPresent = false;
 	m_showNewItem = false;
@@ -260,7 +260,7 @@ void LightContext::setLampsEstopCleared() {
 }
 
 void LightContext::lampsShowWaitingFirstReset() {
-	LOG("[LightContext] lampsShowWaitingFirstReset")
+//	LOG("[LightContext] lampsShowWaitingFirstReset")
     turnOffAllLights();
 
     m_actors->lampQ2On();
@@ -268,7 +268,7 @@ void LightContext::lampsShowWaitingFirstReset() {
 }
 
 void LightContext::lampsShowSolvedNoReset() {
-	LOG("[LightContext] lampsShowSolvedNoReset")
+//	LOG("[LightContext] lampsShowSolvedNoReset")
     turnOffAllLights();
 
     m_actors->lampQ1On();   
@@ -276,7 +276,7 @@ void LightContext::lampsShowSolvedNoReset() {
 }
 
 void LightContext::lampsShowWaitingErrorSolved() {
-	LOG("[LightContext] lampsShowWaitingErrorSolved")
+//	LOG("[LightContext] lampsShowWaitingErrorSolved")
     turnOffAllLights();
 
     //m_actors->lampQ1On();
@@ -284,7 +284,7 @@ void LightContext::lampsShowWaitingErrorSolved() {
 }
 
 void LightContext::lampsShowWaitingResetContinue() {
-	LOG("[LightContext] lampsShowWaitingResetContinue")
+//	LOG("[LightContext] lampsShowWaitingResetContinue")
     turnOffAllLights();
 
     m_actors->lightRedOn();
@@ -292,7 +292,7 @@ void LightContext::lampsShowWaitingResetContinue() {
 }
 
 void LightContext::lampsShowErrorClr() {
-	LOG("[LightContext] lampsShowErrorClr")
+//	LOG("[LightContext] lampsShowErrorClr")
     turnOffAllLights();
 	m_errorPresent = false;
     m_actors->lightGreenOn();
@@ -300,7 +300,7 @@ void LightContext::lampsShowErrorClr() {
 }
 
 void LightContext::lampsShowConnectionLost() {
-	LOG("[LightContext] lampsShowConnectionLost")
+//	LOG("[LightContext] lampsShowConnectionLost")
     turnOffAllLights();
 	m_showNewItem = false;
 	m_errorPresent = true;
@@ -309,14 +309,14 @@ void LightContext::lampsShowConnectionLost() {
 }
 
 void LightContext::lampsShowCalibrationError() {
-	LOG("[LightContext] lampsShowCalibrationError")
+//	LOG("[LightContext] lampsShowCalibrationError")
     turnOffAllLights();
 
     blinkTwoLampsAlternating(LightColor::RED, LightColor::GREEN, MILLISECONDS_500);
 }
 
 void LightContext::lampsShowSlideFull() {
-	LOG("[LightContext] lampsShowSlideFull")
+//	LOG("[LightContext] lampsShowSlideFull")
 	turnOffAllLights();
 
 	m_actors->lightGreenOn();
@@ -326,7 +326,7 @@ void LightContext::lampsShowSlideFull() {
 
 
 void LightContext::lampsShowRunning() {
-	LOG("[LightContext] lampsShowRunning")
+//	LOG("[LightContext] lampsShowRunning")
     turnOffAllLights();
 	m_errorPresent = false;
 	m_idle = false;
@@ -336,21 +336,21 @@ void LightContext::lampsShowRunning() {
 }
 
 void LightContext::lampsShowCalibrationRunning(){
-	LOG("[LightContext] lampsShowCalibrationRunning")
+//	LOG("[LightContext] lampsShowCalibrationRunning")
 	turnOffAllLights();
 
 	blinkLamp(LightColor::GREEN, MILLISECONDS_1000);
 }
 
 void LightContext::lampsShowCalibrationSyncing() {
-	LOG("[LightContext] lampsShowCalibrationSyncing")
+//	LOG("[LightContext] lampsShowCalibrationSyncing")
 	turnOffAllLights();
 
     blinkTwoLamps(LightColor::RED, LightColor::YELLOW, MILLISECONDS_500);
 }
 
 void LightContext::lampsShowIdle(){
-	LOG("[LightContext] lampsShowIdle")
+//	LOG("[LightContext] lampsShowIdle")
 	turnOffAllLights();
 	//m_showNewItem = true;
 	m_errorPresent = false;
@@ -362,7 +362,7 @@ void LightContext::lampsShowIdle(){
 }
 
 void LightContext::lampsShowStop() {
-	LOG("[LightContext] lampsShowStop")
+//	LOG("[LightContext] lampsShowStop")
 	turnOffAllLights();
 
 	m_actors->lightGreenOn();
@@ -370,7 +370,7 @@ void LightContext::lampsShowStop() {
 }
 
 void LightContext::lampsShowNewItem(){
-    LOG("[LightContext] lampsShowNewItem")
+//    LOG("[LightContext] lampsShowNewItem")
 	m_showNewItem = true;
     if (m_errorPresent || m_idle) return;
     m_actors->lampStartOn();
@@ -378,7 +378,7 @@ void LightContext::lampsShowNewItem(){
 }
 
 void LightContext::lampsShowWaitNewItem(){
-    LOG("[LightContext] lampsShowWaitNewItem")
+//    LOG("[LightContext] lampsShowWaitNewItem")
 	m_showNewItem = false;
     if (m_errorPresent || m_idle) return;
     m_actors->lampStartOff();

@@ -400,7 +400,7 @@ void ItemSequenceFesto1::handleNewItemDistanceCheck(){
 
 void ItemSequenceFesto1::setNewItemAllowed(bool newItemShouldBeAllowed){
 	if(newItemShouldBeAllowed){
-		LOG("[ITEM_SEQ] new item ALLOWED")
+		LOG("[ITEM_SEQ] new item ALLOWED   next expected item-type: " << m_currentExpectedItemFesto1)
 		newItemAllowed = true;
 		this->m_itemSequenceHandler->sendEvent(SET_LIGHT, LIGHT_NEW_ITEM);
 	} else {
