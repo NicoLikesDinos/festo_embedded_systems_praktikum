@@ -204,7 +204,7 @@ bool ActionsItem::checkTooHigh(uint32_t value, ContextItemData *data){
 		error.position = ErrorPayload::HEIGHT_SENSOR;
 		send(ERROR_TOO_HIGH, error);
 		ItemPayload itemPayload =  ItemPayload(data->m_itemId, data->m_itemType, data->m_height);
-		action->send(LEAVING_MSG, itemPayload);
+		send(LEAVING_MSG, itemPayload);
 		return true;
 	}else{
 		return false;
