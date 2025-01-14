@@ -27,6 +27,7 @@ public:
 	void errorSorting(uint32_t val) override;
 	void errorStuckItem(uint32_t val) override;
 	void errorTooHigh(uint32_t val) override;
+	void pause(uint32_t val) override;
 
 	void transitionToWaitingForErrorClrWhileTransferItemHandoverFestoTwo(uint32_t val);
 };

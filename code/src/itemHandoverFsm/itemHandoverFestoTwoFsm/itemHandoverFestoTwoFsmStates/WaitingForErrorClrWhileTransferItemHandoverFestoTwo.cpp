@@ -14,3 +14,10 @@ void WaitingForErrorClrWhileTransferItemHandoverFestoTwo::errorClr(uint32_t val)
 	new(this) WaitingForItemItemHandoverFestoTwo;
 	enterByDefaultEntryPoint();
 }
+
+void WaitingForErrorClrWhileTransferItemHandoverFestoTwo::running(uint32_t val) {
+	leavingState();
+	action->send(EXT_SYNC_BELT_CONT);
+	new(this) WaitingForItemItemHandoverFestoTwo;
+	enterByDefaultEntryPoint();
+}

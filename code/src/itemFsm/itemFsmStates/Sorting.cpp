@@ -29,6 +29,7 @@ void Sorting::sortingAnswer(uint32_t val) {
     	action->unregisterAtMotor(data->m_itemId);
 		ItemPayload payload =  ItemPayload(data->m_itemId, data->m_itemType, data->m_height);
 		action->send(LEAVING_MSG, payload);
+		LOG("[ItemFsm] sorting Answer val 2 Leaving")
 		leavingState();
 		new(this) PseudoEndStateItem;
 		enterByDefaultEntryPoint();

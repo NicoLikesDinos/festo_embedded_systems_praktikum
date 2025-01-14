@@ -76,6 +76,10 @@ void WaitingForItemItemHandoverFestoTwo::errorTooHigh(uint32_t val) {
 	transitionToWaitingForErrorClrWhileTransferItemHandoverFestoTwo(val);
 }
 
+void WaitingForItemItemHandoverFestoTwo::pause(uint32_t val) {
+	transitionToWaitingForErrorClrWhileTransferItemHandoverFestoTwo(val);
+}
+
 void WaitingForItemItemHandoverFestoTwo::transitionToWaitingForErrorClrWhileTransferItemHandoverFestoTwo(uint32_t val) {
 	leavingState();
 	action->send(EXT_SYNC_BELT_STOP);
