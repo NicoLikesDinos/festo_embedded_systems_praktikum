@@ -1,0 +1,21 @@
+/*
+ * ErrorWhileInLightBarrier1FreeItemHandoverFestoTwo.h
+ *
+ *  Created on: 14.01.2025
+ *      Author: pfks9
+ */
+
+#ifndef SRC_ITEMHANDOVERFSM_ITEMHANDOVERFESTOTWOFSM_ITEMHANDOVERFESTOTWOFSMSTATES_ERRORWHILEINLIGHTBARRIER1FREEITEMHANDOVERFESTOTWO_H_
+#define SRC_ITEMHANDOVERFSM_ITEMHANDOVERFESTOTWOFSM_ITEMHANDOVERFESTOTWOFSMSTATES_ERRORWHILEINLIGHTBARRIER1FREEITEMHANDOVERFESTOTWO_H_
+
+#include "BaseStateItemHandoverFestoTwo.h"
+
+class ErrorWhileInLightBarrier1FreeItemHandoverFestoTwo: public BaseStateItemHandoverFestoTwo {
+	void printState() override {LOG("[ItemHandoverFestoTwo] ErrorWhileInLightBarrier1");};
+
+	void errorClr(uint32_t val) override;
+
+	void leavingMsg(uint32_t val) override;
+};
+
+#endif /* SRC_ITEMHANDOVERFSM_ITEMHANDOVERFESTOTWOFSM_ITEMHANDOVERFESTOTWOFSMSTATES_ERRORWHILEINLIGHTBARRIER1FREEITEMHANDOVERFESTOTWO_H_ */
