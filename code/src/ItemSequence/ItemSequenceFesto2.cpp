@@ -44,12 +44,14 @@ void ItemSequenceFesto2::processEvent(DispatcherClient::Event event){
 		case DELETE_ITEM:
 		case LEAVING_MSG:
 			if(m_currentItemFesto2->itemId != NOK){//in case item is already deleted, avoid sending msg to festo2
+				uint16_t itemToDelte_id = ((ItemPayload*)&itemData)->itemId;
+				if(m_currentItemFesto2->itemId == itemToDelte_id){
+					LOG("[ITEM_SEQ] festo2 deleted item with id: " << m_currentItemFesto2->itemId)
 
-				LOG("[ITEM_SEQ] festo2 deleted item with id: " << m_currentItemFesto2->itemId)
-
-				delete m_currentItemFesto2;
-				createNewItem();
-				this->m_itemSequenceHandler->sendEvent(EXT_ERRASE_CURRENT_ITEM, payload);
+					delete m_currentItemFesto2;
+					createNewItem();
+					this->m_itemSequenceHandler->sendEvent(EXT_ERRASE_CURRENT_ITEM, payload);
+				}
 			}
 			break;
 		case E_STOP_CLR:
@@ -158,13 +160,13 @@ int ItemSequenceFesto2::evalSortingRequest(int itemData){
 			sortingAnswer = KILL_ITEM;
 			ErrorPayload errorPayload;
 			errorPayload.position = ErrorPayload::Positions::LB2;
-			errorPayload.itemID = ((ItemPayload*)&itemData)->itemId;
+			errorPayload.itemID = g_invalidItemId;
 			this->m_itemSequenceHandler->sendEvent(ERROR_SORTING, *(int*)&errorPayload);
 			delete m_currentItemFesto2;
 			createNewItem();
 			this->m_itemSequenceHandler->sendEvent(EXT_ERRASE_CURRENT_ITEM, itemData);
 
-			LOG("[ITEM_SEQ] festo 2 calculated sorting answer: " << sortingAnswer << "for itemtype: " << currentItemItemType)
+			LOG("[ITEM_SEQ] festo 2 calculated sorting answer: " << sortingAnswer << "for itemtype: " << currentItemItemType << " which is a wrong binary")
 			return sortingAnswer;
 		}
 		default:
