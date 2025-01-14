@@ -89,7 +89,7 @@ private:
 
     void blinkLamp(LightColor color, int frequency);
     void blinkTwoLamps(LightColor color_1, LightColor color_2, int frequency);
-    void blinkThreeLamps(LightColor color_1, LightColor color_2, LightColor color_3, int frequency)
+    void blinkThreeLamps(LightColor color_1, LightColor color_2, LightColor color_3, int frequency);
     void blinkTwoLampsAlternating(LightColor color_1, LightColor color_2, int frequency);
     void lampsShowEstop();
     void setLampsCheckSensorsClr();

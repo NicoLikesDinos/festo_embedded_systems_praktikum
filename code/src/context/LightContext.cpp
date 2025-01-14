@@ -167,6 +167,8 @@ void LightContext::blinkLamp(LightColor color, int frequency) {
 }
 
 void LightContext::blinkTwoLamps(LightColor color_1, LightColor color_2, int frequency) {
+	toggleLamp(color_1, TURN_ON);
+	toggleLamp(color_2, TURN_ON);
     Action next_action = Action::TURN_OFF;
     auto start = std::chrono::steady_clock::now();
 
@@ -185,6 +187,9 @@ void LightContext::blinkTwoLamps(LightColor color_1, LightColor color_2, int fre
 }
 
 void LightContext::blinkThreeLamps(LightColor color_1, LightColor color_2, LightColor color_3, int frequency) {
+	toggleLamp(color_1, TURN_ON);
+	toggleLamp(color_2, TURN_ON);
+	toggleLamp(color_3, TURN_ON);
     Action next_action = Action::TURN_OFF;
     auto start = std::chrono::steady_clock::now();
 
@@ -398,7 +403,7 @@ void LightContext::lampsShowWaitingExternalReset() {
 //	LOG("[LightContext] lampsShowStop")
 	turnOffAllLights();
 
-	blinkTwoLamps(LightColor::RED, LightColor::YELLOW, LightColor::GREEN, MILLISECONDS_500);
+	blinkThreeLamps(LightColor::RED, LightColor::YELLOW, LightColor::GREEN, MILLISECONDS_500);
 }
 
 void LightContext::lampsShowNewItem(){
