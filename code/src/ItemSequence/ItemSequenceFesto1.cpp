@@ -91,7 +91,6 @@ void ItemSequenceFesto1::processEvent(DispatcherClient::Event event){
 			m_expectedAtEndFesto2 = B0;
 			m_nextSortingAnswerItemData = SORTING_ANSWER_CONSUMED;
 			deleteAllItems();
-			nextItemID = 0;
 			beltCountLastNewItem = 0;
 			setNewItemAllowed(true);
 			createNewItem();

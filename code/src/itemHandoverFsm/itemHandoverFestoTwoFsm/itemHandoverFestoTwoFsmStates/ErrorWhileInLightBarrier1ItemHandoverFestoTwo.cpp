@@ -17,6 +17,13 @@ void ErrorWhileInLightBarrier1ItemHandoverFestoTwo::errorClr(uint32_t val) {
 	enterByDefaultEntryPoint();
 }
 
+void ErrorWhileInLightBarrier1ItemHandoverFestoTwo::running(uint32_t val) {
+	leavingState();
+	action->send(EXT_SYNC_BELT_CONT);
+	new(this) InLightBarrier1ItemHandoverFestoTwo;
+	enterByDefaultEntryPoint();
+}
+
 void ErrorWhileInLightBarrier1ItemHandoverFestoTwo::lb1(uint32_t val) {
 	leavingState();
 	new(this) ErrorWhileInLightBarrier1FreeItemHandoverFestoTwo;
