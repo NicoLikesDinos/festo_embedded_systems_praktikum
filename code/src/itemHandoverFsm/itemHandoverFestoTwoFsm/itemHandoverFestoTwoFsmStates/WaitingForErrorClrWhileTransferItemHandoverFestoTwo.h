@@ -14,6 +14,8 @@ class WaitingForErrorClrWhileTransferItemHandoverFestoTwo: public BaseStateItemH
 public:
 	void printState() override {LOG("[ItemHandoverFestoTwo] WaitingForErrorClrWhileTransfer");};
 
+	void running (uint32_t val) override;
+
 	void errorClr(uint32_t val) override;
 };
 

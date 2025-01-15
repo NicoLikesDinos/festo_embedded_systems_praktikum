@@ -27,14 +27,14 @@ void RunningMachine::stopShort(uint32_t val) {
 void RunningMachine::errorItemLost(uint32_t val) {
 	leavingState();
 	new(this) SubOperationErrorMachine;
-	LOG("[RunningMachine] got errorItemLost")
+	LOG("[RunningMachine] got errorItemLost  id: " << ((ErrorPayload)val).itemID << " pos: " << ((ErrorPayload)val).position)
 	enterByDefaultEntryPoint(val);
 }
 
 void RunningMachine::errorUnexpectedEvent(uint32_t val){
 	leavingState();
 	new(this) SubOperationErrorMachine;
-	LOG("[RunningMachine] got errorUnexpectedEvent")
+	LOG("[RunningMachine] got errorUnexpectedEvent at: " << ((ErrorPayload)val).position)
 	enterByDefaultEntryPoint(val);
 }
 

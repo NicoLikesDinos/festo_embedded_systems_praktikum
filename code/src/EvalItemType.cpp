@@ -500,7 +500,7 @@ ItemPayload::ItemType evalItemType(std::vector<int> values, bool isMetal) {
 		},
 	};
 
-	if (values.size() < 50) {
+	if (values.size() < 10) {
 		LOG("[EvalItemType] there were less than 50 values. this can't be enough for a valid profile\n");
 		return ItemPayload::ITEM_TYPE_UNKNOWN;
 	}
@@ -527,10 +527,10 @@ ItemPayload::ItemType evalItemType(std::vector<int> values, bool isMetal) {
 
 	LOG("[EvalItemType] values after med " << valuesstring)
 
-	values = removeSattles(values);
+	std::vector<int>sattlevalues = removeSattles(values);
 
 	valuesstring = "";
-	for(int value : values) {
+	for(int value : sattlevalues) {
 		valuesstring += std::to_string(value) + ";";
 	}
 

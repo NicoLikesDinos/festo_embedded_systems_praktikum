@@ -37,6 +37,7 @@ public:
     void connectionLost(uint32_t val);
     void connectionEst(uint32_t val);
     void calibration(uint32_t val);
+    void extReset(uint32_t val);
 
     void intEstop(uint32_t val);
     void extEstop(uint32_t val);

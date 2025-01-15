@@ -91,7 +91,6 @@ void ItemSequenceFesto1::processEvent(DispatcherClient::Event event){
 			m_expectedAtEndFesto2 = B0;
 			m_nextSortingAnswerItemData = SORTING_ANSWER_CONSUMED;
 			deleteAllItems();
-			nextItemID = 0;
 			beltCountLastNewItem = 0;
 			setNewItemAllowed(true);
 			createNewItem();
@@ -189,7 +188,7 @@ void ItemSequenceFesto1::createNewItem() {
     if(nextItemID >= g_maxItemId){
     	nextItemID = 0;
     }
-
+    setNewItemAllowed(true);
     LOG("[ITEM_SEQ] festo1 created item with id: " << item.itemId)
 }
 
@@ -204,10 +203,10 @@ void ItemSequenceFesto1::deleteItem(int itemPayload) {
     }
     if (indexToRemove != -1) {
         presentItems.erase(presentItems.begin() + indexToRemove);
+        LOG("[ITEM_SEQ] festo1 deleted item with ID:" << itemId)
     } else {
-        perror("tried deleting item on festo1 that is not known");
+        LOG("[ITEM_SEQ] tried deleting item on festo1 that is not known (ID: " << itemId <<" )");
     }
-    LOG("[ITEM_SEQ] festo1 deleted item with ID:" << itemId)
 }
 
 void ItemSequenceFesto1::deleteAllItems() {
@@ -400,7 +399,7 @@ void ItemSequenceFesto1::handleNewItemDistanceCheck(){
 
 void ItemSequenceFesto1::setNewItemAllowed(bool newItemShouldBeAllowed){
 	if(newItemShouldBeAllowed){
-		LOG("[ITEM_SEQ] new item ALLOWED")
+		LOG("[ITEM_SEQ] new item ALLOWED   next expected item-type: " << m_currentExpectedItemFesto1)
 		newItemAllowed = true;
 		this->m_itemSequenceHandler->sendEvent(SET_LIGHT, LIGHT_NEW_ITEM);
 	} else {

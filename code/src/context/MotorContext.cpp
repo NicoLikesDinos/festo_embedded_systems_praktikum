@@ -179,7 +179,9 @@ void MotorContext::motorHandlingRoutine() {
 			continue;
 		}
 
-		if(event.type == E_STOP_CLR) {
+		if(event.type == E_STOP_CLR || event.type == RESET_MACHINE) {
+			m_requests[BeltSpeedMessage::FAST].clear();
+			m_requests[BeltSpeedMessage::SLOW].clear();
 			m_requests[BeltSpeedMessage::STOP].clear();
 			continue;
 		}

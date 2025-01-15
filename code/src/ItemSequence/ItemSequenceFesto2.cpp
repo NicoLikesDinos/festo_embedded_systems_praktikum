@@ -6,6 +6,7 @@
  */
 
 #include "ItemSequenceFesto2.h"
+#define KILL_ITEM 2
 
 ItemSequenceFesto2::ItemSequenceFesto2(DispatcherClient *itemSequenceHandler, MotorContext *motorContext)
 	: ItemSequenceBase(itemSequenceHandler, motorContext){
@@ -43,12 +44,14 @@ void ItemSequenceFesto2::processEvent(DispatcherClient::Event event){
 		case DELETE_ITEM:
 		case LEAVING_MSG:
 			if(m_currentItemFesto2->itemId != NOK){//in case item is already deleted, avoid sending msg to festo2
+				uint16_t itemToDelte_id = ((ItemPayload*)&payload)->itemId;
+				if(m_currentItemFesto2->itemId == itemToDelte_id){
+					LOG("[ITEM_SEQ] festo2 deleted item with id: " << m_currentItemFesto2->itemId)
 
-				LOG("[ITEM_SEQ] festo2 deleted item with id: " << m_currentItemFesto2->itemId)
-
-				delete m_currentItemFesto2;
-				createNewItem();
-				this->m_itemSequenceHandler->sendEvent(EXT_ERRASE_CURRENT_ITEM, payload);
+					delete m_currentItemFesto2;
+					createNewItem();
+					this->m_itemSequenceHandler->sendEvent(EXT_ERRASE_CURRENT_ITEM, payload);
+				}
 			}
 			break;
 		case E_STOP_CLR:
@@ -81,7 +84,6 @@ void ItemSequenceFesto2::processEvent(DispatcherClient::Event event){
 			break;
 	}
 }
-
 
 void ItemSequenceFesto2::processEventInRunning(int eventType, int value_ItemData){
 	switch(eventType){
@@ -128,7 +130,9 @@ void ItemSequenceFesto2::processEventInErrorSortingRequest(int eventType, int va
 			if(sortingAnswer != NOK){
 				sendSortingAnswer(sortingAnswer);
 				this->m_nextSortingAnswerItemData = SORTING_ANSWER_CONSUMED;
-				this->m_currentState = IT_SQ_ST_RUNNING;
+				if(sortingAnswer != KILL_ITEM){
+					this->m_currentState = IT_SQ_ST_RUNNING;
+				}
 			} else {
 				LOG("[ITEM_SEQ] itemseqfesto2 slide NOT empty on ERR CLR")
 			}
@@ -153,16 +157,13 @@ int ItemSequenceFesto2::evalSortingRequest(int itemData){
 		case ItemPayload::ItemType::ITEM_TYPE_BINARY_6:
 		case ItemPayload::ItemType::ITEM_TYPE_MISMATCH_BINARY:
 		case ItemPayload::ItemType::ITEM_TYPE_MISMATCH_BINARY_EVEN: {
-			sortingAnswer = 0;
+			sortingAnswer = KILL_ITEM;
 			ErrorPayload errorPayload;
 			errorPayload.position = ErrorPayload::Positions::LB2;
-			errorPayload.itemID = ((ItemPayload*)&itemData)->itemId;
+			errorPayload.itemID = g_invalidItemId;
 			this->m_itemSequenceHandler->sendEvent(ERROR_SORTING, *(int*)&errorPayload);
-			delete m_currentItemFesto2;
-			createNewItem();
-			this->m_itemSequenceHandler->sendEvent(EXT_ERRASE_CURRENT_ITEM, itemData);
 
-			LOG("[ITEM_SEQ] festo 2 calculated sorting answer: " << sortingAnswer << "for itemtype: " << currentItemItemType)
+			LOG("[ITEM_SEQ] festo 2 calculated sorting answer: " << sortingAnswer << "for itemtype: " << currentItemItemType << " which is a wrong binary")
 			return sortingAnswer;
 		}
 		default:
@@ -257,7 +258,6 @@ void ItemSequenceFesto2::updateItemSequence(){
 	}
 }
 
-
 void ItemSequenceFesto2::createNewItem() {
     ItemHyperContext *item = new ItemHyperContext();		//TODO change to smart pointer
     item->itemFsmHandler.reset(new ItemFsmHandler(this->m_MotorContext, NOK)); // smart pointer
@@ -268,7 +268,6 @@ void ItemSequenceFesto2::createNewItem() {
 
     LOG("[ITEM_SEQ] festo2 created item with id: " << NOK)
 }
-
 
 void ItemSequenceFesto2::initCurrentItem(int itemPayload){  //not checking for double init
 	if(m_currentItemFesto2 != nullptr){
@@ -289,7 +288,9 @@ void ItemSequenceFesto2::sendSortingAnswer(int sortingAnswer){
 		int coid = m_currentItemFesto2->itemCoid;
 		if(coid != NOK){
 			MsgSendPulse(coid, -1, SORTING_ANSWER, sortingAnswer);
-			this->m_itemSequenceHandler->sendEvent(SORTER, sortingAnswer);
+			if(sortingAnswer != KILL_ITEM){
+				this->m_itemSequenceHandler->sendEvent(SORTER, sortingAnswer);
+			}
 			LOG("[ITEM_SEQ] festo2 sent sorting answer " << sortingAnswer << " for itemtype: " << m_currentItemFesto2->itemType)
 
 		} else {

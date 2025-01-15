@@ -99,6 +99,7 @@ enum ExternalEvents {
 	EXT_LB1,						//needed for Calibration
 	EXT_LB3,						//needed for Calibration
 	EXT_CHECK_CON,
+	EXT_RESET,
 
 	EXTERNAL_EVENT_END
 };
@@ -145,7 +146,9 @@ struct ErrorPayload : public MessagePrototypePayload {
 	};
 	ErrorPayload()
 	: itemID(INVALID_ITEM_ID), position(UNKNOWN) {}
-
+	ErrorPayload(uint32_t val){
+		*this = *(ErrorPayload*)(&val);
+	}
 	uint16_t itemID;
 	Positions position;
 };

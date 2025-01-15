@@ -35,6 +35,7 @@ enum LightSetting {
     LIGHT_STOP,
     LIGHT_NEW_ITEM,
     LIGHT_WAIT_NEW_ITEM,
+    LIGHT_WAITING_EXTERNAL_RESET,
 
     END
 };
@@ -88,6 +89,7 @@ private:
 
     void blinkLamp(LightColor color, int frequency);
     void blinkTwoLamps(LightColor color_1, LightColor color_2, int frequency);
+    void blinkThreeLamps(LightColor color_1, LightColor color_2, LightColor color_3, int frequency);
     void blinkTwoLampsAlternating(LightColor color_1, LightColor color_2, int frequency);
     void lampsShowEstop();
     void setLampsCheckSensorsClr();
@@ -102,6 +104,7 @@ private:
     void lampsShowCalibrationError(); 
     void lampsShowSlideFull();
     void lampsShowRunning();
+    void lampsShowWaitingExternalReset();
 
     void lampsShowCalibrationRunning(); 
     void lampsShowCalibrationSyncing();

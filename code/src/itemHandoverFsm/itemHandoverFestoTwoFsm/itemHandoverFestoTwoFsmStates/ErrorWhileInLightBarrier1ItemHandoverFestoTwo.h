@@ -14,6 +14,12 @@ class ErrorWhileInLightBarrier1ItemHandoverFestoTwo: public BaseStateItemHandove
 public:
 	void printState() override {LOG("[ItemHandoverFestoTwo] ErrorWhileInLightBarrier1");};
 
+	void lb1(uint32_t val) override;
+
+	void leavingMsg(uint32_t val) override;
+
+	void running(uint32_t val) override;
+
 	void errorClr(uint32_t val) override;
 };
 

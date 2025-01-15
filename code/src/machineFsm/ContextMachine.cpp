@@ -83,6 +83,9 @@ void ContextMachine::calibration(uint32_t val) {
 	state->calibration(val);
 }
 
+void ContextMachine::extReset(uint32_t val) {
+	state->extReset(val);
+}
 
 
 void ContextMachine::intEstop(uint32_t val) {

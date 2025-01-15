@@ -20,11 +20,13 @@ void MovingToLightBarrier3::exit() {
 void MovingToLightBarrier3::lightBarrier3(uint32_t val) {
     if(val == 1) {
         if(action->validateDistance(data, g_calibrationValues.minDistAtLb3)) {
-            leavingState();
+         
             ItemPayload payload =  ItemPayload(data->m_itemId, data->m_itemType, data->m_height);
             action->send(END_BELT_MSG, payload);
             action->setBeltCountInSensor(data);
-            action->unregisterAtMotor(data->m_itemId);
+            action->unregisterAtMotor(data->m_itemId);  
+            
+            leavingState();
             new(this) InLightBarrier3;
             enterByDefaultEntryPoint();
         } else {
@@ -38,7 +40,9 @@ void MovingToLightBarrier3::lightBarrier3(uint32_t val) {
 }
 
 void MovingToLightBarrier3::lightBarrier2(uint32_t val){
-	action->unregisterAtMD();
+	if(val == 0){
+		action->unregisterAtMD();
+	}
 }
 
 void MovingToLightBarrier3::timerEvent(uint32_t val) {
@@ -49,7 +53,7 @@ void MovingToLightBarrier3::timerEvent(uint32_t val) {
         action->unregisterFromAll(data->m_itemId);
         ItemPayload payload =  ItemPayload(data->m_itemId, data->m_itemType, data->m_height);
         ErrorPayload errorPayload;
-     	errorPayload.itemID = g_invalidItemId;
+     	errorPayload.itemID = data->m_itemId;
         errorPayload.position = ErrorPayload::UNKNOWN;
         action->send(ERROR_ITEM_LOST, errorPayload);
         action->send(LEAVING_MSG, payload);
