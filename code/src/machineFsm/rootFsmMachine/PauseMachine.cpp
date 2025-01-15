@@ -8,8 +8,8 @@
 #include "PauseMachine.h"
 #include "WaitingForConnectionEstMachine.h"
 #include "SubEstopMachine.h"
-#include "IdleMachine.h"
 #include "RunningMachine.h"
+#include "ResetMachine.h"
 #include "../../context/LightContext.h"
 
 void PauseMachine::entry(){
@@ -21,7 +21,7 @@ void PauseMachine::entry(){
 void PauseMachine::resetLong(uint32_t val){
 	leavingState();
 	action->send(RESET_MACHINE);
-	new(this) IdleMachine;
+	new(this) ResetMachine;
 	enterByDefaultEntryPoint();
 }
 

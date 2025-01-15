@@ -30,6 +30,7 @@ private:
 			{RESET_SHORT,  &ContextMachine::resetShort},
 			{STOP_SHORT,  &ContextMachine::stopShort},
 			{CALIBRATION,  &ContextMachine::calibration},
+			{EXT_RESET,  &ContextMachine::extReset},
 			{ERROR_ITEM_LOST,  &ContextMachine::errorItemLost},
 			{ERROR_UNEXPECTED_EVENT,  &ContextMachine::errorUnexpectedEvent},
 			{ERROR_SWITCHED_ITEM,  &ContextMachine::errorSwitchedItem},

@@ -62,6 +62,7 @@ public:
     virtual void connectionLost(uint32_t val){};
     virtual void connectionEst(uint32_t val){};
     virtual void calibration(uint32_t val){};
+    virtual void extReset(uint32_t val){};
 
     virtual void intEstop(uint32_t val){};
     virtual void extEstop(uint32_t val){};
