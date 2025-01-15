@@ -234,18 +234,16 @@ void LightContext::runFlashSequence(LightColor color, FlashSequence seq) {
         auto elapsed_time = std::chrono::duration_cast<std::chrono::milliseconds>(now - start).count();
 
         if (elapsed_time < seq.SHORT_ON) {
-            toggleLamp(color, Action::TURN_ON);
-        } else if (elapsed_time < seq.SHORT_ON + seq.SHORT_OFF) {
-            toggleLamp(color, Action::TURN_OFF);
-        } else if (elapsed_time < seq.SHORT_ON + seq.SHORT_OFF + seq.SHORT_ON) {
-            toggleLamp(color, Action::TURN_ON);
-        } else if (elapsed_time < seq.SHORT_ON + seq.SHORT_OFF + seq.SHORT_ON + seq.LONG_OFF) {
-            toggleLamp(color, Action::TURN_OFF);
-        }  else if (elapsed_time < seq.SHORT_ON + seq.SHORT_OFF + seq.SHORT_ON + seq.LONG_OFF + seq.LONG_ON) {
-            toggleLamp(color, Action::TURN_ON);
-        } else {
-            start = now;
-        }
+			toggleLamp(color, Action::TURN_ON);
+		} else if (elapsed_time < seq.SHORT_ON + seq.SHORT_OFF) {
+			toggleLamp(color, Action::TURN_OFF);
+		} else if (elapsed_time < seq.SHORT_ON + seq.SHORT_OFF + seq.LONG_ON) {
+			toggleLamp(color, Action::TURN_ON);
+		} else if (elapsed_time < seq.SHORT_ON + seq.SHORT_OFF + seq.LONG_ON + seq.LONG_OFF) {
+			toggleLamp(color, Action::TURN_OFF);
+		} else {
+			start = now;
+		}
         usleep(MILLI_TO_MICROSECONDS(50));
     }
 }
@@ -257,7 +255,7 @@ void LightContext::lampsShowEstop() {
 	m_errorPresent = true;
 	m_showNewItem = false;
 
-	FlashSequence seq = {200, 100, 500, 0};
+	FlashSequence seq = {200, 200, 500, 500};
 	runFlashSequence(LightColor::RED, seq);
 }
 

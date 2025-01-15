@@ -43,7 +43,7 @@ void InLightBarrier1::inSensorTimer(uint32_t val) {
 		enterByDefaultEntryPoint();
     } else {
         LOG("[InLightBarrier1] inSensorTimer distance NOK")
-
+        
 		action->send(NEW_ITEM, 0);
         LOG("[InLightBarrier1]::inSensorTimer NEW_ITEM sent")
     	ErrorPayload payload;

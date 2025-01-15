@@ -20,11 +20,13 @@ void MovingToLightBarrier3::exit() {
 void MovingToLightBarrier3::lightBarrier3(uint32_t val) {
     if(val == 1) {
         if(action->validateDistance(data, g_calibrationValues.minDistAtLb3)) {
-            leavingState();
+         
             ItemPayload payload =  ItemPayload(data->m_itemId, data->m_itemType, data->m_height);
             action->send(END_BELT_MSG, payload);
             action->setBeltCountInSensor(data);
-            action->unregisterAtMotor(data->m_itemId);
+            action->unregisterAtMotor(data->m_itemId);  
+            
+            leavingState();
             new(this) InLightBarrier3;
             enterByDefaultEntryPoint();
         } else {
