@@ -47,7 +47,8 @@ LightContext::LightContext(Actors *actors)
         },
         m_showNewItem(false),
 		m_errorPresent(false),
-		m_idle(false)
+		m_idle(false),
+        m_slideWarningPresent(false)
 {
 	turnOffAllLights();
 	m_eventHandlingThread = std::thread(&LightContext::eventHandlingRoutine, this);
@@ -55,6 +56,7 @@ LightContext::LightContext(Actors *actors)
 
 LightContext::~LightContext() {
 	kill();
+    unsubscribe(SLIDE_WARNIG);
 	unsubscribe(SET_LIGHT);
 
 	m_runningLightHandlingRoutine = false;
@@ -71,6 +73,7 @@ LightContext::~LightContext() {
 
 void LightContext::eventHandlingRoutine() {
 	subscribe(SET_LIGHT);
+    subscribe(SLIDE_WARNIG);
 	//subscribe(KILL_THREAD);
 	while (m_runningEventHandlingRoutine) {
 		Event event = listen();
@@ -86,8 +89,14 @@ void LightContext::eventHandlingRoutine() {
 			m_runningEventHandlingRoutine = false;
 			return;
 		}
-
-		if (event.value == LightSetting::LIGHT_NEW_ITEM || event.value == LightSetting::LIGHT_WAIT_NEW_ITEM){
+        if (even.type == SLIDE_WARNIG){
+            if (event.value == 0){
+                m_slideWarningPresent = false;
+            }else if (even.value == 1){
+                m_slideWarningPresent = true;
+            }
+            continue;
+        }else if (event.value == LightSetting::LIGHT_NEW_ITEM || event.value == LightSetting::LIGHT_WAIT_NEW_ITEM){
 			(this->*m_setLight[event.value])();
 			continue;
 		}else if (LightSetting::START < event.value && event.value < LightSetting::END) {
@@ -280,7 +289,11 @@ void LightContext::setLampsEstopCleared() {
     turnOffAllLights();
 	m_errorPresent = false;
 	m_showNewItem = false;
-    m_actors->lightGreenOn();
+    if (m_slideWarningPresent) {
+        lampsShowSlideFull();
+    }else{
+        m_actors->lightGreenOn();
+    }
 }
 
 void LightContext::lampsShowWaitingFirstReset() {
@@ -323,8 +336,12 @@ void LightContext::lampsShowErrorClr() {
 //	LOG("[LightContext] lampsShowErrorClr")
     turnOffAllLights();
 	m_errorPresent = false;
-    m_actors->lightGreenOn();
-    toggleShowNewItem();
+    if (m_slideWarningPresent) {
+        lampsShowSlideFull();
+    }else {
+        m_actors->lightGreenOn();
+        toggleShowNewItem();
+    }
 }
 
 void LightContext::lampsShowConnectionLost() {
@@ -358,9 +375,12 @@ void LightContext::lampsShowRunning() {
     turnOffAllLights();
 	m_errorPresent = false;
 	m_idle = false;
-
-    m_actors->lightGreenOn();
-    toggleShowNewItem();
+    if (m_slideWarningPresent){
+        lampsShowSlideFull();
+    }else{
+        m_actors->lightGreenOn();
+        toggleShowNewItem();
+    }
 }
 
 void LightContext::lampsShowCalibrationRunning(){
