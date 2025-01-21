@@ -28,6 +28,7 @@ void RunningMachine::errorItemLost(uint32_t val) {
 	leavingState();
 	new(this) SubOperationErrorMachine;
 	LOG("[RunningMachine] got errorItemLost  id: " << ((ErrorPayload)val).itemID << " pos: " << ((ErrorPayload)val).position)
+	OUTPUT("ERROR Item Lost - Item-ID:" << ((ErrorPayload)val).itemID)
 	enterByDefaultEntryPoint(val);
 }
 
@@ -35,6 +36,7 @@ void RunningMachine::errorUnexpectedEvent(uint32_t val){
 	leavingState();
 	new(this) SubOperationErrorMachine;
 	LOG("[RunningMachine] got errorUnexpectedEvent at: " << ((ErrorPayload)val).position)
+	OUTPUT("ERROR Unexpected Event")
 	enterByDefaultEntryPoint(val);
 }
 
@@ -42,6 +44,7 @@ void RunningMachine::errorSwitchedItem(uint32_t val){
 	leavingState();
 	new(this) SubOperationErrorMachine;
 	LOG("[RunningMachine] got errorSwitchedItem")
+	OUTPUT("ERROR switched Item")
 	enterByDefaultEntryPoint(val);
 }
 
@@ -49,6 +52,7 @@ void RunningMachine::errorSorting(uint32_t val){
 	leavingState();
 	new(this) SubOperationErrorMachine;
 	LOG("[RunningMachine] got errorSorting")
+	OUTPUT("ERROR sorting")
 	enterByDefaultEntryPoint(val);
 }
 
@@ -56,6 +60,7 @@ void RunningMachine::errorStuckItem(uint32_t val){
 	leavingState();
 	new(this) SubOperationErrorMachine;
 	LOG("[RunningMachine] got errorStuckItem")
+	OUTPUT("ERROR stuck item")
 	enterByDefaultEntryPoint(val);
 }
 
@@ -63,6 +68,7 @@ void RunningMachine::errorTooHigh(uint32_t val){
 	leavingState();
 	new(this) SubOperationErrorMachine;
 	LOG("[RunningMachine] got errorTooHigh")
+	OUTPUT("ERROR item too high for machine")
 	enterByDefaultEntryPoint(val);
 }
 

@@ -59,7 +59,7 @@ bool ActionsMachine::checkErrorSolved(ErrorPayload payload){
 		return m_references.heightSensor->checkIfClear();
 		break;
 	default:
-		std::cout << "checkErrorSolved no sensor to check!!!" << std::endl;
+		LOG("checkErrorSolved no sensor to check!!!")
 		return true;
 	}
 }

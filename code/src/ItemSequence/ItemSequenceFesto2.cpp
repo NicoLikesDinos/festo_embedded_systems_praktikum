@@ -8,8 +8,11 @@
 #include "ItemSequenceFesto2.h"
 #define KILL_ITEM 2
 
+
+
 ItemSequenceFesto2::ItemSequenceFesto2(DispatcherClient *itemSequenceHandler, MotorContext *motorContext)
 	: ItemSequenceBase(itemSequenceHandler, motorContext){
+	m_itemHeight = 0;
 	m_currentExpectedItemFesto2 = B0;
 	createNewItem();
 	LOG("[ITEM_SEQ] itemseq.festo2 created")
@@ -146,6 +149,8 @@ void ItemSequenceFesto2::processEventInErrorSortingRequest(int eventType, int va
 int ItemSequenceFesto2::evalSortingRequest(int itemData){
 	int sortingAnswer = 0;
 	ItemPayload::ItemType currentItemItemType = ((ItemPayload*)&itemData)->itemType;
+	m_itemHeight = ((ItemPayload*)&itemData)->height;
+	m_currentItemFesto2->itemType = currentItemItemType;
 	//festo 2: odd binary aussortieren
 
 	//binär even: egal was, -> error, muss entfernt werden, error at LB2, delete item
@@ -279,7 +284,7 @@ void ItemSequenceFesto2::initCurrentItem(int itemPayload){  //not checking for d
 
 		LOG("[ITEM_SEQ] festo 2 initialized item with id: " << m_currentItemFesto2->itemId << " and type: " << m_currentItemFesto2->itemType)
 	} else {
-		perror("tried initializing item on festo2 that was nullptr");
+		LOG("tried initializing item on festo2 that was nullptr");
 	}
 }
 
@@ -292,12 +297,16 @@ void ItemSequenceFesto2::sendSortingAnswer(int sortingAnswer){
 				this->m_itemSequenceHandler->sendEvent(SORTER, sortingAnswer);
 			}
 			LOG("[ITEM_SEQ] festo2 sent sorting answer " << sortingAnswer << " for itemtype: " << m_currentItemFesto2->itemType)
-
+			OUTPUT("Evaluating item with ID: " << (int)m_currentItemFesto2->itemId)
+			if(m_currentItemFesto2->itemType <= 7){
+				OUTPUT("Binary item of value :" << m_currentItemFesto2->itemType)
+			}
+			OUTPUT("Average item height :" << (int) m_itemHeight << "\n")
 		} else {
-			perror("tried sending sorting answer to uninitialized item");
+			LOG("tried sending sorting answer to uninitialized item");
 		}
 	} else {
-		perror("tried sending sorting answer to item on festo2 that was nullptr");
+		LOG("tried sending sorting answer to item on festo2 that was nullptr");
 	}
 }
 

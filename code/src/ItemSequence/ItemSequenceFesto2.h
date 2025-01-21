@@ -24,6 +24,7 @@ private:
 	void processEventInError(int type, int value) override;
 	void processEventInErrorSortingRequest(int type, int value) override;
 
+	uint8_t m_itemHeight = 0;
 	int evalSortingRequest(int itemData);
 	void updateItemSequence();
 	void createNewItem();

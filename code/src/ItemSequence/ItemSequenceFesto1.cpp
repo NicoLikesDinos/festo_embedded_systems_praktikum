@@ -371,11 +371,16 @@ int ItemSequenceFesto1::getItemCoid(const std::vector<ItemHyperContext>& present
 void ItemSequenceFesto1::sendSortingAnswer(int sortingAnswer, int value_ItemData){
 	int itemcoid = getItemCoid(presentItems, value_ItemData);
 	if(itemcoid == NOK){
-		perror("tried sending SORTING_ANSWER to item that does not exist");
+		LOG("tried sending SORTING_ANSWER to item that does not exist");
 	} else {
 		MsgSendPulse(itemcoid, -1, SORTING_ANSWER, sortingAnswer);
 		this->m_itemSequenceHandler->sendEvent(SORTER, sortingAnswer);
 		LOG("[ITEM_SEQ] festo1 sent sorting answer " << sortingAnswer << " for itemtype: " << ((ItemPayload*)&value_ItemData)->itemType)
+		OUTPUT("Evaluating item with ID: " << (int)((ItemPayload*)&value_ItemData)->itemId)
+		if(((ItemPayload*)&value_ItemData)->itemType <= 7){
+			OUTPUT("Binary item of value :" << ((ItemPayload*)&value_ItemData)->itemType)
+		}
+		OUTPUT("Average item height :" << (int)((ItemPayload*)&value_ItemData)->height<<"\n")
 	}
 	this->runItemSequence();
 }
