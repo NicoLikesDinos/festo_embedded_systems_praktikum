@@ -46,7 +46,7 @@ void ActionsItemHandoverFestoTwo::stopSyncBelt() {
 
 void ActionsItemHandoverFestoTwo::setPotentialDistanceTimer() {
 	LOG("[ActionsItemHandoverFestoTwo] Action - setPotentialDistanceTimer")
-	int32_t ticksRemaining = g_calibrationValues.maxDistAtLb1 - (m_motorContext->getBeltCount() - m_startBeltCount)+ (g_calibrationValues.itemLength / 2);
+	int32_t ticksRemaining = g_calibrationValues.maxDistAtLb1 - (m_motorContext->getBeltCount() - m_startBeltCount)+ (g_calibrationValues.itemLength);
 	LOG("[ActionsItemHandoverFestoTwo] Action - setPotentialDistanceTimer - ticksRemaining: " << ticksRemaining)
 	if (ticksRemaining >= 0){
 		uint32_t timeTillNextTimeEvent = m_motorContext->beltCountToMSEstimate(ticksRemaining);
@@ -64,7 +64,7 @@ void ActionsItemHandoverFestoTwo::deletePotentialDistanceTimer() {
 
 bool ActionsItemHandoverFestoTwo::checkPotentialDistance() {
 	LOG("[ActionsItemHandoverFestoTwo] Action - checkPotentialDistance")
-	return g_calibrationValues.maxDistAtLb1 >= (m_motorContext->getBeltCount() - m_startBeltCount);
+	return g_calibrationValues.maxDistAtLb1 + (g_calibrationValues.itemLength) >= (m_motorContext->getBeltCount() - m_startBeltCount);
 }
 
 void ActionsItemHandoverFestoTwo::setStartBeltCount() {

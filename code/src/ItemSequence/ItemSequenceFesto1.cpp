@@ -379,6 +379,8 @@ void ItemSequenceFesto1::sendSortingAnswer(int sortingAnswer, int value_ItemData
 		OUTPUT("Evaluating item with ID: " << (int)((ItemPayload*)&value_ItemData)->itemId)
 		if(((ItemPayload*)&value_ItemData)->itemType <= 7){
 			OUTPUT("Binary item of value :" << ((ItemPayload*)&value_ItemData)->itemType)
+		} else if(((ItemPayload*)&value_ItemData)->itemType == ItemPayload::ITEM_TYPE_UNKNOWN){
+			OUTPUT("detected an unknown item")
 		}
 		OUTPUT("Average item height :" << (int)((ItemPayload*)&value_ItemData)->height<<"\n")
 	}
