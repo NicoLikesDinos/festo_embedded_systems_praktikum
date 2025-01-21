@@ -157,11 +157,16 @@ void ActionsItem::validatedType(ContextItemData *data){
 			if(data->m_itemType <= 7){
 				if(data->m_itemType + data->m_itemTypeFestoOne % 2 == 0){
 					data->m_itemTypeValidated = (data->m_itemType % 2 == 0 ? ItemPayload::ITEM_TYPE_MISMATCH_BINARY_EVEN : ItemPayload::ITEM_TYPE_MISMATCH_BINARY_ODD);
+					data->m_itemType = (data->m_itemType % 2 == 0 ? ItemPayload::ITEM_TYPE_MISMATCH_BINARY_EVEN : ItemPayload::ITEM_TYPE_MISMATCH_BINARY_ODD);
+
 				}else {
 					data->m_itemTypeValidated = ItemPayload::ITEM_TYPE_MISMATCH_BINARY;
+					data->m_itemType = ItemPayload::ITEM_TYPE_MISMATCH_BINARY;
 				}
 			} else {
 				data->m_itemTypeValidated = ItemPayload::ITEM_TYPE_MISMATCH;
+				data->m_itemType = ItemPayload::ITEM_TYPE_MISMATCH;
+
 			}
 		}
 	}
