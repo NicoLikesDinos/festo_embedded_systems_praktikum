@@ -89,10 +89,10 @@ void LightContext::eventHandlingRoutine() {
 			m_runningEventHandlingRoutine = false;
 			return;
 		}
-        if (even.type == SLIDE_WARNIG){
+        if (event.type == SLIDE_WARNIG){
             if (event.value == 0){
                 m_slideWarningPresent = false;
-            }else if (even.value == 1){
+            }else if (event.value == 1){
                 m_slideWarningPresent = true;
             }
             continue;
