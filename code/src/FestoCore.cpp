@@ -149,7 +149,13 @@ void FestoCore::run() {
 	if (sensors.getEmergency()) {
 		client.sendEvent(E_STOP, 1);
 	}
-	client.sendEvent(CALIBRATE_FLIPPER);
+
+	if (!sensors.getEmergency()) {
+		client.sendEvent(CALIBRATE_FLIPPER);
+	}
+	else {
+		writeInvalidCalibrationData();
+	}
 
 ////	testing flipper. this will be in calibration //
 //	//client.sendEvent(CALIBRATE_FLIPPER, 0);

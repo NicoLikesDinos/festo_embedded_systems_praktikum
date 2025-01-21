@@ -39,6 +39,7 @@ void SensingHeight::heightSensorSample(uint32_t val) {
        action->registerAtMD();
        action->moveFast(data->m_itemId);
        action->evalType(data);
+       action->validatedType(data);
        //action->printHeightValues(data);
        LOG("SensingHeight::heightSensorSample val == Belt")
 
