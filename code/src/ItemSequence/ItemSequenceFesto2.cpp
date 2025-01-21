@@ -92,6 +92,8 @@ void ItemSequenceFesto2::processEventInRunning(int eventType, int value_ItemData
 	switch(eventType){
 		case SORTING_REQUEST: {
 			LOG("[ITEM_SEQ] festo 2 received sorting request")
+			m_currentItemFesto2->itemType = ((ItemPayload*)&value_ItemData)->itemType;
+			m_itemHeight = ((ItemPayload*)&value_ItemData)->height;
 			int sortingAnswer = evalSortingRequest(value_ItemData);
 			if(sortingAnswer != NOK){
 				sendSortingAnswer(sortingAnswer);
@@ -113,6 +115,8 @@ void ItemSequenceFesto2::processEventInError(int eventType, int value_ItemData){
 	switch(eventType){
 		case SORTING_REQUEST:
 			LOG("[ITEM_SEQ] received sorting request in error")
+			m_currentItemFesto2->itemType = ((ItemPayload*)&value_ItemData)->itemType;
+			m_itemHeight = ((ItemPayload*)&value_ItemData)->height;
 			this->m_currentState = IT_SQ_ST_ERROR_SORTING_REQUEST;
 			if(this->m_nextSortingAnswerItemData == SORTING_ANSWER_CONSUMED){
 				this->m_nextSortingAnswerItemData = value_ItemData;
@@ -149,8 +153,6 @@ void ItemSequenceFesto2::processEventInErrorSortingRequest(int eventType, int va
 int ItemSequenceFesto2::evalSortingRequest(int itemData){
 	int sortingAnswer = 0;
 	ItemPayload::ItemType currentItemItemType = ((ItemPayload*)&itemData)->itemType;
-	m_itemHeight = ((ItemPayload*)&itemData)->height;
-	m_currentItemFesto2->itemType = currentItemItemType;
 	//festo 2: odd binary aussortieren
 
 	//binär even: egal was, -> error, muss entfernt werden, error at LB2, delete item
