@@ -83,6 +83,7 @@ private:
     bool m_showNewItem;
     bool m_errorPresent;
     bool m_idle;
+    bool m_slideWarningPresent;
 
     void turnOffAllLights();
     void toggleLamp(LightColor color, Action action);
