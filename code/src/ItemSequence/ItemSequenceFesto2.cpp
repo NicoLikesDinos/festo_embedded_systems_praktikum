@@ -302,6 +302,8 @@ void ItemSequenceFesto2::sendSortingAnswer(int sortingAnswer){
 			OUTPUT("Evaluating item with ID: " << (int)m_currentItemFesto2->itemId)
 			if(m_currentItemFesto2->itemType <= 7){
 				OUTPUT("Binary item of value :" << m_currentItemFesto2->itemType)
+			} else if((m_currentItemFesto2->itemType <= ItemPayload::ITEM_TYPE_MISMATCH_BINARY) && (m_currentItemFesto2->itemType < ItemPayload::ITEM_TYPE_UNKNOWN)){
+				OUTPUT("Binary item mismatch")
 			}
 			OUTPUT("Average item height :" << (int) m_itemHeight << "\n")
 		} else {
