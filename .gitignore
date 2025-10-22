@@ -11,3 +11,4 @@ build/armv7le-debug/src/esesesese.o
 Makefile
 /.metadata
 .vscode/settings.json
+.vscode
